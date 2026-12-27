@@ -92,7 +92,21 @@ const config: Config = {
           showLastUpdateTime: false,
           showLastUpdateAuthor: false,
         },
-        blog: false,
+        blog: {
+          showReadingTime: true,
+          blogTitle: 'Radar semanal',
+          blogDescription:
+            'Curadoria semanal de engenharia de software, IA aplicada e plataforma, com links para as fontes originais.',
+          blogSidebarTitle: 'Posts recentes',
+          blogSidebarCount: 'ALL',
+          feedOptions: {
+            type: ['rss', 'atom'],
+            xslt: true,
+          },
+          onInlineTags: 'warn',
+          onInlineAuthors: 'warn',
+          onUntruncatedBlogPosts: 'warn',
+        },
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -125,6 +139,7 @@ const config: Config = {
         height: 32,
       },
       items: [
+        {to: '/blog/', label: 'Blog', position: 'left'},
         {to: '/trilhas/', label: 'Trilhas', position: 'left'},
         {to: '/videos/', label: 'Vídeos', position: 'left'},
         {
