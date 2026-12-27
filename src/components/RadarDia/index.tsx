@@ -1,5 +1,6 @@
 import React, {useMemo, useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import ChamadaRadar from '@site/src/components/ChamadaRadar';
 import styles from './styles.module.css';
 
@@ -99,9 +100,10 @@ export default function RadarDia({
   itens,
   videos = [],
   data,
-  locale = 'pt-BR',
+  locale,
 }: RadarDiaProps): ReactNode {
-  const en = locale === 'en';
+  const {i18n} = useDocusaurusContext();
+  const en = (locale ?? i18n.currentLocale) === 'en';
   const [cor, setCor] = useState<RadarCor | 'todas'>('todas');
   const [tema, setTema] = useState<string>('todos');
 
@@ -152,6 +154,13 @@ export default function RadarDia({
 
   return (
     <section className={styles.radar} aria-label={en ? 'Radar edition' : 'Edição do Radar'}>
+      {en ? (
+        <p lang="en" role="note">
+          This edition is published in Portuguese (pt-BR): titles and summaries
+          below are in Portuguese, interface labels are in English.{' '}
+          <a href={data ? `/radar/${data}/` : '/radar/'}>Open the original pt-BR edition</a>.
+        </p>
+      ) : null}
       <header className={styles.cabecalho}>
         {data ? <p className={styles.dataExtenso}>{dataExtenso(data, en)}</p> : null}
         <p className={styles.resumoDia}>

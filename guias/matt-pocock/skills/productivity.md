@@ -17,7 +17,7 @@ Fluxos para você, não para o código.
 
 Agrupadas nos 6 grupos do próprio Matt em [aihero.dev/skills](https://www.aihero.dev/skills). Cada card traz o que eu li na fonte indicada.
 
-### `/grill-me` · você digita
+### `/grill-me` · você digita {#grill-me}
 
 Entrevista sobre um plano ou decisão até cada ramo importante estar resolvido. Não precisa de repositório.
 
@@ -33,7 +33,7 @@ Entrevista sobre um plano ou decisão até cada ramo importante estar resolvido.
 
 fonte: página da skill [fonte original](https://www.aihero.dev/skills-grill-me)
 
-### `/handoff` · você digita
+### `/handoff` · você digita {#handoff}
 
 Escreve um arquivo portátil com o que a próxima sessão precisa: objetivo, contexto, skills sugeridas e ponteiros para os artefatos.
 
@@ -49,7 +49,7 @@ Escreve um arquivo portátil com o que a próxima sessão precisa: objetivo, con
 
 fonte: página + nota v1.2 [fonte original](https://www.aihero.dev/skills-handoff)
 
-### `/to-questionnaire` · você digita
+### `/to-questionnaire` · você digita {#to-questionnaire}
 
 Transforma uma decisão que depende de outra pessoa num questionário Markdown. Pergunta sobre o envio, não sobre o assunto.
 
@@ -65,7 +65,7 @@ Transforma uma decisão que depende de outra pessoa num questionário Markdown. 
 
 fonte: página + SKILL.md [fonte original](https://www.aihero.dev/skills-to-questionnaire)
 
-### `/teach` · você digita
+### `/teach` · você digita {#teach}
 
 Ensina um tema em várias sessões que se constroem umas sobre as outras, com a pasta como workspace. Não faz parte do fluxo de engenharia.
 
@@ -81,7 +81,7 @@ Ensina um tema em várias sessões que se constroem umas sobre as outras, com a 
 
 fonte: página da skill [fonte original](https://www.aihero.dev/skills-teach)
 
-### `/wait-what` · você digita
+### `/wait-what` · você digita {#wait-what}
 
 Reexplica a última mensagem do agente, em linguagem simples e no vocabulário do seu GLOSSARY.md. Três linhas de skill.
 
@@ -97,7 +97,7 @@ Reexplica a última mensagem do agente, em linguagem simples e no vocabulário d
 
 fonte: página da skill + nota v1.2 [fonte original](https://www.aihero.dev/skills-wait-what)
 
-### `writing-for-agents` · agente pode chamar
+### `writing-for-agents` · agente pode chamar {#writing-for-agents}
 
 Regras para escrever o que um agente vai ler: skills, AGENTS.md, CLAUDE.md, specs e tickets.
 

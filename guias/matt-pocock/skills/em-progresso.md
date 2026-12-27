@@ -17,7 +17,7 @@ Skills da pasta `in-progress/` do repositório. Não estão na lista promovida d
 
 Estas skills ainda não fazem parte do conjunto promovido. Leia o `SKILL.md` no repositório antes de usá-las.
 
-### `chief-of-staff` · em progresso · só manual
+### `chief-of-staff` · em progresso · só manual {#chief-of-staff}
 
 Persegue um objetivo longo numa única sessão, coordenando subagentes em segundo plano. Mantém memória numa wiki de markdown que sobrevive à sessão, com um index.md e páginas que citam commits.
 
@@ -34,7 +34,7 @@ Persegue um objetivo longo numa única sessão, coordenando subagentes em segund
 
 fonte: SKILL.md em skills/in-progress/ (commits 5beb35b e 5ae4816, out/2026) [fonte original](https://github.com/mattpocock/skills/blob/main/skills/in-progress/chief-of-staff/SKILL.md)
 
-### `software-factory` · em progresso · só manual · nova em 31/10
+### `software-factory` · em progresso · só manual · nova em 31/10 {#software-factory}
 
 Vocabulário compartilhado para desenhar uma software factory: um sistema de agentes que transforma tickets, PRs e agendamentos em código mergeado, rodando em infraestrutura remota que você escolhe. Termos canônicos: Task, Trigger, Run, Runner, Ticket tracker. Evite usar job, workflow ou action como nome da task: isso é vocabulário do arquivo de CI que a dispara. A task de explore reproduz as alegações do ticket, deixa os achados nele e nunca faz push (d18183f / 5863806).
 

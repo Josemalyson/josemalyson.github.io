@@ -17,7 +17,7 @@ Responde uma pergunta aberta e produz uma decisão que alimenta o fluxo.
 
 Agrupadas nos 6 grupos do próprio Matt em [aihero.dev/skills](https://www.aihero.dev/skills). Cada card traz o que eu li na fonte indicada.
 
-### `/wayfinder` · você digita
+### `/wayfinder` · você digita {#wayfinder}
 
 Mapeia um esforço grande demais para uma sessão como um mapa de decisões, e resolve uma decisão de cada vez.
 
@@ -33,7 +33,7 @@ Mapeia um esforço grande demais para uma sessão como um mapa de decisões, e r
 
 fonte: página da skill [fonte original](https://www.aihero.dev/skills-wayfinder)
 
-### `prototype` · agente pode chamar
+### `prototype` · agente pode chamar {#prototype}
 
 Responde uma pergunta de design com código que não vai para produção. Estado ou lógica vira um HTML único; UI vira variações alternáveis numa rota.
 
@@ -49,7 +49,7 @@ Responde uma pergunta de design com código que não vai para produção. Estado
 
 fonte: página + SKILL.md [fonte original](https://www.aihero.dev/skills-prototype)
 
-### `research` · agente pode chamar
+### `research` · agente pode chamar {#research}
 
 Responde uma dúvida lendo fontes primárias (docs oficiais, código, specs, APIs) e grava um Markdown com citações. Roda em background.
 

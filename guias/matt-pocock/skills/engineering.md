@@ -17,7 +17,7 @@ Mantém o código e o backlog saudáveis. Gera trabalho para o fluxo.
 
 Agrupadas nos 6 grupos do próprio Matt em [aihero.dev/skills](https://www.aihero.dev/skills). Cada card traz o que eu li na fonte indicada.
 
-### `/improve-codebase-architecture` · você digita
+### `/improve-codebase-architecture` · você digita {#improve-codebase-architecture}
 
 Varre o código atrás de módulos rasos (interface quase tão complexa quanto o que esconde) e apresenta candidatos num relatório HTML.
 
@@ -33,7 +33,7 @@ Varre o código atrás de módulos rasos (interface quase tão complexa quanto o
 
 fonte: página + SKILL.md [fonte original](https://www.aihero.dev/skills-improve-codebase-architecture)
 
-### `diagnosing-bugs` · agente pode chamar
+### `diagnosing-bugs` · agente pode chamar {#diagnosing-bugs}
 
 Seis fases: construir um loop de reprodução, minimizar, formular hipóteses, instrumentar, corrigir com teste de regressão, limpar.
 
@@ -49,7 +49,7 @@ Seis fases: construir um loop de reprodução, minimizar, formular hipóteses, i
 
 fonte: página da skill [fonte original](https://www.aihero.dev/skills-diagnosing-bugs)
 
-### `/triage` · você digita
+### `/triage` · você digita {#triage}
 
 Move issues de outras pessoas por uma máquina de estados até virarem brief pronto para agente, pergunta ao relator, ou fechamento com motivo.
 
@@ -65,7 +65,7 @@ Move issues de outras pessoas por uma máquina de estados até virarem brief pro
 
 fonte: página + SKILL.md [fonte original](https://www.aihero.dev/skills-triage)
 
-### `wizard` · agente pode chamar
+### `wizard` · agente pode chamar {#wizard}
 
 Gera um script Bash interativo que conduz você por um procedimento manual: abre URLs, pede os valores, grava em .env e em secrets do GitHub.
 
@@ -81,7 +81,7 @@ Gera um script Bash interativo que conduz você por um procedimento manual: abre
 
 fonte: página + SKILL.md [fonte original](https://www.aihero.dev/skills-wizard)
 
-### `/implement-spec` · você digita
+### `/implement-spec` · você digita {#implement-spec}
 
 Constrói a spec inteira em paralelo. Cada ticket vai para um subagente em worktree próprio, e os resultados entram num integration branch.
 

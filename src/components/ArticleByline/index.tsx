@@ -17,11 +17,15 @@ function toIsoDate(value: unknown): string {
 
 export default function ArticleByline(): ReactNode {
   const {metadata, frontMatter} = useDoc();
+  const fm = frontMatter as typeof frontMatter & {
+    published?: unknown;
+    reading_minutes?: unknown;
+  };
   const {i18n} = useDocusaurusContext();
   const locale = i18n.currentLocale;
   const en = locale === 'en';
-  const published = toIsoDate(frontMatter.published);
-  const minutes = Number(frontMatter.reading_minutes ?? 0);
+  const published = toIsoDate(fm.published);
+  const minutes = Number(fm.reading_minutes ?? 0);
 
   return (
     <header className={styles.byline}>

@@ -1,5 +1,6 @@
 import React, {useMemo, useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import ChamadaRadar from '@site/src/components/ChamadaRadar';
 import styles from './styles.module.css';
 
@@ -87,6 +88,8 @@ export default function RadarIndice({
 }: {
   dias: RadarDiaResumo[];
 }): ReactNode {
+  const {i18n} = useDocusaurusContext();
+  const en = i18n.currentLocale === 'en';
   const ordenados = useMemo(
     () => [...dias].sort((a, b) => b.data.localeCompare(a.data)),
     [dias],
@@ -134,36 +137,42 @@ export default function RadarIndice({
   const recente = ordenados[0];
 
   return (
-    <section className={styles.indice} aria-label="Índice do Radar diário">
+    <section className={styles.indice} aria-label={en ? 'Daily Radar index' : 'Índice do Radar diário'}>
+      {en ? (
+        <p lang="en" role="note">
+          The Radar is published in Portuguese (pt-BR). Editions below keep
+          their original Portuguese titles and summaries.{' '}
+          <a href="/radar/">Open the original pt-BR index</a>.
+        </p>
+      ) : null}
       <header className={styles.hero}>
-        <p className={styles.eyebrow}>Radar diário de IA</p>
+        <p className={styles.eyebrow}>{en ? 'Daily AI Radar' : 'Radar diário de IA'}</p>
         <p className={styles.heroTexto}>
-          Curadoria diária de IA, engenharia e plataforma — só o que vale
-          estudar, com fonte e link original.
+          {en ? 'Daily curation of AI, engineering, and platform topics — only what is worth studying, with source and original link. Content in Portuguese.' : 'Curadoria diária de IA, engenharia e plataforma — só o que vale estudar, com fonte e link original.'}
         </p>
         <dl className={styles.totais}>
           <div>
-            <dt>edições</dt>
+            <dt>{en ? 'editions' : 'edições'}</dt>
             <dd>{totais.dias}</dd>
           </div>
           <div>
-            <dt>itens curados</dt>
+            <dt>{en ? 'curated items' : 'itens curados'}</dt>
             <dd>{totais.itens.toLocaleString('pt-BR')}</dd>
           </div>
           <div>
-            <dt>🔴 aplicar agora</dt>
+            <dt>{en ? '🔴 apply now' : '🔴 aplicar agora'}</dt>
             <dd>{totais.vermelhos}</dd>
           </div>
           <div>
-            <dt>vídeos</dt>
+            <dt>{en ? 'videos' : 'vídeos'}</dt>
             <dd>{totais.videos}</dd>
           </div>
         </dl>
         <p className={styles.legenda}>
-          <span><i className={`${styles.ponto} ${styles.ponto_alta}`} /> aplicar agora</span>
-          <span><i className={`${styles.ponto} ${styles.ponto_media}`} /> estudar em seguida</span>
-          <span><i className={`${styles.ponto} ${styles.ponto_baixa}`} /> contexto</span>
-          <span><i className={`${styles.ponto} ${styles.ponto_nenhuma}`} /> era anterior à classificação</span>
+          <span><i className={`${styles.ponto} ${styles.ponto_alta}`} /> {en ? 'apply now' : 'aplicar agora'}</span>
+          <span><i className={`${styles.ponto} ${styles.ponto_media}`} /> {en ? 'study next' : 'estudar em seguida'}</span>
+          <span><i className={`${styles.ponto} ${styles.ponto_baixa}`} /> {en ? 'context' : 'contexto'}</span>
+          <span><i className={`${styles.ponto} ${styles.ponto_nenhuma}`} /> {en ? 'pre-classification era' : 'era anterior à classificação'}</span>
         </p>
       </header>
 
@@ -171,7 +180,7 @@ export default function RadarIndice({
 
       {recente ? (
         <Link className={styles.destaque} to={`/radar/${recente.data}/`}>
-          <span className={styles.destaqueRotulo}>Edição mais recente</span>
+          <span className={styles.destaqueRotulo}>{en ? 'Latest edition' : 'Edição mais recente'}</span>
           <span className={styles.destaqueData}>{dataExtenso(recente.data)}</span>
           <Barra dia={recente} />
           <span className={styles.destaqueMeta}>
@@ -180,19 +189,19 @@ export default function RadarIndice({
               {recente.total} itens
               {recente.videos > 0 ? ` · ${recente.videos} vídeos` : ''}
             </span>
-            <span className={styles.cta}>Ler edição →</span>
+            <span className={styles.cta}>{en ? 'Read edition →' : 'Ler edição →'}</span>
           </span>
         </Link>
       ) : null}
 
       {meses.length > 1 ? (
-        <div className={styles.filtroMes} role="group" aria-label="Filtrar por mês">
+        <div className={styles.filtroMes} role="group" aria-label={en ? 'Filter by month' : 'Filtrar por mês'}>
           <button
             type="button"
             className={styles.chip}
             aria-pressed={mesFiltro === 'todos'}
             onClick={() => setMesFiltro('todos')}>
-            Todos os meses
+            {en ? 'All months' : 'Todos os meses'}
           </button>
           {meses.map(({chave, rotulo}) => (
             <button

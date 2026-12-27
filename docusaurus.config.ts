@@ -72,7 +72,7 @@ const config: Config = {
   organizationName: 'Josemalyson',
   projectName: 'josemalyson.github.io',
   onBrokenLinks: 'throw',
-  onBrokenAnchors: 'warn',
+  onBrokenAnchors: 'throw',
   scripts: [
     {
       src: 'https://cloud.umami.is/script.js',
@@ -147,6 +147,18 @@ const config: Config = {
       },
     ],
     [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'labs',
+        path: 'labs',
+        routeBasePath: 'labs',
+        sidebarPath: require.resolve('./sidebarsLabs.ts'),
+        breadcrumbs: true,
+        showLastUpdateTime: false,
+        showLastUpdateAuthor: false,
+      },
+    ],
+    [
       '@docusaurus/plugin-client-redirects',
       {
         redirects: [
@@ -167,8 +179,8 @@ const config: Config = {
         indexDocs: true,
         indexBlog: true,
         indexPages: true,
-        docsDir: ['docs', 'radar', 'playbook', 'guias/matt-pocock', 'guias/bmad'],
-        docsRouteBasePath: ['docs', 'radar', 'playbook/ai-first', 'guias/matt-pocock', 'guias/bmad'],
+        docsDir: ['docs', 'radar', 'playbook', 'guias/matt-pocock', 'guias/bmad', 'labs'],
+        docsRouteBasePath: ['docs', 'radar', 'playbook/ai-first', 'guias/matt-pocock', 'guias/bmad', 'labs'],
         explicitSearchResultPath: true,
         highlightSearchTermsOnTargetPage: true,
       },
@@ -282,8 +294,8 @@ const config: Config = {
             {label: 'Vídeos', to: '/videos/'},
             {label: 'Apoiar', to: '/apoiar/'},
             {label: 'Newsletter', to: '/newsletter/'},
-            {label: 'Tutoriais', to: '/#tutoriais'},
-            {label: 'Open source', to: '/#opensource'},
+            {label: 'Tutoriais', href: 'https://josemalyson.github.io/#tutoriais'},
+            {label: 'Open source', href: 'https://josemalyson.github.io/#opensource'},
             {label: 'Playbook', to: '/playbook/ai-first/'},
             {label: 'Guia Matt Pocock', to: '/guias/matt-pocock/'},
             {label: 'Guia BMAD', to: '/guias/bmad/'},

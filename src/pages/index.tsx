@@ -249,7 +249,7 @@ export default function Home(): ReactNode {
                   </span>
                 </div>
                 <h3>
-                  <Link to={`/trilhas/#${theme.id}`}>{text(theme.title, locale)}</Link>
+                  <a href={`${en ? '/en' : ''}/trilhas/#${theme.id}`}>{text(theme.title, locale)}</a>
                 </h3>
                 <p>{text(theme.summary, locale)}</p>
               </article>

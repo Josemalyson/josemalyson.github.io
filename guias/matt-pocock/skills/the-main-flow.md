@@ -17,7 +17,7 @@ A espinha ideia → entrega, em ordem.
 
 Agrupadas nos 6 grupos do próprio Matt em [aihero.dev/skills](https://www.aihero.dev/skills). Cada card traz o que eu li na fonte indicada.
 
-### `/grill-with-docs` · você digita
+### `/grill-with-docs` · você digita {#grill-with-docs}
 
 Entrevista sobre a mudança e registra vocabulário e decisões à medida que avança. Uma sessão só.
 
@@ -33,7 +33,7 @@ Entrevista sobre a mudança e registra vocabulário e decisões à medida que av
 
 fonte: página da skill + SKILL.md [fonte original](https://www.aihero.dev/skills-grill-with-docs)
 
-### `/to-spec` · você digita
+### `/to-spec` · você digita {#to-spec}
 
 Transforma uma conversa já alinhada numa spec e publica no tracker. Só vale o custo quando o trabalho atravessa sessões.
 
@@ -49,7 +49,7 @@ Transforma uma conversa já alinhada numa spec e publica no tracker. Só vale o 
 
 fonte: página da skill [fonte original](https://www.aihero.dev/skills-to-spec)
 
-### `/to-tickets` · você digita
+### `/to-tickets` · você digita {#to-tickets}
 
 Quebra spec, plano ou conversa em tickets tracer-bullet, cada um com suas dependências.
 
@@ -65,7 +65,7 @@ Quebra spec, plano ou conversa em tickets tracer-bullet, cada um com suas depend
 
 fonte: página da skill [fonte original](https://www.aihero.dev/skills-to-tickets)
 
-### `/implement` · você digita
+### `/implement` · você digita {#implement}
 
 Constrói um ticket em código, com teste primeiro, e fecha com code-review. Um ticket por chamada.
 
@@ -81,7 +81,7 @@ Constrói um ticket em código, com teste primeiro, e fecha com code-review. Um 
 
 fonte: página da skill [fonte original](https://www.aihero.dev/skills-implement)
 
-### `/code-review` · agente pode chamar
+### `/code-review` · agente pode chamar {#code-review}
 
 Revisa a mudança desde um ponto fixo em dois eixos, Standards e Spec, com subagentes separados. Há outro /code-review, do Claude Code, que caça bugs. Este não faz isso.
 
@@ -97,7 +97,7 @@ Revisa a mudança desde um ponto fixo em dois eixos, Standards e Spec, com subag
 
 fonte: SKILL.md + página da skill [fonte original](https://www.aihero.dev/skills-code-review)
 
-### `/retro` · você digita
+### `/retro` · você digita {#retro}
 
 Olha para a sessão e propõe mudanças no ambiente do agente, não no código: checks, padrões, arquivos de orientação. Só propõe.
 
