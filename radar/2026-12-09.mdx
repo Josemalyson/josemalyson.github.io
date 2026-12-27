@@ -1,7 +1,7 @@
 ---
-title: "Radar · 2026-12-09"
-sidebar_label: "2026-12-09"
-description: "Radar de 2026-12-09: 34 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 34) e 0 vídeos selecionados."
+title: "Radar · 9 de dez"
+sidebar_label: "9 de dez"
+description: "Radar de 9 de dezembro de 2026: 34 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 34) e 0 vídeos selecionados."
 radar_data: "2026-12-09"
 radar_vermelhos: 0
 radar_amarelos: 0
@@ -11,7 +11,7 @@ radar_videos: 0
 radar_total: 34
 ---
 
-{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza data/itens/videos; a lista textual abaixo (children) existe para a busca local indexar o fonte MDX. */}
+{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza cabeçalho, seções por prioridade e vídeos; todo o texto vai no HTML inicial para a busca local indexar. */}
 
 import RadarDia from '@site/src/components/RadarDia';
 
@@ -424,47 +424,4 @@ import RadarDia from '@site/src/components/RadarDia';
     "tipo": "leitura",
     "destaque": false
   }
-]} videos={[]}>
-
-# Radar · 2026-12-09
-
-Radar de 2026-12-09: 34 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 34) e 0 vídeos selecionados.
-
-## Sem cor (era anterior à classificação por cor)
-
-- [AI] 🧪 [Build Your Own Agent Harness com eve e Vercel](https://www.youtube.com/watch?v=8ySD9XA19_Y) — Owen Kephart (Vercel) monta um harness com eve ligando chat, permissões de usuário, execução durável e isolamento; o argumento é que dar ao agente um lugar seguro para trabalhar é mais difícil do que fazê-lo responder. Avaliado pelo abstract do feed (vídeo não assistido).
-- [AI] 🧪 [Agente de bugfix do Google que prova o patch](https://cloud.google.com/blog/topics/systems/bugfixagent-uses-gemini-to-automate-patch-remediation-at-scale/) — O bugfixagent usa Gemini para remediação de patch em escala e só entrega a correção quando consegue provar que ela resolve, acumulando aprendizado das correções anteriores. É o desenho de agente de código que fecha o ciclo em vez de só sugerir diff.
-- [AI] 🧪 [Infraestrutura para uma frota de agentes (Databricks)](https://www.youtube.com/watch?v=1KedACPCONk) — Ankit Mathur (Databricks) mostra o que uma força de trabalho de agentes exige além da conversa: cópias isoladas e ramificáveis dos dados, estado persistente e execução paralela das tentativas de correção. Avaliado pelo abstract do feed (vídeo não assistido).
-- [AI] 🧪 [Gemini Decisions API: 1.000 perguntas por request com probabilidade calibrada](https://www.infoq.com/news/2026/12/gemini-decisions-api/) — A Decisions API responde até 1.000 perguntas sim/não, de escolha ou de score sobre o mesmo input multimodal em uma chamada, devolvendo probabilidades calibradas em milissegundos sem gerar texto. É a peça que faltava para roteador e guardrail baratos, tema da lacuna de custo de roteamento.
-- [AI] 🧪 [Strands Box no Bedrock AgentCore com isolamento por policy](https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/) — Strands Box agora roda no AgentCore: o mesmo sandbox governado por policy no notebook local e em produção, com camadas de isolamento para execução de agente. Resolve o clássico 'funciona na minha máquina mas quebra o isolamento no runtime'.
-- [AI] 🧪 [Sierra refez RBAC com Codex em 2 dias e 100+ PRs](https://www.youtube.com/watch?v=xs5EmF0Wg_g) — Allen Chen (Sierra) reconstruiu o controle de acesso por papel do Pinecone interno em dois dias com agentes Codex, gerando mais de 100 pull requests onde estimava três meses de trabalho. Avaliado pelo abstract do feed (vídeo não assistido).
-- [AI] 📚 [Como projetar agentes persistentes](https://www.langchain.com/blog/building-persistent-agents) — LangChain descreve agentes persistentes: sempre ligados, com objetivo contínuo, melhoria ao longo do tempo e atuação em vários times e tools. O foco é como projetar, observar e governar esse comportamento, diferente do agente por sessão.
-- [AWS] 🧪 [ModelGraphAgent: agente como grafo no Spring AI](https://spring.io/blog/2026/12/09/spring-ai-modelgraphagent) — O post detalha o ModelGraphAgent do Spring AI: loop de tool calling, guardrail de compliance e etapa de aprovação humana dentro do mesmo grafo. Mostra a montagem e o teste do agente de pesquisa prometido no anúncio.
-- [AI] 🧪 [Fine-tuning do Qwen 4 na NVIDIA B300 com números](https://www.youtube.com/watch?v=VC47BpF_GM4) — Mervin Praison mostra o fine-tuning do Qwen 4 numa B300 no Runpod, do setup ao resultado. Avaliado pelo abstract do feed (vídeo não assistido); vale como bancada de custo e throughput.
-- [AI] 🧪 [Docling V2 (Granite 2B e 500M) testado em 110 páginas](https://www.youtube.com/watch?v=8YHbaulLXAM) — Sam Witteveen compara os dois Granite Docling V2 da IBM (2B e 500M) contra a versão anterior na tarefa de virar imagem de página em documento estruturado para ingestão de RAG. Avaliado pelo abstract do feed (vídeo não assistido).
-- [AI] 📚 [Citizen Evaluator: a metade que falta do agente em produção](https://www.langchain.com/blog/citizen-evaluator-developer) — LangChain define o avaliador cidadão: o especialista de negócio que avalia e melhora o comportamento do agente ao longo do tempo, não só o desenvolvedor que o construiu. Complementa a lacuna de suíte mínima de evals para time pequeno.
-- [AI] 📚 [Fábrica de performance da OpenAI com agentes Codex](https://www.infoq.com/news/2026/12/openai-performance-factory/) — OpenAI construiu um sistema autônomo de engenharia de performance em que agentes Codex investigam e ajudam a corrigir regressões do ChatGPT. É o mesmo padrão dos agentes de performance da Netflix, agora com o dado da OpenAI.
-- [AI] 📚 [Como a Uber testa se uma skill melhora o resultado](https://www.infoq.com/news/2026/12/uber-agent-skills/) — InfoQ resume o método da Uber: rodar os mesmos prompts com e sem a skill em ambiente isolado e usar um juiz para decidir se a skill melhora o agente. O blog original de 23/11 já está no acervo; aqui o delta é o desenho do A/B.
-- [AI] 📚 [Observabilidade de agente de produção com Datadog e Vertex AI](https://www.youtube.com/watch?v=vY26GE8UY0o) — Demo mostra monitorar e otimizar agente de produção no Vertex AI com Datadog: custo, latência e falha de tool no mesmo painel, em vez de log por log. Avaliado pelo abstract do feed (vídeo não assistido).
-- [AI] 🧪 [Grounding de agente autônomo com web em tempo real (Parallel)](https://www.youtube.com/watch?v=kCpdz74kKTA) — Demo da Parallel no Gemini Agent Platform liga o agente autônomo a web em tempo real e verificada para grounding. Avaliado pelo abstract do feed (vídeo não assistido).
-- [AI] 📚 [Série de AI system design (Neural Maze)](https://www.theneuralmaze.com/p/welcome-to-the-ai-system-design-series) — Série nova do Neural Maze sobre desenho de sistema de IA: o que cai em entrevista de AI system design e o que mantém o sistema vivo em produção. É base de estudo para o vocabulário de arquitetura de IA.
-- [AI] 📚 [O que é uma software factory, de verdade](https://newsletter.pragmaticengineer.com/p/what-is-a-software-factory) — O Pragmatic Engineer desconstrói o termo software factory e compara as tentativas de décadas atrás com as de agora, mostrando onde o agente muda o cálculo. Serve de contraponto crítico ao discurso de fábrica autônoma.
-- [AI] 🧪 [Adaptar aplicação web para agentes navegarem](https://www.youtube.com/watch?v=P63uTynf5kA) — Curso curto da DeepLearning.AI sobre adaptar site e app web ao uso por agente, já que a interface boa para humano não é a que o agente consegue percorrer. Avaliado pelo abstract do feed (vídeo não assistido).
-- [AI] 🧪 [Hindsight volta ao trending como memória de agente que aprende](https://github.com/hindsightai/hindsight) — Hindsight aparece com 66,9 mil estrelas e 1,5 mil no dia como memória de agente que aprende; é o mesmo nome descartado no piloto de memória de 01/11, quando ai-memory venceu. O fato novo é a tração e a proposta de memória que se ajusta sozinha.
-- [AI] 🧪 [Decepticon: agente autônomo de red team](https://github.com/BitterSecurity/Decepticon) — Agente autônomo de hacking para red team entrou no trending com 9,5 mil estrelas e 602 no dia. É o padrão de agente ofensivo instrumentado que interessa para desenhar defesa e negar ação de agente.
-- [AI] [Amazon Ergo: modelo agêntico open-weight de 1,1T parâmetros](https://www.infoq.com/news/2026/12/amazon-ergo/) — A Amazon apresentou o Ergo, modelo de raciocínio agêntico open-weight de 1,1T parâmetros em MoE que supera os outros open-weight dos EUA em sete benchmarks de código.
-- [AI] [datasette 1.0a48](https://simonwillison.net/2026/Dec/9/datasette/) — Nova alpha do Datasette com filtro de tabela que ganhou autocomplete em chave estrangeira e valores comuns, entre outras mudanças da série 1.0.
-- [AWS] [Amazon Transcribe ganha API síncrona](https://aws.amazon.com/blogs/machine-learning/get-transcripts-in-seconds-with-the-new-amazon-transcribe-synchronous-api/) — A nova TranscribeAudio recebe o arquivo de áudio inteiro numa chamada e devolve a transcrição completa em segundos, cobrada em lote. Simplifica transcrição sob demanda sem job assíncrono.
-- [PRJ] 🧪 [gh secure: segurança de repositório em dois minutos](https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure/) — Extensão gratuita de CLI que liga as configurações centrais de segurança de um repositório público numa passada. Encapa o padrão de hardening que ele aplica manualmente em repo novo.
-- [AWS] [S3 Tables passa a aceitar 100 mil tabelas por table bucket](https://aws.amazon.com/about-aws/whats-new/2026/12/s3-tables-100k-per-bucket/) — O limite sobe de 10 mil para 100 mil tabelas por table bucket; com 100 buckets por região, dá até 10 milhões de tabelas por conta.
-- [AWS] [Aurora DSQL: preview do MVR 2026.1 com PostgreSQL 18](https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-major-version-upgrades-preview/) — O preview do major release 2026.1 traz PostgreSQL 18 e upgrade de versão maior sempre online — sem a janela de indisponibilidade típica de banco gerenciado.
-- [PRJ] [Dependabot exige Docker 23+ em runner self-hosted a partir de fev/2027](https://blog.github.com/changelog/2026-12-08-dependabot-will-require-docker-v23-or-higher-ga/) — A partir de 01/02/2027, atualizações do Dependabot em runner self-hosted com Docker exigem Docker Engine 23.0.0 ou superior. Vale conferir a imagem de CI antes do prazo.
-- [PRJ] [Secret scanning em logs do GitHub Actions em GA](https://blog.github.com/changelog/2026-12-08-secret-scanning-alerts-for-github-actions-workflow-logs/) — O secret scanning passa a alertar segredo exposto no log de workflow do Actions, além do mascaramento que o Actions já aplica. Fecha a brecha de segredo vazar em echo de CI.
-- [AWS] 🧪 [Kueue com Karpenter: admissão com CapacityBuffers](https://kubernetes.io/blog/2026/12/08/kueue-karpenter-capacitybuffers/) — Kueue agora reconhece o Karpenter: CapacityBuffers reservam capacidade antes da admissão, resolvendo o lote e a carga de IA/ML que esperavam node que o autoscaler ainda ia criar. É a peça de admissão consciente de capacidade no cluster elástico dele.
-- [AWS] 🧪 [Cold start de LLM no EKS com ModelExpress e EFA](https://aws.amazon.com/blogs/containers/scaling-llm-inference-faster-on-amazon-eks-with-nvidia-modelexpress-and-efa/) — Post mostra como cortar o tempo até servir tráfego de cada réplica: baixar peso, carregar em GPU e compilar kernel a cada novo pod é o gargalo, e ModelExpress com EFA ataca esse caminho. Escala réplica sem pagar o custo de subida inteiro.
-- [AWS] 📚 [Wise: 900+ microserviços para a conta global](https://www.infoq.com/presentations/wise-microservices-architecture-evolution-modularity/) — Andrei Tognolo conta como o Wise migrou do monolito para 900+ microserviços na conta global, com foco em decoupling de blocos de domínio e modularidade. Material de arquitetura para quem opera serviço distribuído grande.
-- [AWS] 📚 [Runtime da linguagem: parte do app ou da plataforma?](https://www.cncf.io/blog/2026/12/08/is-your-language-runtime-part-of-the-app-or-part-of-the-platform/) — Post do CNCF questiona a primeira linha do Dockerfile: escolher FROM decide quem é dono do runtime, a velocidade de patch e o tamanho da base de imagem. É a decisão de plataforma que costuma ficar invisível.
-- [AWS] 📚 [Airwallex: IA em tempo real com Zipline e Bigtable](https://cloud.google.com/blog/products/databases/how-airwallex-ships-real-time-ai-with-zipline-and-bigtable/) — O caso mostra que a parte difícil de IA em tempo real é entregar dado fresco e correto ao modelo, não desenhar o modelo; a solução usa feature store com Bigtable. Serve de referência para pipeline de feature em produção.
-- [AWS] 📚 [CentralSquare: desenvolvimento guiado por IA com Kiro e Claude Code](https://aws.amazon.com/blogs/machine-learning/how-centralsquare-builds-and-tests-software-with-ai-driven-development/) — A CentralSquare aplicou o AI-Driven Development Lifecycle em cinco workshops com Kiro e Claude Code sobre Bedrock e relata o que mudou em build e teste. É case com engenharia, não só anúncio de ferramenta.
-
-</RadarDia>
+]} videos={[]} />

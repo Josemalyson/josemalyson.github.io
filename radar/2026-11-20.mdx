@@ -1,7 +1,7 @@
 ---
-title: "Radar · 2026-11-20"
-sidebar_label: "2026-11-20"
-description: "Radar de 2026-11-20: 43 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 43) e 0 vídeos selecionados."
+title: "Radar · 20 de nov"
+sidebar_label: "20 de nov"
+description: "Radar de 20 de novembro de 2026: 43 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 43) e 0 vídeos selecionados."
 radar_data: "2026-11-20"
 radar_vermelhos: 0
 radar_amarelos: 0
@@ -11,7 +11,7 @@ radar_videos: 0
 radar_total: 43
 ---
 
-{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza data/itens/videos; a lista textual abaixo (children) existe para a busca local indexar o fonte MDX. */}
+{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza cabeçalho, seções por prioridade e vídeos; todo o texto vai no HTML inicial para a busca local indexar. */}
 
 import RadarDia from '@site/src/components/RadarDia';
 
@@ -544,56 +544,4 @@ import RadarDia from '@site/src/components/RadarDia';
     "tipo": "experimento",
     "destaque": false
   }
-]} videos={[]}>
-
-# Radar · 2026-11-20
-
-Radar de 2026-11-20: 43 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 43) e 0 vídeos selecionados.
-
-## Sem cor (era anterior à classificação por cor)
-
-- [AI] 🧪 [LangSmith Tool Gateway: credencial, identidade e política no call da tool](https://www.langchain.com/blog/langsmith-tool-gateway) — Beta público: uma camada gerenciada que resolve credencial, identidade e acesso de cada tool call, com políticas, aprovação e trace no mesmo lugar. Testar: tirar a chave do MCP do ambiente do agente e medir quantas chamadas passam pela política sem quebrar o laço.
-- [AI AWS] 🧪 [AgentCore harness adota o Strands: defaults de tarefa, caching e lifecycle hooks](https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-harness-adds-strands-harness-defaults-built-in-tools-and-lifecycle-hooks/) — O harness do AgentCore passa a rodar no Strands, com modelo recomendado, defaults orientados a tarefa, prompt caching automático, gestão proativa de contexto e tools embutidas. Testar: rodar a mesma tarefa no harness e no seu laço caseiro e comparar tokens de contexto e número de turnos.
-- [AI AWS] 🧪 [Kimi Code CLI 2.7 ganha provider nativo de Amazon Bedrock](https://aws.amazon.com/blogs/machine-learning/use-kimi-code-cli-with-models-on-amazon-bedrock/) — O agente de código aberto passa a autenticar pela cadeia de credencial AWS (profile ou SSO) e falar com modelos no Bedrock sem gateway intermediário. Testar: apontar o CLI para um modelo no Bedrock e medir custo e latência por tarefa contra o provider padrão.
-- [AI] 🧪 [Spotify: quando dá para shippar só com evals offline](https://engineering.atspotify.com/2026/11/when-can-you-ship-on-offline-evals-alone/) — Critério para trocar A/B lento por eval offline: o post separa quando o eval prediz produção e quando ele só mede o que você já sabe medir. Testar: rodar seu eval offline nas últimas 20 decisões de produção e contar quantas ele teria acertado.
-- [AI] 🧪 [Tool Retrieval na Gemini API: escolher a tool por busca, não por contexto](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/) — Em vez de colar dezenas de declarações de tool no prompt, a API recupera as relevantes para o turno — o mesmo problema do RAG aplicado ao catálogo de tools. Testar: com 40 tools declaradas, comparar taxa de escolha certa com e sem retrieval e medir o token de entrada que sai do prompt.
-- [AI AWS] 🧪 [Object enrichments no GCS: virar dado não estruturado em contexto de agente](https://cloud.google.com/blog/products/storage-data-transfer/cost-effective-ai-context-extraction-from-unstructured-gcs-data/) — Extração de contexto de PDF, imagem, vídeo e áudio direto no bucket, com custo por objeto — a etapa que falta entre o data lake e o índice do agente. Testar: enriquecer 100 PDFs seus e comparar o que o agente responde com o texto bruto versus com o enriquecido.
-- [AI AWS] 🧪 [AgentCore runtime com virtualização aninhada (KVM)](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-nested-virtualization/) — A sessão do agente pode rodar a própria VM ou emulador por dentro com KVM — o que destrava agente que testa app mobile, sistema operacional ou firmware. Testar: subir um emulador Android dentro de uma sessão e medir tempo de boot contra a sua máquina.
-- [AI AWS] 🧪 [Skyflow + AgentCore Gateway: tirar dado sensível antes da tool](https://aws.amazon.com/blogs/machine-learning/protect-agent-tool-calls-with-skyflow-and-amazon-bedrock-agentcore-gateway/) — Interceptor no gateway desidentifica o payload antes de qualquer tool, modelo ou log — controle no caminho, não no prompt. Testar: mandar um CPF falso pela tool e conferir o que aparece no log do agente e no do gateway.
-- [AI AWS] 📚 [Cognition roda Devin em EC2 Mac: VM macOS nova por sessão](https://aws.amazon.com/blogs/architecture/ai-coding-agents-on-amazon-ec2-mac-how-cognition-scales-devin-for-macos/) — Cada sessão do agente recebe uma VM macOS limpa em bare metal, para compilar e testar app iOS sem herdar estado — desenho de isolamento por tarefa para agente de código.
-- [AI] 📚 [LangChain: governança de agente começa na observabilidade](https://www.langchain.com/blog/agent-governance-observability) — Argumento de que política sem trace não se audita: o que precisa estar registrado por decisão do agente para a governança valer alguma coisa.
-- [AI AWS] 📚 [BMW governa centenas de agentes para milhares de devs](https://aws.amazon.com/blogs/machine-learning/how-the-bmw-group-governs-hundreds-of-agents-across-thousands-of-developers/) — Padrões de build, governança e operação de agentes em escala corporativa, com o que a montadora padronizou antes de liberar para os times.
-- [AI] 📚 [Supervisão de agente em escala em três camadas](https://towardsdatascience.com/how-to-oversee-ai-agents-at-scale-with-a-three-tier-architecture/) — Separa supervisão de runtime de revisão humana: supervisor autônomo cuida do reversível, humano aprova o de alto impacto.
-- [AI] 🧪 [Claude Code e outros agentes rodando na nuvem 24/7](https://towardsdatascience.com/how-to-run-claude-code-and-other-coding-agents-in-the-cloud-247/) — Dois caminhos: o ambiente de nuvem do próprio Claude Code ou servidor alugado com controle total. Testar: mover uma tarefa recorrente sua para um servidor e medir o que quebra quando ninguém está olhando.
-- [AI] 🧪 [Token fraud: quando o gasto do seu produto de IA é roubado](https://simonwillison.net/2026/Nov/20/token-fraud-is-here-and-its-bad/) — Caso da ChatPRD: conta e créditos de token virando alvo de fraude, com o padrão de abuso que só aparece na fatura. Testar: olhar a série de consumo por usuário do seu app e procurar o padrão de rajada que não bate com uso humano.
-- [AI CON] 🎯 [Claude Code com AWS MCP Server e skills sem vazar segredo no chat](https://www.youtube.com/watch?v=doWO-WBk0A4) — Monta o MCP Server da AWS mais o Agent Toolkit e mostra uma skill mantendo o segredo fora da conversa do agente — mesmo padrão de guardrail que você usa no vault. Testar: instalar o aws-core e pedir uma leitura de credencial para ver onde o valor aparece.
-- [AI] 📚 [Software factory que não produz AI slop (Antigravity, subagentes)](https://www.youtube.com/watch?v=EFejzwBLAVo) — Google Cloud Tech sobre fábrica de software com subagentes customizados no Antigravity e o que separa volume de código de entrega revisável.
-- [AI] 📚 [Thariq: o lado doce da Bitter Lesson](https://www.youtube.com/watch?v=xRJMiaUoD_8) — CODE Summit 2026: vibe coding de um jogo de luta como experimento sobre Bash, React e MCP, e a fronteira irregular entre o que o agente resolve e o que ele finge resolver.
-- [AI] 📚 [Curso completo: workflow de código com IA da nuvem ao local](https://www.youtube.com/watch?v=H2tmNDX9FnQ) — DeepLearning.AI sobre recuperar controle de modelo, custo e destino do código quando se usa agente de código — a camada abaixo do harness.
-- [AI] 📚 [Grafos em IA: quando usar e quando pular](https://www.youtube.com/watch?v=2sS9XS-Fw90) — Google Cloud Tech compara script simples com workflow graph e os dois tipos de grafo — critério de arquitetura para não colocar grafo onde um laço resolve.
-- [AI] 📚 [Lovable: o multiagente que quase quebrou e o runtime durável que salvou](https://www.youtube.com/watch?v=pZWPq_ZAmM4) — CTO da Lovable conta a virada de framework multiagente sofisticado para runtime durável com histórico inspirado em Git.
-- [AI] 📚 [Como a Clay reconstruiu o agente de GTM](https://www.youtube.com/watch?v=efBlbQahwng) — Caso com engenharia: 900 milhões de contatos e 40 milhões de empresas por trás da reconstrução do agente de go-to-market.
-- [AI] 📚 [Conceitos do Claude que mudam o resultado (Simon Scrapes)](https://www.youtube.com/watch?v=6VjeXzvpoJo) — Os conceitos que costumam passar batido em quem constrói com Claude Code — vídeo patrocinado, mas com conteúdo de configuração.
-- [AI] 📚 [This Week in AI: a semana filtrada por quem constrói](https://www.youtube.com/watch?v=E7-u3BJK5oA) — Rodada semanal da Thoughtworks com o que importa para quem implementa, não para quem noticia.
-- [AI] 📚 [Inferência da Hugging Face agora roteia pelo OpenRouter](https://www.youtube.com/watch?v=TmZ4RCXYsTQ) — Tutorial do roteamento por provider a partir da página do modelo — muda a decisão de qual endpoint usar sem trocar de SDK.
-- [AI ING] 📚 [Entrega de software assistida por IA: do código à produção](https://www.infoq.com/presentations/ai-assisted-software-delivery/) — Painel sobre como pipeline, segurança e governança mudam quando o código vem de agente, com estratégias de verificação.
-- [AI AWS] 🧪 [Agente pagando por produto com x402 e AgentCore payments](https://aws.amazon.com/about-aws/whats-new/2026/11/marketplace-agentic-payments-agentcore/) — Marketplace passa a aceitar pagamento agêntico pelo protocolo x402, por requisição em dólar na fatura AWS. Testar: num ambiente de teste, medir o que o agente consegue comprar sem aprovação humana e onde travar.
-- [AWS] 🧪 [Karpenter 1.15: provisionamento com GPU, reparo de nó e Nitro Enclaves](https://aws.amazon.com/blogs/containers/karpenter-v1-15-gpu-aware-provisioning-smarter-node-repair-and-more/) — Provisionamento ciente de hardware para GPU NVIDIA e EFA via Dynamic Resource Allocation, agendamento ciente de limite de volume, suporte a Nitro Enclaves e reparo de nó. Testar: subir um NodePool com DRA de GPU e ver o que o Karpenter deixa de agendar errado.
-- [AWS] 📚 [GKE Dataplane V2: migração in-place sem recriar cluster](https://cloud.google.com/blog/products/networking/gke-dataplane-v2-in-place-migration/) — Troca do dataplane legado por eBPF/Cilium no mesmo cluster, sem recriar — o caminho que faltava para cluster grande.
-- [AWS] 🧪 [GPU fractioning do Run:ai em EKS: dois pods numa A10G](https://aws.amazon.com/blogs/machine-learning/using-nvidia-runai-gpu-fractioning-on-amazon-eks/) — Walkthrough com imagem Amazon Linux 2023 própria para rodar dois pods limitados por memória numa única A10G. Testar: fatiar uma GPU e medir o custo por inferência contra uma GPU inteira.
-- [AWS] [Lambda durable functions com tracing OpenTelemetry](https://aws.amazon.com/about-aws/whats-new/2026/11/lambda-durable-otel/) — Execuções duráveis passam a emitir trace OTel para CloudWatch ou backend padrão — fecha o buraco de observabilidade de fluxo longo em Lambda.
-- [AWS] [Lambda aceita timeout de 30 minutos em Event Functions sob demanda](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-30-minute-ondemand-event-functions/) — Dobra o teto de 15 minutos para invocação síncrona, assíncrona e ESM — muda o limite de quando vale tirar a tarefa do Lambda.
-- [ING AWS] 📚 [Observabilidade como plano de controle de failover multi-região](https://www.infoq.com/articles/observability-control-plane-failover/) — Trata a telemetria como plano de controle que detecta degradação regional, dispara failover e confirma a recuperação — SLA como hipótese, não garantia.
-- [AWS] [⚠️ nginx2root: cinco falhas de memória no nginx com execução remota](https://blog.cloudflare.com/nginx2root/) — Cinco falhas de corrupção de memória que deixam atacante não autenticado executar código no servidor; origem atrás do proxy da Cloudflare fica protegida. O que fazer: conferir a versão do nginx na borda e atualizar agora.
-- [AWS] [Aurora DSQL: 50% mais escrita e multi-região entre continentes](https://aws.amazon.com/about-aws/whats-new/2026/11/aurora-dsql-intercontinental-multi-region-clusters/) — Upgrade na camada de storage eleva o throughput de escrita e o cluster multi-região passa a cruzar continentes — muda a conta de latência de banco distribuído.
-- [AWS] [Route 53 com health check de endpoint privado](https://aws.amazon.com/about-aws/whats-new/2026/11/route-53-private-endpoint-health-checks/) — Health check para alvo que nunca toca a internet pública, como API interna e banco — antes só dava para checar o que era público.
-- [AWS] [Cognito aceita client ID metadata documents (CIMD)](https://aws.amazon.com/about-aws/whats-new/2026/11/cognito-client-id-metadata-documents/) — Registro de cliente OAuth por documento de metadado, pensado para agente e microserviço que se registram sozinhos — menos cadastro manual de app client.
-- [AWS] [SageMaker detecta drift de latência, GPU ociosa e otimização perdida](https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-ai-now-detects-latency-drift-idle-gpus-and-missed-optimizations-on-your-inference-endpoints/) — Monitoramento por padrão em endpoint de inferência generativa, apontando quando uma mudança melhora desempenho ou corta custo.
-- [AWS] [ECR com token de autenticação global entre regiões](https://aws.amazon.com/blogs/containers/use-amazon-ecr-global-authentication-token-across-aws-regions/) — Um token do AWS Sign-In serve para push e pull em qualquer região da mesma partição, com validade de 5 minutos a 12 horas.
-- [ING] 📚 [Os sistemas invisíveis: o que acontece entre serviços](https://blog.bytebytego.com/p/the-invisible-systems-what-happens) — O que o desenho de arquitetura esconde entre as caixas: retry, timeout, fila e o comportamento que só aparece sob falha.
-- [ING] [Spring Boot 4.0.10 e 4.1.3 disponíveis](https://spring.io/blog/2026/11/20/spring-boot-4-1-3-available-now) — 4.1.3 traz 112 correções de bug e 4.0.10 traz 97; ambas na linha de patch, sem mudança de comportamento esperada.
-- [AWS] [PostgreSQL 19 lançado](https://simonwillison.net/2026/Nov/19/postgresql-19/) — A release anual saiu com dois meses de atraso por causa da fila de correções; Simon resume o que muda e por que a data escorregou.
-- [AI] 🧪 [RL agêntico multi-turno com Tunix e Gemma 4 em TPUs](https://developers.googleblog.com/multi-turn-agentic-reinforcement-learning-with-tunix-and-gemma-4-on-google-tpus/) — Receita de RL em várias rodadas sobre modelo aberto, rodando em TPU — o caminho para treinar o agente na própria trajetória, não só no resultado final. Testar: treinar um turno de uma tarefa sua com recompensa por passo e comparar com o modelo só com prompt.
-- [AI AWS] 🧪 [Treino distribuído entre cidades com DiLoCo no MaxText](https://developers.googleblog.com/distributed-llm-training-across-metros-streaming-diloco-in-maxtext/) — Treino de LLM espalhado por data centers distantes com comunicação em streaming, em vez de exigir o cluster único com interconnect caro. Testar: medir quanto de throughput se perde ao separar dois nós por rede de 1 Gbps com o mesmo passo de treino.
-
-</RadarDia>
+]} videos={[]} />

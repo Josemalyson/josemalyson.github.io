@@ -1,52 +1,346 @@
 ---
 title: "Radar diário"
 sidebar_label: "Índice"
-description: "Índice do Radar diário: itens por cor, vídeos e total por dia."
+description: "Curadoria diária de IA, engenharia e plataforma: edições por dia, itens por prioridade e vídeos selecionados."
 slug: /
 ---
 
-{/* Gerado por gerar_pagina_radar.py — não editar à mão. */}
+{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarIndice renderiza hero, edição recente e cards por dia. */}
 
-# Radar diário
+import RadarIndice from '@site/src/components/RadarIndice';
 
-Curadoria diária de IA, engenharia e plataforma. 🔴 aplicável agora · 🟡 estudo próximo · 🟢 contexto · sem cor = era anterior à classificação por cor.
-
-| Data | 🔴 | 🟡 | 🟢 | Sem cor | Vídeos | Total de itens |
-|---|---:|---:|---:|---:|---:|---:|
-| [2026-12-26](./2026-12-26) | 4 | 12 | 17 | 0 | 0 | 33 |
-| [2026-12-25](./2026-12-25) | 13 | 18 | 21 | 0 | 0 | 52 |
-| [2026-12-24](./2026-12-24) | 11 | 23 | 13 | 0 | 0 | 47 |
-| [2026-12-23](./2026-12-23) | 0 | 0 | 0 | 74 | 0 | 74 |
-| [2026-12-22](./2026-12-22) | 0 | 0 | 0 | 60 | 0 | 60 |
-| [2026-12-21](./2026-12-21) | 0 | 0 | 0 | 27 | 0 | 27 |
-| [2026-12-20](./2026-12-20) | 0 | 0 | 0 | 34 | 5 | 34 |
-| [2026-12-19](./2026-12-19) | 0 | 0 | 0 | 59 | 0 | 59 |
-| [2026-12-18](./2026-12-18) | 0 | 0 | 0 | 69 | 0 | 69 |
-| [2026-12-17](./2026-12-17) | 0 | 0 | 0 | 58 | 0 | 58 |
-| [2026-12-16](./2026-12-16) | 0 | 0 | 0 | 91 | 5 | 91 |
-| [2026-12-09](./2026-12-09) | 0 | 0 | 0 | 34 | 0 | 34 |
-| [2026-12-08](./2026-12-08) | 0 | 0 | 0 | 49 | 0 | 49 |
-| [2026-12-07](./2026-12-07) | 0 | 0 | 0 | 21 | 0 | 21 |
-| [2026-12-06](./2026-12-06) | 0 | 0 | 0 | 13 | 5 | 13 |
-| [2026-12-05](./2026-12-05) | 0 | 0 | 0 | 22 | 0 | 22 |
-| [2026-12-04](./2026-12-04) | 0 | 0 | 0 | 28 | 0 | 28 |
-| [2026-12-03](./2026-12-03) | 0 | 0 | 0 | 22 | 0 | 22 |
-| [2026-12-02](./2026-12-02) | 0 | 0 | 0 | 23 | 0 | 23 |
-| [2026-11-30](./2026-11-30) | 0 | 0 | 0 | 11 | 0 | 11 |
-| [2026-11-29](./2026-11-29) | 0 | 0 | 0 | 7 | 4 | 7 |
-| [2026-11-27](./2026-11-27) | 0 | 0 | 0 | 10 | 0 | 10 |
-| [2026-11-26](./2026-11-26) | 0 | 0 | 0 | 13 | 0 | 13 |
-| [2026-11-25](./2026-11-25) | 0 | 0 | 0 | 22 | 0 | 22 |
-| [2026-11-24](./2026-11-24) | 0 | 0 | 0 | 22 | 0 | 22 |
-| [2026-11-23](./2026-11-23) | 0 | 0 | 0 | 28 | 0 | 28 |
-| [2026-11-22](./2026-11-22) | 0 | 0 | 0 | 16 | 4 | 16 |
-| [2026-11-21](./2026-11-21) | 0 | 0 | 0 | 62 | 0 | 62 |
-| [2026-11-20](./2026-11-20) | 0 | 0 | 0 | 43 | 0 | 43 |
-| [2026-11-19](./2026-11-19) | 0 | 0 | 0 | 65 | 0 | 65 |
-| [2026-11-18](./2026-11-18) | 0 | 0 | 0 | 64 | 0 | 64 |
-| [2026-11-17](./2026-11-17) | 0 | 0 | 0 | 59 | 0 | 59 |
-| [2026-11-16](./2026-11-16) | 0 | 0 | 0 | 13 | 0 | 13 |
-| [2026-11-15](./2026-11-15) | 0 | 0 | 0 | 10 | 5 | 10 |
-| [2026-11-14](./2026-11-14) | 0 | 0 | 0 | 30 | 0 | 30 |
-| [2026-11-13](./2026-11-13) | 0 | 0 | 0 | 40 | 0 | 40 |
-| [2026-11-12](./2026-11-12) | 0 | 0 | 0 | 28 | 0 | 28 |
+<RadarIndice dias={[
+  {
+    "data": "2026-12-26",
+    "vermelhos": 4,
+    "amarelos": 12,
+    "verdes": 17,
+    "semCor": 0,
+    "videos": 0,
+    "total": 33
+  },
+  {
+    "data": "2026-12-25",
+    "vermelhos": 13,
+    "amarelos": 18,
+    "verdes": 21,
+    "semCor": 0,
+    "videos": 0,
+    "total": 52
+  },
+  {
+    "data": "2026-12-24",
+    "vermelhos": 11,
+    "amarelos": 23,
+    "verdes": 13,
+    "semCor": 0,
+    "videos": 0,
+    "total": 47
+  },
+  {
+    "data": "2026-12-23",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 74,
+    "videos": 0,
+    "total": 74
+  },
+  {
+    "data": "2026-12-22",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 60,
+    "videos": 0,
+    "total": 60
+  },
+  {
+    "data": "2026-12-21",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 27,
+    "videos": 0,
+    "total": 27
+  },
+  {
+    "data": "2026-12-20",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 34,
+    "videos": 5,
+    "total": 34
+  },
+  {
+    "data": "2026-12-19",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 59,
+    "videos": 0,
+    "total": 59
+  },
+  {
+    "data": "2026-12-18",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 69,
+    "videos": 0,
+    "total": 69
+  },
+  {
+    "data": "2026-12-17",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 58,
+    "videos": 0,
+    "total": 58
+  },
+  {
+    "data": "2026-12-16",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 91,
+    "videos": 5,
+    "total": 91
+  },
+  {
+    "data": "2026-12-09",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 34,
+    "videos": 0,
+    "total": 34
+  },
+  {
+    "data": "2026-12-08",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 49,
+    "videos": 0,
+    "total": 49
+  },
+  {
+    "data": "2026-12-07",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 21,
+    "videos": 0,
+    "total": 21
+  },
+  {
+    "data": "2026-12-06",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 13,
+    "videos": 5,
+    "total": 13
+  },
+  {
+    "data": "2026-12-05",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 22,
+    "videos": 0,
+    "total": 22
+  },
+  {
+    "data": "2026-12-04",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 28,
+    "videos": 0,
+    "total": 28
+  },
+  {
+    "data": "2026-12-03",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 22,
+    "videos": 0,
+    "total": 22
+  },
+  {
+    "data": "2026-12-02",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 23,
+    "videos": 0,
+    "total": 23
+  },
+  {
+    "data": "2026-11-30",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 11,
+    "videos": 0,
+    "total": 11
+  },
+  {
+    "data": "2026-11-29",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 7,
+    "videos": 4,
+    "total": 7
+  },
+  {
+    "data": "2026-11-27",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 10,
+    "videos": 0,
+    "total": 10
+  },
+  {
+    "data": "2026-11-26",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 13,
+    "videos": 0,
+    "total": 13
+  },
+  {
+    "data": "2026-11-25",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 22,
+    "videos": 0,
+    "total": 22
+  },
+  {
+    "data": "2026-11-24",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 22,
+    "videos": 0,
+    "total": 22
+  },
+  {
+    "data": "2026-11-23",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 28,
+    "videos": 0,
+    "total": 28
+  },
+  {
+    "data": "2026-11-22",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 16,
+    "videos": 4,
+    "total": 16
+  },
+  {
+    "data": "2026-11-21",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 62,
+    "videos": 0,
+    "total": 62
+  },
+  {
+    "data": "2026-11-20",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 43,
+    "videos": 0,
+    "total": 43
+  },
+  {
+    "data": "2026-11-19",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 65,
+    "videos": 0,
+    "total": 65
+  },
+  {
+    "data": "2026-11-18",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 64,
+    "videos": 0,
+    "total": 64
+  },
+  {
+    "data": "2026-11-17",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 59,
+    "videos": 0,
+    "total": 59
+  },
+  {
+    "data": "2026-11-16",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 13,
+    "videos": 0,
+    "total": 13
+  },
+  {
+    "data": "2026-11-15",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 10,
+    "videos": 5,
+    "total": 10
+  },
+  {
+    "data": "2026-11-14",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 30,
+    "videos": 0,
+    "total": 30
+  },
+  {
+    "data": "2026-11-13",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 40,
+    "videos": 0,
+    "total": 40
+  },
+  {
+    "data": "2026-11-12",
+    "vermelhos": 0,
+    "amarelos": 0,
+    "verdes": 0,
+    "semCor": 28,
+    "videos": 0,
+    "total": 28
+  }
+]} />
