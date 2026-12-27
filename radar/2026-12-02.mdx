@@ -1,0 +1,281 @@
+---
+title: "Radar · 2026-12-02"
+sidebar_label: "2026-12-02"
+description: "Radar de 2026-12-02: 23 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 23) e 0 vídeos selecionados."
+radar_data: "2026-12-02"
+radar_vermelhos: 0
+radar_amarelos: 0
+radar_verdes: 0
+radar_sem_cor: 23
+radar_videos: 0
+radar_total: 23
+---
+
+{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza data/itens/videos; a lista textual abaixo (children) existe para a busca local indexar o fonte MDX. */}
+
+import RadarDia from '@site/src/components/RadarDia';
+
+<RadarDia data="2026-12-02" itens={[
+  {
+    "data": "2026-12-02",
+    "titulo": "De 11% a 63% das violações de um agente de código são conhecimento que o repositório nunca documentou",
+    "url": "https://www.infoq.com/presentations/ai-coding-agents-repo-rules/",
+    "resumo": "Jeff Smith (ex-PyTorch/Meta, hoje Neoteny AI) mediu o \"intelligence gap\" em vários repos e chegou ao número que dá o tom: dependendo do projeto, entre 11% e 63% das vezes o agente violou uma regra da casa que era **impossível** ele recuperar do código. A causa não é falta de contexto, é que a regra não está escrita em lugar nenhum. Exemplos concretos do estudo: sincronizar versão em 3–5 arquivos ao mesmo tempo (existe em harness de agentes, não existe em repo atômico como Ruff); a família de ~6 regras de lazy import do LangChain, cada uma em um nível diferente (import, decorator de teste, injeção de secret) e nenhuma documentada num lugar só; o registro de novo componente em vLLM (macro em Rust) e em Ruff com a mesma forma semântica e sintaxe incompatível; e o caso Axolotl, onde flash attention + merge de LoRA corrompe em silêncio e a única evidência é uma linha dentro de um método de validação de 800 linhas. O diagnóstico econômico é o que vale guardar: o custo de **abrir** um PR caiu a quase zero e o custo de **revisar** não mudou, então o gargalo migrou para a revisão humana — o OpenClaw roda ~840 PRs/dia com 13% de merge rate. O caminho proposto é barato e replicável: sentar os especialistas e perguntar três coisas (o que você rejeita de cara, o que quebra em silêncio, o que está no onboarding), transformar as respostas em regras e depois **testá-las** no review — \"se você capturou, você consegue testar\". Fine-tuning fica para depois: um LoRA em cima de traces de modelo de fronteira sobe um modelo pequeno de ~20% para ~60% na tarefa, mas custa US$ 130k num caso e apodrece; skill em markdown é o degrau que já dá retorno hoje.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-02",
+    "titulo": "A forma da tool ensina o agente mais que a descrição dela",
+    "url": "https://shopify.engineering/webmcp",
+    "resumo": "Shopify pôs WebMCP em todo storefront Liquid e no Checkout e conta o que quebrou. O benchmark deles: 2,7x mais rápido e 58% mais barato que automação de browser, 60/60 contra 56/60 de sucesso (10,3 s vs 27,4 s por tentativa). A lição central é de design de tool, não de performance: agentes chamavam `add_to_cart` repetidamente \"para ter certeza\", mesmo com a descrição mandando não repetir e o output dizendo sucesso. Iteraram prompt, imploraram, gritaram — nada. Resolveu quando trocaram a **forma**: `create_cart`/`update_cart` do UCP, onde o agente manda o estado completo do carrinho e recebe o estado novo de volta, e uma segunda chamada vira no-op. Diagnóstico deles: descrição e output de tool não são prompt, e alguns vendors tratam instrução dentro de tool como prompt injection — logo, não é ali que se resolve. Outros achados operacionais: traduzir MCP server-side direto para WebMCP estava errado porque o estado do servidor descolava da UI (resolveram com Standard Actions notificando o tema); navegação no meio da tool call apaga o estado em memória e o agente nunca vê o \"sucesso\" (usaram localStorage e devolver o output antes de navegar); e o que falta é medição — não sabem se o agente terminou o trabalho nem se o usuário ficou satisfeito, por isso propuseram medição de sessão agêntica no WICG. Fecham dizendo o que interessa para nós: comece pela jornada do usuário, transforme em eval JSON, e deixe a forma da tool conduzir.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-02",
+    "titulo": "Um número errado agora engana um agente que investiga sozinho",
+    "url": "https://www.cncf.io/blog/2026/12/02/lessons-from-production-scaling-opentelemetry-and-measuring-ebpf-overhead/",
+    "resumo": "Post de produção do time SRE da STCLab sobre o stack OTel + LGTM deles (Loki, Grafana, Tempo, Mimir) com HolmesGPT investigando alertas. O alerta que abre o texto é o que importa: \"um número errado enganava um dashboard; agora ele direciona uma investigação automática\". O service graph mostrava 6.801 req/s onde o SDK mostrava 26,2 — vários replicas do Collector escrevendo a mesma série cumulativa sem label de escritor, e o `rate` lia a intercalação como reset. Bug mais silencioso: as métricas RED (span metrics) eram geradas **depois** do tail sampling, então mediam trace retido e não tráfego servido. Correção: gateway em dois estágios no mesmo pod — estágio 1 rotula com metadata de K8s e usa load-balancing exporter por trace ID para um Service headless (uma trace cai num pod só); estágio 2 ramifica em dois pipelines, um gera service graph **antes** de amostrar e o outro faz tail sample para o Tempo; um `writer` estável (nome do pod do StatefulSet) entra em toda série multi-escritor e a query soma por ele. Auditoria de cardinalidade: uma dimensão com URL completa de object storage criou 58.844 séries para um serviço — 20% de todas as séries ativas; trocar por rota caiu para ~1.200 e um dia de limpeza reduziu 35%. Na parte de eBPF, mediram antes de produção: OBI (OpenTelemetry eBPF Instrumentation) a ~2.400 req/s subiu o CPU time por request de 41,6 para 51,8 µs (+25%), dois terços vindos de header tracking, e **amostragem não ajuda** porque a sonda roda em toda request de qualquer forma. Também testaram o que a ferramenta perde: congelaram o processo com `SIGSTOP` por 13 s e OBI e o access log registraram 0,125 ms de resposta 200 — ambos começam a contar no socket read e não veem a espera na fila do kernel; só o TCP tracer do Inspektor Gadget pegou. Regra que fica: se um agente lê a sua telemetria, métrica com bug deixa de ser cosmética.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-02",
+    "titulo": "CPU em 100% com 0,3% de espera e CPU em 100% com 99,6% de espera são problemas diferentes",
+    "url": "https://kubernetes.io/blog/2026/12/01/using-psi-to-diagnose-kubernetes-resource-contention/",
+    "resumo": "Nitin Ware (latência de inferência de IA) mostra PSI na prática; as métricas são estáveis desde o Kubernetes v1.36. O experimento é limpo e vale copiar: node de 2 CPUs, `kubectl top` mostrando 2001m nos dois casos. Run A, um pod com dois loops, cada loop com uma CPU: pressão 0,33%. Run B, três pods com seis loops nas mesmas duas CPUs: pressão 99,63%. E o `kubectl top pods` do run B mostra cada pod em 616–708m, o que **não** significa que precisam de menos CPU — estão dividindo as mesmas duas; o PSI por pod mostra 69%, 99,73% e 99,79%. Run C é o caso mais traiçoeiro: um pod com `limits.cpu: 500m` num node com três quartos ociosos, `kubectl top` em 12%, e pressão de 75,23% — o pod está travado pelo próprio limite, e o contador `container_cpu_cfs_throttled_periods_total` estava em 1905. Diagnóstico que fica como checklist: uso alto + pressão baixa (run A) = trabalho cabe, não é problema; uso alto + pressão alta (run B) = mais trabalho executável que CPU, olhar o que mais está agendado e os requests; pressão alta num pod com CPU sobrando no node (run C) = quase certamente o limite do próprio pod, olhar throttling. Ele recusa threshold universal: compare com a baseline da carga e com latência/fila, e lembre que PSI olha o cgroup inteiro — não substitui trace de aplicação. Como ler: `/api/v1/nodes/<node>/proxy/stats/summary` para node e por pod, ou `container_pressure_cpu_waiting_seconds_total` no `/metrics/cadvisor`.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-02",
+    "titulo": "Fábrica de agentes open source: orquestrador sem grafo, crítico com as mesmas tools, sandbox obrigatório",
+    "url": "https://www.infoq.com/news/2026/12/aws-strands-rust-preview/",
+    "resumo": "O time do Strands (AWS) abriu o Strands Factory, arquitetura de referência de \"software factory\" sobre o Strands Harness e o Harness SDK em Rust. Escopo: triagem de issue, reprodução de bug, escrita de fix, review de PR e higiene de código agendada. Entradas por menção no GitHub, Actions, Slack, web UI, CLI e editor via ACP/MCP; sessão durável por issue, PR, thread ou chat; memória de time e pessoal no AgentCore Memory. Duas decisões de desenho que valem para qualquer harness: **runtime separado do sandbox** — credencial, sessão e memória vivem no runtime, que não tem shell; comando escrito pelo modelo roda num sandbox com shell, git e workspace persistente (40 GiB no deployment deles); sem sandbox, o agente se recusa a subir. E **subagente com contexto fresco e brief curto**, para o revisor não herdar o raciocínio do autor; o orquestrador precisa sintetizar os relatórios em vez de repassar, e verificar ele mesmo as afirmações mais arriscadas. Não existe grafo fixo de workflow: o orquestrador decide quando abrir subagente, em que tier de modelo e com que papel; skill carrega procedimento, papel e um `GOALS.md` com critério de aceite. Quando o agente para, um crítico com as mesmas tools reconfere e pode devolver o trabalho por até três tentativas. Review não é ler diff: se o agente suspeita de problema, roda o mesmo experimento no commit base e no head antes de postar o achado. No GitHub, age como contribuidor externo — PR por fork, aprovação humana antes do merge, allow-list de escrita. É experimental; a proteção real é conta AWS dedicada, identidade GitHub estreita e branch protection.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-02",
+    "titulo": "Browser para agente sem Chromium: 3 ferramentas de engine, 1 protocolo",
+    "url": "https://www.infoq.com/news/2026/12/cloudflare-kitesurf-open-source/",
+    "resumo": "Cloudflare abriu o Kitesurf (Apache 2.0) no GitHub, três meses depois de prometer. Roda em Workers, não em container Chromium, e fala CDP — então um cliente Puppeteer sem modificação conecta em `ws://127.0.0.1:8787/devtools/browser`. Stack: Blitz (parsing, DOM, layout, paint), Stylo (cascata CSS), Boa (JS), core em Rust compilado para WASM, rasterizador de cena e cliente de terminal; cada página vira um Dynamic Worker isolado. O objetivo declarado é carregar página, rodar o JavaScript e interagir com menos CPU e memória que um browser completo. Limites que o próprio Cloudflare lista e que decidem se serve: sem vídeo, sem WebGL, sem handshake de bot-challenge que exija fingerprint TLS real e sem sessão autenticada de longa duração — ou seja, não resolve o problema de scraping autenticado, e o Cloudflare diz explicitamente que não é contra agentes coletarem **sem** autorização. Dois cuidados operacionais: exige plano Workers pago, e **não embute autenticação** (\"não faça deploy sem autenticação na frente\", diz o README). Para nós o valor é o padrão, não o produto: harness de agente consome browser por CDP, e o custo de browser completo é o gargalo de rodar N agentes em paralelo.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-02",
+    "titulo": "O agente inventou a definição de receita porque ninguém tinha escrito qual era",
+    "url": "https://cloud.google.com/blog/products/data-analytics/from-borderless-data-to-borderless-context/",
+    "resumo": "Google Cloud mostra, com exemplo executável, o que \"context engineering\" significa quando o dado mora em três nuvens. Cenário: financeiro define receita numa semantic view do Snowflake, marketing define tier de fidelidade numa metric view do Databricks, e as duas tabelas estão em BigQuery como Iceberg federado. Sem contexto, o agente acha as tabelas, faz o join e **chuta** o que é receita — reportou dois números, um deles errado por subtrair devolução duas vezes. Com contexto, reportou um número por tier e citou a origem (métrica `NET_SALES`, tier do Databricks, `customer_id` como chave). A mecânica: os conectores do Knowledge Catalog importam as semantic views e metric views com fórmula, descrição, sinônimos e relacionamentos; um \"context set\" é um entry group que **aponta** para os modelos importados (não copia) e contém documentos de regra de negócio — aqui, um documento dizendo como cliente se liga entre os dois sistemas, coisa que nenhum dos dois modelos sabia. O agente acha isso por busca do Knowledge Catalog, que combina semântica e keyword e reranqueia com ML, e consulta os dados via BigQuery. Detalhe de instrução que eles precisaram adicionar ao system prompt: \"antes de escrever SQL, consulte a entrada do catálogo do modelo de origem, não só o resumo do context set\". A lição genérica: definição de métrica é contexto de primeira classe, mora fora da tabela, e agente sem ela produz número plausível e errado — o mesmo defeito que o post da CNCF descreve do lado da telemetria.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-02",
+    "titulo": "Memória de agente como pasta de arquivos, com o custo declarado",
+    "url": "https://www.youtube.com/watch?v=qZGUoT_isms",
+    "resumo": "AWS Developers apresenta o Strands Stash, biblioteca open source que mantém memória, cache de busca e resultado de tool como arquivos numa pasta compartilhada. O argumento de abertura é honesto e é o nosso problema: \"a memória do seu agente é um arquivo markdown que entra em toda sessão, precise a tarefa ou não — a minha tem 35.000 tokens, e o que você só menciona numa conversa nunca chega nesse arquivo\". Avaliado pelo abstract (vídeo não assistido). Vale como espelho do nosso `MEMORIA.md` + lazy load: o custo de boot cresce com o tempo e a solução não é comprimir o arquivo, é dar ao agente um lugar onde ele **busca** em vez de carregar.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-02",
+    "titulo": "Provar matematicamente que a regra do agente barra a ação proibida",
+    "url": "https://www.youtube.com/watch?v=7UbvPIIraSA",
+    "resumo": "AWS Greenlight usa raciocínio automatizado para provar que um conjunto de regras impede uma ação indesejada **em toda sequência de tool calls que aquelas regras permitem** — ou devolve uma sequência concreta que burla. Avaliado pelo abstract. É a diferença entre testar o caminho feliz e o teste de propriedade: em vez de \"roda 50 casos e nenhum quebrou\", é \"não existe caminho que quebre\". Se funcionar como descrito, é o único tipo de garantia que serve para regra de permissão de agente — vale acompanhar, porque hoje as nossas regras (allow-list de comando, gate de commit) são testadas por amostragem.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-02",
+    "titulo": "Governança de frota: um lugar para ver todos os agentes da organização",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-agent-registry-fleet-view-governance/",
+    "resumo": "O AWS Agent Registry ganhou fleet view: visão única de todo agente rodando na organização, com sinal de risco, quarentena em um clique e — o detalhe que interessa — inventário do que cada agente pode fazer, não só que existe. Avaliado pelo abstract. É o mesmo movimento do catálogo de conectores com aprovação de admin que entrou no radar de 30/11: permissão como decisão de plataforma, fora do prompt do agente.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-02",
+    "titulo": "Custo por agente e por frota, e eval mais barato",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/",
+    "resumo": "AgentCore passa a mostrar gasto por agente e por frota, para alocar e otimizar consumo, junto com avaliações de custo menor. Avaliado pelo abstract. Nada de mecanismo novo; entra na lista porque medir custo de agente por tarefa é pré-requisito para decidir onde vale usar modelo caro — e porque \"frota de agentes\" virou unidade de gestão em três anúncios seguidos.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-02",
+    "titulo": "Sandbox com política em DSL própria em vez de confiar no prompt",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-runtime-strands-box/",
+    "resumo": "O runtime do AgentCore passa a suportar Strands Box, o sandbox open source que confina agentes e governa as ações com políticas escritas em Dogwood. Avaliado pelo abstract. É a mesma separação que o Strands Factory adota (runtime sem shell, execução no sandbox), agora como componente reusável: a política vive no sandbox, não no system prompt, e o agente não tem como \"esquecer\" a regra.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-02",
+    "titulo": "Supply chain pensando em agente como consumidor de dependência",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/",
+    "resumo": "AWS Continuum for software supply chain entra em preview para proteger desenvolvedores **e agentes de IA** de ataque de supply chain, para que o time construa sobre pacote verificado. Avaliado pelo abstract. O enquadramento é o que muda: agente instala dependência sem revisar, e sem verificação de origem ele é um vetor com credencial.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-02",
+    "titulo": "Ataque de supply chain que não estava no pacote, estava no JavaScript da página",
+    "url": "https://www.infoq.com/news/2026/12/optimizely-malware-attack/",
+    "resumo": "Atacantes comprometeram o JavaScript servido pelo Web Experimentation da Optimizely e passaram a distribuir malware pelos sites de grandes marcas que usam o produto, sem que elas soubessem. Avaliado pelo abstract. Vale como lembrete de fronteira: verificar dependência do repositório não cobre script de terceiro injetado em runtime — e um agente que abre página para \"conferir\" está sujeito ao mesmo canal.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-02",
+    "titulo": "Hook de pré-push para código gerado por agente",
+    "url": "https://www.youtube.com/watch?v=__wCl1C8ZYs",
+    "resumo": "Google Cloud demonstra, com codelab, configurar hooks de segurança de pré-push para agentes de código com o CodeMender: o código que o agente produz passa por verificação antes de sair da máquina. Avaliado pelo abstract (o vídeo irmão é o mesmo fluxo dentro do editor). O padrão é o que já usamos — gate na fronteira do commit, não confiança no prompt — aplicado ao que o agente escreve.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-02",
+    "titulo": "Codex Cloud ganha browser e desktop",
+    "url": "https://www.youtube.com/watch?v=LmvFi7__9fc",
+    "resumo": "O Codex passa a usar browser e desktop dentro do Codex Cloud para construir e testar features ou reproduzir bug, com acesso por link de preview privado ou SSH. Avaliado pelo abstract. É a mesma direção do Kitesurf e do WebMCP: o agente precisa de ambiente completo (não só de arquivo) para fechar o loop, e o custo de rodar esse ambiente é a nova conta.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-02",
+    "titulo": "Sete decisões que tornaram a Ramp \"AI-native\" em dois anos",
+    "url": "https://newsletter.pragmaticengineer.com/p/inside-ramps-ai-transformation",
+    "resumo": "Gergely Orosz destrincha a transformação da Ramp a partir de sete decisões. Avaliado pelo abstract. Fica na lista como caso de organização, não de ferramenta: o que ler depois é onde eles colocaram gate, quem revisa o que o agente escreve e como mediram ganho — os mesmos três pontos que o item do Jeff Smith trata por outro ângulo.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-02",
+    "titulo": "Busca com LLM em 20 idiomas com treino mínimo",
+    "url": "https://blog.bytebytego.com/p/how-pinterest-built-llm-powered-search",
+    "resumo": "ByteByteGo explica o desenho da busca multilíngue do Pinterest: como chegar a 20 idiomas sem treinar modelo por idioma. Avaliado pelo abstract. Vale como referência de RAG multilíngue quando o assunto for busca no acervo em português e inglês.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-02",
+    "titulo": "Calendário de advento de RAG empresarial: 24 dias, do parsing ao agente controlado",
+    "url": "https://towardsdatascience.com/enterprise-rag-advent-calendar-24-days-to-shape-a-perfect-pipeline/",
+    "resumo": "Série em 24 partes cobrindo parsing, retrieval, geração validada e agentes controlados, começando pelo argumento a favor de busca por keyword. Avaliado pelo abstract. Útil como índice de estudo, não como novidade técnica.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-02",
+    "titulo": "Type checker do Astral chega a 1.0 e vira padrão na OpenAI",
+    "url": "https://simonwillison.net/2026/Dec/1/ty/",
+    "resumo": "`ty`, o type checker rápido de Python do Astral (mesmo time do Ruff e do uv), bateu 1.0 e passou a ser recomendado para produção; segundo o Simon, é o default e o mais implantado na OpenAI. Avaliado pelo abstract. Relevante para nós por um motivo prático: é a ferramenta que fecha a categoria \"o linter pega, então não precisa virar regra no prompt\" — exatamente o degrau verde do mapa do Jeff Smith.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-02",
+    "titulo": "Engenharia de harness por configuração, e o que ela ensina",
+    "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+    "resumo": "IBM Research relata o que o VAKRA ensinou ao CUGA sobre montar o harness por configuração em vez de código. Avaliado pelo abstract. Entra na lista porque harness configurável é a diferença entre \"ajustar o agente\" e \"reescrever o agente\", e porque a memória do projeto já mostrou que o refletor importa mais que o modelo.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-02",
+    "titulo": "Um ano de Antigravity: três Gemini 4, Orchestrator e /swarm",
+    "url": "https://www.youtube.com/watch?v=3FGRgi9QxwY",
+    "resumo": "Mission Report Ep. 10 cobre o aniversário de um ano do Google Antigravity: modelos Carbon, Hydrogen e Neon, um Orchestrator e o comando `/swarm`, além do app reconstruído. Avaliado pelo abstract. Interessa pelo vocabulário: orquestração de vários agentes virou comando de primeira classe no IDE, não plugin.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-02",
+    "titulo": "Modelo open weight feito para engenharia de software, a 400 tokens/s",
+    "url": "https://www.youtube.com/watch?v=6-LdlFZfW9c",
+    "resumo": "Amazon Ergo é o modelo open weight da Amazon para código e fluxo agêntico, gerando 400 tokens de saída por segundo no Bedrock, com o argumento explícito de reduzir o tempo que o agente passa esperando o modelo. Avaliado pelo abstract; o Latent Space cobre o mesmo lançamento (1.1T-A55B) como novo líder de open weights dos EUA. O número que importa não é o benchmark, é latência de decode: em loop de agente, token/s é throughput de tarefa.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  }
+]} videos={[]}>
+
+# Radar · 2026-12-02
+
+Radar de 2026-12-02: 23 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 23) e 0 vídeos selecionados.
+
+## Sem cor (era anterior à classificação por cor)
+
+- [] [De 11% a 63% das violações de um agente de código são conhecimento que o repositório nunca documentou](https://www.infoq.com/presentations/ai-coding-agents-repo-rules/) — Jeff Smith (ex-PyTorch/Meta, hoje Neoteny AI) mediu o "intelligence gap" em vários repos e chegou ao número que dá o tom: dependendo do projeto, entre 11% e 63% das vezes o agente violou uma regra da casa que era **impossível** ele recuperar do código. A causa não é falta de contexto, é que a regra não está escrita em lugar nenhum. Exemplos concretos do estudo: sincronizar versão em 3–5 arquivos ao mesmo tempo (existe em harness de agentes, não existe em repo atômico como Ruff); a família de ~6 regras de lazy import do LangChain, cada uma em um nível diferente (import, decorator de teste, injeção de secret) e nenhuma documentada num lugar só; o registro de novo componente em vLLM (macro em Rust) e em Ruff com a mesma forma semântica e sintaxe incompatível; e o caso Axolotl, onde flash attention + merge de LoRA corrompe em silêncio e a única evidência é uma linha dentro de um método de validação de 800 linhas. O diagnóstico econômico é o que vale guardar: o custo de **abrir** um PR caiu a quase zero e o custo de **revisar** não mudou, então o gargalo migrou para a revisão humana — o OpenClaw roda ~840 PRs/dia com 13% de merge rate. O caminho proposto é barato e replicável: sentar os especialistas e perguntar três coisas (o que você rejeita de cara, o que quebra em silêncio, o que está no onboarding), transformar as respostas em regras e depois **testá-las** no review — "se você capturou, você consegue testar". Fine-tuning fica para depois: um LoRA em cima de traces de modelo de fronteira sobe um modelo pequeno de ~20% para ~60% na tarefa, mas custa US$ 130k num caso e apodrece; skill em markdown é o degrau que já dá retorno hoje.
+- [] [A forma da tool ensina o agente mais que a descrição dela](https://shopify.engineering/webmcp) — Shopify pôs WebMCP em todo storefront Liquid e no Checkout e conta o que quebrou. O benchmark deles: 2,7x mais rápido e 58% mais barato que automação de browser, 60/60 contra 56/60 de sucesso (10,3 s vs 27,4 s por tentativa). A lição central é de design de tool, não de performance: agentes chamavam `add_to_cart` repetidamente "para ter certeza", mesmo com a descrição mandando não repetir e o output dizendo sucesso. Iteraram prompt, imploraram, gritaram — nada. Resolveu quando trocaram a **forma**: `create_cart`/`update_cart` do UCP, onde o agente manda o estado completo do carrinho e recebe o estado novo de volta, e uma segunda chamada vira no-op. Diagnóstico deles: descrição e output de tool não são prompt, e alguns vendors tratam instrução dentro de tool como prompt injection — logo, não é ali que se resolve. Outros achados operacionais: traduzir MCP server-side direto para WebMCP estava errado porque o estado do servidor descolava da UI (resolveram com Standard Actions notificando o tema); navegação no meio da tool call apaga o estado em memória e o agente nunca vê o "sucesso" (usaram localStorage e devolver o output antes de navegar); e o que falta é medição — não sabem se o agente terminou o trabalho nem se o usuário ficou satisfeito, por isso propuseram medição de sessão agêntica no WICG. Fecham dizendo o que interessa para nós: comece pela jornada do usuário, transforme em eval JSON, e deixe a forma da tool conduzir.
+- [] [Um número errado agora engana um agente que investiga sozinho](https://www.cncf.io/blog/2026/12/02/lessons-from-production-scaling-opentelemetry-and-measuring-ebpf-overhead/) — Post de produção do time SRE da STCLab sobre o stack OTel + LGTM deles (Loki, Grafana, Tempo, Mimir) com HolmesGPT investigando alertas. O alerta que abre o texto é o que importa: "um número errado enganava um dashboard; agora ele direciona uma investigação automática". O service graph mostrava 6.801 req/s onde o SDK mostrava 26,2 — vários replicas do Collector escrevendo a mesma série cumulativa sem label de escritor, e o `rate` lia a intercalação como reset. Bug mais silencioso: as métricas RED (span metrics) eram geradas **depois** do tail sampling, então mediam trace retido e não tráfego servido. Correção: gateway em dois estágios no mesmo pod — estágio 1 rotula com metadata de K8s e usa load-balancing exporter por trace ID para um Service headless (uma trace cai num pod só); estágio 2 ramifica em dois pipelines, um gera service graph **antes** de amostrar e o outro faz tail sample para o Tempo; um `writer` estável (nome do pod do StatefulSet) entra em toda série multi-escritor e a query soma por ele. Auditoria de cardinalidade: uma dimensão com URL completa de object storage criou 58.844 séries para um serviço — 20% de todas as séries ativas; trocar por rota caiu para ~1.200 e um dia de limpeza reduziu 35%. Na parte de eBPF, mediram antes de produção: OBI (OpenTelemetry eBPF Instrumentation) a ~2.400 req/s subiu o CPU time por request de 41,6 para 51,8 µs (+25%), dois terços vindos de header tracking, e **amostragem não ajuda** porque a sonda roda em toda request de qualquer forma. Também testaram o que a ferramenta perde: congelaram o processo com `SIGSTOP` por 13 s e OBI e o access log registraram 0,125 ms de resposta 200 — ambos começam a contar no socket read e não veem a espera na fila do kernel; só o TCP tracer do Inspektor Gadget pegou. Regra que fica: se um agente lê a sua telemetria, métrica com bug deixa de ser cosmética.
+- [] [CPU em 100% com 0,3% de espera e CPU em 100% com 99,6% de espera são problemas diferentes](https://kubernetes.io/blog/2026/12/01/using-psi-to-diagnose-kubernetes-resource-contention/) — Nitin Ware (latência de inferência de IA) mostra PSI na prática; as métricas são estáveis desde o Kubernetes v1.36. O experimento é limpo e vale copiar: node de 2 CPUs, `kubectl top` mostrando 2001m nos dois casos. Run A, um pod com dois loops, cada loop com uma CPU: pressão 0,33%. Run B, três pods com seis loops nas mesmas duas CPUs: pressão 99,63%. E o `kubectl top pods` do run B mostra cada pod em 616–708m, o que **não** significa que precisam de menos CPU — estão dividindo as mesmas duas; o PSI por pod mostra 69%, 99,73% e 99,79%. Run C é o caso mais traiçoeiro: um pod com `limits.cpu: 500m` num node com três quartos ociosos, `kubectl top` em 12%, e pressão de 75,23% — o pod está travado pelo próprio limite, e o contador `container_cpu_cfs_throttled_periods_total` estava em 1905. Diagnóstico que fica como checklist: uso alto + pressão baixa (run A) = trabalho cabe, não é problema; uso alto + pressão alta (run B) = mais trabalho executável que CPU, olhar o que mais está agendado e os requests; pressão alta num pod com CPU sobrando no node (run C) = quase certamente o limite do próprio pod, olhar throttling. Ele recusa threshold universal: compare com a baseline da carga e com latência/fila, e lembre que PSI olha o cgroup inteiro — não substitui trace de aplicação. Como ler: `/api/v1/nodes/&lt;node&gt;/proxy/stats/summary` para node e por pod, ou `container_pressure_cpu_waiting_seconds_total` no `/metrics/cadvisor`.
+- [] [Fábrica de agentes open source: orquestrador sem grafo, crítico com as mesmas tools, sandbox obrigatório](https://www.infoq.com/news/2026/12/aws-strands-rust-preview/) — O time do Strands (AWS) abriu o Strands Factory, arquitetura de referência de "software factory" sobre o Strands Harness e o Harness SDK em Rust. Escopo: triagem de issue, reprodução de bug, escrita de fix, review de PR e higiene de código agendada. Entradas por menção no GitHub, Actions, Slack, web UI, CLI e editor via ACP/MCP; sessão durável por issue, PR, thread ou chat; memória de time e pessoal no AgentCore Memory. Duas decisões de desenho que valem para qualquer harness: **runtime separado do sandbox** — credencial, sessão e memória vivem no runtime, que não tem shell; comando escrito pelo modelo roda num sandbox com shell, git e workspace persistente (40 GiB no deployment deles); sem sandbox, o agente se recusa a subir. E **subagente com contexto fresco e brief curto**, para o revisor não herdar o raciocínio do autor; o orquestrador precisa sintetizar os relatórios em vez de repassar, e verificar ele mesmo as afirmações mais arriscadas. Não existe grafo fixo de workflow: o orquestrador decide quando abrir subagente, em que tier de modelo e com que papel; skill carrega procedimento, papel e um `GOALS.md` com critério de aceite. Quando o agente para, um crítico com as mesmas tools reconfere e pode devolver o trabalho por até três tentativas. Review não é ler diff: se o agente suspeita de problema, roda o mesmo experimento no commit base e no head antes de postar o achado. No GitHub, age como contribuidor externo — PR por fork, aprovação humana antes do merge, allow-list de escrita. É experimental; a proteção real é conta AWS dedicada, identidade GitHub estreita e branch protection.
+- [] [Browser para agente sem Chromium: 3 ferramentas de engine, 1 protocolo](https://www.infoq.com/news/2026/12/cloudflare-kitesurf-open-source/) — Cloudflare abriu o Kitesurf (Apache 2.0) no GitHub, três meses depois de prometer. Roda em Workers, não em container Chromium, e fala CDP — então um cliente Puppeteer sem modificação conecta em `ws://127.0.0.1:8787/devtools/browser`. Stack: Blitz (parsing, DOM, layout, paint), Stylo (cascata CSS), Boa (JS), core em Rust compilado para WASM, rasterizador de cena e cliente de terminal; cada página vira um Dynamic Worker isolado. O objetivo declarado é carregar página, rodar o JavaScript e interagir com menos CPU e memória que um browser completo. Limites que o próprio Cloudflare lista e que decidem se serve: sem vídeo, sem WebGL, sem handshake de bot-challenge que exija fingerprint TLS real e sem sessão autenticada de longa duração — ou seja, não resolve o problema de scraping autenticado, e o Cloudflare diz explicitamente que não é contra agentes coletarem **sem** autorização. Dois cuidados operacionais: exige plano Workers pago, e **não embute autenticação** ("não faça deploy sem autenticação na frente", diz o README). Para nós o valor é o padrão, não o produto: harness de agente consome browser por CDP, e o custo de browser completo é o gargalo de rodar N agentes em paralelo.
+- [] [O agente inventou a definição de receita porque ninguém tinha escrito qual era](https://cloud.google.com/blog/products/data-analytics/from-borderless-data-to-borderless-context/) — Google Cloud mostra, com exemplo executável, o que "context engineering" significa quando o dado mora em três nuvens. Cenário: financeiro define receita numa semantic view do Snowflake, marketing define tier de fidelidade numa metric view do Databricks, e as duas tabelas estão em BigQuery como Iceberg federado. Sem contexto, o agente acha as tabelas, faz o join e **chuta** o que é receita — reportou dois números, um deles errado por subtrair devolução duas vezes. Com contexto, reportou um número por tier e citou a origem (métrica `NET_SALES`, tier do Databricks, `customer_id` como chave). A mecânica: os conectores do Knowledge Catalog importam as semantic views e metric views com fórmula, descrição, sinônimos e relacionamentos; um "context set" é um entry group que **aponta** para os modelos importados (não copia) e contém documentos de regra de negócio — aqui, um documento dizendo como cliente se liga entre os dois sistemas, coisa que nenhum dos dois modelos sabia. O agente acha isso por busca do Knowledge Catalog, que combina semântica e keyword e reranqueia com ML, e consulta os dados via BigQuery. Detalhe de instrução que eles precisaram adicionar ao system prompt: "antes de escrever SQL, consulte a entrada do catálogo do modelo de origem, não só o resumo do context set". A lição genérica: definição de métrica é contexto de primeira classe, mora fora da tabela, e agente sem ela produz número plausível e errado — o mesmo defeito que o post da CNCF descreve do lado da telemetria.
+- [] [Memória de agente como pasta de arquivos, com o custo declarado](https://www.youtube.com/watch?v=qZGUoT_isms) — AWS Developers apresenta o Strands Stash, biblioteca open source que mantém memória, cache de busca e resultado de tool como arquivos numa pasta compartilhada. O argumento de abertura é honesto e é o nosso problema: "a memória do seu agente é um arquivo markdown que entra em toda sessão, precise a tarefa ou não — a minha tem 35.000 tokens, e o que você só menciona numa conversa nunca chega nesse arquivo". Avaliado pelo abstract (vídeo não assistido). Vale como espelho do nosso `MEMORIA.md` + lazy load: o custo de boot cresce com o tempo e a solução não é comprimir o arquivo, é dar ao agente um lugar onde ele **busca** em vez de carregar.
+- [] [Provar matematicamente que a regra do agente barra a ação proibida](https://www.youtube.com/watch?v=7UbvPIIraSA) — AWS Greenlight usa raciocínio automatizado para provar que um conjunto de regras impede uma ação indesejada **em toda sequência de tool calls que aquelas regras permitem** — ou devolve uma sequência concreta que burla. Avaliado pelo abstract. É a diferença entre testar o caminho feliz e o teste de propriedade: em vez de "roda 50 casos e nenhum quebrou", é "não existe caminho que quebre". Se funcionar como descrito, é o único tipo de garantia que serve para regra de permissão de agente — vale acompanhar, porque hoje as nossas regras (allow-list de comando, gate de commit) são testadas por amostragem.
+- [] [Governança de frota: um lugar para ver todos os agentes da organização](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-agent-registry-fleet-view-governance/) — O AWS Agent Registry ganhou fleet view: visão única de todo agente rodando na organização, com sinal de risco, quarentena em um clique e — o detalhe que interessa — inventário do que cada agente pode fazer, não só que existe. Avaliado pelo abstract. É o mesmo movimento do catálogo de conectores com aprovação de admin que entrou no radar de 30/11: permissão como decisão de plataforma, fora do prompt do agente.
+- [] [Custo por agente e por frota, e eval mais barato](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/) — AgentCore passa a mostrar gasto por agente e por frota, para alocar e otimizar consumo, junto com avaliações de custo menor. Avaliado pelo abstract. Nada de mecanismo novo; entra na lista porque medir custo de agente por tarefa é pré-requisito para decidir onde vale usar modelo caro — e porque "frota de agentes" virou unidade de gestão em três anúncios seguidos.
+- [] [Sandbox com política em DSL própria em vez de confiar no prompt](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-runtime-strands-box/) — O runtime do AgentCore passa a suportar Strands Box, o sandbox open source que confina agentes e governa as ações com políticas escritas em Dogwood. Avaliado pelo abstract. É a mesma separação que o Strands Factory adota (runtime sem shell, execução no sandbox), agora como componente reusável: a política vive no sandbox, não no system prompt, e o agente não tem como "esquecer" a regra.
+- [] [Supply chain pensando em agente como consumidor de dependência](https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/) — AWS Continuum for software supply chain entra em preview para proteger desenvolvedores **e agentes de IA** de ataque de supply chain, para que o time construa sobre pacote verificado. Avaliado pelo abstract. O enquadramento é o que muda: agente instala dependência sem revisar, e sem verificação de origem ele é um vetor com credencial.
+- [] [Ataque de supply chain que não estava no pacote, estava no JavaScript da página](https://www.infoq.com/news/2026/12/optimizely-malware-attack/) — Atacantes comprometeram o JavaScript servido pelo Web Experimentation da Optimizely e passaram a distribuir malware pelos sites de grandes marcas que usam o produto, sem que elas soubessem. Avaliado pelo abstract. Vale como lembrete de fronteira: verificar dependência do repositório não cobre script de terceiro injetado em runtime — e um agente que abre página para "conferir" está sujeito ao mesmo canal.
+- [] [Hook de pré-push para código gerado por agente](https://www.youtube.com/watch?v=__wCl1C8ZYs) — Google Cloud demonstra, com codelab, configurar hooks de segurança de pré-push para agentes de código com o CodeMender: o código que o agente produz passa por verificação antes de sair da máquina. Avaliado pelo abstract (o vídeo irmão é o mesmo fluxo dentro do editor). O padrão é o que já usamos — gate na fronteira do commit, não confiança no prompt — aplicado ao que o agente escreve.
+- [] [Codex Cloud ganha browser e desktop](https://www.youtube.com/watch?v=LmvFi7__9fc) — O Codex passa a usar browser e desktop dentro do Codex Cloud para construir e testar features ou reproduzir bug, com acesso por link de preview privado ou SSH. Avaliado pelo abstract. É a mesma direção do Kitesurf e do WebMCP: o agente precisa de ambiente completo (não só de arquivo) para fechar o loop, e o custo de rodar esse ambiente é a nova conta.
+- [] [Sete decisões que tornaram a Ramp "AI-native" em dois anos](https://newsletter.pragmaticengineer.com/p/inside-ramps-ai-transformation) — Gergely Orosz destrincha a transformação da Ramp a partir de sete decisões. Avaliado pelo abstract. Fica na lista como caso de organização, não de ferramenta: o que ler depois é onde eles colocaram gate, quem revisa o que o agente escreve e como mediram ganho — os mesmos três pontos que o item do Jeff Smith trata por outro ângulo.
+- [] [Busca com LLM em 20 idiomas com treino mínimo](https://blog.bytebytego.com/p/how-pinterest-built-llm-powered-search) — ByteByteGo explica o desenho da busca multilíngue do Pinterest: como chegar a 20 idiomas sem treinar modelo por idioma. Avaliado pelo abstract. Vale como referência de RAG multilíngue quando o assunto for busca no acervo em português e inglês.
+- [] [Calendário de advento de RAG empresarial: 24 dias, do parsing ao agente controlado](https://towardsdatascience.com/enterprise-rag-advent-calendar-24-days-to-shape-a-perfect-pipeline/) — Série em 24 partes cobrindo parsing, retrieval, geração validada e agentes controlados, começando pelo argumento a favor de busca por keyword. Avaliado pelo abstract. Útil como índice de estudo, não como novidade técnica.
+- [] [Type checker do Astral chega a 1.0 e vira padrão na OpenAI](https://simonwillison.net/2026/Dec/1/ty/) — `ty`, o type checker rápido de Python do Astral (mesmo time do Ruff e do uv), bateu 1.0 e passou a ser recomendado para produção; segundo o Simon, é o default e o mais implantado na OpenAI. Avaliado pelo abstract. Relevante para nós por um motivo prático: é a ferramenta que fecha a categoria "o linter pega, então não precisa virar regra no prompt" — exatamente o degrau verde do mapa do Jeff Smith.
+- [] [Engenharia de harness por configuração, e o que ela ensina](https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra) — IBM Research relata o que o VAKRA ensinou ao CUGA sobre montar o harness por configuração em vez de código. Avaliado pelo abstract. Entra na lista porque harness configurável é a diferença entre "ajustar o agente" e "reescrever o agente", e porque a memória do projeto já mostrou que o refletor importa mais que o modelo.
+- [] [Um ano de Antigravity: três Gemini 4, Orchestrator e /swarm](https://www.youtube.com/watch?v=3FGRgi9QxwY) — Mission Report Ep. 10 cobre o aniversário de um ano do Google Antigravity: modelos Carbon, Hydrogen e Neon, um Orchestrator e o comando `/swarm`, além do app reconstruído. Avaliado pelo abstract. Interessa pelo vocabulário: orquestração de vários agentes virou comando de primeira classe no IDE, não plugin.
+- [] [Modelo open weight feito para engenharia de software, a 400 tokens/s](https://www.youtube.com/watch?v=6-LdlFZfW9c) — Amazon Ergo é o modelo open weight da Amazon para código e fluxo agêntico, gerando 400 tokens de saída por segundo no Bedrock, com o argumento explícito de reduzir o tempo que o agente passa esperando o modelo. Avaliado pelo abstract; o Latent Space cobre o mesmo lançamento (1.1T-A55B) como novo líder de open weights dos EUA. O número que importa não é o benchmark, é latência de decode: em loop de agente, token/s é throughput de tarefa.
+
+</RadarDia>

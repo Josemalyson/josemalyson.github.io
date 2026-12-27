@@ -1,0 +1,171 @@
+---
+title: "Radar · 2026-11-26"
+sidebar_label: "2026-11-26"
+description: "Radar de 2026-11-26: 13 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 13) e 0 vídeos selecionados."
+radar_data: "2026-11-26"
+radar_vermelhos: 0
+radar_amarelos: 0
+radar_verdes: 0
+radar_sem_cor: 13
+radar_videos: 0
+radar_total: 13
+---
+
+{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza data/itens/videos; a lista textual abaixo (children) existe para a busca local indexar o fonte MDX. */}
+
+import RadarDia from '@site/src/components/RadarDia';
+
+<RadarDia data="2026-11-26" itens={[
+  {
+    "data": "2026-11-26",
+    "titulo": "Dell fine-tuna o embedding para entender o idioma interno da empresa",
+    "url": "https://www.infoq.com/presentations/fine-tune-enterprise-rag-embeddings/",
+    "resumo": "Rachel Shalom (Dell) ataca o ponto cego clássico do RAG: perguntas sobre termos internos (PowerScale, CloudIQ, PowerProtect) falhavam na recuperação, e a hipótese foi o embedding, não o chunking. Diagnóstico antes de treinar: comparar o vocabulário do modelo aberto com o corpus e contar tokens desconhecidos — no caso, apareceram base64, unicode box-drawing, emoji e camelCase longo, percentual pequeno, o que autorizou fine-tune em vez de treinar do zero; se a maioria dos tokens não existisse no vocabulário, a resposta seria outro modelo. Base escolhida por licença e abertura (EmbeddingGemma para código, Nomic Embed para Confluence por contexto de 8K), dado gerado com LLM (3 perguntas por chunk), negativos difíceis vindos do próprio vector DB com similaridade entre 30% e 80% (top 20, ficando 7), 9 bilhões de tokens, 4 H100, batch 128 com all-gather entre GPUs — cada pergunta passa a competir contra ~4.095 negativos. Resultado honesto: +12% de recall nas fontes certas e pouco mais de 4% de melhoria no LLM-as-judge de resposta, com separação de distribuição visível mas ainda sobreposta. Monitoramento por taxa de mudança do Confluence, drift e sinal de uso (clique na fonte, thumbs down). Testar: rodar o censo de tokens desconhecidos no corpus do vault antes de culpar o chunker.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-26",
+    "titulo": "Vercel Board: fila de tarefas compartilhada entre humanos e agentes de harness diferentes",
+    "url": "https://www.infoq.com/news/2026/11/vercel-board-agents/",
+    "resumo": "Board headless com canais e threads em que Claude Code, Codex, Pi, OpenCode, eve, fx, Mastra e LangChain trabalham \"como se fossem um harness só\", via CLI `vercel board` ou SDK `@vercel/board`; a skill instala com `npx skills add vercel/board --skill board`. O mecanismo é o que interessa: tarefa é uma thread com estado, claim é lease de até 5 minutos renovável que volta para a fila se expirar, dois workers na mesma tarefa geram `task_claimed` em um deles, e dependências fazem o review esperar o fix enquanto trabalho independente roda em paralelo. Watchers em deployment acordam no reply ou na mudança de label, então nenhum processo fica de pé esperando. `sandboxPolicy` dá acesso limitado ao board dentro de Vercel Sandbox sem colocar credencial lá dentro. Dois avisos que valem como regra: grants não se aplicam a Slack/GitHub/Linear sincronizados (canal privado do Slack sincronizado em canal aberto vira leitura de todo o time), e o número de vaidade deles é que a fábrica de software do v0, refeita sobre Board, mergeia mais de 50% dos PRs. Testar: comparar esse lease de 5 min com a forma como as skills deste vault se coordenam hoje — hoje não há claim, dois agentes podem pegar a mesma missão.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-26",
+    "titulo": "Lambda durable functions passam a orquestrar MicroVMs para código gerado por agente",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/lambda-durable-microvm/",
+    "resumo": "Developer preview que junta duas peças: durable function com checkpoint, retry automático e execução de até um ano, e MicroVM com isolamento de VM, launch/resume quase instantâneo e preservação de estado. A extensão adiciona operações duráveis para rodar tarefa dentro da MicroVM, abrir sessão em que tarefas compartilham arquivo e memória, gerenciar ciclo de vida e renovar token da MicroVM; uma função orquestra várias MicroVMs em paralelo e pode ser disparada por SQS ou EventBridge, com worker library opcional na imagem para receber tarefa, mandar heartbeat e reportar resultado. O caso de uso declarado é exatamente fábrica de software, scanner de segurança e CI/CD rodando código não confiável ou gerado por agente. Ainda é preview e eles próprios dizem para não usar em produção. Ler junto com o item do Vercel Board: a indústria está convergindo em \"tarefa com lease + sandbox descartável\", não em agente solto no host.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-26",
+    "titulo": "Mil agentes Claude formalizaram o Último Teorema de Fermat em Lean",
+    "url": "https://www.youtube.com/watch?v=wrfbI5eyLAI",
+    "resumo": "Lance Martin (Anthropic) relata ~1.000 agentes trabalhando por cerca de 30 horas para formalizar a prova em Lean, usando só Git e um banco de dados, sem harness específico de domínio e sem condução humana na solução. Vale menos pelo feito matemático e mais pela topologia: coordenação por estado compartilhado versionado (Git + DB) em vez de orquestrador central conversando com todos, e nenhum agente precisando de contexto especial além do repositório. É o oposto do padrão \"um supervisor roteia para N subagentes\" do Dell e mais próximo de trabalho paralelo com merge. Assistir com a pergunta: o que no meu fluxo poderia ser resolvido por 10 agentes cegos commitando em branch em vez de 1 agente com contexto gigante.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-26",
+    "titulo": "Subagentes em 4 minutos: o que é e quando o harness deve abrir um",
+    "url": "https://www.youtube.com/watch?v=AekKS44xBhI",
+    "resumo": "Jess Weng (LangChain) explica o subagente do Deep Agents: ele pega uma tarefa do agente principal, faz o trabalho sujo no próprio contexto e devolve o resultado, o que mantém o contexto do principal limpo. Nivelamento curto e útil para justificar por que este vault usa subagente por dono de rotina em vez de um agente único com 20 skills — o custo é a perda de contexto compartilhado, que precisa ser paga com handoff explícito.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-26",
+    "titulo": "Testar um judge de eval de agente com LangSmith + Deep Agents",
+    "url": "https://www.youtube.com/watch?v=9mNnoPdT0q0",
+    "resumo": "Seán Roche (LangChain) mostra como ele e Daniel Shea avaliaram o Jev, da TypeSafe AI, como judge de eval de agente, em talk do meetup de SF. Casa com o item de ontem sobre judge de 87,5% de precisão que ainda deixava 21 de 33 casos para humano: a pergunta operacional não é \"o judge acerta?\", é \"quanto do meu eval o judge resolve sozinho e qual fila sobra\". Testar: rodar o judge contra 20 execuções já revisadas por você e medir a discordância antes de confiar nele em CI.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-26",
+    "titulo": "Curso aberto de agentes duráveis, knowledge graph e eval",
+    "url": "https://www.theneuralmaze.com/p/one-free-course-to-learn-durable",
+    "resumo": "Seis lições, seis vídeos, seis office hours e código aberto cobrindo as três lacunas mais comuns de quem já sabe escrever loop de agente: durabilidade (retomar depois de falha), grafo de conhecimento (recuperação que não depende só de similaridade) e eval. Material de trilha, não de leitura única. Candidato natural ao roteiro de estudo de domingo.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-26",
+    "titulo": "Copilot como \"sistema operacional do trabalho\" e governança de agente no Ignite 2026",
+    "url": "https://www.infoq.com/news/2026/11/microsoft-ignite-2026-recap/",
+    "resumo": "Recapitulação do Ignite: identidade de agente, governança e controle de custo estendidos por Azure, Foundry, Entra e Defender. Não é novidade técnica isolada, é sinal de mercado: governança de agente virou linha de produto em nuvem grande, o que empurra \"política fora do prompt\" de boa prática para requisito de fornecedor. Ler como contexto, não como recomendação de stack.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-26",
+    "titulo": "ELB para Envoy em GA: load balancer gerenciado rodando proxy aberto",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/elastic-load-balancing-for-envoy-generally-available",
+    "resumo": "Tipo novo de ELB que roda Envoy open source, mirando time de plataforma que hoje mantém Envoy na mão. Relevante para o desenho do item do Drone 2: gateway de agente (LLM/MCP/egress) tende a ser Envoy com filtro, e ter versão gerenciada muda a conta de quem não quer operar o plano de dados.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-26",
+    "titulo": "CloudWatch Omni cria incidente no PagerDuty automaticamente",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-omni-pagerduty/",
+    "resumo": "Alerta do Omni passa a abrir incidente no PagerDuty, levando a notificação para o fluxo de plantão já existente. Pequeno, mas é a peça que falta em quase toda observabilidade caseira: alerta que não vira incidente com dono é dashboard, não operação. Mesmo princípio do Drone 2 (trace só vale se alguém olha) aplicado a alerta.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-26",
+    "titulo": "sqlite3_rsync: cópia remota de banco SQLite sem parar o serviço",
+    "url": "https://simonwillison.net/2026/Nov/26/sqlite3-rsync/",
+    "resumo": "Ferramenta que existe desde a 3.47.0 (out/2024, como experimental) e foi reforçada depois; copia um banco SQLite para outra máquina de forma incremental. Importa aqui porque a memória local deste vault e várias ferramentas rodam em SQLite, e backup de arquivo aberto com `cp` é receita de banco corrompido. Testar: trocar o backup manual do `.db` da memória por `sqlite3_rsync` e conferir com `PRAGMA integrity_check`.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-26",
+    "titulo": "Dashboard de benchmark do llama.cpp para AMD Ryzen e Radeon",
+    "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
+    "resumo": "Números públicos de inferência local em hardware AMD, com o mesmo modelo e configurações variando por chip. Serve para calibrar expectativa de rodar modelo local no Fedora sem GPU dedicada: escolher quantização e tamanho por tok/s medido, não por promessa de blog. Sem urgência — leitura de referência.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-26",
+    "titulo": "Como a Anthropic constrói software em 2026",
+    "url": "https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in",
+    "resumo": "Katelyn Lesse conta a reescrita da API do Claude em Rust e como agente de IA mudou a engenharia na empresa. Vale pela parte de infraestrutura: reescrita de API crítica em Rust é decisão de latência e previsibilidade, não de moda, e o relato mostra o que muda no processo quando parte do código é gerada. Ler como estudo de caso de organização, não como receita.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  }
+]} videos={[]}>
+
+# Radar · 2026-11-26
+
+Radar de 2026-11-26: 13 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 13) e 0 vídeos selecionados.
+
+## Sem cor (era anterior à classificação por cor)
+
+- [] [Dell fine-tuna o embedding para entender o idioma interno da empresa](https://www.infoq.com/presentations/fine-tune-enterprise-rag-embeddings/) — Rachel Shalom (Dell) ataca o ponto cego clássico do RAG: perguntas sobre termos internos (PowerScale, CloudIQ, PowerProtect) falhavam na recuperação, e a hipótese foi o embedding, não o chunking. Diagnóstico antes de treinar: comparar o vocabulário do modelo aberto com o corpus e contar tokens desconhecidos — no caso, apareceram base64, unicode box-drawing, emoji e camelCase longo, percentual pequeno, o que autorizou fine-tune em vez de treinar do zero; se a maioria dos tokens não existisse no vocabulário, a resposta seria outro modelo. Base escolhida por licença e abertura (EmbeddingGemma para código, Nomic Embed para Confluence por contexto de 8K), dado gerado com LLM (3 perguntas por chunk), negativos difíceis vindos do próprio vector DB com similaridade entre 30% e 80% (top 20, ficando 7), 9 bilhões de tokens, 4 H100, batch 128 com all-gather entre GPUs — cada pergunta passa a competir contra ~4.095 negativos. Resultado honesto: +12% de recall nas fontes certas e pouco mais de 4% de melhoria no LLM-as-judge de resposta, com separação de distribuição visível mas ainda sobreposta. Monitoramento por taxa de mudança do Confluence, drift e sinal de uso (clique na fonte, thumbs down). Testar: rodar o censo de tokens desconhecidos no corpus do vault antes de culpar o chunker.
+- [] [Vercel Board: fila de tarefas compartilhada entre humanos e agentes de harness diferentes](https://www.infoq.com/news/2026/11/vercel-board-agents/) — Board headless com canais e threads em que Claude Code, Codex, Pi, OpenCode, eve, fx, Mastra e LangChain trabalham "como se fossem um harness só", via CLI `vercel board` ou SDK `@vercel/board`; a skill instala com `npx skills add vercel/board --skill board`. O mecanismo é o que interessa: tarefa é uma thread com estado, claim é lease de até 5 minutos renovável que volta para a fila se expirar, dois workers na mesma tarefa geram `task_claimed` em um deles, e dependências fazem o review esperar o fix enquanto trabalho independente roda em paralelo. Watchers em deployment acordam no reply ou na mudança de label, então nenhum processo fica de pé esperando. `sandboxPolicy` dá acesso limitado ao board dentro de Vercel Sandbox sem colocar credencial lá dentro. Dois avisos que valem como regra: grants não se aplicam a Slack/GitHub/Linear sincronizados (canal privado do Slack sincronizado em canal aberto vira leitura de todo o time), e o número de vaidade deles é que a fábrica de software do v0, refeita sobre Board, mergeia mais de 50% dos PRs. Testar: comparar esse lease de 5 min com a forma como as skills deste vault se coordenam hoje — hoje não há claim, dois agentes podem pegar a mesma missão.
+- [] [Lambda durable functions passam a orquestrar MicroVMs para código gerado por agente](https://aws.amazon.com/about-aws/whats-new/2026/11/lambda-durable-microvm/) — Developer preview que junta duas peças: durable function com checkpoint, retry automático e execução de até um ano, e MicroVM com isolamento de VM, launch/resume quase instantâneo e preservação de estado. A extensão adiciona operações duráveis para rodar tarefa dentro da MicroVM, abrir sessão em que tarefas compartilham arquivo e memória, gerenciar ciclo de vida e renovar token da MicroVM; uma função orquestra várias MicroVMs em paralelo e pode ser disparada por SQS ou EventBridge, com worker library opcional na imagem para receber tarefa, mandar heartbeat e reportar resultado. O caso de uso declarado é exatamente fábrica de software, scanner de segurança e CI/CD rodando código não confiável ou gerado por agente. Ainda é preview e eles próprios dizem para não usar em produção. Ler junto com o item do Vercel Board: a indústria está convergindo em "tarefa com lease + sandbox descartável", não em agente solto no host.
+- [] [Mil agentes Claude formalizaram o Último Teorema de Fermat em Lean](https://www.youtube.com/watch?v=wrfbI5eyLAI) — Lance Martin (Anthropic) relata ~1.000 agentes trabalhando por cerca de 30 horas para formalizar a prova em Lean, usando só Git e um banco de dados, sem harness específico de domínio e sem condução humana na solução. Vale menos pelo feito matemático e mais pela topologia: coordenação por estado compartilhado versionado (Git + DB) em vez de orquestrador central conversando com todos, e nenhum agente precisando de contexto especial além do repositório. É o oposto do padrão "um supervisor roteia para N subagentes" do Dell e mais próximo de trabalho paralelo com merge. Assistir com a pergunta: o que no meu fluxo poderia ser resolvido por 10 agentes cegos commitando em branch em vez de 1 agente com contexto gigante.
+- [] [Subagentes em 4 minutos: o que é e quando o harness deve abrir um](https://www.youtube.com/watch?v=AekKS44xBhI) — Jess Weng (LangChain) explica o subagente do Deep Agents: ele pega uma tarefa do agente principal, faz o trabalho sujo no próprio contexto e devolve o resultado, o que mantém o contexto do principal limpo. Nivelamento curto e útil para justificar por que este vault usa subagente por dono de rotina em vez de um agente único com 20 skills — o custo é a perda de contexto compartilhado, que precisa ser paga com handoff explícito.
+- [] [Testar um judge de eval de agente com LangSmith + Deep Agents](https://www.youtube.com/watch?v=9mNnoPdT0q0) — Seán Roche (LangChain) mostra como ele e Daniel Shea avaliaram o Jev, da TypeSafe AI, como judge de eval de agente, em talk do meetup de SF. Casa com o item de ontem sobre judge de 87,5% de precisão que ainda deixava 21 de 33 casos para humano: a pergunta operacional não é "o judge acerta?", é "quanto do meu eval o judge resolve sozinho e qual fila sobra". Testar: rodar o judge contra 20 execuções já revisadas por você e medir a discordância antes de confiar nele em CI.
+- [] [Curso aberto de agentes duráveis, knowledge graph e eval](https://www.theneuralmaze.com/p/one-free-course-to-learn-durable) — Seis lições, seis vídeos, seis office hours e código aberto cobrindo as três lacunas mais comuns de quem já sabe escrever loop de agente: durabilidade (retomar depois de falha), grafo de conhecimento (recuperação que não depende só de similaridade) e eval. Material de trilha, não de leitura única. Candidato natural ao roteiro de estudo de domingo.
+- [] [Copilot como "sistema operacional do trabalho" e governança de agente no Ignite 2026](https://www.infoq.com/news/2026/11/microsoft-ignite-2026-recap/) — Recapitulação do Ignite: identidade de agente, governança e controle de custo estendidos por Azure, Foundry, Entra e Defender. Não é novidade técnica isolada, é sinal de mercado: governança de agente virou linha de produto em nuvem grande, o que empurra "política fora do prompt" de boa prática para requisito de fornecedor. Ler como contexto, não como recomendação de stack.
+- [] [ELB para Envoy em GA: load balancer gerenciado rodando proxy aberto](https://aws.amazon.com/about-aws/whats-new/2026/11/elastic-load-balancing-for-envoy-generally-available) — Tipo novo de ELB que roda Envoy open source, mirando time de plataforma que hoje mantém Envoy na mão. Relevante para o desenho do item do Drone 2: gateway de agente (LLM/MCP/egress) tende a ser Envoy com filtro, e ter versão gerenciada muda a conta de quem não quer operar o plano de dados.
+- [] [CloudWatch Omni cria incidente no PagerDuty automaticamente](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-omni-pagerduty/) — Alerta do Omni passa a abrir incidente no PagerDuty, levando a notificação para o fluxo de plantão já existente. Pequeno, mas é a peça que falta em quase toda observabilidade caseira: alerta que não vira incidente com dono é dashboard, não operação. Mesmo princípio do Drone 2 (trace só vale se alguém olha) aplicado a alerta.
+- [] [sqlite3_rsync: cópia remota de banco SQLite sem parar o serviço](https://simonwillison.net/2026/Nov/26/sqlite3-rsync/) — Ferramenta que existe desde a 3.47.0 (out/2024, como experimental) e foi reforçada depois; copia um banco SQLite para outra máquina de forma incremental. Importa aqui porque a memória local deste vault e várias ferramentas rodam em SQLite, e backup de arquivo aberto com `cp` é receita de banco corrompido. Testar: trocar o backup manual do `.db` da memória por `sqlite3_rsync` e conferir com `PRAGMA integrity_check`.
+- [] [Dashboard de benchmark do llama.cpp para AMD Ryzen e Radeon](https://huggingface.co/blog/ggml-org/llamacpp-amd-bench) — Números públicos de inferência local em hardware AMD, com o mesmo modelo e configurações variando por chip. Serve para calibrar expectativa de rodar modelo local no Fedora sem GPU dedicada: escolher quantização e tamanho por tok/s medido, não por promessa de blog. Sem urgência — leitura de referência.
+- [] [Como a Anthropic constrói software em 2026](https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in) — Katelyn Lesse conta a reescrita da API do Claude em Rust e como agente de IA mudou a engenharia na empresa. Vale pela parte de infraestrutura: reescrita de API crítica em Rust é decisão de latência e previsibilidade, não de moda, e o relato mostra o que muda no processo quando parte do código é gerada. Ler como estudo de caso de organização, não como receita.
+
+</RadarDia>

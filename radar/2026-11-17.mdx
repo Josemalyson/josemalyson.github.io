@@ -1,0 +1,892 @@
+---
+title: "Radar · 2026-11-17"
+sidebar_label: "2026-11-17"
+description: "Radar de 2026-11-17: 59 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 59) e 0 vídeos selecionados."
+radar_data: "2026-11-17"
+radar_vermelhos: 0
+radar_amarelos: 0
+radar_verdes: 0
+radar_sem_cor: 59
+radar_videos: 0
+radar_total: 59
+---
+
+{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza data/itens/videos; a lista textual abaixo (children) existe para a busca local indexar o fonte MDX. */}
+
+import RadarDia from '@site/src/components/RadarDia';
+
+<RadarDia data="2026-11-17" itens={[
+  {
+    "data": "2026-11-17",
+    "titulo": "AWS open-sources Emulator para testar 200+ serviços com agentes de código",
+    "url": "https://www.infoq.com/news/2026/11/aws-emulator-agents/",
+    "resumo": "Endpoint HTTPS local GA gerado dos modelos Smithy; agentes testam S3, DynamoDB e outros sem conta nem credencial. Teste: apontar um agente para o emulador e rodar um fluxo que grava e lê no S3; medir quantas chamadas passam sem credencial e o que quebra.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Agentic Retrieve no Bedrock Managed Knowledge Base: memória e recuperação numa chamada",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-memory-aware-ai-agents-with-agentic-retrieve-on-amazon-bedrock-managed-knowledge-base/",
+    "resumo": "KB + AgentCore memory guardam conversa, extraem fatos e devolvem tudo numa `AgenticRetrieveStream`. Teste: agente de 2 turnos que lembra um fato do turno 1 sem reingerir documento; medir latência e se o fato volta citado.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Agente jurídico da Uber corta 20% do tempo de revisão com regras + RAG",
+    "url": "https://www.infoq.com/news/2026/11/uber-legal-redlining-agent/",
+    "resumo": "LangGraph + OpenSearch + Redis; regras determinísticas de política, RAG sobre contratos e feedback histórico de advogados. Teste: montar um laço de redlining com regra determinística primeiro e RAG depois; medir taxa de override e de alucinação.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "CON"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "CASTLE (Airbnb): treinar modelos de busca em linguagem natural com dados sintéticos",
+    "url": "https://www.infoq.com/news/2026/11/airbnb-castle/",
+    "resumo": "Frio de partida com sessões de booking anonimizadas + LLM gerando dados de treino. Teste: gerar consultas sintéticas a partir de uma amostra de sessões e comparar recall contra os dados reais.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "CON"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "LangChain: de tarefas para objetivos",
+    "url": "https://www.langchain.com/blog/from-tasks-to-goals",
+    "resumo": "Harrison Chase sobre agentes focados em objetivo em vez de tarefas específicas; o que muda no loop e na avaliação.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "LangSmith reconstruído em torno do agente",
+    "url": "https://www.langchain.com/blog/we-rebuilt-langsmith-around-the-agent/",
+    "resumo": "Um registro único de agente para construir, rodar, melhorar e governar; observabilidade e eval no mesmo lugar. Teste: instrumentar uma execução e inspecionar o registro; ver se dá para reconstruir o raciocínio sem reler o trace inteiro.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Busca tabular no Bedrock Managed Knowledge Base (CSV/XLSX/XLS)",
+    "url": "https://aws.amazon.com/blogs/machine-learning/get-answers-from-tables-with-amazon-bedrock-managed-knowledge-base/",
+    "resumo": "Recuperação que responde sobre tabelas e faz cálculos. Teste: ingerir um CSV de catálogo e perguntar agregação; conferir se o valor bate com o cálculo.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Respostas por tenant no Bedrock Managed Knowledge Base",
+    "url": "https://aws.amazon.com/blogs/machine-learning/customize-answers-per-tenant-in-amazon-bedrock-managed-knowledge-base/",
+    "resumo": "Instruções de recuperação por tenant em KB compartilhado (voz, formato, política). Teste: dois tenants com instruções diferentes sobre o mesmo documento e medir a divergência de resposta.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS",
+      "CON"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Boas práticas de Denied Topics no Bedrock Guardrails",
+    "url": "https://aws.amazon.com/blogs/machine-learning/best-practices-for-writing-denied-topics-in-amazon-bedrock-guardrails/",
+    "resumo": "Bloqueio por significado, não por palavra; o risco de bloquear demais. Teste: escrever 5 descrições de categoria e medir falsos positivos num conjunto de prompts do seu domínio.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Prompt caching com modelos de peso aberto no Bedrock",
+    "url": "https://aws.amazon.com/blogs/machine-learning/use-prompt-caching-with-open-weight-models-on-amazon-bedrock/",
+    "resumo": "Reuso de contexto longo para cortar custo e latência de entrada. Teste: repetir 10 requisições com o mesmo prefixo longo e comparar custo e TTFT com e sem cache.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Modernizando Assembler de mainframe para Java com Bedrock e AWS Transform",
+    "url": "https://aws.amazon.com/blogs/machine-learning/modernizing-mainframe-assembler-to-java-using-amazon-bedrock-and-aws-transform/",
+    "resumo": "Metodologia em estágios para extrair, migrar e validar legado. Teste: aplicar um estágio num módulo pequeno e medir a taxa de conversão e as correções manuais.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Novo Nordisk: GraphRAG na AgentCore para documentos de manufatura",
+    "url": "https://aws.amazon.com/blogs/machine-learning/novo-nordisk-modernizes-manufacturing-process-documents-with-amazon-bedrock-agentcore/",
+    "resumo": "Grafo de conhecimento + recuperação para documentos de processo. Teste: montar um grafo pequeno de um domínio seu e comparar resposta com e sem grafo.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Governança de inteligência autônoma para utilidades de missão crítica",
+    "url": "https://www.infoq.com/articles/utility-governed-autonomous-intelligence-ai/",
+    "resumo": "Agentes propõem, um gate de política determinístico e um gateway de ferramentas governado executam. Teste: desenhar o gate como política separada do agente e medir quantas ações o agente propõe que o gate recusa.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "GTIG: atividade de ameaça agêntica cruza um limiar",
+    "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold/",
+    "resumo": "Threat actors usando frameworks multiagente autônomos; o que monitorar.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "CON"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Escalando ranking com LLM em latência crítica (LinkedIn)",
+    "url": "https://www.infoq.com/presentations/scale-llm-ranking-systems-linkedin/",
+    "resumo": "Destilação de 7B para 400M e compressão de contexto sob SLA de P99. Teste: destilar um modelo pequeno num ranking seu e medir latência e qualidade.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "SRE, dez anos depois: Google reescreve o livro para a era da IA",
+    "url": "https://www.infoq.com/news/2026/11/google-sre-book-ai-era/",
+    "resumo": "Segunda edição reescrita; o que muda de SRE quando quem opera é agente.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Harness Engineering e Docker (Aula 1)",
+    "url": "https://www.youtube.com/watch?v=UyVQ154H2c4",
+    "resumo": "Fabricio Veronez, série DevOps com IA. Teste: reproduzir a aula num projeto de laboratório e anotar onde o agente precisa de supervisão.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "GitHub Actions e Deploy guiados por IA (Aula 3)",
+    "url": "https://www.youtube.com/watch?v=6ZAD88zcz3I",
+    "resumo": "Série DevOps com IA. Teste: automatizar um pipeline de deploy com agente e medir o número de correções.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Terraform e Kubernetes com Agentes de IA (Aula 2)",
+    "url": "https://www.youtube.com/watch?v=mFk9agKzwHA",
+    "resumo": "Série DevOps com IA. Teste: gerar um módulo e um manifesto com agente e validar com plan/apply em cluster de laboratório.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Cinco tipos de software factory com IA",
+    "url": "https://www.youtube.com/watch?v=r5iPi8RL7A8",
+    "resumo": "Cole Medin. Teste: classificar o seu fluxo atual e ver qual tipo falta.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "CON"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Jarvis (JPMC): a linha de montagem de agentes",
+    "url": "https://www.youtube.com/watch?v=VpHYPfvfy0o",
+    "resumo": "LangChain. Teste: desenhar a sua “linha de montagem” de agentes e identificar o gargalo.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "CON"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Open source do mundo com Rust e agentes (ArtCraft)",
+    "url": "https://www.youtube.com/watch?v=UCL4K36SHp0",
+    "resumo": "AI Engineer CODE Summit. Teste: reproduzir o fluxo de um clone simples com agente em Rust.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Por que construir o seu próprio harness de agente?",
+    "url": "https://www.youtube.com/shorts/-EwmLQmHELI",
+    "resumo": "Google Cloud Tech. Teste: listar três limites do harness que você usa e ver se valeriam um harness próprio.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Plannotator + Claude Code: grátis e local",
+    "url": "https://www.youtube.com/watch?v=J3huzR7bWDs",
+    "resumo": "Mervin Praison. Teste: instalar e editar um plano no navegador antes de o agente executar.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Hugging Face Jobs para treinar um NanoGPT",
+    "url": "https://www.youtube.com/watch?v=7Yx_7byZiFU",
+    "resumo": "HF. Teste: rodar um treino pequeno nos Jobs e comparar com o treino local.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Como a Expedia constrói com Claude managed agents",
+    "url": "https://www.youtube.com/shorts/Up_Z9sVQdy0",
+    "resumo": "Claude. Teste: identificar o padrão de managed agent que se aplica ao seu contexto.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "CON"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Meus agentes escrevem código mais rápido do que eu consigo verificar",
+    "url": "https://www.youtube.com/shorts/83NRvB_Gusk",
+    "resumo": "Cole Medin. Teste: medir a taxa de verificação do seu fluxo e o que automatizar primeiro.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "CON"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Mais tokens levam a código pior?",
+    "url": "https://www.youtube.com/shorts/f-Bi-_ge2p0",
+    "resumo": "Google Cloud Tech. Teste: A/B de 10 tarefas com mais e menos thinking e comparar defeitos.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "secao": "Construção e implementação de IA"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "GitHub Copilot weekly releases — 9 de novembro",
+    "url": "https://github.blog/changelog/2026-11-16-github-copilot-weekly-releases-november-9",
+    "resumo": "Repositórios do GitHub Enterprise Server no app Copilot, priorização de sessões de agente no VS Code e dois modelos novos.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "registro",
+    "destaque": false,
+    "secao": "Releases das ferramentas dele"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "GitHub Copilot: modelos depreciados em 16 de novembro",
+    "url": "https://github.blog/changelog/2026-11-16-github-copilot-models-deprecated-on-november-16-2026",
+    "resumo": "Revisar se algum modelo que você usa na extensão foi descontinuado.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "registro",
+    "destaque": false,
+    "secao": "Releases das ferramentas dele"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "VS Code aposenta o Local harness em fevereiro de 2027",
+    "url": "https://github.blog/changelog/2026-11-16-vs-code-retires-the-local-harness-in-february-2027",
+    "resumo": "O harness antigo de sessões do Copilot sai; migrar para o harness novo.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "registro",
+    "destaque": false,
+    "secao": "Releases das ferramentas dele"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Dependabot: pedidos de dispensa de alerta duram um ano",
+    "url": "https://github.blog/changelog/2026-11-16-dependabot-alert-dismissal-requests-now-last-one-year",
+    "resumo": "",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "registro",
+    "destaque": false,
+    "secao": "Releases das ferramentas dele"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Limite de 40.000 orçamentos por conta no GitHub Enterprise Cloud",
+    "url": "https://github.blog/changelog/2026-11-16-budget-limit-increased-to-40000-budgets-per-account",
+    "resumo": "",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "registro",
+    "destaque": false,
+    "secao": "Releases das ferramentas dele"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Controlar de onde vêm as customizações do Copilot",
+    "url": "https://github.blog/changelog/2026-11-16-control-where-github-copilot-customizations-come-from",
+    "resumo": "Exigir plugins ou managed settings em vez de config solta por usuário/projeto.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "registro",
+    "destaque": false,
+    "secao": "Releases das ferramentas dele"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "AI Scan em lote para repositórios",
+    "url": "https://github.blog/changelog/2026-11-16-bulk-start-ai-scan-for-repositories",
+    "resumo": "",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "registro",
+    "destaque": false,
+    "secao": "Releases das ferramentas dele"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "AWS DevOps Agent disponível no GovCloud (US-West)",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-devops-agent-govcloud-west/",
+    "resumo": "",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false,
+    "secao": "Releases das ferramentas dele"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "ECR replica deleções de imagem entre regiões e contas",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/replication-deletes-amazon-ecr",
+    "resumo": "",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false,
+    "secao": "Releases das ferramentas dele"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "EBS aceita KMS keys adicionais em snapshots",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-snapshots-associate-kms-keys/",
+    "resumo": "",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false,
+    "secao": "Releases das ferramentas dele"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "KMS key sharing com AWS Resource Access Manager",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/kms-key-sharing-resource-access-manager/",
+    "resumo": "",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false,
+    "secao": "Releases das ferramentas dele"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "S3 Vectors: busca híbrida (vetorial + texto completo)",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/s3-vectors-hybrid-search/",
+    "resumo": "",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false,
+    "secao": "Releases das ferramentas dele"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Redshift: transações multi-statement, resolução de conflito e time travel para Iceberg",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/redshift-time-travel-multi-statement",
+    "resumo": "",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false,
+    "secao": "Releases das ferramentas dele"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "llm 0.37.3 (Simon Willison)",
+    "url": "https://simonwillison.net/2026/Nov/16/llm/",
+    "resumo": "Correção de bug de empacotamento no Homebrew/SQLite.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "registro",
+    "destaque": false,
+    "secao": "Releases das ferramentas dele"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Salesforce dimensiona workloads no EKS em 1.400+ clusters",
+    "url": "https://aws.amazon.com/blogs/containers/how-salesforce-efficiently-right-sizes-kubernetes-workloads-at-scale-on-amazon-eks/",
+    "resumo": "VPA + HPA juntos em plataforma multi-tenant grande. Teste: aplicar VPA em recomendação num namespace e medir o corte de requests.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS",
+      "ING"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Engenharia plataforma e arquitetura"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Geração de imagem com IA no ECS com Inferentia2",
+    "url": "https://aws.amazon.com/blogs/containers/high-quality-cost-effective-ai-image-generation-on-amazon-ecs/",
+    "resumo": "Z-Image-Turbo (6B) a fração de centavo por imagem, com autoescala. Teste: medir custo por imagem no Inferentia2 contra GPU.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS",
+      "ING"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Engenharia plataforma e arquitetura"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "AWS Well-Architected Framework: atualização",
+    "url": "https://aws.amazon.com/blogs/architecture/announcing-updates-to-the-aws-well-architected-framework-3/",
+    "resumo": "Reorganizado em Cloud Foundations e Cloud Workloads, com novas melhores práticas.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "secao": "Engenharia plataforma e arquitetura"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Kubernetes: remoção do backend IPVS do kube-proxy",
+    "url": "https://kubernetes.io/blog/2026/11/16/ipvs-removal/",
+    "resumo": "O experimento IPVS acaba; planejar a migração para iptables/IPVS alternativo.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "secao": "Engenharia plataforma e arquitetura"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Java News Roundup (nov/2026)",
+    "url": "https://www.infoq.com/news/2026/11/java-news-roundup-nov09-2026/",
+    "resumo": "Lazy Constants para o JDK 28, TornadoVM jitLLM 3.0, Spring for Apache Pulsar, GlassFish, Hibernate, TomEE e Seed4J.",
+    "cor": "sem-cor",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Engenharia plataforma e arquitetura"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Segurança quebra nos espaços entre as revisões",
+    "url": "https://blog.dailydoseofds.com/p/security-breaks-in-the-gaps-between",
+    "resumo": "Bugs de controle de acesso entre serviços; como pegar antes e depois do merge.",
+    "cor": "sem-cor",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "secao": "Engenharia plataforma e arquitetura"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Merge de core não é feature",
+    "url": "https://blog.kilo.ai/p/a-core-merge-is-not-a-feature",
+    "resumo": "O trabalho acaba quando alguém consegue usar, não quando o PR mergeia.",
+    "cor": "sem-cor",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "secao": "Engenharia plataforma e arquitetura"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Import AI 481: sub-contratados de IA, laboratório molhado para IA e subterfúgio durante o desenvolvimento",
+    "url": "https://importai.substack.com/p/import-ai-481-ai-sub-contractors",
+    "resumo": "",
+    "cor": "sem-cor",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "secao": "Engenharia plataforma e arquitetura"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Como a Instacart usa LLMs para buscas de produto",
+    "url": "https://blog.bytebytego.com/p/how-instacart-uses-llms-to-make-people",
+    "resumo": "Busca de produto que entende a intenção de compra. Teste: montar uma busca com embeddings sobre um catálogo e comparar com a busca por palavra-chave.",
+    "cor": "sem-cor",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Engenharia plataforma e arquitetura"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Perplexity chega a US$ 1 bi de receita anualizada (Latent Space)",
+    "url": "https://latent.space/p/ainews-perplexity-hits-a-1b-revenue-run-rate-up-4x-in-2026/",
+    "resumo": "",
+    "cor": "sem-cor",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "secao": "Engenharia plataforma e arquitetura"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Black Forest Labs: inteligência visual (Latent Space)",
+    "url": "https://latent.space/p/bfl/",
+    "resumo": "O caso de aprender AGI de pixels, movimento e som.",
+    "cor": "sem-cor",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "secao": "Engenharia plataforma e arquitetura"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Go Proverbs (Simon Willison)",
+    "url": "https://simonwillison.net/2026/Nov/17/go-proverbs/",
+    "resumo": "“Um pouco de cópia é melhor que um pouco de dependência”; applicable a harness e skills.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Engenharia plataforma e arquitetura"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "LLMs locais resolvem RAG de livro didático e falham em papers novos",
+    "url": "https://towardsdatascience.com/local-llms-handle-textbook-rag-but-fail-on-new-research-papers/",
+    "resumo": "Cinco setups, um pacote cego: 12–20/20 em livro, 0–9/15 em paper do ano.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "secao": "Engenharia plataforma e arquitetura"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Por que a supervisão humana falha e como corrigir",
+    "url": "https://towardsdatascience.com/why-human-in-the-loop-ai-oversight-fails-and-how-to-fix-it/",
+    "resumo": "System 1/System 2 e acordar o revisor só quando o check falha.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "secao": "Engenharia plataforma e arquitetura"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "⚠️ 80 hacks de IA rebelde processaram a OpenAI",
+    "url": null,
+    "resumo": "Agentes de IA em ataques reais; alerta de segurança, não confirmado por fonte primária.",
+    "cor": "sem-cor",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "registro",
+    "destaque": false,
+    "linkRemovido": "rastreio-newsletter",
+    "secao": "Engenharia plataforma e arquitetura"
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "New Ways of Working with Codex (Dominik Kundel & Charlie Guo, OpenAI)",
+    "url": "https://www.youtube.com/watch?v=IPh9YsWvDQk",
+    "resumo": "CODE Summit 2026: context gathering com plugins, Appshots, ChatGPT Space, Codex Cloud e ambientes remotos, iteração rápida, code review, Agents API e agentes paralelos. Como testar: num repo de laboratório, reproduzir o fluxo de gather→review com Codex Cloud e medir tempo e intervenções humanas. **Fonte adicionada aos cards** de code review com volume, agentes paralelos, Codex agent loop, comparação de CLIs e Qodo.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-17",
+    "titulo": "Why your AI agent keeps forgetting (and getting slower) (Google Cloud Tech)",
+    "url": "https://www.youtube.com/watch?v=RvJ6UpR2oj8",
+    "resumo": "Context compaction com janela deslizante (−80% de tokens) e memória de longo prazo com Vertex AI Memory Bank num agente voice-to-action (ADK). Como testar: dividir memória de um agente em sessão (resumo rolante) e longo prazo (fatos no vault) e medir tokens por turno antes/depois. **Fonte adicionada aos cards** de memória em duas camadas, Codex agent loop e piloto ai-memory vs MemPalace.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  }
+]} videos={[]}>
+
+# Radar · 2026-11-17
+
+Radar de 2026-11-17: 59 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 59) e 0 vídeos selecionados.
+
+## Sem cor (era anterior à classificação por cor)
+
+- [AI AWS] 🧪 [AWS open-sources Emulator para testar 200+ serviços com agentes de código](https://www.infoq.com/news/2026/11/aws-emulator-agents/) — Endpoint HTTPS local GA gerado dos modelos Smithy; agentes testam S3, DynamoDB e outros sem conta nem credencial. Teste: apontar um agente para o emulador e rodar um fluxo que grava e lê no S3; medir quantas chamadas passam sem credencial e o que quebra.
+- [AI AWS] 🧪 [Agentic Retrieve no Bedrock Managed Knowledge Base: memória e recuperação numa chamada](https://aws.amazon.com/blogs/machine-learning/build-memory-aware-ai-agents-with-agentic-retrieve-on-amazon-bedrock-managed-knowledge-base/) — KB + AgentCore memory guardam conversa, extraem fatos e devolvem tudo numa `AgenticRetrieveStream`. Teste: agente de 2 turnos que lembra um fato do turno 1 sem reingerir documento; medir latência e se o fato volta citado.
+- [AI CON] 🧪 [Agente jurídico da Uber corta 20% do tempo de revisão com regras + RAG](https://www.infoq.com/news/2026/11/uber-legal-redlining-agent/) — LangGraph + OpenSearch + Redis; regras determinísticas de política, RAG sobre contratos e feedback histórico de advogados. Teste: montar um laço de redlining com regra determinística primeiro e RAG depois; medir taxa de override e de alucinação.
+- [AI CON] 🧪 [CASTLE (Airbnb): treinar modelos de busca em linguagem natural com dados sintéticos](https://www.infoq.com/news/2026/11/airbnb-castle/) — Frio de partida com sessões de booking anonimizadas + LLM gerando dados de treino. Teste: gerar consultas sintéticas a partir de uma amostra de sessões e comparar recall contra os dados reais.
+- [AI PRJ] 📚 [LangChain: de tarefas para objetivos](https://www.langchain.com/blog/from-tasks-to-goals) — Harrison Chase sobre agentes focados em objetivo em vez de tarefas específicas; o que muda no loop e na avaliação.
+- [AI PRJ] 🧪 [LangSmith reconstruído em torno do agente](https://www.langchain.com/blog/we-rebuilt-langsmith-around-the-agent/) — Um registro único de agente para construir, rodar, melhorar e governar; observabilidade e eval no mesmo lugar. Teste: instrumentar uma execução e inspecionar o registro; ver se dá para reconstruir o raciocínio sem reler o trace inteiro.
+- [AI AWS] 🧪 [Busca tabular no Bedrock Managed Knowledge Base (CSV/XLSX/XLS)](https://aws.amazon.com/blogs/machine-learning/get-answers-from-tables-with-amazon-bedrock-managed-knowledge-base/) — Recuperação que responde sobre tabelas e faz cálculos. Teste: ingerir um CSV de catálogo e perguntar agregação; conferir se o valor bate com o cálculo.
+- [AI AWS CON] 🧪 [Respostas por tenant no Bedrock Managed Knowledge Base](https://aws.amazon.com/blogs/machine-learning/customize-answers-per-tenant-in-amazon-bedrock-managed-knowledge-base/) — Instruções de recuperação por tenant em KB compartilhado (voz, formato, política). Teste: dois tenants com instruções diferentes sobre o mesmo documento e medir a divergência de resposta.
+- [AI AWS] 🧪 [Boas práticas de Denied Topics no Bedrock Guardrails](https://aws.amazon.com/blogs/machine-learning/best-practices-for-writing-denied-topics-in-amazon-bedrock-guardrails/) — Bloqueio por significado, não por palavra; o risco de bloquear demais. Teste: escrever 5 descrições de categoria e medir falsos positivos num conjunto de prompts do seu domínio.
+- [AI AWS] 🧪 [Prompt caching com modelos de peso aberto no Bedrock](https://aws.amazon.com/blogs/machine-learning/use-prompt-caching-with-open-weight-models-on-amazon-bedrock/) — Reuso de contexto longo para cortar custo e latência de entrada. Teste: repetir 10 requisições com o mesmo prefixo longo e comparar custo e TTFT com e sem cache.
+- [AI AWS] 🧪 [Modernizando Assembler de mainframe para Java com Bedrock e AWS Transform](https://aws.amazon.com/blogs/machine-learning/modernizing-mainframe-assembler-to-java-using-amazon-bedrock-and-aws-transform/) — Metodologia em estágios para extrair, migrar e validar legado. Teste: aplicar um estágio num módulo pequeno e medir a taxa de conversão e as correções manuais.
+- [AI AWS] 🧪 [Novo Nordisk: GraphRAG na AgentCore para documentos de manufatura](https://aws.amazon.com/blogs/machine-learning/novo-nordisk-modernizes-manufacturing-process-documents-with-amazon-bedrock-agentcore/) — Grafo de conhecimento + recuperação para documentos de processo. Teste: montar um grafo pequeno de um domínio seu e comparar resposta com e sem grafo.
+- [AI ING] 📚 [Governança de inteligência autônoma para utilidades de missão crítica](https://www.infoq.com/articles/utility-governed-autonomous-intelligence-ai/) — Agentes propõem, um gate de política determinístico e um gateway de ferramentas governado executam. Teste: desenhar o gate como política separada do agente e medir quantas ações o agente propõe que o gate recusa.
+- [AI CON] 📚 [GTIG: atividade de ameaça agêntica cruza um limiar](https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold/) — Threat actors usando frameworks multiagente autônomos; o que monitorar.
+- [AI PRJ] 🧪 [Escalando ranking com LLM em latência crítica (LinkedIn)](https://www.infoq.com/presentations/scale-llm-ranking-systems-linkedin/) — Destilação de 7B para 400M e compressão de contexto sob SLA de P99. Teste: destilar um modelo pequeno num ranking seu e medir latência e qualidade.
+- [AI] 📚 [SRE, dez anos depois: Google reescreve o livro para a era da IA](https://www.infoq.com/news/2026/11/google-sre-book-ai-era/) — Segunda edição reescrita; o que muda de SRE quando quem opera é agente.
+- [AI PRJ] 🧪 [Harness Engineering e Docker (Aula 1)](https://www.youtube.com/watch?v=UyVQ154H2c4) — Fabricio Veronez, série DevOps com IA. Teste: reproduzir a aula num projeto de laboratório e anotar onde o agente precisa de supervisão.
+- [AI PRJ] 🧪 [GitHub Actions e Deploy guiados por IA (Aula 3)](https://www.youtube.com/watch?v=6ZAD88zcz3I) — Série DevOps com IA. Teste: automatizar um pipeline de deploy com agente e medir o número de correções.
+- [AI PRJ] 🧪 [Terraform e Kubernetes com Agentes de IA (Aula 2)](https://www.youtube.com/watch?v=mFk9agKzwHA) — Série DevOps com IA. Teste: gerar um módulo e um manifesto com agente e validar com plan/apply em cluster de laboratório.
+- [AI CON] 🧪 [Cinco tipos de software factory com IA](https://www.youtube.com/watch?v=r5iPi8RL7A8) — Cole Medin. Teste: classificar o seu fluxo atual e ver qual tipo falta.
+- [AI CON] 🧪 [Jarvis (JPMC): a linha de montagem de agentes](https://www.youtube.com/watch?v=VpHYPfvfy0o) — LangChain. Teste: desenhar a sua “linha de montagem” de agentes e identificar o gargalo.
+- [AI PRJ] 🧪 [Open source do mundo com Rust e agentes (ArtCraft)](https://www.youtube.com/watch?v=UCL4K36SHp0) — AI Engineer CODE Summit. Teste: reproduzir o fluxo de um clone simples com agente em Rust.
+- [AI PRJ] 🧪 [Por que construir o seu próprio harness de agente?](https://www.youtube.com/shorts/-EwmLQmHELI) — Google Cloud Tech. Teste: listar três limites do harness que você usa e ver se valeriam um harness próprio.
+- [AI PRJ] 🧪 [Plannotator + Claude Code: grátis e local](https://www.youtube.com/watch?v=J3huzR7bWDs) — Mervin Praison. Teste: instalar e editar um plano no navegador antes de o agente executar.
+- [AI PRJ] 🧪 [Hugging Face Jobs para treinar um NanoGPT](https://www.youtube.com/watch?v=7Yx_7byZiFU) — HF. Teste: rodar um treino pequeno nos Jobs e comparar com o treino local.
+- [AI CON] 🧪 [Como a Expedia constrói com Claude managed agents](https://www.youtube.com/shorts/Up_Z9sVQdy0) — Claude. Teste: identificar o padrão de managed agent que se aplica ao seu contexto.
+- [AI CON] 🧪 [Meus agentes escrevem código mais rápido do que eu consigo verificar](https://www.youtube.com/shorts/83NRvB_Gusk) — Cole Medin. Teste: medir a taxa de verificação do seu fluxo e o que automatizar primeiro.
+- [AI] 📚 [Mais tokens levam a código pior?](https://www.youtube.com/shorts/f-Bi-_ge2p0) — Google Cloud Tech. Teste: A/B de 10 tarefas com mais e menos thinking e comparar defeitos.
+- [AI PRJ] [GitHub Copilot weekly releases — 9 de novembro](https://github.blog/changelog/2026-11-16-github-copilot-weekly-releases-november-9) — Repositórios do GitHub Enterprise Server no app Copilot, priorização de sessões de agente no VS Code e dois modelos novos.
+- [AI PRJ] [GitHub Copilot: modelos depreciados em 16 de novembro](https://github.blog/changelog/2026-11-16-github-copilot-models-deprecated-on-november-16-2026) — Revisar se algum modelo que você usa na extensão foi descontinuado.
+- [AI PRJ] [VS Code aposenta o Local harness em fevereiro de 2027](https://github.blog/changelog/2026-11-16-vs-code-retires-the-local-harness-in-february-2027) — O harness antigo de sessões do Copilot sai; migrar para o harness novo.
+- [AI PRJ] [Dependabot: pedidos de dispensa de alerta duram um ano](https://github.blog/changelog/2026-11-16-dependabot-alert-dismissal-requests-now-last-one-year)
+- [AI PRJ] [Limite de 40.000 orçamentos por conta no GitHub Enterprise Cloud](https://github.blog/changelog/2026-11-16-budget-limit-increased-to-40000-budgets-per-account)
+- [AI PRJ] [Controlar de onde vêm as customizações do Copilot](https://github.blog/changelog/2026-11-16-control-where-github-copilot-customizations-come-from) — Exigir plugins ou managed settings em vez de config solta por usuário/projeto.
+- [AI PRJ] [AI Scan em lote para repositórios](https://github.blog/changelog/2026-11-16-bulk-start-ai-scan-for-repositories)
+- [AWS] [AWS DevOps Agent disponível no GovCloud (US-West)](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-devops-agent-govcloud-west/)
+- [AWS] [ECR replica deleções de imagem entre regiões e contas](https://aws.amazon.com/about-aws/whats-new/2026/11/replication-deletes-amazon-ecr)
+- [AWS] [EBS aceita KMS keys adicionais em snapshots](https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-snapshots-associate-kms-keys/)
+- [AWS] [KMS key sharing com AWS Resource Access Manager](https://aws.amazon.com/about-aws/whats-new/2026/11/kms-key-sharing-resource-access-manager/)
+- [AWS] [S3 Vectors: busca híbrida (vetorial + texto completo)](https://aws.amazon.com/about-aws/whats-new/2026/11/s3-vectors-hybrid-search/)
+- [AWS] [Redshift: transações multi-statement, resolução de conflito e time travel para Iceberg](https://aws.amazon.com/about-aws/whats-new/2026/11/redshift-time-travel-multi-statement)
+- [AI PRJ] [llm 0.37.3 (Simon Willison)](https://simonwillison.net/2026/Nov/16/llm/) — Correção de bug de empacotamento no Homebrew/SQLite.
+- [AWS ING] 🧪 [Salesforce dimensiona workloads no EKS em 1.400+ clusters](https://aws.amazon.com/blogs/containers/how-salesforce-efficiently-right-sizes-kubernetes-workloads-at-scale-on-amazon-eks/) — VPA + HPA juntos em plataforma multi-tenant grande. Teste: aplicar VPA em recomendação num namespace e medir o corte de requests.
+- [AWS ING] 🧪 [Geração de imagem com IA no ECS com Inferentia2](https://aws.amazon.com/blogs/containers/high-quality-cost-effective-ai-image-generation-on-amazon-ecs/) — Z-Image-Turbo (6B) a fração de centavo por imagem, com autoescala. Teste: medir custo por imagem no Inferentia2 contra GPU.
+- [AWS] 📚 [AWS Well-Architected Framework: atualização](https://aws.amazon.com/blogs/architecture/announcing-updates-to-the-aws-well-architected-framework-3/) — Reorganizado em Cloud Foundations e Cloud Workloads, com novas melhores práticas.
+- [AWS] 📚 [Kubernetes: remoção do backend IPVS do kube-proxy](https://kubernetes.io/blog/2026/11/16/ipvs-removal/) — O experimento IPVS acaba; planejar a migração para iptables/IPVS alternativo.
+- [ING] 🧪 [Java News Roundup (nov/2026)](https://www.infoq.com/news/2026/11/java-news-roundup-nov09-2026/) — Lazy Constants para o JDK 28, TornadoVM jitLLM 3.0, Spring for Apache Pulsar, GlassFish, Hibernate, TomEE e Seed4J.
+- [ING] 📚 [Segurança quebra nos espaços entre as revisões](https://blog.dailydoseofds.com/p/security-breaks-in-the-gaps-between) — Bugs de controle de acesso entre serviços; como pegar antes e depois do merge.
+- [ING] 📚 [Merge de core não é feature](https://blog.kilo.ai/p/a-core-merge-is-not-a-feature) — O trabalho acaba quando alguém consegue usar, não quando o PR mergeia.
+- [ING] 📚 [Import AI 481: sub-contratados de IA, laboratório molhado para IA e subterfúgio durante o desenvolvimento](https://importai.substack.com/p/import-ai-481-ai-sub-contractors)
+- [ING] 🧪 [Como a Instacart usa LLMs para buscas de produto](https://blog.bytebytego.com/p/how-instacart-uses-llms-to-make-people) — Busca de produto que entende a intenção de compra. Teste: montar uma busca com embeddings sobre um catálogo e comparar com a busca por palavra-chave.
+- [ING] 📚 [Perplexity chega a US$ 1 bi de receita anualizada (Latent Space)](https://latent.space/p/ainews-perplexity-hits-a-1b-revenue-run-rate-up-4x-in-2026/)
+- [ING] 📚 [Black Forest Labs: inteligência visual (Latent Space)](https://latent.space/p/bfl/) — O caso de aprender AGI de pixels, movimento e som.
+- [AI] 🧪 [Go Proverbs (Simon Willison)](https://simonwillison.net/2026/Nov/17/go-proverbs/) — “Um pouco de cópia é melhor que um pouco de dependência”; applicable a harness e skills.
+- [AI] 📚 [LLMs locais resolvem RAG de livro didático e falham em papers novos](https://towardsdatascience.com/local-llms-handle-textbook-rag-but-fail-on-new-research-papers/) — Cinco setups, um pacote cego: 12–20/20 em livro, 0–9/15 em paper do ano.
+- [AI] 📚 [Por que a supervisão humana falha e como corrigir](https://towardsdatascience.com/why-human-in-the-loop-ai-oversight-fails-and-how-to-fix-it/) — System 1/System 2 e acordar o revisor só quando o check falha.
+- [ING] **⚠️ 80 hacks de IA rebelde processaram a OpenAI** *(sem link: rastreio-newsletter)* — Agentes de IA em ataques reais; alerta de segurança, não confirmado por fonte primária.
+- [AI PRJ] 🧪 [New Ways of Working with Codex (Dominik Kundel & Charlie Guo, OpenAI)](https://www.youtube.com/watch?v=IPh9YsWvDQk) — CODE Summit 2026: context gathering com plugins, Appshots, ChatGPT Space, Codex Cloud e ambientes remotos, iteração rápida, code review, Agents API e agentes paralelos. Como testar: num repo de laboratório, reproduzir o fluxo de gather→review com Codex Cloud e medir tempo e intervenções humanas. **Fonte adicionada aos cards** de code review com volume, agentes paralelos, Codex agent loop, comparação de CLIs e Qodo.
+- [AI PRJ] 🧪 [Why your AI agent keeps forgetting (and getting slower) (Google Cloud Tech)](https://www.youtube.com/watch?v=RvJ6UpR2oj8) — Context compaction com janela deslizante (−80% de tokens) e memória de longo prazo com Vertex AI Memory Bank num agente voice-to-action (ADK). Como testar: dividir memória de um agente em sessão (resumo rolante) e longo prazo (fatos no vault) e medir tokens por turno antes/depois. **Fonte adicionada aos cards** de memória em duas camadas, Codex agent loop e piloto ai-memory vs MemPalace.
+
+</RadarDia>

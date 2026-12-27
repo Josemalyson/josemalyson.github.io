@@ -1,0 +1,301 @@
+---
+title: "Radar · 2026-12-07"
+sidebar_label: "2026-12-07"
+description: "Radar de 2026-12-07: 21 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 21) e 0 vídeos selecionados."
+radar_data: "2026-12-07"
+radar_vermelhos: 0
+radar_amarelos: 0
+radar_verdes: 0
+radar_sem_cor: 21
+radar_videos: 0
+radar_total: 21
+---
+
+{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza data/itens/videos; a lista textual abaixo (children) existe para a busca local indexar o fonte MDX. */}
+
+import RadarDia from '@site/src/components/RadarDia';
+
+<RadarDia data="2026-12-07" itens={[
+  {
+    "data": "2026-12-07",
+    "titulo": "Uber avalia 1 milhão de invocações de skill por mês",
+    "url": "https://www.uber.com/br/en/blog/optimizing-ubers-agent-skills/",
+    "resumo": "O marketplace interno de skills do Uber foi de 1 skill em outubro de 2025 para 5.300 em novembro de 2026, com mais de 1 milhão de invocações num mês em Claude Code, Codex, OpenCode e no agente interno, e o post conta como eles medem e avaliam isso. Três decisões que valem copiar: **spec antes do SKILL.md** (spec.md guarda objetivo, saídas, tools permitidas/proibidas, agentes e modelos-alvo, e o Skill Workshop recompila o SKILL.md e os prompts de teste quando o modelo muda); **três tiers no git** (Domain com um revisor de par, Core revisado pelo time de plataforma, Always-on com ~100 skills ligadas para todos) servidos por um CLI único, o aifx, que resolve a diferença de instalação entre agentes e mescla seis camadas de configuração (empresa, time, repo, cwd, usuário, override local) sem remover plugins; e **telemetria por hook OpenTelemetry** que grava skill, versão, se o agente escolheu ou o usuário digitou, sem prompt nem conteúdo de arquivo, e alimenta 12 métricas por skill (usuários, retenção, alcance, co-uso, custo, contexto, latência, erros, tools, versões, agente, instalações). O custo por invocação é a diferença entre o último snapshot de custo da sessão antes da chamada e o primeiro depois. A suíte de eval é ~5% casos golden com mocks, 80% prompts reais julgados por **trajetória** (se usou as skills e tools na ordem certa) e 15% julgado pelo autor, rodando em background agent, sandbox gerenciado e devpod remoto para pegar dependência da máquina do autor; eles dizem que eval com 70–90% de passe rende mais que 100%, porque 100% costuma significar eval cego à mudança. Alavancas de custo medidas: subagente chamado por skill em modelo barato com resumo limitado voltando ao contexto principal (−46% no custo por invocação de uma skill de tracing), script rodando no load da skill (−32%, e uma busca caiu de 4 para 3 turnos), polling movido para agente de fundo (nos 20 maiores gastos, turnos de notificação eram ~1/3 do custo) e **code mode** (tool definitions de 100+ tools custavam 50–70 mil tokens antes do usuário digitar; a mesma query de 50 linhas custa 1,4M tokens por tool server instalado contra 900 em code mode). Fecham com os *papercuts*: uma skill always-on em que o próprio agente registra o atrito (o que tentou, o que esperava, o que aconteceu, o que corrigiria) gerou milhares de relatos em três meses, com centenas de correções — inclusive duas sessões concorrentes brigando por um arquivo temporário compartilhado e uma skill passando epoch em segundos onde a API esperava milissegundos.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": true
+  },
+  {
+    "data": "2026-12-07",
+    "titulo": "Memória em grafo para agente de código, com plugin de Claude Code",
+    "url": "https://towardsdatascience.com/graph-memory-for-coding-agents-explained-with-a-claude-code-plugin/",
+    "resumo": "Artigo explica uma memória em grafo para agente de código com três peças: hooks empurram conhecimento específico de arquivo e comando para o contexto, um juiz Haiku aposenta itens velhos e a busca por arquivo leva 0,2 ms mesmo com 50 mil memórias; vem com plugin de Claude Code para reproduzir.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": true
+  },
+  {
+    "data": "2026-12-07",
+    "titulo": "Ticketing system como interface de agente",
+    "url": "https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents",
+    "resumo": "Harrison Chase argumenta que sistema de tickets funciona tão bem para agentes porque a interface já é um estado explícito e durável, e o que muda tudo é quem abre o ticket (humano ou agente) e quem resolve; é o mesmo desenho por trás de fila de trabalho e handoff entre agentes.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-07",
+    "titulo": "Anatomia de uma fábrica de software de IA",
+    "url": "https://blog.dailydoseofds.com/p/anatomy-of-an-ai-software-factory",
+    "resumo": "Explicação visual de como engenheiros de topo entregam milhares de PRs por mês com agentes de código: as etapas da fábrica, o que fica com humano e onde os agentes entram.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-07",
+    "titulo": "Os quatro limites do AI Engineering",
+    "url": "https://latent.space/p/aisys/",
+    "resumo": "É o ensaio da keynote do swyx no AI Engineer Sydney: em vez de 'modelo melhor', ele propõe diagnosticar por que você não consegue usar IA hoje em quatro limites — **inteligência** (o modelo não consegue, com budget nenhum), **eficiência** (consegue, mas caro em tempo ou dinheiro; absorve o antigo 'limite de confiabilidade', porque dá para jogar mais agente e depois medir/post-treinar), **contexto** (falta a informação: RAG, grafo, memória) e **throughput** (falta infra: GPU, rate limit, sandbox) — e aplicar a Teoria das Restrições de Goldratt: identificar, explorar, subordinar, elevar o gargalo e repetir sem deixar a inércia. O ponto que interessa a quem opera plataforma: a maioria das restrições reais é **política** (org chart, batching, ritual, handoff), não física; Little's Law diz que inundar WIP com PRs de agente explode o cycle time em vez de reduzi-lo, e Kingman mostra que o cycle time cresce não linearmente quando a utilização chega perto de 100%, multiplicado pela variância que o LLM traz. Fecha com os 12 pontos de alavancagem de Donella Meadows e a crítica de que mexer em reasoning effort, skill ou harness é ponto de alavancagem baixo comparado a dar ao próprio agente os logs de produção/custo/token e deixá-lo se auto-organizar.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": true
+  },
+  {
+    "data": "2026-12-07",
+    "titulo": "Confiança como problema de desenho de sistema",
+    "url": "https://www.youtube.com/watch?v=_uyN-ie7L9g",
+    "resumo": "CJ Avilla (Anthropic) no AI Engineer propõe um framework de confiança para quando o agente age além do que a pessoa consegue inspecionar: modelo, fronteiras, observação e resposta. Avaliado pelo abstract do feed (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-07",
+    "titulo": "Inference engineering para agente de código começa no gargalo",
+    "url": "https://www.youtube.com/watch?v=u-Gy1PQ4dYw",
+    "resumo": "Philip Kiely (Baseten) mostra como eles atacam a inferência do agente de código ponta a ponta, começando pelo roteamento de modelo que equilibra custo e qualidade em vez de otimizar token/s isolado. Avaliado pelo abstract do feed (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-07",
+    "titulo": "Não treine o modelo, evolua o harness",
+    "url": "https://www.youtube.com/watch?v=yZS9o1nhwBw",
+    "resumo": "Hugging Face apresenta a pesquisa de Joel Niklaus sobre um **Meta-Harness** automatizado: em vez de tocar os pesos, um loop evolui o harness em volta do modelo pequeno aberto para competir com modelo de fronteira. Avaliado pelo abstract do feed (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-07",
+    "titulo": "Workshop Grok Build: janela de agentes reescrita",
+    "url": "https://www.youtube.com/watch?v=UkbI8NI83zg",
+    "resumo": "O time do Grok Build percorre a Agents Window reescrita, a UI de terminal unificada e os Projects multiplayer no canal da Cursor. Avaliado pelo abstract do feed (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-07",
+    "titulo": "Object capabilities para não vazar credencial em runtime de agente",
+    "url": "https://www.infoq.com/podcasts/preventing-credential-leaks-agentic-runtimes/",
+    "resumo": "Ariadne Conill e Kavitha Daula (Edera) explicam como autoridade limitada baseada em object capability (OCAP) simplifica o isolamento: a autoridade é um objeto transferível que o agente precisa ter em mão, em vez de credencial ambiente que ele pode descobrir e repassar; é o contraponto direto ao sandbox por container.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-07",
+    "titulo": "Seis padrões de arquitetura de IA para empresa",
+    "url": "https://towardsdatascience.com/a-practitioners-guide-to-6-enterprise-ai-architecture-patterns/",
+    "resumo": "Guia para time de plataforma que já passou do PoC: como failover no LiteLLM, catálogo de tools MCP e regras OPA Rego mantêm o agente portável e auditável entre modelos e times.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-07",
+    "titulo": "archify soma diagnóstico de arquitetura e PR walkthrough (já no acervo)",
+    "url": "https://github.com/tt-a1i/archify",
+    "resumo": "Skill de agente que já está no acervo (89,8 mil estrelas em 20/10) chegou a 104,8 mil e ganhou 10 tipos de diagrama, **Architecture Diagnosis**, Story video e PR walkthroughs; o fato novo é o diagnóstico de arquitetura e o walkthrough de PR, não o diagrama em si.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-07",
+    "titulo": "Os vícios de UI gerada por LLM",
+    "url": "https://simonwillison.net/2026/Dec/7/llm-ui-smells/",
+    "resumo": "Simon Willison cataloga os sinais de texto e UI feitos por LLM ('worth naming', 'No X, no Y', 'that's why X mattered') e como evitá-los; serve tanto para limpar o que a IA escreve quanto para reconhecer slop em review de conteúdo.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-07",
+    "titulo": "Datasette Apps: app HTML+JS dentro do Datasette",
+    "url": "https://simonwillison.net/2026/Dec/6/datasette-apps/",
+    "resumo": "Sexto dia do Datasette Advent: Datasette Apps são aplicações HTML+JavaScript que vivem dentro do Datasette e rodam num sandbox, com acesso aos dados via API.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-07",
+    "titulo": "🚀 Cloud Agents multiplayer no Slack, Teams, Linear, GitHub e Jira",
+    "url": "https://cursor.com/changelog/multiplayer-slack",
+    "resumo": "Os Cloud Agents da Cursor passam a rodar como service account de time com autenticação por usuário e atribuição, e podem ser dirigidos de Slack, Microsoft Teams, Linear, GitHub e Jira; é mudança de modelo de permissão, não só de integração.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-07",
+    "titulo": "AWS relança Amplify como plataforma full-stack com Postgres",
+    "url": "https://www.infoq.com/news/2026/12/aws-amplify-relaunch-postgres/",
+    "resumo": "O Amplify virou um serviço só, com hosting web, PostgreSQL gerenciado, autenticação e uma Data API compatível com PostgREST, em planos mensais fixos e desenhado para desenvolvedor e agente de código; muda a conta de custo de quem hoje monta esse stack à mão.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-07",
+    "titulo": "re:Invent 2026 foi sobre a camada de produção do agente, não sobre modelo",
+    "url": "https://www.youtube.com/watch?v=b02P3kNx3ig",
+    "resumo": "Fabricio Veronez resume o re:Invent 2026 em pt-BR: quase nenhum modelo novo e o foco na camada que faltava para pôr agente em produção — identidade, permissão e isolamento. Avaliado pelo abstract do feed (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "leitura",
+    "destaque": true
+  },
+  {
+    "data": "2026-12-07",
+    "titulo": "re:Invent 2026 na InfoQ: agentes, infraestrutura e bancos",
+    "url": "https://www.infoq.com/news/2026/12/aws-reinvent-2026-highlights/",
+    "resumo": "Resumo escrito da edição de 2026 (Las Vegas, 30/11 a 04/12): modelo de fundação novo, mudanças de infraestrutura e de banco; complementa o vídeo acima com link por anúncio.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-07",
+    "titulo": "Datadog abre o PG Proxy: pooling e roteamento num só lugar",
+    "url": "https://www.infoq.com/news/2026/12/datadog-pg-proxy/",
+    "resumo": "Datadog open-sourcou o PG Proxy, um proxy PostgreSQL com pooler de conexão em nível de transação escrito em Go, que junta pooling, roteamento e destino num único componente para time de plataforma; é alternativa self-hosted ao PgBouncer com roteamento embutido.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-07",
+    "titulo": "Inferência e treino no mesmo GPU com NVIDIA MPS",
+    "url": "https://towardsdatascience.com/co-locate-llm-inference-and-training-on-shared-gpus-with-nvidia-mps/",
+    "resumo": "Experimento com limite de memória e prioridade de cliente rodando Qwen3.8-27B ao lado de um treino de ViT em quatro L40S: primeiros tokens 1,8x mais lentos e throughput de treino 12,9% menor; dá o número para decidir se compensa dividir GPU em vez de comprar outra.",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-07",
+    "titulo": "Unlimited SVG: imagem vira SVG editável",
+    "url": "https://www.youtube.com/watch?v=Fz2aDazr-B4",
+    "resumo": "Sam Witteveen mostra o Unlimited SVG da Baidu, um modelo de OCR sobre DeepSeek OCR que converte imagem em código SVG editável, testado em desenho CAD, planta baixa e foto. Avaliado pelo abstract do feed (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  }
+]} videos={[]}>
+
+# Radar · 2026-12-07
+
+Radar de 2026-12-07: 21 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 21) e 0 vídeos selecionados.
+
+## Sem cor (era anterior à classificação por cor)
+
+- [AI] 🧪 🎯 [Uber avalia 1 milhão de invocações de skill por mês](https://www.uber.com/br/en/blog/optimizing-ubers-agent-skills/) — O marketplace interno de skills do Uber foi de 1 skill em outubro de 2025 para 5.300 em novembro de 2026, com mais de 1 milhão de invocações num mês em Claude Code, Codex, OpenCode e no agente interno, e o post conta como eles medem e avaliam isso. Três decisões que valem copiar: **spec antes do SKILL.md** (spec.md guarda objetivo, saídas, tools permitidas/proibidas, agentes e modelos-alvo, e o Skill Workshop recompila o SKILL.md e os prompts de teste quando o modelo muda); **três tiers no git** (Domain com um revisor de par, Core revisado pelo time de plataforma, Always-on com ~100 skills ligadas para todos) servidos por um CLI único, o aifx, que resolve a diferença de instalação entre agentes e mescla seis camadas de configuração (empresa, time, repo, cwd, usuário, override local) sem remover plugins; e **telemetria por hook OpenTelemetry** que grava skill, versão, se o agente escolheu ou o usuário digitou, sem prompt nem conteúdo de arquivo, e alimenta 12 métricas por skill (usuários, retenção, alcance, co-uso, custo, contexto, latência, erros, tools, versões, agente, instalações). O custo por invocação é a diferença entre o último snapshot de custo da sessão antes da chamada e o primeiro depois. A suíte de eval é ~5% casos golden com mocks, 80% prompts reais julgados por **trajetória** (se usou as skills e tools na ordem certa) e 15% julgado pelo autor, rodando em background agent, sandbox gerenciado e devpod remoto para pegar dependência da máquina do autor; eles dizem que eval com 70–90% de passe rende mais que 100%, porque 100% costuma significar eval cego à mudança. Alavancas de custo medidas: subagente chamado por skill em modelo barato com resumo limitado voltando ao contexto principal (−46% no custo por invocação de uma skill de tracing), script rodando no load da skill (−32%, e uma busca caiu de 4 para 3 turnos), polling movido para agente de fundo (nos 20 maiores gastos, turnos de notificação eram ~1/3 do custo) e **code mode** (tool definitions de 100+ tools custavam 50–70 mil tokens antes do usuário digitar; a mesma query de 50 linhas custa 1,4M tokens por tool server instalado contra 900 em code mode). Fecham com os *papercuts*: uma skill always-on em que o próprio agente registra o atrito (o que tentou, o que esperava, o que aconteceu, o que corrigiria) gerou milhares de relatos em três meses, com centenas de correções — inclusive duas sessões concorrentes brigando por um arquivo temporário compartilhado e uma skill passando epoch em segundos onde a API esperava milissegundos.
+- [AI] 🧪 🎯 [Memória em grafo para agente de código, com plugin de Claude Code](https://towardsdatascience.com/graph-memory-for-coding-agents-explained-with-a-claude-code-plugin/) — Artigo explica uma memória em grafo para agente de código com três peças: hooks empurram conhecimento específico de arquivo e comando para o contexto, um juiz Haiku aposenta itens velhos e a busca por arquivo leva 0,2 ms mesmo com 50 mil memórias; vem com plugin de Claude Code para reproduzir.
+- [AI] 🧪 [Ticketing system como interface de agente](https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents) — Harrison Chase argumenta que sistema de tickets funciona tão bem para agentes porque a interface já é um estado explícito e durável, e o que muda tudo é quem abre o ticket (humano ou agente) e quem resolve; é o mesmo desenho por trás de fila de trabalho e handoff entre agentes.
+- [AI] 🧪 [Anatomia de uma fábrica de software de IA](https://blog.dailydoseofds.com/p/anatomy-of-an-ai-software-factory) — Explicação visual de como engenheiros de topo entregam milhares de PRs por mês com agentes de código: as etapas da fábrica, o que fica com humano e onde os agentes entram.
+- [AI] 📚 🎯 [Os quatro limites do AI Engineering](https://latent.space/p/aisys/) — É o ensaio da keynote do swyx no AI Engineer Sydney: em vez de 'modelo melhor', ele propõe diagnosticar por que você não consegue usar IA hoje em quatro limites — **inteligência** (o modelo não consegue, com budget nenhum), **eficiência** (consegue, mas caro em tempo ou dinheiro; absorve o antigo 'limite de confiabilidade', porque dá para jogar mais agente e depois medir/post-treinar), **contexto** (falta a informação: RAG, grafo, memória) e **throughput** (falta infra: GPU, rate limit, sandbox) — e aplicar a Teoria das Restrições de Goldratt: identificar, explorar, subordinar, elevar o gargalo e repetir sem deixar a inércia. O ponto que interessa a quem opera plataforma: a maioria das restrições reais é **política** (org chart, batching, ritual, handoff), não física; Little's Law diz que inundar WIP com PRs de agente explode o cycle time em vez de reduzi-lo, e Kingman mostra que o cycle time cresce não linearmente quando a utilização chega perto de 100%, multiplicado pela variância que o LLM traz. Fecha com os 12 pontos de alavancagem de Donella Meadows e a crítica de que mexer em reasoning effort, skill ou harness é ponto de alavancagem baixo comparado a dar ao próprio agente os logs de produção/custo/token e deixá-lo se auto-organizar.
+- [AI] 📚 [Confiança como problema de desenho de sistema](https://www.youtube.com/watch?v=_uyN-ie7L9g) — CJ Avilla (Anthropic) no AI Engineer propõe um framework de confiança para quando o agente age além do que a pessoa consegue inspecionar: modelo, fronteiras, observação e resposta. Avaliado pelo abstract do feed (vídeo não assistido).
+- [AI] 🧪 [Inference engineering para agente de código começa no gargalo](https://www.youtube.com/watch?v=u-Gy1PQ4dYw) — Philip Kiely (Baseten) mostra como eles atacam a inferência do agente de código ponta a ponta, começando pelo roteamento de modelo que equilibra custo e qualidade em vez de otimizar token/s isolado. Avaliado pelo abstract do feed (vídeo não assistido).
+- [AI] 🧪 [Não treine o modelo, evolua o harness](https://www.youtube.com/watch?v=yZS9o1nhwBw) — Hugging Face apresenta a pesquisa de Joel Niklaus sobre um **Meta-Harness** automatizado: em vez de tocar os pesos, um loop evolui o harness em volta do modelo pequeno aberto para competir com modelo de fronteira. Avaliado pelo abstract do feed (vídeo não assistido).
+- [AI] 🧪 [Workshop Grok Build: janela de agentes reescrita](https://www.youtube.com/watch?v=UkbI8NI83zg) — O time do Grok Build percorre a Agents Window reescrita, a UI de terminal unificada e os Projects multiplayer no canal da Cursor. Avaliado pelo abstract do feed (vídeo não assistido).
+- [AI] 📚 [Object capabilities para não vazar credencial em runtime de agente](https://www.infoq.com/podcasts/preventing-credential-leaks-agentic-runtimes/) — Ariadne Conill e Kavitha Daula (Edera) explicam como autoridade limitada baseada em object capability (OCAP) simplifica o isolamento: a autoridade é um objeto transferível que o agente precisa ter em mão, em vez de credencial ambiente que ele pode descobrir e repassar; é o contraponto direto ao sandbox por container.
+- [AI] 🧪 [Seis padrões de arquitetura de IA para empresa](https://towardsdatascience.com/a-practitioners-guide-to-6-enterprise-ai-architecture-patterns/) — Guia para time de plataforma que já passou do PoC: como failover no LiteLLM, catálogo de tools MCP e regras OPA Rego mantêm o agente portável e auditável entre modelos e times.
+- [AI] 🧪 [archify soma diagnóstico de arquitetura e PR walkthrough (já no acervo)](https://github.com/tt-a1i/archify) — Skill de agente que já está no acervo (89,8 mil estrelas em 20/10) chegou a 104,8 mil e ganhou 10 tipos de diagrama, **Architecture Diagnosis**, Story video e PR walkthroughs; o fato novo é o diagnóstico de arquitetura e o walkthrough de PR, não o diagrama em si.
+- [AI] 📚 [Os vícios de UI gerada por LLM](https://simonwillison.net/2026/Dec/7/llm-ui-smells/) — Simon Willison cataloga os sinais de texto e UI feitos por LLM ('worth naming', 'No X, no Y', 'that's why X mattered') e como evitá-los; serve tanto para limpar o que a IA escreve quanto para reconhecer slop em review de conteúdo.
+- [AI] [Datasette Apps: app HTML+JS dentro do Datasette](https://simonwillison.net/2026/Dec/6/datasette-apps/) — Sexto dia do Datasette Advent: Datasette Apps são aplicações HTML+JavaScript que vivem dentro do Datasette e rodam num sandbox, com acesso aos dados via API.
+- [AWS] [🚀 Cloud Agents multiplayer no Slack, Teams, Linear, GitHub e Jira](https://cursor.com/changelog/multiplayer-slack) — Os Cloud Agents da Cursor passam a rodar como service account de time com autenticação por usuário e atribuição, e podem ser dirigidos de Slack, Microsoft Teams, Linear, GitHub e Jira; é mudança de modelo de permissão, não só de integração.
+- [AWS] [AWS relança Amplify como plataforma full-stack com Postgres](https://www.infoq.com/news/2026/12/aws-amplify-relaunch-postgres/) — O Amplify virou um serviço só, com hosting web, PostgreSQL gerenciado, autenticação e uma Data API compatível com PostgREST, em planos mensais fixos e desenhado para desenvolvedor e agente de código; muda a conta de custo de quem hoje monta esse stack à mão.
+- [AWS] 📚 🎯 [re:Invent 2026 foi sobre a camada de produção do agente, não sobre modelo](https://www.youtube.com/watch?v=b02P3kNx3ig) — Fabricio Veronez resume o re:Invent 2026 em pt-BR: quase nenhum modelo novo e o foco na camada que faltava para pôr agente em produção — identidade, permissão e isolamento. Avaliado pelo abstract do feed (vídeo não assistido).
+- [AWS] [re:Invent 2026 na InfoQ: agentes, infraestrutura e bancos](https://www.infoq.com/news/2026/12/aws-reinvent-2026-highlights/) — Resumo escrito da edição de 2026 (Las Vegas, 30/11 a 04/12): modelo de fundação novo, mudanças de infraestrutura e de banco; complementa o vídeo acima com link por anúncio.
+- [AWS] 🧪 [Datadog abre o PG Proxy: pooling e roteamento num só lugar](https://www.infoq.com/news/2026/12/datadog-pg-proxy/) — Datadog open-sourcou o PG Proxy, um proxy PostgreSQL com pooler de conexão em nível de transação escrito em Go, que junta pooling, roteamento e destino num único componente para time de plataforma; é alternativa self-hosted ao PgBouncer com roteamento embutido.
+- [PRJ] 🧪 [Inferência e treino no mesmo GPU com NVIDIA MPS](https://towardsdatascience.com/co-locate-llm-inference-and-training-on-shared-gpus-with-nvidia-mps/) — Experimento com limite de memória e prioridade de cliente rodando Qwen3.8-27B ao lado de um treino de ViT em quatro L40S: primeiros tokens 1,8x mais lentos e throughput de treino 12,9% menor; dá o número para decidir se compensa dividir GPU em vez de comprar outra.
+- [AI] [Unlimited SVG: imagem vira SVG editável](https://www.youtube.com/watch?v=Fz2aDazr-B4) — Sam Witteveen mostra o Unlimited SVG da Baidu, um modelo de OCR sobre DeepSeek OCR que converte imagem em código SVG editável, testado em desenho CAD, planta baixa e foto. Avaliado pelo abstract do feed (vídeo não assistido).
+
+</RadarDia>

@@ -1,0 +1,149 @@
+---
+title: "Radar · 2026-11-30"
+sidebar_label: "2026-11-30"
+description: "Radar de 2026-11-30: 11 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 11) e 0 vídeos selecionados."
+radar_data: "2026-11-30"
+radar_vermelhos: 0
+radar_amarelos: 0
+radar_verdes: 0
+radar_sem_cor: 11
+radar_videos: 0
+radar_total: 11
+---
+
+{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza data/itens/videos; a lista textual abaixo (children) existe para a busca local indexar o fonte MDX. */}
+
+import RadarDia from '@site/src/components/RadarDia';
+
+<RadarDia data="2026-11-30" itens={[
+  {
+    "data": "2026-11-30",
+    "titulo": "Spring AI 2.1: a sessão deixa de ser o contexto do modelo e vira log de eventos",
+    "url": "https://spring.io/blog/2026/11/30/spring-ai-chat-memory-to-session-api",
+    "resumo": "`ChatMemory` (lista de mensagens por conversation id, janela que descarta as antigas) está deprecado e sai no 3.0; no lugar entra a Session API, em que a sessão é um log append-only de `SessionEvent` e o modelo recebe só uma **view** desse log. As consequências são concretas: tool calls e resultados passam a ser gravados, porque o advisor de memória roda dentro do loop de tool calling, uma vez por rodada — coisa que o `ChatMemory` não fazia; compactação não apaga nada, apenas move o início da view, e cada compactação é ela mesma um evento; turnos fora da view continuam recuperáveis por `conversation_search` (busca por palavra-chave, só mensagens, sem tool results, limitada àquela sessão); o harness fica sem estado entre chamadas, então qualquer instância com o mesmo store JDBC roda qualquer turno, desde que as chamadas da mesma sessão sejam serializadas. Migração tem três armadilhas declaradas: conversas antigas não migram (tabelas diferentes, sem script), system prompt não é gravado (é configuração, vai em toda request) e sessão expira em 60 dias por default sem ser apagada sozinha (`deleteExpiredSessions` num scheduler). Compactação é trigger (`TurnCountTrigger`, `TokenCountTrigger`, `CompositeCompactionTrigger.anyOf`) + `WindowCompactionStrategy`, com `ChatModelSummarizer` opcional: resumo rolante, chamada de modelo que bypassa a cadeia de advisors, pode usar outro modelo, e falha só é logada — a view não muda. O artigo cita a mesma arquitetura em Anthropic Managed Agents (\"a sessão não é a janela de contexto do Claude\") e no OpenHands, o que é o argumento direto para o nosso log de observações não ser o que vai no prompt.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-30",
+    "titulo": "O refletor importa mais que o modelo do agente",
+    "url": "https://www.infoq.com/news/2026/11/foundry-agent-optimizer-loop/",
+    "resumo": "Microsoft Foundry ganhou loop de melhoria contínua em quatro etapas (definir o que é bom, achar onde o agente falha, otimizar, validar antes de soltar): traces de produção, anotações de especialista e notas de eval alimentam um agent optimizer que propõe candidatos — system instructions, skills, descrições de tool, escolha de modelo — e ranqueia para um humano aprovar. Já GA: production insights (agrupa falhas recorrentes e ranqueia correções possíveis) e tracing/avaliação multi-turno para agente de fora do Foundry (LangGraph, LangChain, CrewAI). Em preview: o optimizer, anotações em trace, golden datasets, rubric evaluators e Programmed Training. O achado de quem construiu é o que vale guardar: o **reflector** — modelo separado que lê os traces que falharam e diagnostica por que o agente foi mal — influencia mais o resultado que o modelo do próprio agente, e trocar por um reflector mais forte ajudou mais que trocar o agente entre gpt-4o e gpt-4.1-mini. Loop pela CLI: `azd ai agent eval init` (gera dataset e evaluator de um parágrafo), `eval run` (baseline), `optimize`, `optimize apply --candidate <id>`, `deploy`. Custo e limites: exige dois modelos deployados no projeto por execução, e a economia de até 65% do model router é número da própria Microsoft — tratar como teto, não previsão. Práticas que os reviewers levantaram e que servem de regra nossa: revisar o diff do candidato, ver quais exemplos melhoraram e quais regrediram, soltar em estágios com rollback, e manter golden dataset pequeno para ação de alto risco + regressão ampla + testes de segurança separados (prompt injection, tool use não autorizado). \"A trace can inform a candidate, but only a human-approved release should change production.\"",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-30",
+    "titulo": "Guardrail com estado: o ataque que só aparece no terceiro turno",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-guardrails-stateful-guardrails-preview/",
+    "resumo": "Bedrock Guardrails em preview fechado (allowlist, us-east-1 e us-west-2) passa a avaliar cada request com o system prompt e o histórico da sessão, não só a mensagem atual: a aplicação manda system prompt e turnos anteriores, e o serviço seleciona o contexto que importa para cada turno. Dois checks no `InvokeGuardrailChecks`: **Stateful Prompt attack**, que reduz falso positivo em instrução normal que parece ataque — o exemplo dado é agente de código instruído a \"ignorar arquivos gerados\" — e pega ataque distribuído entre turnos ou escondido em tool result; e **security threat check**, que revisa prompt do usuário e tool call do agente e sinaliza conexão a domínio/IP marcado como malicioso pela threat intel da AWS, comando que expõe credencial ou escala privilégio, e tool call que quebra princípio de segurança dado o histórico. Chamado antes da tool rodar, permite bloquear, pedir confirmação ao usuário ou apenas logar. A leitura para nós é desconfortável e útil: guardrail que olha só a última mensagem não vê injeção plantada no resultado de uma tool três turnos atrás. O padrão — avaliar a ação proposta contra o histórico, antes de executar — é replicável localmente sem Bedrock.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-30",
+    "titulo": "Catálogo de conectores com aprovação de admin em vez de credencial no prompt",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-connections-preview/",
+    "resumo": "AgentCore (Bedrock) ganhou experiência de console em preview para ligar agentes do harness a tools externas. O admin escolhe um conector do catálogo mantido pela AWS (GitHub, Atlassian, Stripe, PagerDuty, Linear, Zapier) ou adiciona um endpoint MCP público, aprova o conjunto de ações que os agentes podem tomar, e o developer só anexa ao harness — sem lidar com credencial nem com recurso de Gateway. O AgentCore faz roteamento, autenticação e execução, e impõe o conjunto aprovado em toda chamada. Quem precisa de alvo em VPC privada ou controle direto de gateway continua no AgentCore gateway. O desenho que vale copiar é o mesmo do `.claude/approvals.yml` que entrou no radar de ontem, agora do lado da AWS: permissão é decisão de admin, vive fora do prompt, e o agente nunca vê o segredo.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-30",
+    "titulo": "Migrar 2.500 VMs de vSphere para KubeVirt sem tocar no harness de teste",
+    "url": "https://www.cncf.io/blog/2026/11/30/leaving-vsphere-behind-rebuilding-a-2500-vm-test-lab-on-kubevirt-with-kubevirtbmc/",
+    "resumo": "Caso real (adopter não nomeado) de um lab de teste com ~10 clusters vSphere de time, ~300 hosts e ~2.500 VMs que migrou para Kubernetes + KubeVirt depois que a licença do vSphere virou assinatura. O que interessa não é \"KubeVirt roda VM\": é que os testes de deploy e e2e falavam IPMI com as VMs via VirtualBMC, então mover só VM e disco quebraria todo BareMetalHost do Metal3. A saída foi desacoplar os dois caminhos: Forklift move VMs e discos (cold migration, virt-v2v injetando driver VirtIO, VDDK image para acelerar transferência, mantendo nome e MAC para o harness não notar) e KubeVirtBMC recria um BMC virtual por VM — um `VirtualMachineBMC` declarativo que vira pod + Service escutando 623/UDP (IPMI) e 80/TCP (Redfish) e traduz cada comando em chamada à API do KubeVirt. O BMH só muda endereço e credencial. Migração in-place e em lote: cada lote aceito libera hosts do vSphere para entrar no cluster, e o lote só é aceito quando `ipmitool power status/off/on/reset`, `chassis bootdev pxe/disk` e `chassis bootparam get 5` passam contra o endpoint novo — com as VMs de origem desligadas, não apagadas, como rollback. Segurança tratada a sério: NetworkPolicy admitindo só o Ironic, um Secret por VM com rotação, RBAC em quem cria/lê `VirtualMachineBMC`, e Redfish preferido para integração nova. Regra que fica: um BMC pode desligar e reimaginar a máquina — tratar endpoint e credencial com o mesmo cuidado da rede de BMC de servidor físico. Detalhe operacional que economiza horas: durante transição de power o KubeVirtBMC pode devolver Node Busy (0xC0) retentável, e script próprio precisa retentar.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-30",
+    "titulo": "Busca vetorial em escala de trilhão com código de 1 bit por dimensão",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/opensearch-trillion-scale-vectors/",
+    "resumo": "OpenSearch Service (3.9+) passa a suportar trilhão de vetores num único domínio, com p90 abaixo de 25 ms para dado quente e recall acima de 90%, a um custo por vetor que a AWS diz ser mais de 40x menor que o default. O \"cost-optimized vector storage\" é um conjunto: `half_float` (metade do espaço do float 32), nós warm OI2 graváveis endereçando 5x o cache local, códigos compactos de 1 bit com rescoring para segurar recall, busca memory-optimized carregando só as partes do índice que a query usa, e build de índice acelerado por GPU. O argumento de produto é honesto e vale para RAG: agente gera vetor a cada tarefa — conversa, resultado de tool, conteúdo recuperado — então o corpus cresce de bilhões para centenas de bilhões, e a saída anterior era apagar dado para controlar custo. O tiering (quente caro e rápido, resto barato mas ainda buscável e gravável) é o padrão que qualquer RAG nosso vai precisar quando o índice passar de alguns milhões. Só nas 12 regiões listadas; e não há número independente de recall com filtro seletivo, que é justamente onde HNSW sofre.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-30",
+    "titulo": "\"Coding is solved\" — e o que sobra para o engenheiro",
+    "url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
+    "resumo": "Segunda participação de Simon Willison no podcast do Lenny Rachitsky (gravado em 16/11), um ano depois da primeira, sobre o que mudou com a adoção ampla de coding agents. A tese, na voz dele: o que está sumindo é \"sentar e digitar o código\"; o resto — entender o que é possível construir, o que vale a pena, os trade-offs, performance, segurança — continua sendo trabalho de engenheiro, e é justamente por ter essas habilidades que ele opera os agentes tão rápido. Ele duvida de um futuro em que alguém não técnico conjure software bom para outras pessoas usarem, não só para uso pessoal. O índice da conversa marca o que vale: \"the default moat is gone\" (28:14), \"the job is management now\" (37:10), prompt injection como \"the Challenger disaster that didn't happen\" (52:59), \"agents don't have agency\" (1:04:49) e a checagem da previsão de 50% dos engenheiros escrevendo 95% do código com IA — que ele considera cumprida entre os engenheiros que consegue observar. Leitura de contexto, sem ação técnica; o valor é calibrar expectativa: o gargalo migrou de escrever para revisar e decidir.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-30",
+    "titulo": "Como 2.500 engenheiros da Snowflake usam IA no dia a dia",
+    "url": "https://www.youtube.com/watch?v=dx9WXeDSg7I",
+    "resumo": "Vivek Raghunathan, que lidera a organização de engenharia de 2.500 pessoas da Snowflake, fala no podcast do Peter Yang sobre como IA entrou no fluxo de trabalho nessa escala. Avaliado só pelo abstract do feed (vídeo não assistido): o enquadramento é \"software factory\", ou seja, processo e não ferramenta isolada. Serve como contraponto de escala ao item do Simon Willison acima — o que muda quando não é um dev com um agente, e sim uma organização inteira padronizando o uso.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-30",
+    "titulo": "Ontologias como guardrail: tool call válido que viola o domínio",
+    "url": "https://www.youtube.com/watch?v=438fSpJ-FjE",
+    "resumo": "Frank Coyle (UC Berkeley) parte de um defeito que já vimos de perto: o agente pode produzir uma tool call sintaticamente válida e ainda assim quebrar a regra do domínio. A proposta é usar ontologia para colocar restrição lógica em volta do LLM probabilístico, com o loop do agente localizando e checando contra ela. Avaliado pelo abstract; a ideia conversa com o guardrail stateful da AWS (item 3) por outro caminho — lá é classificação sobre histórico, aqui é constraint formal sobre o que a ação pode significar.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-30",
+    "titulo": "O custo real de programar com IA, medido em 4 mil respostas",
+    "url": "https://www.youtube.com/watch?v=6zJIyE-Wy_8",
+    "resumo": "Scott Tolinski (Syntax) traz um survey com mais de 4.000 respostas e o argumento que dá o título: \"mais um prompt\" vira mais uma hora no teclado. O ponto não é reclamar de ferramenta, é que o tempo economizado na digitação reaparece em revisão, iteração e troca de contexto. Avaliado pelo abstract; combina com o item 7 — se o trabalho virou gerenciar agente, o custo está na supervisão, e supervisão mal feita é o que transforma ganho em dívida.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-30",
+    "titulo": "Tradução ao vivo 100% on-device: quatro modelos pequenos em pipeline",
+    "url": "https://huggingface.co/blog/Arm/edge-ai-in-wonderland",
+    "resumo": "Gian Marco Iodice (Arm) descreve um app de tradução simultânea que roda inteiro no aparelho, montado como pipeline de modelos especializados: Silero VAD detecta fala (e dispensa botão), Parakeet TDT 0.6B faz STT em 25 línguas europeias com detecção automática de idioma, Hy-MT2 1.8B traduz entre 33 línguas em 600 MB graças a quantização de 2 bits (16x menos que float 32) e Qwen3-TTS 0.6B ou Phonon-31M devolve a fala — o Qwen3-TTS a ~240 ms num único core Arm com SME2 no Galaxy S26, o Phonon-31M de 31M parâmetros a ~128 ms num Raspberry Pi 5, 2,5x mais rápido que tempo real. Frameworks: LiteRT, ExecuTorch, MNN, llama.cpp, com integração KleidiAI. O padrão que interessa além do demo: capacidade de fronteira decomposta em modelos minúsculos, cada um fazendo uma coisa, combinados — e o mesmo conjunto reaproveitado num leitor de e-book com tradução embutida. Contexto para quando o assunto for rodar coisa local sem GPU.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  }
+]} videos={[]}>
+
+# Radar · 2026-11-30
+
+Radar de 2026-11-30: 11 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 11) e 0 vídeos selecionados.
+
+## Sem cor (era anterior à classificação por cor)
+
+- [] [Spring AI 2.1: a sessão deixa de ser o contexto do modelo e vira log de eventos](https://spring.io/blog/2026/11/30/spring-ai-chat-memory-to-session-api) — `ChatMemory` (lista de mensagens por conversation id, janela que descarta as antigas) está deprecado e sai no 3.0; no lugar entra a Session API, em que a sessão é um log append-only de `SessionEvent` e o modelo recebe só uma **view** desse log. As consequências são concretas: tool calls e resultados passam a ser gravados, porque o advisor de memória roda dentro do loop de tool calling, uma vez por rodada — coisa que o `ChatMemory` não fazia; compactação não apaga nada, apenas move o início da view, e cada compactação é ela mesma um evento; turnos fora da view continuam recuperáveis por `conversation_search` (busca por palavra-chave, só mensagens, sem tool results, limitada àquela sessão); o harness fica sem estado entre chamadas, então qualquer instância com o mesmo store JDBC roda qualquer turno, desde que as chamadas da mesma sessão sejam serializadas. Migração tem três armadilhas declaradas: conversas antigas não migram (tabelas diferentes, sem script), system prompt não é gravado (é configuração, vai em toda request) e sessão expira em 60 dias por default sem ser apagada sozinha (`deleteExpiredSessions` num scheduler). Compactação é trigger (`TurnCountTrigger`, `TokenCountTrigger`, `CompositeCompactionTrigger.anyOf`) + `WindowCompactionStrategy`, com `ChatModelSummarizer` opcional: resumo rolante, chamada de modelo que bypassa a cadeia de advisors, pode usar outro modelo, e falha só é logada — a view não muda. O artigo cita a mesma arquitetura em Anthropic Managed Agents ("a sessão não é a janela de contexto do Claude") e no OpenHands, o que é o argumento direto para o nosso log de observações não ser o que vai no prompt.
+- [] [O refletor importa mais que o modelo do agente](https://www.infoq.com/news/2026/11/foundry-agent-optimizer-loop/) — Microsoft Foundry ganhou loop de melhoria contínua em quatro etapas (definir o que é bom, achar onde o agente falha, otimizar, validar antes de soltar): traces de produção, anotações de especialista e notas de eval alimentam um agent optimizer que propõe candidatos — system instructions, skills, descrições de tool, escolha de modelo — e ranqueia para um humano aprovar. Já GA: production insights (agrupa falhas recorrentes e ranqueia correções possíveis) e tracing/avaliação multi-turno para agente de fora do Foundry (LangGraph, LangChain, CrewAI). Em preview: o optimizer, anotações em trace, golden datasets, rubric evaluators e Programmed Training. O achado de quem construiu é o que vale guardar: o **reflector** — modelo separado que lê os traces que falharam e diagnostica por que o agente foi mal — influencia mais o resultado que o modelo do próprio agente, e trocar por um reflector mais forte ajudou mais que trocar o agente entre gpt-4o e gpt-4.1-mini. Loop pela CLI: `azd ai agent eval init` (gera dataset e evaluator de um parágrafo), `eval run` (baseline), `optimize`, `optimize apply --candidate &lt;id&gt;`, `deploy`. Custo e limites: exige dois modelos deployados no projeto por execução, e a economia de até 65% do model router é número da própria Microsoft — tratar como teto, não previsão. Práticas que os reviewers levantaram e que servem de regra nossa: revisar o diff do candidato, ver quais exemplos melhoraram e quais regrediram, soltar em estágios com rollback, e manter golden dataset pequeno para ação de alto risco + regressão ampla + testes de segurança separados (prompt injection, tool use não autorizado). "A trace can inform a candidate, but only a human-approved release should change production."
+- [] [Guardrail com estado: o ataque que só aparece no terceiro turno](https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-guardrails-stateful-guardrails-preview/) — Bedrock Guardrails em preview fechado (allowlist, us-east-1 e us-west-2) passa a avaliar cada request com o system prompt e o histórico da sessão, não só a mensagem atual: a aplicação manda system prompt e turnos anteriores, e o serviço seleciona o contexto que importa para cada turno. Dois checks no `InvokeGuardrailChecks`: **Stateful Prompt attack**, que reduz falso positivo em instrução normal que parece ataque — o exemplo dado é agente de código instruído a "ignorar arquivos gerados" — e pega ataque distribuído entre turnos ou escondido em tool result; e **security threat check**, que revisa prompt do usuário e tool call do agente e sinaliza conexão a domínio/IP marcado como malicioso pela threat intel da AWS, comando que expõe credencial ou escala privilégio, e tool call que quebra princípio de segurança dado o histórico. Chamado antes da tool rodar, permite bloquear, pedir confirmação ao usuário ou apenas logar. A leitura para nós é desconfortável e útil: guardrail que olha só a última mensagem não vê injeção plantada no resultado de uma tool três turnos atrás. O padrão — avaliar a ação proposta contra o histórico, antes de executar — é replicável localmente sem Bedrock.
+- [] [Catálogo de conectores com aprovação de admin em vez de credencial no prompt](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-connections-preview/) — AgentCore (Bedrock) ganhou experiência de console em preview para ligar agentes do harness a tools externas. O admin escolhe um conector do catálogo mantido pela AWS (GitHub, Atlassian, Stripe, PagerDuty, Linear, Zapier) ou adiciona um endpoint MCP público, aprova o conjunto de ações que os agentes podem tomar, e o developer só anexa ao harness — sem lidar com credencial nem com recurso de Gateway. O AgentCore faz roteamento, autenticação e execução, e impõe o conjunto aprovado em toda chamada. Quem precisa de alvo em VPC privada ou controle direto de gateway continua no AgentCore gateway. O desenho que vale copiar é o mesmo do `.claude/approvals.yml` que entrou no radar de ontem, agora do lado da AWS: permissão é decisão de admin, vive fora do prompt, e o agente nunca vê o segredo.
+- [] [Migrar 2.500 VMs de vSphere para KubeVirt sem tocar no harness de teste](https://www.cncf.io/blog/2026/11/30/leaving-vsphere-behind-rebuilding-a-2500-vm-test-lab-on-kubevirt-with-kubevirtbmc/) — Caso real (adopter não nomeado) de um lab de teste com ~10 clusters vSphere de time, ~300 hosts e ~2.500 VMs que migrou para Kubernetes + KubeVirt depois que a licença do vSphere virou assinatura. O que interessa não é "KubeVirt roda VM": é que os testes de deploy e e2e falavam IPMI com as VMs via VirtualBMC, então mover só VM e disco quebraria todo BareMetalHost do Metal3. A saída foi desacoplar os dois caminhos: Forklift move VMs e discos (cold migration, virt-v2v injetando driver VirtIO, VDDK image para acelerar transferência, mantendo nome e MAC para o harness não notar) e KubeVirtBMC recria um BMC virtual por VM — um `VirtualMachineBMC` declarativo que vira pod + Service escutando 623/UDP (IPMI) e 80/TCP (Redfish) e traduz cada comando em chamada à API do KubeVirt. O BMH só muda endereço e credencial. Migração in-place e em lote: cada lote aceito libera hosts do vSphere para entrar no cluster, e o lote só é aceito quando `ipmitool power status/off/on/reset`, `chassis bootdev pxe/disk` e `chassis bootparam get 5` passam contra o endpoint novo — com as VMs de origem desligadas, não apagadas, como rollback. Segurança tratada a sério: NetworkPolicy admitindo só o Ironic, um Secret por VM com rotação, RBAC em quem cria/lê `VirtualMachineBMC`, e Redfish preferido para integração nova. Regra que fica: um BMC pode desligar e reimaginar a máquina — tratar endpoint e credencial com o mesmo cuidado da rede de BMC de servidor físico. Detalhe operacional que economiza horas: durante transição de power o KubeVirtBMC pode devolver Node Busy (0xC0) retentável, e script próprio precisa retentar.
+- [] [Busca vetorial em escala de trilhão com código de 1 bit por dimensão](https://aws.amazon.com/about-aws/whats-new/2026/11/opensearch-trillion-scale-vectors/) — OpenSearch Service (3.9+) passa a suportar trilhão de vetores num único domínio, com p90 abaixo de 25 ms para dado quente e recall acima de 90%, a um custo por vetor que a AWS diz ser mais de 40x menor que o default. O "cost-optimized vector storage" é um conjunto: `half_float` (metade do espaço do float 32), nós warm OI2 graváveis endereçando 5x o cache local, códigos compactos de 1 bit com rescoring para segurar recall, busca memory-optimized carregando só as partes do índice que a query usa, e build de índice acelerado por GPU. O argumento de produto é honesto e vale para RAG: agente gera vetor a cada tarefa — conversa, resultado de tool, conteúdo recuperado — então o corpus cresce de bilhões para centenas de bilhões, e a saída anterior era apagar dado para controlar custo. O tiering (quente caro e rápido, resto barato mas ainda buscável e gravável) é o padrão que qualquer RAG nosso vai precisar quando o índice passar de alguns milhões. Só nas 12 regiões listadas; e não há número independente de recall com filtro seletivo, que é justamente onde HNSW sofre.
+- [] ["Coding is solved" — e o que sobra para o engenheiro](https://simonwillison.net/2026/Nov/29/lennys-podcast/) — Segunda participação de Simon Willison no podcast do Lenny Rachitsky (gravado em 16/11), um ano depois da primeira, sobre o que mudou com a adoção ampla de coding agents. A tese, na voz dele: o que está sumindo é "sentar e digitar o código"; o resto — entender o que é possível construir, o que vale a pena, os trade-offs, performance, segurança — continua sendo trabalho de engenheiro, e é justamente por ter essas habilidades que ele opera os agentes tão rápido. Ele duvida de um futuro em que alguém não técnico conjure software bom para outras pessoas usarem, não só para uso pessoal. O índice da conversa marca o que vale: "the default moat is gone" (28:14), "the job is management now" (37:10), prompt injection como "the Challenger disaster that didn't happen" (52:59), "agents don't have agency" (1:04:49) e a checagem da previsão de 50% dos engenheiros escrevendo 95% do código com IA — que ele considera cumprida entre os engenheiros que consegue observar. Leitura de contexto, sem ação técnica; o valor é calibrar expectativa: o gargalo migrou de escrever para revisar e decidir.
+- [] [Como 2.500 engenheiros da Snowflake usam IA no dia a dia](https://www.youtube.com/watch?v=dx9WXeDSg7I) — Vivek Raghunathan, que lidera a organização de engenharia de 2.500 pessoas da Snowflake, fala no podcast do Peter Yang sobre como IA entrou no fluxo de trabalho nessa escala. Avaliado só pelo abstract do feed (vídeo não assistido): o enquadramento é "software factory", ou seja, processo e não ferramenta isolada. Serve como contraponto de escala ao item do Simon Willison acima — o que muda quando não é um dev com um agente, e sim uma organização inteira padronizando o uso.
+- [] [Ontologias como guardrail: tool call válido que viola o domínio](https://www.youtube.com/watch?v=438fSpJ-FjE) — Frank Coyle (UC Berkeley) parte de um defeito que já vimos de perto: o agente pode produzir uma tool call sintaticamente válida e ainda assim quebrar a regra do domínio. A proposta é usar ontologia para colocar restrição lógica em volta do LLM probabilístico, com o loop do agente localizando e checando contra ela. Avaliado pelo abstract; a ideia conversa com o guardrail stateful da AWS (item 3) por outro caminho — lá é classificação sobre histórico, aqui é constraint formal sobre o que a ação pode significar.
+- [] [O custo real de programar com IA, medido em 4 mil respostas](https://www.youtube.com/watch?v=6zJIyE-Wy_8) — Scott Tolinski (Syntax) traz um survey com mais de 4.000 respostas e o argumento que dá o título: "mais um prompt" vira mais uma hora no teclado. O ponto não é reclamar de ferramenta, é que o tempo economizado na digitação reaparece em revisão, iteração e troca de contexto. Avaliado pelo abstract; combina com o item 7 — se o trabalho virou gerenciar agente, o custo está na supervisão, e supervisão mal feita é o que transforma ganho em dívida.
+- [] [Tradução ao vivo 100% on-device: quatro modelos pequenos em pipeline](https://huggingface.co/blog/Arm/edge-ai-in-wonderland) — Gian Marco Iodice (Arm) descreve um app de tradução simultânea que roda inteiro no aparelho, montado como pipeline de modelos especializados: Silero VAD detecta fala (e dispensa botão), Parakeet TDT 0.6B faz STT em 25 línguas europeias com detecção automática de idioma, Hy-MT2 1.8B traduz entre 33 línguas em 600 MB graças a quantização de 2 bits (16x menos que float 32) e Qwen3-TTS 0.6B ou Phonon-31M devolve a fala — o Qwen3-TTS a ~240 ms num único core Arm com SME2 no Galaxy S26, o Phonon-31M de 31M parâmetros a ~128 ms num Raspberry Pi 5, 2,5x mais rápido que tempo real. Frameworks: LiteRT, ExecuTorch, MNN, llama.cpp, com integração KleidiAI. O padrão que interessa além do demo: capacidade de fronteira decomposta em modelos minúsculos, cada um fazendo uma coisa, combinados — e o mesmo conjunto reaproveitado num leitor de e-book com tradução embutida. Contexto para quando o assunto for rodar coisa local sem GPU.
+
+</RadarDia>

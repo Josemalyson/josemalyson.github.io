@@ -1,0 +1,392 @@
+---
+title: "Radar · 2026-12-04"
+sidebar_label: "2026-12-04"
+description: "Radar de 2026-12-04: 28 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 28) e 0 vídeos selecionados."
+radar_data: "2026-12-04"
+radar_vermelhos: 0
+radar_amarelos: 0
+radar_verdes: 0
+radar_sem_cor: 28
+radar_videos: 0
+radar_total: 28
+---
+
+{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza data/itens/videos; a lista textual abaixo (children) existe para a busca local indexar o fonte MDX. */}
+
+import RadarDia from '@site/src/components/RadarDia';
+
+<RadarDia data="2026-12-04" itens={[
+  {
+    "data": "2026-12-04",
+    "titulo": "Harness de agente de código construído a partir do loop vazio",
+    "url": "https://www.youtube.com/watch?v=hUCn9ZnXujQ",
+    "resumo": "Tejas Kumar (IBM) monta o harness passo a passo em volta de um loop vazio: inspecionar arquivo, chamar tool, agir sobre o resultado, e então acrescentar permissão, orçamento de uso e gestão de contexto. É a aula que faltava sobre a camada que decide se o modelo acerta. Avaliado pelo abstract (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "Greenlight: provar formalmente que a regra barra a ação do agente",
+    "url": "https://www.infoq.com/news/2026/12/aws-greenlight-agents/",
+    "resumo": "Já estava no acervo em 02/12 pelo vídeo; a revisão da InfoQ traz o que faltava. As políticas saem em Dogwood (Cedar com condições temporais sobre chamadas anteriores), são traduzidas em lógica formal e um solver procura qualquer sequência de tool calls da sessão que quebre a regra, e a execução fica fora do agente (AgentCore Gateway ou Strands Box), com modo log-only no gateway. Limitações declaradas: entrada de tool tratada como qualquer valor do tipo, IAM e diretório não são lidos, janela temporal de 24h e resultado pode ser Inconclusive; no teste do Fabio Douek, a regra de \"consultar antes\" só passou na quarta versão.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "Instrução de sistema e tools mudando no meio da conversa sem quebrar o cache",
+    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+    "resumo": "Preview no Interactions API do Gemini: um passo `system_input` entra antes do `user_input` com `previous_interaction_id`, tem a mesma autoridade da instrução de topo, vence mensagem de usuário e mantém o prefixo cacheado; `added_tools`/`removed_tools` trocam funções sem reinvalidar o cache (só function tools, não MCP). Os dois workarounds antigos custavam caro: instrução em mensagem de usuário perdia autoridade e reescrever o system prompt reprocessava a conversa inteira.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "Objetivo de negócio virando métrica de trace no LangSmith Engine",
+    "url": "https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine",
+    "resumo": "Engine Goals: você descreve o resultado em linguagem natural (\"resolver mais ticket de primeira\", \"mergear mais PR\"), o Engine liga isso a uma métrica, abre PR para instrumentar o sinal que falta no trace e agrupa caminhos de execução para comparar o que deu certo com o que não deu. No caso interno (Content Studio), descobriu que pedido de revisão regenerava o vídeo inteiro e queimava o que já estava aprovado.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "Qwen 4 35B-A3B: MoE multimodal, 3,8B ativos, 1M de contexto, Apache-2.0",
+    "url": "https://huggingface.co/blog/qwen4",
+    "resumo": "Arquitetura híbrida (Gated DeltaNet nos três primeiros blocos de cada ciclo, Qwen Sparse Attention no quarto), 256 experts roteados, ~35B de parâmetros com ~3,8B ativos e 20,5B em embedding por camada (PLE), contexto nativo de 1M e entrada de texto, imagem e vídeo. Sai em BF16, FP8, GGUF e oQ/MLX com drafter MTP (22% mais rápido no M5 com Q4) e níveis de `reasoning_effort`; o post inclui receita de GRPO com TRL para triagem de alerta com citação de evidência.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "Grok Bot 1.0 por dentro: skill que repete a tarefa, eval cego e o que o harness ainda é dono",
+    "url": "https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi",
+    "resumo": "Lauren Tan e Matt Palmer contam como o bot entrou no Slack e na call, os 11.000 PRs mergeados num mês com a taxa de revert ao lado (menos de um quinto foi feature nova) e o método de skill: a skill reformula a tarefa antes de agir, o SkillOpt otimiza o texto e comparações cegas com rubrica avaliam a skill. O eixo de arquitetura é o que sobra para o harness quando o modelo melhora e o que um computador dedicado muda num agente always-on.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "Índice vetorial do Postgres comprimindo sozinho: 24x menos memória com PCA + SQ8",
+    "url": "https://cloud.google.com/blog/products/databases/alloydb-scann-index-automatic-vector-compression/",
+    "resumo": "O ScaNN do AlloyDB aplica redução de dimensão por PCA e quantização SQ8 na criação do índice (redução típica de 67% a 87%), guarda o embedding bruto na tabela para re-rank exato e escala a 10 bilhões de vetores com 51 ms P95 a 95% de recall. Contra HNSW padrão do Postgres: 6x queries, 10x busca filtrada, 16x criação e 4x menos memória; 1 bilhão de vetores de 1536 dims cai de 5,59 TB para ~238 GB.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "Merge risk em três sinais, não em \"o diff parece ok\"",
+    "url": "https://www.youtube.com/watch?v=u97zh6Rx8to",
+    "resumo": "Itamar Friedman (Qodo) mostra que review pode não achar defeito e ainda assim aprovar mudança arriscada, e propõe três sinais separados: blast radius, complexidade comportamental e dano potencial. É o mesmo vocabulário de gate que o resto da semana trouxe. Avaliado pelo abstract (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "Agente sempre ligado: fila, worker e memória fora do request",
+    "url": "https://www.youtube.com/watch?v=GO6KZ2sooGY",
+    "resumo": "Ronnald Hawk defende a arquitetura always-on (fila, workers, memória, processamento assíncrono) como a que sustenta agente de verdade e usa uma trilha de harness assíncrono para WhatsApp como exemplo. Avaliado pelo abstract (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "Antigravity: automações construídas ao vivo",
+    "url": "https://www.youtube.com/watch?v=Rv5Cf260MzY",
+    "resumo": "A equipe do Google Antigravity mostra atualizações e monta automações na plataforma agent-first, com Q&A. O mesmo stream aparece em duas URLs (https://www.youtube.com/watch?v=cvRZeNWyCAg). Avaliado pelo abstract (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "Série GPT-Live: de onde veio o agente de voz",
+    "url": "https://www.youtube.com/watch?v=iuVLXY4x9ic",
+    "resumo": "Primeira aula da série da OpenAI: da cascata (STT → LLM → TTS) ao Realtime e ao GPT-Live, comparando como cada abordagem trata conversa e qual mudança arquitetural cada salto exigiu. Avaliado pelo abstract (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "Delegação embutida no GPT-Live: o backend responde enquanto a conversa continua",
+    "url": "https://www.youtube.com/watch?v=KaJxrRVUeDE",
+    "resumo": "Aula mostra como o GPT-Live delega trabalho mais complexo a um backend sem parar a fala e compara delegação embutida com delegação do cliente, configurando a integração via Responses. Avaliado pelo abstract (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "Avaliar agente de voz em dois eixos: qualidade da conversa e conclusão da tarefa",
+    "url": "https://www.youtube.com/watch?v=Sxn7LP2ijrg",
+    "resumo": "Última aula da série: quais métricas usar, como escolher cenário de teste e por que um placar único esconde a falha que importa num agente de voz. Avaliado pelo abstract (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "Execução durável: o que muda quando o workflow passa do request-response",
+    "url": "https://blog.bytebytego.com/p/workflows-and-durable-execution-beyond",
+    "resumo": "Percorre máquina de estado, continuar depois do crash, duplicata e idempotência, recuperação, humano no meio do fluxo e orquestração versus coreografia. É a mesma gramática de um agente de longa duração que precisa sobreviver a restart. Avaliado pelo abstract (post pago).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "Grafo no banco é lento por álgebra, não por falta de índice",
+    "url": "https://blog.dailydoseofds.com/p/why-your-graph-database-is-slow-caa",
+    "resumo": "Explica com código por que travessia de grafo vira multiplicação de matriz esparsa e onde a implementação perde tempo. Vale quando a memória do agente é modelada como grafo. Avaliado pelo abstract.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "Nem todo prompt merece o mesmo nível de confiança",
+    "url": "https://blog.kilo.ai/p/not-every-prompt-needs-the-same-trust",
+    "resumo": "O argumento é rotear por confiança dentro da stack: modelo grátis, barato ou stealth resolve o que é raso, e o caro fica para o que exige. Avaliado pelo abstract.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "Como a OpenAI mede alinhamento: eval estático, monitoramento e auditoria adversarial",
+    "url": "https://openai.com/index/how-we-measure-alignment",
+    "resumo": "Separa as três camadas, diz o que cada uma consegue revelar e onde falha. É o vocabulário de eval que vale copiar para gate de agente. Avaliado pelo abstract.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "Latência de inferência muda o que dá para construir",
+    "url": "https://www.youtube.com/watch?v=5cLSqc4i3WY",
+    "resumo": "Natalie Serrino (Gimlet Labs) mostra que um turno de agente de dois minutos quebra o fluxo do dev e explica o trade-off entre velocidade de token e qualidade. Avaliado pelo abstract (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "Curso novo: melhorar agente com eval, onde teste clássico não vale",
+    "url": "https://www.youtube.com/watch?v=vajWLt7JWyc",
+    "resumo": "LangChain Academy parte do fato de que a mesma entrada gera saídas diferentes e que o agente pode chegar ao resultado por caminhos distintos. Avaliado pelo abstract (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "Entender o Amazon Ergo em uma aula",
+    "url": "https://www.youtube.com/watch?v=GCz18Ucq8MQ",
+    "resumo": "ZazenCodes faz o explicador do modelo. O Ergo já entrou no acervo em 02/12 com preço e gateway; aqui é a aula. Avaliado pelo abstract (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "CodeQL 2.27.5/6 melhora precisão e atualiza o JDK empacotado",
+    "url": "https://blog.github.com/changelog/2026-12-04-codeql-2-27-5-6-improves-precision-and-updates-bundled-jdk/",
+    "resumo": "Duas versões seguidas do motor do code scanning: mais detecção com menos falso positivo e JDK embarcado atualizado.",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "Autenticação servidor-a-servidor do GitHub Copilot em GA",
+    "url": "https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/",
+    "resumo": "Serviços e agentes feitos com o Copilot SDK passam a usar token de curta duração em vez de credencial de usuário, o que muda como se desenha agente que chama Copilot em nome de alguém.",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "Copilot code review passa a marcar dependência vulnerável e licença no PR",
+    "url": "https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/",
+    "resumo": "O review sinaliza a dependência de risco no PR que a introduz, antes do merge; os dois scans estão em public preview.",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "17 conectores novos no Copilot, todos MCP verificado pelo GitHub",
+    "url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/",
+    "resumo": "Azure DevOps, Trello, Cypress e mais 14 serviços entram em public preview e se somam aos 30+ já conectáveis.",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "Repositório Git com SHA-256 entra em public preview",
+    "url": "https://blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/",
+    "resumo": "Alternativa ao SHA-1 para repositório novo no github.com e no GitHub Enterprise Cloud com data residency.",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "GKE escala sozinho até 5.000 nós em menos de cinco minutos",
+    "url": "https://cloud.google.com/blog/products/containers-kubernetes/fast-self-service-gke-scaling-to-5000-nodes/",
+    "resumo": "Sem ticket de suporte: o control plane passa a se dimensionar com janela de oito dias de histórico e não encolhe antes do pico diário ou semanal, o throughput de pod alto liga sozinho acima de 1.000 nós, e o autoscaler ganhou fastpath bin packing, MIG maior e limites de QPS elevados. O aviso operacional é anti-affinity entre pods, que degrada scheduler e autoscaler em cluster grande — o texto sugere regular por resource request ou hostPort.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "Uber valida failover em produção com tráfego real, não com staging",
+    "url": "https://www.uber.com/br/en/blog/validating-production-failovers/",
+    "resumo": "O Muttloader usa o drain do mesh (Muttley) para concentrar tráfego real em menos instâncias até o alvo de CPU, com PID controller de P e D fixos e I calculado pela capacidade do serviço; um validador de elegibilidade (capacidade, tráfego, topologia, escalabilidade) barra o serviço antes do teste e o health monitor aborta por fila de processamento, exit inesperado, perda de pacote ou lockdown da empresa. Roda 2.000 testes por mês em ~500 serviços, achou 39 serviços críticos sem capacidade para o pico de fim de ano em 2025 e devolveu mais de 125 mil núcleos.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-04",
+    "titulo": "Azure HorizonDB em GA com busca vetorial e funções de IA dentro do Postgres",
+    "url": "https://www.infoq.com/news/2026/12/azure-horizondb-postgresql-ga/",
+    "resumo": "Postgres compatível com compute e storage desacoplados, GA em 13 regiões um ano depois do preview no Ignite 2025, agora com busca vetorial e funções de IA no banco. Avaliado pelo abstract.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  }
+]} videos={[]}>
+
+# Radar · 2026-12-04
+
+Radar de 2026-12-04: 28 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 28) e 0 vídeos selecionados.
+
+## Sem cor (era anterior à classificação por cor)
+
+- [AI] 🧪 [Harness de agente de código construído a partir do loop vazio](https://www.youtube.com/watch?v=hUCn9ZnXujQ) — Tejas Kumar (IBM) monta o harness passo a passo em volta de um loop vazio: inspecionar arquivo, chamar tool, agir sobre o resultado, e então acrescentar permissão, orçamento de uso e gestão de contexto. É a aula que faltava sobre a camada que decide se o modelo acerta. Avaliado pelo abstract (vídeo não assistido).
+- [AWS] 🧪 [Greenlight: provar formalmente que a regra barra a ação do agente](https://www.infoq.com/news/2026/12/aws-greenlight-agents/) — Já estava no acervo em 02/12 pelo vídeo; a revisão da InfoQ traz o que faltava. As políticas saem em Dogwood (Cedar com condições temporais sobre chamadas anteriores), são traduzidas em lógica formal e um solver procura qualquer sequência de tool calls da sessão que quebre a regra, e a execução fica fora do agente (AgentCore Gateway ou Strands Box), com modo log-only no gateway. Limitações declaradas: entrada de tool tratada como qualquer valor do tipo, IAM e diretório não são lidos, janela temporal de 24h e resultado pode ser Inconclusive; no teste do Fabio Douek, a regra de "consultar antes" só passou na quarta versão.
+- [AI] 🧪 [Instrução de sistema e tools mudando no meio da conversa sem quebrar o cache](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/) — Preview no Interactions API do Gemini: um passo `system_input` entra antes do `user_input` com `previous_interaction_id`, tem a mesma autoridade da instrução de topo, vence mensagem de usuário e mantém o prefixo cacheado; `added_tools`/`removed_tools` trocam funções sem reinvalidar o cache (só function tools, não MCP). Os dois workarounds antigos custavam caro: instrução em mensagem de usuário perdia autoridade e reescrever o system prompt reprocessava a conversa inteira.
+- [AI] 🧪 [Objetivo de negócio virando métrica de trace no LangSmith Engine](https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine) — Engine Goals: você descreve o resultado em linguagem natural ("resolver mais ticket de primeira", "mergear mais PR"), o Engine liga isso a uma métrica, abre PR para instrumentar o sinal que falta no trace e agrupa caminhos de execução para comparar o que deu certo com o que não deu. No caso interno (Content Studio), descobriu que pedido de revisão regenerava o vídeo inteiro e queimava o que já estava aprovado.
+- [AI] 🧪 [Qwen 4 35B-A3B: MoE multimodal, 3,8B ativos, 1M de contexto, Apache-2.0](https://huggingface.co/blog/qwen4) — Arquitetura híbrida (Gated DeltaNet nos três primeiros blocos de cada ciclo, Qwen Sparse Attention no quarto), 256 experts roteados, ~35B de parâmetros com ~3,8B ativos e 20,5B em embedding por camada (PLE), contexto nativo de 1M e entrada de texto, imagem e vídeo. Sai em BF16, FP8, GGUF e oQ/MLX com drafter MTP (22% mais rápido no M5 com Q4) e níveis de `reasoning_effort`; o post inclui receita de GRPO com TRL para triagem de alerta com citação de evidência.
+- [AI] 📚 [Grok Bot 1.0 por dentro: skill que repete a tarefa, eval cego e o que o harness ainda é dono](https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi) — Lauren Tan e Matt Palmer contam como o bot entrou no Slack e na call, os 11.000 PRs mergeados num mês com a taxa de revert ao lado (menos de um quinto foi feature nova) e o método de skill: a skill reformula a tarefa antes de agir, o SkillOpt otimiza o texto e comparações cegas com rubrica avaliam a skill. O eixo de arquitetura é o que sobra para o harness quando o modelo melhora e o que um computador dedicado muda num agente always-on.
+- [AI] 🧪 [Índice vetorial do Postgres comprimindo sozinho: 24x menos memória com PCA + SQ8](https://cloud.google.com/blog/products/databases/alloydb-scann-index-automatic-vector-compression/) — O ScaNN do AlloyDB aplica redução de dimensão por PCA e quantização SQ8 na criação do índice (redução típica de 67% a 87%), guarda o embedding bruto na tabela para re-rank exato e escala a 10 bilhões de vetores com 51 ms P95 a 95% de recall. Contra HNSW padrão do Postgres: 6x queries, 10x busca filtrada, 16x criação e 4x menos memória; 1 bilhão de vetores de 1536 dims cai de 5,59 TB para ~238 GB.
+- [AI] 🧪 [Merge risk em três sinais, não em "o diff parece ok"](https://www.youtube.com/watch?v=u97zh6Rx8to) — Itamar Friedman (Qodo) mostra que review pode não achar defeito e ainda assim aprovar mudança arriscada, e propõe três sinais separados: blast radius, complexidade comportamental e dano potencial. É o mesmo vocabulário de gate que o resto da semana trouxe. Avaliado pelo abstract (vídeo não assistido).
+- [AI] 📚 [Agente sempre ligado: fila, worker e memória fora do request](https://www.youtube.com/watch?v=GO6KZ2sooGY) — Ronnald Hawk defende a arquitetura always-on (fila, workers, memória, processamento assíncrono) como a que sustenta agente de verdade e usa uma trilha de harness assíncrono para WhatsApp como exemplo. Avaliado pelo abstract (vídeo não assistido).
+- [PRJ] 🧪 [Antigravity: automações construídas ao vivo](https://www.youtube.com/watch?v=Rv5Cf260MzY) — A equipe do Google Antigravity mostra atualizações e monta automações na plataforma agent-first, com Q&A. O mesmo stream aparece em duas URLs (https://www.youtube.com/watch?v=cvRZeNWyCAg). Avaliado pelo abstract (vídeo não assistido).
+- [AI] 📚 [Série GPT-Live: de onde veio o agente de voz](https://www.youtube.com/watch?v=iuVLXY4x9ic) — Primeira aula da série da OpenAI: da cascata (STT → LLM → TTS) ao Realtime e ao GPT-Live, comparando como cada abordagem trata conversa e qual mudança arquitetural cada salto exigiu. Avaliado pelo abstract (vídeo não assistido).
+- [AI] 🧪 [Delegação embutida no GPT-Live: o backend responde enquanto a conversa continua](https://www.youtube.com/watch?v=KaJxrRVUeDE) — Aula mostra como o GPT-Live delega trabalho mais complexo a um backend sem parar a fala e compara delegação embutida com delegação do cliente, configurando a integração via Responses. Avaliado pelo abstract (vídeo não assistido).
+- [AI] 🧪 [Avaliar agente de voz em dois eixos: qualidade da conversa e conclusão da tarefa](https://www.youtube.com/watch?v=Sxn7LP2ijrg) — Última aula da série: quais métricas usar, como escolher cenário de teste e por que um placar único esconde a falha que importa num agente de voz. Avaliado pelo abstract (vídeo não assistido).
+- [AI] 📚 [Execução durável: o que muda quando o workflow passa do request-response](https://blog.bytebytego.com/p/workflows-and-durable-execution-beyond) — Percorre máquina de estado, continuar depois do crash, duplicata e idempotência, recuperação, humano no meio do fluxo e orquestração versus coreografia. É a mesma gramática de um agente de longa duração que precisa sobreviver a restart. Avaliado pelo abstract (post pago).
+- [AI] 📚 [Grafo no banco é lento por álgebra, não por falta de índice](https://blog.dailydoseofds.com/p/why-your-graph-database-is-slow-caa) — Explica com código por que travessia de grafo vira multiplicação de matriz esparsa e onde a implementação perde tempo. Vale quando a memória do agente é modelada como grafo. Avaliado pelo abstract.
+- [AI] 📚 [Nem todo prompt merece o mesmo nível de confiança](https://blog.kilo.ai/p/not-every-prompt-needs-the-same-trust) — O argumento é rotear por confiança dentro da stack: modelo grátis, barato ou stealth resolve o que é raso, e o caro fica para o que exige. Avaliado pelo abstract.
+- [AI] 📚 [Como a OpenAI mede alinhamento: eval estático, monitoramento e auditoria adversarial](https://openai.com/index/how-we-measure-alignment) — Separa as três camadas, diz o que cada uma consegue revelar e onde falha. É o vocabulário de eval que vale copiar para gate de agente. Avaliado pelo abstract.
+- [AI] 📚 [Latência de inferência muda o que dá para construir](https://www.youtube.com/watch?v=5cLSqc4i3WY) — Natalie Serrino (Gimlet Labs) mostra que um turno de agente de dois minutos quebra o fluxo do dev e explica o trade-off entre velocidade de token e qualidade. Avaliado pelo abstract (vídeo não assistido).
+- [AI] 📚 [Curso novo: melhorar agente com eval, onde teste clássico não vale](https://www.youtube.com/watch?v=vajWLt7JWyc) — LangChain Academy parte do fato de que a mesma entrada gera saídas diferentes e que o agente pode chegar ao resultado por caminhos distintos. Avaliado pelo abstract (vídeo não assistido).
+- [AWS] 📚 [Entender o Amazon Ergo em uma aula](https://www.youtube.com/watch?v=GCz18Ucq8MQ) — ZazenCodes faz o explicador do modelo. O Ergo já entrou no acervo em 02/12 com preço e gateway; aqui é a aula. Avaliado pelo abstract (vídeo não assistido).
+- [PRJ] [CodeQL 2.27.5/6 melhora precisão e atualiza o JDK empacotado](https://blog.github.com/changelog/2026-12-04-codeql-2-27-5-6-improves-precision-and-updates-bundled-jdk/) — Duas versões seguidas do motor do code scanning: mais detecção com menos falso positivo e JDK embarcado atualizado.
+- [PRJ] [Autenticação servidor-a-servidor do GitHub Copilot em GA](https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/) — Serviços e agentes feitos com o Copilot SDK passam a usar token de curta duração em vez de credencial de usuário, o que muda como se desenha agente que chama Copilot em nome de alguém.
+- [PRJ] [Copilot code review passa a marcar dependência vulnerável e licença no PR](https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/) — O review sinaliza a dependência de risco no PR que a introduz, antes do merge; os dois scans estão em public preview.
+- [PRJ] [17 conectores novos no Copilot, todos MCP verificado pelo GitHub](https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/) — Azure DevOps, Trello, Cypress e mais 14 serviços entram em public preview e se somam aos 30+ já conectáveis.
+- [PRJ] [Repositório Git com SHA-256 entra em public preview](https://blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/) — Alternativa ao SHA-1 para repositório novo no github.com e no GitHub Enterprise Cloud com data residency.
+- [AWS] 🧪 [GKE escala sozinho até 5.000 nós em menos de cinco minutos](https://cloud.google.com/blog/products/containers-kubernetes/fast-self-service-gke-scaling-to-5000-nodes/) — Sem ticket de suporte: o control plane passa a se dimensionar com janela de oito dias de histórico e não encolhe antes do pico diário ou semanal, o throughput de pod alto liga sozinho acima de 1.000 nós, e o autoscaler ganhou fastpath bin packing, MIG maior e limites de QPS elevados. O aviso operacional é anti-affinity entre pods, que degrada scheduler e autoscaler em cluster grande — o texto sugere regular por resource request ou hostPort.
+- [AWS] 📚 [Uber valida failover em produção com tráfego real, não com staging](https://www.uber.com/br/en/blog/validating-production-failovers/) — O Muttloader usa o drain do mesh (Muttley) para concentrar tráfego real em menos instâncias até o alvo de CPU, com PID controller de P e D fixos e I calculado pela capacidade do serviço; um validador de elegibilidade (capacidade, tráfego, topologia, escalabilidade) barra o serviço antes do teste e o health monitor aborta por fila de processamento, exit inesperado, perda de pacote ou lockdown da empresa. Roda 2.000 testes por mês em ~500 serviços, achou 39 serviços críticos sem capacidade para o pico de fim de ano em 2025 e devolveu mais de 125 mil núcleos.
+- [AI] 📚 [Azure HorizonDB em GA com busca vetorial e funções de IA dentro do Postgres](https://www.infoq.com/news/2026/12/azure-horizondb-postgresql-ga/) — Postgres compatível com compute e storage desacoplados, GA em 13 regiões um ano depois do preview no Ignite 2025, agora com busca vetorial e funções de IA no banco. Avaliado pelo abstract.
+
+</RadarDia>

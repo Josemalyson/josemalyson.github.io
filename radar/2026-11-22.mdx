@@ -1,0 +1,300 @@
+---
+title: "Radar · 2026-11-22"
+sidebar_label: "2026-11-22"
+description: "Radar de 2026-11-22: 16 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 16) e 4 vídeos selecionados."
+radar_data: "2026-11-22"
+radar_vermelhos: 0
+radar_amarelos: 0
+radar_verdes: 0
+radar_sem_cor: 16
+radar_videos: 4
+radar_total: 16
+---
+
+{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza data/itens/videos; a lista textual abaixo (children) existe para a busca local indexar o fonte MDX. */}
+
+import RadarDia from '@site/src/components/RadarDia';
+
+<RadarDia data="2026-11-22" itens={[
+  {
+    "data": "2026-11-22",
+    "titulo": "Claude Code vazou segredo pelo \"Don't Ask Again\"",
+    "url": "https://www.infoq.com/news/2026/11/claude-code-leaking-secrets/",
+    "resumo": "Apiiro achou 1.122 segredos em `claude/settings.local.json` e 1.160 no histórico git, em 63 organizações; o GitGuardian contou 31.088 em repos públicos, 5.343 ainda válidos. O \"não perguntar de novo\" grava o comando com a senha dentro e a regra vai para o ignore global, não para o `.gitignore` do repo. Testar: varrer `.claude/settings.local.json` por segredo dentro de comando, tirar do índice com `git rm --cached`, pôr no `.gitignore` do repo e rotacionar o que apareceu.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": true
+  },
+  {
+    "data": "2026-11-22",
+    "titulo": "LangChain: fábrica de conhecimento para agente",
+    "url": "https://www.langchain.com/blog/knowledge-factory",
+    "resumo": "O time mantém a base de conhecimento dos agentes atualizada com um agente curador: os agentes sinalizam o que faltou e o curador escreve a correção em background. É o desenho que falta no vault — quem escreve a página quando o agente descobre a lacuna. Testar: fazer o agente registrar a lacuna durante a tarefa e medir quantas viram página na semana seguinte.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "ING"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-22",
+    "titulo": "CLI-Anything: deixar qualquer software agent-native",
+    "url": "https://github.com/HKUDS/CLI-Anything",
+    "resumo": "Projeto do HKUDS com um CLI-Hub para expor ferramenta existente como CLI que o agente usa sem prompt especial — a camada que transforma software em tool. Testar: embrulhar uma ferramenta sua em CLI + skill e medir se o agente a usa sem instrução no prompt.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-22",
+    "titulo": "cursor/plugins: spec de plugin e plugins oficiais",
+    "url": "https://github.com/cursor/plugins",
+    "resumo": "O Cursor publicou a especificação de plugin e os plugins oficiais — a mesma jogada que o Claude Code fez com skill e hook, agora com empacotamento. Testar: portar um hook do seu harness para a spec e comparar com o que você já faz por skill.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-22",
+    "titulo": "diagram-design: 45 diagramas em HTML+SVG para agente",
+    "url": "https://github.com/cathrynlavery/diagram-design",
+    "resumo": "Skill de diagrama editorial para Claude Code, Codex, Copilot e Cursor: 45 tipos em HTML e SVG autocontido, sem Mermaid. Casa com o padrão html-first dos seus artefatos. Testar: gerar o diagrama de arquitetura do vault com a skill e comparar com o que você desenha à mão.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "CON"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-22",
+    "titulo": "last30days-skill: pesquisa um tema em 6 fontes",
+    "url": "https://github.com/mvanhorn/last30days-skill",
+    "resumo": "Skill que varre Reddit, X, YouTube, HN, Polymarket e web e sintetiza com fonte — o mesmo recorte do Radar, feito por skill genérica. Testar: rodar num tema do dia e comparar a cobertura com a coleta do RSS.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "ING"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-22",
+    "titulo": "opensre: agente open source para CI/CD",
+    "url": "https://github.com/Tracer-Cloud/opensre",
+    "resumo": "Agente que investiga falha de pipeline e confiabilidade de CI/CD, com 395 estrelas no dia. Testar: apontar para o CI do vault e ver se ele acha o job que mais falha antes de você abrir o log.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-22",
+    "titulo": "Thoughtworks: a economia do harness de agente",
+    "url": "https://www.youtube.com/watch?v=Z-q5FDDdW5w",
+    "resumo": "Chris Kramer (Head de IA das Américas) e Nate Schutta, na XConf Americas: onde o custo de token nasce no laço, nas tools e no contexto, não no preço do modelo.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-22",
+    "titulo": "Thoughtworks: avaliação de IA que reduz incerteza",
+    "url": "https://www.youtube.com/watch?v=MaACTRVSLdY",
+    "resumo": "Fabio Leite, Senior QA na Thoughtworks, sobre desenho de avaliação de sistema com IA: como medir para reduzir incerteza em vez de produzir mais uma.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-22",
+    "titulo": "Thoughtworks: platform engineering na organização AI-native",
+    "url": "https://www.youtube.com/watch?v=NsWScCbRLJc",
+    "resumo": "Jason Wolfe, estrategista da Thoughtworks, sobre platform engineering numa organização que passa a operar com agente.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-22",
+    "titulo": "O que o analista sabe e o agente não",
+    "url": "https://www.youtube.com/watch?v=4KJ0tviggFI",
+    "resumo": "Premanand Chandrasekaran sobre o conhecimento tácito do analista que o agente não tem — o que precisa ser documentado para o dado ficar pronto para IA.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-22",
+    "titulo": "Vibe coding funciona. Até não funcionar.",
+    "url": "https://www.youtube.com/watch?v=lbo5Hp1WUEw",
+    "resumo": "Andrea Santacruz e Slin Castro sobre o ponto em que o vibe coding deixa de entregar e o que volta a ser necessário.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-22",
+    "titulo": "minimind: treinar um LLM de 64M em 2 horas",
+    "url": "https://github.com/jingyaogong/minimind",
+    "resumo": "Treino de modelo do zero em duas horas, com código e dado — a menor escala possível para entender o pipeline antes de falar de fine-tuning.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-22",
+    "titulo": "Grafana 13.3: variável compartilhada e Notebooks",
+    "url": "https://www.infoq.com/news/2026/11/grafana-13-3-shared-variables/",
+    "resumo": "Variáveis de dashboard compartilhadas entre painéis e Notebooks para registrar a investigação, ambos em preview e atrás de feature toggle no self-managed.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-22",
+    "titulo": "LinkedIn: Kubernetes próprio em 500 mil servidores bare metal",
+    "url": "https://www.linkedin.com/blog/engineering/infrastructure/how-linkedin-runs-compute-self-managed-kubernetes-on-500000-bare-metal-servers",
+    "resumo": "Kubernetes self-managed em bare metal, clusters em torno de 6.000 nós, 20 maintenance zones por data center, etcd com quota de 32 GiB, um protocolo único de disruption para manutenção planejada e não planejada, patch da frota inteira sem humano em menos de 30 dias e 99,9% dos deploys terminando sem falha de infraestrutura. É a referência de plataforma interna que o EKS gerenciado não te dá.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS",
+      "ING"
+    ],
+    "tipo": "registro",
+    "destaque": true
+  },
+  {
+    "data": "2026-11-22",
+    "titulo": "Simon Willison: Muru, servidor Rust para Python",
+    "url": "https://simonwillison.net/2026/Nov/21/muru/",
+    "resumo": "Graham Dumpleton, autor do mod_wsgi, lançou o Muru: servidor em Rust assistido por IA para servir aplicação Python em produção, vinte anos depois de começar a pensar no problema.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  }
+]} videos={[
+  {
+    "titulo": "Your design system has a new user: AI",
+    "url": "https://www.youtube.com/watch?v=tJN_d5fS6os",
+    "canal": null,
+    "resumo": "Thoughtworks, 21/11 (XConf Americas 2026). Design system passa a ser consumido por agente, não só humano — muda contrato, tokens e documentação. Serve à missão [PRJ]: seu harness e as skills precisam expor comportamento legível por agente.",
+    "data": "2026-11-22",
+    "dataVideo": null,
+    "temas": [
+      "CON"
+    ],
+    "diaOrigem": "2026-11-22"
+  },
+  {
+    "titulo": "Clay's Head of AI on Reading Traces With Hundreds of Tool Calls",
+    "url": "https://www.youtube.com/shorts/tPszikxVpgE",
+    "canal": "LangChain",
+    "resumo": "Como ler traces com centenas de chamadas de tool sem afogar em ruído. Serve à missão [AI] [PRJ]: observabilidade dos seus agentes com many-tool calls.",
+    "data": "2026-11-22",
+    "dataVideo": "2026-11-20",
+    "temas": [
+      "ING"
+    ],
+    "diaOrigem": "2026-11-22"
+  },
+  {
+    "titulo": "LangSmith Tool Gateway: Secure, Governed Tool Use for Agents",
+    "url": "https://www.youtube.com/watch?v=achbbrgQnRA",
+    "canal": "LangChain",
+    "resumo": "Gateway de tools com uso governado e seguro para agentes. Serve à missão [AI] [ING]: o gate de permissões por tool que você já discute no board.",
+    "data": "2026-11-22",
+    "dataVideo": "2026-11-19",
+    "temas": [
+      "ING"
+    ],
+    "diaOrigem": "2026-11-22"
+  },
+  {
+    "titulo": "Offline and Online Evals Work Like Hiring a Teammate",
+    "url": "https://www.youtube.com/shorts/FWk1txbbdiY",
+    "canal": "LangChain",
+    "resumo": "Eval offline e online como contratação de colega: o que medir antes e depois de liberar o agente. Serve à missão [AI] [PRJ]: critério de pronto dos cards e gates do app.",
+    "data": "2026-11-22",
+    "dataVideo": "2026-11-18",
+    "temas": [
+      "ING"
+    ],
+    "diaOrigem": "2026-11-22"
+  }
+]}>
+
+# Radar · 2026-11-22
+
+Radar de 2026-11-22: 16 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 16) e 4 vídeos selecionados.
+
+## Sem cor (era anterior à classificação por cor)
+
+- [AI] 🎯 [Claude Code vazou segredo pelo "Don't Ask Again"](https://www.infoq.com/news/2026/11/claude-code-leaking-secrets/) — Apiiro achou 1.122 segredos em `claude/settings.local.json` e 1.160 no histórico git, em 63 organizações; o GitGuardian contou 31.088 em repos públicos, 5.343 ainda válidos. O "não perguntar de novo" grava o comando com a senha dentro e a regra vai para o ignore global, não para o `.gitignore` do repo. Testar: varrer `.claude/settings.local.json` por segredo dentro de comando, tirar do índice com `git rm --cached`, pôr no `.gitignore` do repo e rotacionar o que apareceu.
+- [AI ING] 🧪 [LangChain: fábrica de conhecimento para agente](https://www.langchain.com/blog/knowledge-factory) — O time mantém a base de conhecimento dos agentes atualizada com um agente curador: os agentes sinalizam o que faltou e o curador escreve a correção em background. É o desenho que falta no vault — quem escreve a página quando o agente descobre a lacuna. Testar: fazer o agente registrar a lacuna durante a tarefa e medir quantas viram página na semana seguinte.
+- [AI] 🧪 [CLI-Anything: deixar qualquer software agent-native](https://github.com/HKUDS/CLI-Anything) — Projeto do HKUDS com um CLI-Hub para expor ferramenta existente como CLI que o agente usa sem prompt especial — a camada que transforma software em tool. Testar: embrulhar uma ferramenta sua em CLI + skill e medir se o agente a usa sem instrução no prompt.
+- [AI] 🧪 [cursor/plugins: spec de plugin e plugins oficiais](https://github.com/cursor/plugins) — O Cursor publicou a especificação de plugin e os plugins oficiais — a mesma jogada que o Claude Code fez com skill e hook, agora com empacotamento. Testar: portar um hook do seu harness para a spec e comparar com o que você já faz por skill.
+- [AI CON] 🧪 [diagram-design: 45 diagramas em HTML+SVG para agente](https://github.com/cathrynlavery/diagram-design) — Skill de diagrama editorial para Claude Code, Codex, Copilot e Cursor: 45 tipos em HTML e SVG autocontido, sem Mermaid. Casa com o padrão html-first dos seus artefatos. Testar: gerar o diagrama de arquitetura do vault com a skill e comparar com o que você desenha à mão.
+- [AI ING] 🧪 [last30days-skill: pesquisa um tema em 6 fontes](https://github.com/mvanhorn/last30days-skill) — Skill que varre Reddit, X, YouTube, HN, Polymarket e web e sintetiza com fonte — o mesmo recorte do Radar, feito por skill genérica. Testar: rodar num tema do dia e comparar a cobertura com a coleta do RSS.
+- [AI AWS] 🧪 [opensre: agente open source para CI/CD](https://github.com/Tracer-Cloud/opensre) — Agente que investiga falha de pipeline e confiabilidade de CI/CD, com 395 estrelas no dia. Testar: apontar para o CI do vault e ver se ele acha o job que mais falha antes de você abrir o log.
+- [AI] 📚 [Thoughtworks: a economia do harness de agente](https://www.youtube.com/watch?v=Z-q5FDDdW5w) — Chris Kramer (Head de IA das Américas) e Nate Schutta, na XConf Americas: onde o custo de token nasce no laço, nas tools e no contexto, não no preço do modelo.
+- [AI ING] 📚 [Thoughtworks: avaliação de IA que reduz incerteza](https://www.youtube.com/watch?v=MaACTRVSLdY) — Fabio Leite, Senior QA na Thoughtworks, sobre desenho de avaliação de sistema com IA: como medir para reduzir incerteza em vez de produzir mais uma.
+- [AI AWS] 📚 [Thoughtworks: platform engineering na organização AI-native](https://www.youtube.com/watch?v=NsWScCbRLJc) — Jason Wolfe, estrategista da Thoughtworks, sobre platform engineering numa organização que passa a operar com agente.
+- [AI ING] 📚 [O que o analista sabe e o agente não](https://www.youtube.com/watch?v=4KJ0tviggFI) — Premanand Chandrasekaran sobre o conhecimento tácito do analista que o agente não tem — o que precisa ser documentado para o dado ficar pronto para IA.
+- [AI] 📚 [Vibe coding funciona. Até não funcionar.](https://www.youtube.com/watch?v=lbo5Hp1WUEw) — Andrea Santacruz e Slin Castro sobre o ponto em que o vibe coding deixa de entregar e o que volta a ser necessário.
+- [AI] 📚 [minimind: treinar um LLM de 64M em 2 horas](https://github.com/jingyaogong/minimind) — Treino de modelo do zero em duas horas, com código e dado — a menor escala possível para entender o pipeline antes de falar de fine-tuning.
+- [AWS] [Grafana 13.3: variável compartilhada e Notebooks](https://www.infoq.com/news/2026/11/grafana-13-3-shared-variables/) — Variáveis de dashboard compartilhadas entre painéis e Notebooks para registrar a investigação, ambos em preview e atrás de feature toggle no self-managed.
+- [AWS ING] 🎯 [LinkedIn: Kubernetes próprio em 500 mil servidores bare metal](https://www.linkedin.com/blog/engineering/infrastructure/how-linkedin-runs-compute-self-managed-kubernetes-on-500000-bare-metal-servers) — Kubernetes self-managed em bare metal, clusters em torno de 6.000 nós, 20 maintenance zones por data center, etcd com quota de 32 GiB, um protocolo único de disruption para manutenção planejada e não planejada, patch da frota inteira sem humano em menos de 30 dias e 99,9% dos deploys terminando sem falha de infraestrutura. É a referência de plataforma interna que o EKS gerenciado não te dá.
+- [AI] 📚 [Simon Willison: Muru, servidor Rust para Python](https://simonwillison.net/2026/Nov/21/muru/) — Graham Dumpleton, autor do mod_wsgi, lançou o Muru: servidor em Rust assistido por IA para servir aplicação Python em produção, vinte anos depois de começar a pensar no problema.
+
+## 🎓 Vídeos selecionados
+
+- 🎓 [CON] [Your design system has a new user: AI](https://www.youtube.com/watch?v=tJN_d5fS6os). Thoughtworks, 21/11 (XConf Americas 2026). Design system passa a ser consumido por agente, não só humano — muda contrato, tokens e documentação. Serve à missão [PRJ]: seu harness e as skills precisam expor comportamento legível por agente.
+- 🎓 [ING] [Clay's Head of AI on Reading Traces With Hundreds of Tool Calls](https://www.youtube.com/shorts/tPszikxVpgE) — LangChain, 2026-11-20. Como ler traces com centenas de chamadas de tool sem afogar em ruído. Serve à missão [AI] [PRJ]: observabilidade dos seus agentes com many-tool calls.
+- 🎓 [ING] [LangSmith Tool Gateway: Secure, Governed Tool Use for Agents](https://www.youtube.com/watch?v=achbbrgQnRA) — LangChain, 2026-11-19. Gateway de tools com uso governado e seguro para agentes. Serve à missão [AI] [ING]: o gate de permissões por tool que você já discute no board.
+- 🎓 [ING] [Offline and Online Evals Work Like Hiring a Teammate](https://www.youtube.com/shorts/FWk1txbbdiY) — LangChain, 2026-11-18. Eval offline e online como contratação de colega: o que medir antes e depois de liberar o agente. Serve à missão [AI] [PRJ]: critério de pronto dos cards e gates do app.
+
+</RadarDia>

@@ -1,0 +1,314 @@
+---
+title: "Radar · 2026-12-05"
+sidebar_label: "2026-12-05"
+description: "Radar de 2026-12-05: 22 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 22) e 0 vídeos selecionados."
+radar_data: "2026-12-05"
+radar_vermelhos: 0
+radar_amarelos: 0
+radar_verdes: 0
+radar_sem_cor: 22
+radar_videos: 0
+radar_total: 22
+---
+
+{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza data/itens/videos; a lista textual abaixo (children) existe para a busca local indexar o fonte MDX. */}
+
+import RadarDia from '@site/src/components/RadarDia';
+
+<RadarDia data="2026-12-05" itens={[
+  {
+    "data": "2026-12-05",
+    "titulo": "ABFS: checkout de 36 min para 8 s com filesystem virtual e cache de build compartilhado",
+    "url": "https://www.infoq.com/news/2026/12/google-abfs-large-git-repos/",
+    "resumo": "Google abriu o ABFS no GitHub: CASFS (módulo de kernel) expõe o SHA dos objetos Git em xattr, então o checkout baixa só metadado e cada arquivo desce quando o build toca nele, com Ninja-go fazendo cache de build em duas fases por conteúdo. No Android o checkout caiu de ~36 min para menos de 8 s e o build completo de ~80 min para pouco mais de 2 min; como o código não é duplicado no disco, dá para montar vários workspaces de agente em paralelo na mesma máquina.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-05",
+    "titulo": "AutoClean do Uber: 16 mil flags e 1 milhão de linhas removidas com CI como fonte de verdade",
+    "url": "https://www.infoq.com/news/2026/12/uber-autoclean-flag-cleanup/",
+    "resumo": "O agente decide a propagação do valor da flag e chama o PolyglotPiranha por MCP para a reescrita determinística; quando a CI quebra, fixers de escopo restrito tentam reparar em ciclo (um test fixer não edita código de produção, para não fazer o teste passar mudando o comportamento que ele verifica). Antes do review humano, o CodeCourt valida com revisor independente por propriedade: sem adição, semântica preservada, sem intent drift e sem artefato de agente sobrando.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-05",
+    "titulo": "Memória longa como busca: Meta trata histórico de engajamento como corpus de RAG com MMR",
+    "url": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/",
+    "resumo": "Em vez do LastN (últimos N eventos), cada pedido de anúncio vira query contra um índice do histórico dividido por tempo e tópico, e o MMR penaliza candidato que só repete o interesse recente para trazer o antigo. Resultado: +1% de CTR e +1,2% de conversão com 5–10x menos compute que escalar histórico linearmente — é a mesma pergunta da memória do agente, como recuperar o antigo sem o recente dominar.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-05",
+    "titulo": "Orçamento de latência do harness em três padrões",
+    "url": "https://www.youtube.com/watch?v=ggIiousIwMo",
+    "resumo": "Sam Witteveen parte do fato de que todo agente tem um orçamento de latência e mostra três padrões de harness para caber nele quando a inferência fica mais rápida (vídeo patrocinado pela SambaNova). Avaliado pelo abstract (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-05",
+    "titulo": "Delegar em vez de promptar: o PR passa a carregar a trilha de decisão do agente",
+    "url": "https://www.youtube.com/watch?v=OU0iA4Xo3Xw",
+    "resumo": "Ross Cefalu e Dex Horthy (Factory) mostram o Workstreams: a unidade de trabalho deixa de ser o prompt e passa a ser a delegação, com trilha de decisões e checagens anexada — o que muda o que se revisa no PR. Avaliado pelo abstract (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-05",
+    "titulo": "Quando o volume de PR quadruplica, review passa a julgar intenção",
+    "url": "https://www.youtube.com/watch?v=Hs6nyeN5-bw",
+    "resumo": "Ankit Jain conta como a Aviator, com nove engenheiros, saiu de ler diff para revisar intenção e decisões quando os PRs multiplicaram por quatro. Avaliado pelo abstract (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-05",
+    "titulo": "Ishaan Dey: quando o agente constrói quase tudo, julgar o que deve existir vira o trabalho",
+    "url": "https://www.youtube.com/watch?v=JNcLmpm7Gds",
+    "resumo": "Lições de quem desenhou e lançou o Google Antigravity sobre escalar com o modelo melhorando embaixo e onde sobra julgamento humano. Avaliado pelo abstract (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-05",
+    "titulo": "O time de dados como provedor de contexto para o agente",
+    "url": "https://www.youtube.com/watch?v=jluFLznjXSo",
+    "resumo": "George Fraser (Fivetran) argumenta que o agente já escreve SQL e monta dashboard, mas precisa de contexto de negócio confiável, e que o caminho é entregá-lo pelo warehouse e pelos modelos dbt que já existem. Avaliado pelo abstract (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-05",
+    "titulo": "Intelligence Index v5: 60% do peso em teste privado, e um roteador aberto por piso de qualidade",
+    "url": "https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/",
+    "resumo": "A Artificial Analysis reescreveu o índice para resistir a lab que treina no teste público: 60% do peso vem de teste privado ou resposta retida, com coding, ciência, trabalho de conhecimento e capacidade geral em partes iguais; a corrida AA-Briefcase mostra que turnos, reuso de contexto e qualidade do artefato é que decidem o custo. De quebra lançaram o Tokedex, roteador/gateway aberto que usa o score do benchmark como piso de qualidade e manda para o modelo mais barato elegível.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-05",
+    "titulo": "Grafo de conhecimento como camada de contexto entre agentes",
+    "url": "https://cloud.google.com/blog/products/ai-machine-learning/add-knowledge-graphs-to-your-context-layer-in-gemini-with-the-neo4j-agent/",
+    "resumo": "O Neo4j Agent no Marketplace do Google Cloud entra ao lado dos agentes de Salesforce, Workday e ServiceNow para resolver o que o Gemini não sabe: como as entidades de um sistema se relacionam com as de outro. A tese é que extrair entidades e popular um grafo vivo deixou de exigir ontologia manual.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-05",
+    "titulo": "LLM interrogatório e harness feito para o seu problema",
+    "url": "https://martinfowler.com/fragments/2026-12-05.html",
+    "resumo": "Nos Fragments, Fowler destaca o mergulho do Matt Pocock no próprio fluxo: LLM interrogatório com a skill grill-with-docs para fixar vocabulário (Ubiquitous Language) e retrospectiva depois para melhorar o design. Na mesma edição, Chris Ford: quase todo time que chegou a desenvolvimento autônomo de verdade tinha harness específico do problema, não fábrica genérica de software.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-05",
+    "titulo": "KV cache estourando: o que o servidor faz quando a memória acaba",
+    "url": "https://blog.dailydoseofds.com/p/what-happens-when-an-llm-server-runs",
+    "resumo": "Percorre o caminho da requisição quando o cache de chave/valor enche (preempção, recomputação, espera) — pergunta clássica de entrevista que também explica o custo real de sessão longa de agente. Avaliado pelo abstract.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-05",
+    "titulo": "Generative UI com A2UI e apps MCP (A2UI já está no acervo)",
+    "url": "https://www.youtube.com/watch?v=gHULwPDLQrI",
+    "resumo": "A2UI já entrou no acervo em 31/10; o novo é o walkthrough do Google Cloud Tech combinando A2UI com apps MCP, para a UI nascer de componentes declarativos em vez de HTML livre. Avaliado pelo abstract (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-05",
+    "titulo": "Softmax só diz \"nenhuma\" se for treinado com casos sem resposta",
+    "url": "https://towardsdatascience.com/why-softmax-classifiers-never-say-none-until-you-train-on-no-answer-cases/",
+    "resumo": "Ablação em 7.537 casos: softmax com limiar acerta 61% das decisões e treinar com casos sem resposta sobe para ~69%. Vale para classificador de roteamento e para gate que precisa saber dizer \"não sei\". Avaliado pelo abstract.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-05",
+    "titulo": "Lustre gerenciado no GKE: KV cache compartilhado entre pods de inferência",
+    "url": "https://cloud.google.com/blog/products/containers-kubernetes/ai-training-and-kv-cache-inference-on-gke-with-managed-lustre/",
+    "resumo": "Com o CSI driver do Managed Lustre o volume entra na hierarquia HBM → RAM → Lustre, e pods com llm-d 1.0 reaproveitam o mesmo cache de prompt em vez de recomputar contexto. No benchmark com Llama-3.3-70B em 48 H100 e 95% de hit de prefixo: >50% de economia de TCO e ~60% menos horas de GPU; Atlassian relata restore de 5 min sob Spot e 70% melhor uso de GPU.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-05",
+    "titulo": "War room do BFCM: 13,1 M req/s em dois CDNs e ~305 GB/s de telemetria",
+    "url": "https://shopify.engineering/bfcm-war-room",
+    "resumo": "Números do fim de semana: 13,1 M de req/s no pico (primeira vez servindo por Cloudflare e Google), 71,2 M QPS de MySQL, 969 mil req/s de GraphQL, ~305 GB de logs/traces/exceções por segundo e tráfego indicado por IA 5,8x maior no ano.",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-05",
+    "titulo": "Kiro e AWS Quick: quem usa, quantas horas de agente e por time",
+    "url": "https://aws.amazon.com/blogs/machine-learning/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/",
+    "resumo": "Script de setup open source entrega quatro datasets de uso via CloudWatch Logs → S3 → Glue → Athena → Quick (chat, horas de agente, feedback, uso de índice) e junta com relatórios do Kiro e dados do IAM Identity Center para alocar custo por time. É o dado que costuma faltar para justificar agente internamente.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-05",
+    "titulo": "AWS Interconnect - last mile em GA com Megaport",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/interconnect-last-mile-ga-megaport/",
+    "resumo": "Conecta data center, filial ou colocation à AWS pela rede da Megaport sem montar link dedicado próprio; agora GA.",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-05",
+    "titulo": "GitHub: métricas de PR por usuário na API de uso do Copilot",
+    "url": "https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/",
+    "resumo": "Relatórios de 1 e 28 dias ganharam o objeto pull_requests por usuário (criados, revisados, mergeados e quanto veio do Copilot cloud agent ou do code review). Antes só existia agregado — é o número para medir adoção de agente de código por pessoa.",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-05",
+    "titulo": "Tokens de usuário de GitHub Apps e OAuth passam a expirar em 8h",
+    "url": "https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/",
+    "resumo": "A partir de 05/01/2027, app novo registrado só emite token de usuário expirável (8h) com refresh; token já emitido não muda. Quem constrói agente que age em nome de alguém precisa do fluxo de refresh.",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-05",
+    "titulo": "Cobertura de código por repositório no GitHub em public preview",
+    "url": "https://blog.github.com/changelog/2026-12-04-repository-code-coverage-view-is-now-in-public-preview/",
+    "resumo": "View de cobertura dentro do Code Quality mostra o percentual de linhas executadas pelos testes, por repositório.",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-05",
+    "titulo": "Copilot no VS Code: o que entrou em novembro",
+    "url": "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/",
+    "resumo": "Resumo das versões 1.145 a 1.148 do VS Code em novembro/2026.",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  }
+]} videos={[]}>
+
+# Radar · 2026-12-05
+
+Radar de 2026-12-05: 22 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 22) e 0 vídeos selecionados.
+
+## Sem cor (era anterior à classificação por cor)
+
+- [AI] 🧪 [ABFS: checkout de 36 min para 8 s com filesystem virtual e cache de build compartilhado](https://www.infoq.com/news/2026/12/google-abfs-large-git-repos/) — Google abriu o ABFS no GitHub: CASFS (módulo de kernel) expõe o SHA dos objetos Git em xattr, então o checkout baixa só metadado e cada arquivo desce quando o build toca nele, com Ninja-go fazendo cache de build em duas fases por conteúdo. No Android o checkout caiu de ~36 min para menos de 8 s e o build completo de ~80 min para pouco mais de 2 min; como o código não é duplicado no disco, dá para montar vários workspaces de agente em paralelo na mesma máquina.
+- [AI] 🧪 [AutoClean do Uber: 16 mil flags e 1 milhão de linhas removidas com CI como fonte de verdade](https://www.infoq.com/news/2026/12/uber-autoclean-flag-cleanup/) — O agente decide a propagação do valor da flag e chama o PolyglotPiranha por MCP para a reescrita determinística; quando a CI quebra, fixers de escopo restrito tentam reparar em ciclo (um test fixer não edita código de produção, para não fazer o teste passar mudando o comportamento que ele verifica). Antes do review humano, o CodeCourt valida com revisor independente por propriedade: sem adição, semântica preservada, sem intent drift e sem artefato de agente sobrando.
+- [AI] 🧪 [Memória longa como busca: Meta trata histórico de engajamento como corpus de RAG com MMR](https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/) — Em vez do LastN (últimos N eventos), cada pedido de anúncio vira query contra um índice do histórico dividido por tempo e tópico, e o MMR penaliza candidato que só repete o interesse recente para trazer o antigo. Resultado: +1% de CTR e +1,2% de conversão com 5–10x menos compute que escalar histórico linearmente — é a mesma pergunta da memória do agente, como recuperar o antigo sem o recente dominar.
+- [AI] 🧪 [Orçamento de latência do harness em três padrões](https://www.youtube.com/watch?v=ggIiousIwMo) — Sam Witteveen parte do fato de que todo agente tem um orçamento de latência e mostra três padrões de harness para caber nele quando a inferência fica mais rápida (vídeo patrocinado pela SambaNova). Avaliado pelo abstract (vídeo não assistido).
+- [AI] 🧪 [Delegar em vez de promptar: o PR passa a carregar a trilha de decisão do agente](https://www.youtube.com/watch?v=OU0iA4Xo3Xw) — Ross Cefalu e Dex Horthy (Factory) mostram o Workstreams: a unidade de trabalho deixa de ser o prompt e passa a ser a delegação, com trilha de decisões e checagens anexada — o que muda o que se revisa no PR. Avaliado pelo abstract (vídeo não assistido).
+- [AI] 📚 [Quando o volume de PR quadruplica, review passa a julgar intenção](https://www.youtube.com/watch?v=Hs6nyeN5-bw) — Ankit Jain conta como a Aviator, com nove engenheiros, saiu de ler diff para revisar intenção e decisões quando os PRs multiplicaram por quatro. Avaliado pelo abstract (vídeo não assistido).
+- [AI] 📚 [Ishaan Dey: quando o agente constrói quase tudo, julgar o que deve existir vira o trabalho](https://www.youtube.com/watch?v=JNcLmpm7Gds) — Lições de quem desenhou e lançou o Google Antigravity sobre escalar com o modelo melhorando embaixo e onde sobra julgamento humano. Avaliado pelo abstract (vídeo não assistido).
+- [AI] 📚 [O time de dados como provedor de contexto para o agente](https://www.youtube.com/watch?v=jluFLznjXSo) — George Fraser (Fivetran) argumenta que o agente já escreve SQL e monta dashboard, mas precisa de contexto de negócio confiável, e que o caminho é entregá-lo pelo warehouse e pelos modelos dbt que já existem. Avaliado pelo abstract (vídeo não assistido).
+- [AI] 🧪 [Intelligence Index v5: 60% do peso em teste privado, e um roteador aberto por piso de qualidade](https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/) — A Artificial Analysis reescreveu o índice para resistir a lab que treina no teste público: 60% do peso vem de teste privado ou resposta retida, com coding, ciência, trabalho de conhecimento e capacidade geral em partes iguais; a corrida AA-Briefcase mostra que turnos, reuso de contexto e qualidade do artefato é que decidem o custo. De quebra lançaram o Tokedex, roteador/gateway aberto que usa o score do benchmark como piso de qualidade e manda para o modelo mais barato elegível.
+- [AI] 🧪 [Grafo de conhecimento como camada de contexto entre agentes](https://cloud.google.com/blog/products/ai-machine-learning/add-knowledge-graphs-to-your-context-layer-in-gemini-with-the-neo4j-agent/) — O Neo4j Agent no Marketplace do Google Cloud entra ao lado dos agentes de Salesforce, Workday e ServiceNow para resolver o que o Gemini não sabe: como as entidades de um sistema se relacionam com as de outro. A tese é que extrair entidades e popular um grafo vivo deixou de exigir ontologia manual.
+- [AI] 📚 [LLM interrogatório e harness feito para o seu problema](https://martinfowler.com/fragments/2026-12-05.html) — Nos Fragments, Fowler destaca o mergulho do Matt Pocock no próprio fluxo: LLM interrogatório com a skill grill-with-docs para fixar vocabulário (Ubiquitous Language) e retrospectiva depois para melhorar o design. Na mesma edição, Chris Ford: quase todo time que chegou a desenvolvimento autônomo de verdade tinha harness específico do problema, não fábrica genérica de software.
+- [AI] 🧪 [KV cache estourando: o que o servidor faz quando a memória acaba](https://blog.dailydoseofds.com/p/what-happens-when-an-llm-server-runs) — Percorre o caminho da requisição quando o cache de chave/valor enche (preempção, recomputação, espera) — pergunta clássica de entrevista que também explica o custo real de sessão longa de agente. Avaliado pelo abstract.
+- [AI] 🧪 [Generative UI com A2UI e apps MCP (A2UI já está no acervo)](https://www.youtube.com/watch?v=gHULwPDLQrI) — A2UI já entrou no acervo em 31/10; o novo é o walkthrough do Google Cloud Tech combinando A2UI com apps MCP, para a UI nascer de componentes declarativos em vez de HTML livre. Avaliado pelo abstract (vídeo não assistido).
+- [AI] 📚 [Softmax só diz "nenhuma" se for treinado com casos sem resposta](https://towardsdatascience.com/why-softmax-classifiers-never-say-none-until-you-train-on-no-answer-cases/) — Ablação em 7.537 casos: softmax com limiar acerta 61% das decisões e treinar com casos sem resposta sobe para ~69%. Vale para classificador de roteamento e para gate que precisa saber dizer "não sei". Avaliado pelo abstract.
+- [AWS] 🧪 [Lustre gerenciado no GKE: KV cache compartilhado entre pods de inferência](https://cloud.google.com/blog/products/containers-kubernetes/ai-training-and-kv-cache-inference-on-gke-with-managed-lustre/) — Com o CSI driver do Managed Lustre o volume entra na hierarquia HBM → RAM → Lustre, e pods com llm-d 1.0 reaproveitam o mesmo cache de prompt em vez de recomputar contexto. No benchmark com Llama-3.3-70B em 48 H100 e 95% de hit de prefixo: &gt;50% de economia de TCO e ~60% menos horas de GPU; Atlassian relata restore de 5 min sob Spot e 70% melhor uso de GPU.
+- [PRJ] 📚 [War room do BFCM: 13,1 M req/s em dois CDNs e ~305 GB/s de telemetria](https://shopify.engineering/bfcm-war-room) — Números do fim de semana: 13,1 M de req/s no pico (primeira vez servindo por Cloudflare e Google), 71,2 M QPS de MySQL, 969 mil req/s de GraphQL, ~305 GB de logs/traces/exceções por segundo e tráfego indicado por IA 5,8x maior no ano.
+- [AWS] 🧪 [Kiro e AWS Quick: quem usa, quantas horas de agente e por time](https://aws.amazon.com/blogs/machine-learning/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/) — Script de setup open source entrega quatro datasets de uso via CloudWatch Logs → S3 → Glue → Athena → Quick (chat, horas de agente, feedback, uso de índice) e junta com relatórios do Kiro e dados do IAM Identity Center para alocar custo por time. É o dado que costuma faltar para justificar agente internamente.
+- [PRJ] [AWS Interconnect - last mile em GA com Megaport](https://aws.amazon.com/about-aws/whats-new/2026/12/interconnect-last-mile-ga-megaport/) — Conecta data center, filial ou colocation à AWS pela rede da Megaport sem montar link dedicado próprio; agora GA.
+- [PRJ] [GitHub: métricas de PR por usuário na API de uso do Copilot](https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/) — Relatórios de 1 e 28 dias ganharam o objeto pull_requests por usuário (criados, revisados, mergeados e quanto veio do Copilot cloud agent ou do code review). Antes só existia agregado — é o número para medir adoção de agente de código por pessoa.
+- [PRJ] [Tokens de usuário de GitHub Apps e OAuth passam a expirar em 8h](https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/) — A partir de 05/01/2027, app novo registrado só emite token de usuário expirável (8h) com refresh; token já emitido não muda. Quem constrói agente que age em nome de alguém precisa do fluxo de refresh.
+- [PRJ] [Cobertura de código por repositório no GitHub em public preview](https://blog.github.com/changelog/2026-12-04-repository-code-coverage-view-is-now-in-public-preview/) — View de cobertura dentro do Code Quality mostra o percentual de linhas executadas pelos testes, por repositório.
+- [PRJ] [Copilot no VS Code: o que entrou em novembro](https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/) — Resumo das versões 1.145 a 1.148 do VS Code em novembro/2026.
+
+</RadarDia>
