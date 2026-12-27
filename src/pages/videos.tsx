@@ -242,6 +242,64 @@ export default function VideosPage(): ReactNode {
           </div>
         </header>
 
+        <section className={styles.library} aria-labelledby="canal-title">
+          <div className={styles.groupHead}>
+            <h2 id="canal-title" className="titulo-pagina">
+              <Icon name="youtube" size={26} />{' '}
+              {en ? 'Radar de IA on YouTube' : 'Radar de IA no YouTube'}
+            </h2>
+            <a
+              href="https://www.youtube.com/@JosemalysonOliveira"
+              target="_blank"
+              rel="noopener noreferrer">
+              @JosemalysonOliveira
+            </a>
+          </div>
+          <div className={styles.canalCard}>
+            <ThumbLink
+              url="https://youtu.be/YtmHoVZjoho"
+              youtubeId="YtmHoVZjoho"
+              titulo={
+                en
+                  ? 'Radar de IA · AI generating AI — channel opening'
+                  : 'Radar de IA · IA gerando IA — abertura do canal'
+              }
+              en={en}
+            />
+            <div>
+              <h3 className={styles.selectedTitle}>
+                <a
+                  href="https://youtu.be/YtmHoVZjoho"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  {en
+                    ? 'Radar de IA · AI generating AI — channel opening'
+                    : 'Radar de IA · IA gerando IA — abertura do canal'}
+                </a>
+              </h3>
+              <p className={styles.summary}>
+                {en
+                  ? 'The channel is the video front of the Radar: briefings and weekly targets, straight from the daily sweep. Subscribe to follow the next missions.'
+                  : 'O canal é a frente de vídeo do Radar: briefings e alvos da semana, direto da varredura diária. Inscreva-se para acompanhar as próximas missões.'}
+              </p>
+              <p className={styles.canalLinks}>
+                <a
+                  href="https://www.youtube.com/@JosemalysonOliveira"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  {en ? 'Open the channel' : 'Abrir o canal'}
+                </a>
+                <a
+                  href="https://www.youtube.com/@JosemalysonOliveira?sub_confirmation=1"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  {en ? 'Subscribe' : 'Inscrever-se'}
+                </a>
+              </p>
+            </div>
+          </div>
+        </section>
+
         <section className={styles.library} aria-labelledby="selecionados-title">
           <div className={styles.groupHead}>
             <h2 id="selecionados-title">

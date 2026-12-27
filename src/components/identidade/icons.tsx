@@ -24,7 +24,12 @@ export type IconName =
   | 'sinal'
   | 'rss'
   | 'guias'
-  | 'play';
+  | 'play'
+  | 'youtube'
+  | 'instagram'
+  | 'github'
+  | 'x'
+  | 'linkedin';
 
 const PATHS: Record<IconName, ReactNode> = {
   // Varredura: anéis concêntricos, feixe e contato detectado.
@@ -128,6 +133,30 @@ const PATHS: Record<IconName, ReactNode> = {
       <circle cx="12" cy="12" r="9" />
       <path d="m15.5 8.5-2 5-5 2 2-5Z" />
       <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
+    </>
+  ),
+  // Marcas simplificadas no mesmo traço (redes sincronizadas 2026-12-27).
+  youtube: (
+    <>
+      <rect x="2.5" y="6" width="19" height="12" rx="3" />
+      <path d="M10.5 9.5v5l4.5-2.5Z" fill="currentColor" stroke="none" />
+    </>
+  ),
+  instagram: (
+    <>
+      <rect x="4" y="4" width="16" height="16" rx="4" />
+      <circle cx="12" cy="12" r="3.6" />
+      <circle cx="17" cy="7" r="1.2" fill="currentColor" stroke="none" />
+    </>
+  ),
+  github: (
+    <path d="M12 3a9 9 0 0 0-2.8 17.5c.4.1.6-.2.6-.4v-1.5c-2.5.5-3-1.2-3-1.2-.4-1-1-1.3-1-1.3-.8-.6.1-.6.1-.6.9.1 1.4.9 1.4.9.8 1.4 2.2 1 2.7.8.1-.6.3-1 .6-1.3-2-.2-4.1-1-4.1-4.4 0-1 .3-1.8.9-2.4-.1-.2-.4-1.1.1-2.3 0 0 .7-.2 2.4.9a8.3 8.3 0 0 1 4.4 0c1.7-1.1 2.4-.9 2.4-.9.5 1.2.2 2.1.1 2.3.6.6.9 1.4.9 2.4 0 3.4-2.1 4.2-4.1 4.4.3.3.6.9.6 1.8v2.6c0 .2.2.5.6.4A9 9 0 0 0 12 3Z" />
+  ),
+  x: <path d="M4 4l16 16M20 4L4 20" />,
+  linkedin: (
+    <>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="2" />
+      <path d="M8 10.5V17M8 7.2v.1M11.5 17v-3.6a2.4 2.4 0 0 1 4.8 0V17" />
     </>
   ),
 };

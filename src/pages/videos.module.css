@@ -163,3 +163,17 @@
 .selectedTitle a, .itemTitle a { transition: color 0.15s ease-out; }
 .index a { transition: border-color 0.15s ease-out, color 0.15s ease-out; }
 .more { transition: background-color 0.15s ease-out, color 0.15s ease-out; }
+
+/* canal do Radar no YouTube (redes sincronizadas 2026-12-27) */
+.canalCard {
+  display: grid; gap: 1rem; align-content: start;
+  padding: 1rem; border: 1px solid var(--hairline);
+  border-radius: 12px; background: var(--ifm-background-color);
+}
+@media (min-width: 641px) {
+  .canalCard { grid-template-columns: minmax(0, 22rem) 1fr; align-items: center; }
+}
+.canalLinks { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0.75rem 0 0; }
+.canalLinks a {
+  display: inline-flex; align-items: center; min-height: 44px; font-weight: 600;
+}

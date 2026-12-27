@@ -60,8 +60,8 @@ function radarFeedPlugin() {
 }
 
 const config: Config = {
-  title: 'Josemalyson Oliveira',
-  tagline: 'Staff Engineer · AI-First engineering, Cloud e plataforma',
+  title: 'Radar de IA · Josemalyson',
+  tagline: 'IA gerando IA — sinais, alvos e força de combate em IA',
   favicon: 'img/favicon.svg',
   url: 'https://josemalyson.github.io',
   baseUrl: '/',
@@ -238,10 +238,21 @@ const config: Config = {
     image: 'img/og.png',
     metadata: [
       {name: 'author', content: 'Josemalyson Oliveira'},
+      {
+        name: 'description',
+        content:
+          'Radar de IA · Josemalyson — IA gerando IA. Todo dia o Radar varre as fontes, separa sinal de ruído e marca os alvos: aplicar agora, estudar em seguida e contexto.',
+      },
       {property: 'og:type', content: 'website'},
-      {property: 'og:site_name', content: 'Josemalyson Oliveira'},
+      {property: 'og:site_name', content: 'Radar de IA · Josemalyson'},
+      {
+        property: 'og:description',
+        content:
+          'IA gerando IA — sinais, alvos e força de combate em IA. Curadoria diária com fonte e link original.',
+      },
       {name: 'twitter:card', content: 'summary_large_image'},
       {name: 'twitter:site', content: '@josemalyson'},
+      {name: 'twitter:creator', content: '@josemalyson'},
       {name: 'theme-color', content: '#161516'},
     ],
     colorMode: {
@@ -275,6 +286,11 @@ const config: Config = {
         {to: '/newsletter/', label: 'Newsletter', position: 'right'},
         {to: '/apoiar/', label: 'Apoiar', position: 'right'},
         {
+          href: 'https://www.youtube.com/@JosemalysonOliveira',
+          label: 'YouTube',
+          position: 'right',
+        },
+        {
           href: 'https://github.com/Josemalyson',
           label: 'GitHub',
           position: 'right',
@@ -305,18 +321,18 @@ const config: Config = {
         {
           title: 'Acompanhe',
           items: [
-            {
-              label: 'Acompanhe no LinkedIn',
-              href: 'https://br.linkedin.com/in/josemalysonoliveira',
-            },
+            {label: 'YouTube — Radar de IA', href: 'https://www.youtube.com/@JosemalysonOliveira'},
+            {label: 'Instagram', href: 'https://www.instagram.com/josemalysonoliveira/'},
+            {label: 'LinkedIn', href: 'https://br.linkedin.com/in/josemalysonoliveira'},
             {label: 'GitHub', href: 'https://github.com/Josemalyson'},
-            {label: 'Newsletter — Radar de IA', href: 'https://buttondown.com/josemalyson'},
-            {label: 'Ko-fi', href: 'https://ko-fi.com/josemalyson'},
             {label: 'X', href: 'https://x.com/josemalyson'},
+            {label: 'Newsletter — Radar de IA', href: 'https://buttondown.com/josemalyson'},
+            {label: 'RSS do Radar', href: 'https://josemalyson.github.io/radar/rss.xml'},
+            {label: 'Ko-fi', href: 'https://ko-fi.com/josemalyson'},
           ],
         },
       ],
-      copyright: 'Radar de IA · Josemalyson — Sinais, alvos e força de combate em IA',
+      copyright: 'Radar de IA · Josemalyson — IA gerando IA · Sinais, alvos e força de combate em IA',
     },
     prism: {
       theme: prismThemes.vsDark,
