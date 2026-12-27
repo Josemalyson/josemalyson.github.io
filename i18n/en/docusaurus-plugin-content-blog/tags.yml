@@ -1,0 +1,16 @@
+radar-semanal:
+  label: Weekly radar
+  permalink: /radar-semanal
+  description: Weekly curation of engineering and applied AI
+agentes-de-ia:
+  label: AI agents
+  permalink: /agentes-de-ia
+  description: Agents, harness, evaluation and guardrails
+seguranca:
+  label: Security
+  permalink: /seguranca
+  description: Security applied to systems and agents
+observabilidade:
+  label: Observability
+  permalink: /observabilidade
+  description: Traces, logs, metrics and operations

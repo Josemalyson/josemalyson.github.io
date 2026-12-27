@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Weekly radar",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "Weekly curation of software engineering, applied AI and platform, with links to the original sources.",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "Recent posts",
+    "description": "The label for the left sidebar"
+  }
+}

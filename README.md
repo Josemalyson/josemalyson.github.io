@@ -8,19 +8,43 @@ npm start
 npm run build
 ```
 
-The repository root also contains the built HTML (`index.html`, `docs/`, `en/`, `trilhas/`, `assets/`, `img/`) so GitHub Pages can serve the site from the `main` branch. `trailingSlash` is `true`: every route is `path/index.html`, the canonical URL ends with `/`, and GitHub Pages 301s the no-slash URL to that canonical. Do not also emit `path.html`. A sibling file and directory (`trilhas.html` next to `trilhas/`) makes `/trilhas/` 404.
+Deploy is GitHub Actions: `.github/workflows/deploy.yml` runs `npm ci` and
+`npm run build` on every push to `main` and publishes the `build/` artifact to
+GitHub Pages. Merging to `main` is the deploy. Do not copy `build/` into the
+repository root: the output `blog/` directory would collide with the blog
+source in `blog/`, and the cleanup list for a manual copy cannot stay correct
+as routes are added.
 
-After a source change, rebuild and copy the output before pushing:
+Built HTML committed at the repository root (`index.html`, `en/`, `trilhas/`,
+`assets/`, ...) is legacy from the manual-copy flow. Do not update it by hand.
+Remove it in a separate change only after confirming in Settings > Pages that
+the source is "GitHub Actions".
 
-```bash
-npm run build
-rm -rf assets en img trilhas videos tutoriais playbook/ai-first
-rm -f index.html 404.html sitemap.xml
-find docs -name '*.html' -delete
-cp -a build/. .
-```
+`trailingSlash` is `true`: every route is `path/index.html`, the canonical URL
+ends with `/`, and GitHub Pages 301s the no-slash URL to that canonical. Do
+not also emit `path.html`. A sibling file and directory (`trilhas.html` next
+to `trilhas/`) makes `/trilhas/` 404.
 
-`docs/aws/bedrock.md` stays; the generated page is `docs/aws/bedrock/index.html`.
+`docs/aws/bedrock.md` stays; the generated page is
+`docs/aws/bedrock/index.html`.
+
+## Add a blog post (Radar semanal)
+
+Posts live in `blog/YYYY-MM-DD-<slug>.md` with `slug`, `title`,
+`description`, `authors: [josemalyson]`, `tags` (keys from `blog/tags.yml`)
+and `date` in the front matter, plus a `<!-- truncate -->` marker after the
+intro. The English mirror goes in
+`i18n/en/docusaurus-plugin-content-blog/` with the same filename and slug;
+title, description and intro in English, body in Portuguese. Localized blog
+title/description/sidebar, author and tag labels live in `options.json`,
+`authors.yml` and `tags.yml` in that same folder. Routes: `/blog/`,
+`/blog/<slug>/`, `/en/blog/`, `/en/blog/<slug>/`, tags at
+`/blog/tags/<permalink>/`, author at `/blog/authors/josemalyson/`. Feeds:
+`/blog/rss.xml` and `/blog/atom.xml` (and under `/en/blog/`).
+
+Before publishing, run the privacy check: no employer or client names, family
+details, financial values, internal paths, private-vault links, or newsletter
+tracking links (canonical source URLs only).
 
 ## Add a tutorial card
 
@@ -34,7 +58,7 @@ Edit `src/data/site.ts` and append an object to `tutorials`:
 
 A long tutorial can be a Markdown file in `tutoriais/`. That folder is a second docs plugin, so `/tutoriais/<slug>` uses the same article layout as Bedrock. The English file, when the full text stays in Portuguese, goes in `i18n/en/docusaurus-plugin-content-docs-tutoriais/current/`.
 
-Then rebuild and sync the site output as above.
+Then run `npm run build` locally; merging to `main` deploys.
 
 The AI-First playbook (v0.4) is a docs section at `/playbook/ai-first/` (English at `/en/playbook/ai-first/`). Source pages live in `playbook/`. The sidebar is `sidebarsPlaybook.ts`. English titles and the intro note live in `i18n/en/docusaurus-plugin-content-docs-playbook/current/`; the body of each page stays in Portuguese. `/tutoriais/ai-first-playbook` redirects to the intro. The repository and PDF stay at https://github.com/Josemalyson/ai-first-playbook.
 
@@ -45,7 +69,7 @@ Previous and next follow the reading order (fundamentals, then steps 00–28), e
 1. Put the self-contained lab at `static/trilhas/<slug>/index.html`. Strip employer and client names, private paths, vault notes, internal tooling, and agent ids before committing. The file must not call private hosts. External assets must be `https`.
 2. Append the trail to the matching theme in `src/data/trails.ts`. Set `href` to `/trilhas/<slug>/`. Themes follow the study order 00–09.
 3. If a new file is a shorter copy of a trail already in the list, keep the more complete one.
-4. Rebuild and sync.
+4. Run `npm run build` locally; merging to `main` deploys.
 
 The index at `/trilhas/` reads that list, grouped by theme. The lab itself is a static HTML file, so the link is a normal `<a href>`, not a client-side route.
 
@@ -60,7 +84,7 @@ Append one object to `src/data/videos.json`. The `/videos/` page reads that file
 - `collected_at`: `YYYY-MM-DD`, or `""` when there is no date.
 - `source`: where the item was collected. The page does not show this field.
 
-Then rebuild and sync the site output as above.
+Then run `npm run build` locally; merging to `main` deploys.
 
 ## Open source and references
 

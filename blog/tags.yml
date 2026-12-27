@@ -1,0 +1,16 @@
+radar-semanal:
+  label: Radar semanal
+  permalink: /radar-semanal
+  description: Curadoria semanal de engenharia e IA aplicada
+agentes-de-ia:
+  label: Agentes de IA
+  permalink: /agentes-de-ia
+  description: Agentes, harness, avaliação e guardrails
+seguranca:
+  label: Segurança
+  permalink: /seguranca
+  description: Segurança aplicada a sistemas e agentes
+observabilidade:
+  label: Observabilidade
+  permalink: /observabilidade
+  description: Traces, logs, métricas e operação
