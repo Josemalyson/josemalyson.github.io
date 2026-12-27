@@ -84,7 +84,7 @@ export default function AvatarLoading(): ReactNode {
         ) : (
           <img
             className={styles.avatar}
-            src="/img/avatar-pixel.svg"
+            src="/img/avatar-loading.gif"
             alt="Josemalyson em pixel art trabalhando no laptop"
             width={480}
             height={480}

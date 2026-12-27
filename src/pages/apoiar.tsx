@@ -25,11 +25,17 @@ export default function Apoiar(): React.ReactElement {
           valendo a pena”.
         </p>
         <p>
-          <img
-            src="/img/avatar-pixel.svg"
-            alt="Josemalyson em pixel art trabalhando no laptop"
-            width={320}
-            height={320}
+          <video
+            src="/img/avatar-cafe.mp4"
+            poster="/img/avatar-pixel.svg"
+            width={640}
+            height={360}
+            autoPlay
+            muted
+            loop
+            playsInline
+            style={{maxWidth: '100%', height: 'auto', borderRadius: 12}}
+            aria-label="Avatar de Josemalyson digitando e tomando café"
           />
         </p>
         <p>
