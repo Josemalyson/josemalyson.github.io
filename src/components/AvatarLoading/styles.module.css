@@ -1,0 +1,85 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: var(--ifm-background-color, #0a0a0b);
+  /* nunca bloqueia clique/toque, nem durante a exibição */
+  pointer-events: none;
+  /* rede de segurança sem JS: some sozinho */
+  animation: splash-autohide 0.25s ease 1.6s forwards;
+}
+
+.leaving {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+@keyframes splash-autohide {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.box {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  max-width: min(20rem, 80vw);
+}
+
+.avatar {
+  display: block;
+  width: min(240px, 60vw);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  image-rendering: pixelated;
+  border: 1px solid var(--hairline, #2b2c2f);
+  border-radius: 12px;
+  background: var(--surface, #17181a);
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  width: min(240px, 60vw);
+  aspect-ratio: 1;
+  border: 1px solid var(--hairline, #2b2c2f);
+  border-radius: 12px;
+  background: var(--brand-black, #0a0a0b);
+  color: var(--brand-silver-bright, #f4f4f5);
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.caption {
+  margin: 0;
+  color: var(--muted, #c9ccd1);
+  font-family: var(--ifm-font-family-monospace, monospace);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+}
+
+.caption::after {
+  content: '';
+  display: block;
+  width: 2rem;
+  height: 2px;
+  margin: 0.55rem auto 0;
+  background: var(--accent-solid, #d8a24a);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash {
+    /* sem fade: esconde de uma vez (e o JS remove antes disso) */
+    animation: splash-autohide 0.01s linear 0.5s forwards;
+  }
+  .leaving {
+    transition: none;
+  }
+}

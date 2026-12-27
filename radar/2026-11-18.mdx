@@ -1,0 +1,892 @@
+---
+title: "Radar · 2026-11-18"
+sidebar_label: "2026-11-18"
+description: "Radar de 2026-11-18: 64 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 64) e 0 vídeos selecionados."
+radar_data: "2026-11-18"
+radar_vermelhos: 0
+radar_amarelos: 0
+radar_verdes: 0
+radar_sem_cor: 64
+radar_videos: 0
+radar_total: 64
+---
+
+{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza data/itens/videos; a lista textual abaixo (children) existe para a busca local indexar o fonte MDX. */}
+
+import RadarDia from '@site/src/components/RadarDia';
+
+<RadarDia data="2026-11-18" itens={[
+  {
+    "data": "2026-11-18",
+    "titulo": "Agent Host Protocol (AHP): sessão de agente que continua entre editor, app, celular e nuvem",
+    "url": "https://github.blog/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices/",
+    "resumo": "Protocolo aberto da Microsoft/GitHub com canais URI-identificados (root, session, chat e opcionais de terminal, MCP e OTel), estado em reducer e servidor como árbitro; libs em Rust, TS, Kotlin, Swift, .NET e Go, com dois hosts independentes (VS Code em TypeScript, GitHub em Rust) provando a portabilidade. Testar: rodar `code agent host` e `code agent endpoints`, conectar um cliente próprio e medir reconexão em rede instável.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Como escolher o sandbox do agente: filesystem, rede, limites e microVM (LangChain)",
+    "url": "https://www.langchain.com/blog/how-to-choose-the-right-sandbox-for-your-agent",
+    "resumo": "Guia de decisão entre container, microVM e sandbox externo com isolamento de filesystem, controle de rede e limite de recurso. Testar: rodar a mesma tarefa de código em dois sandboxes e medir tempo de boot, sobrecarga e o que escapa pela rede.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": true
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Sandboxes externos para agentes de código (Simon Willison)",
+    "url": "https://simonwillison.net/2026/Nov/17/external-sandboxes-for-coding-agents/",
+    "resumo": "Experimento com modelos locais executando código em ambiente isolado, para testar sem risco de estragar a máquina. Testar: apontar um modelo local barato para uma tarefa e executar tudo em sandbox, comparando com o fluxo atual.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Context compaction na prática: quando o harness compacta e como perder menos",
+    "url": "https://www.theneuralmaze.com/p/a-practical-guide-to-context-compaction",
+    "resumo": "Gatilho por percentual da janela (ex.: 75%), sumarização com e sem tool calls, estratégia de notebook em vez de sumarização, TOC e recall por arquivo (lazy load) e o caso do Claude Code compactando após cerca de 1h ocioso, antes de o cache de 1h expirar. Leitura obrigatória para quem escreve harness.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "leitura",
+    "destaque": true
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Datadog leva experimentação em produção para a observabilidade de agente",
+    "url": "https://www.infoq.com/news/2026/11/datadog-ai-agent-observability/",
+    "resumo": "Online Experiments comparam versões do agente no tráfego real em vez de depender só de dataset offline. Testar: rodar duas versões do seu agente em 10% do tráfego e medir taxa de sucesso por variante.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Orquestrador que acha perguntas pendentes do agente (+30% de eficiência)",
+    "url": "https://towardsdatascience.com/how-to-improve-coding-agent-efficiency-by-30-with-an-orchestrator/",
+    "resumo": "Um agente 'herder' prioriza perguntas paradas entre sessões, mantido por webhook ou polling barato (Haiku), em vez de caçar sessão por sessão. Testar: instrumentar suas sessões paralelas e listar perguntas pendentes sem abrir cada uma.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Governar skills de agente entre repos com plugins versionados",
+    "url": "https://towardsdatascience.com/how-to-govern-coding-agent-skills-across-repos-with-plugins/",
+    "resumo": "Empacotar skills, regras, hooks e config de MCP como plugin versionado e distribuir por marketplace, com Claude Code e AWS no exemplo. Testar: publicar o kit de skills do vault como plugin e instalar em dois repositórios.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": true
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "MCP server que deixa planejamento e autorização no host",
+    "url": "https://towardsdatascience.com/how-to-design-mcp-servers-that-leave-orchestration-to-the-host/",
+    "resumo": "Dois tools estreitos, um resource e um prompt no SDK Python v2; workflow, estado e autorização ficam no host. Testar: refatorar um MCP seu para dois tools estreitos e medir tokens por chamada.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Agentes que pausam, retomam e esperam horas por humano (Google ADK)",
+    "url": "https://towardsdatascience.com/google-adk-agents-that-pause-resume-and-wait-hours-for-a-human/",
+    "resumo": "Webhook e recibo 202 liberam o cliente; no caso original a chamada síncrona segurava a conexão por 83 segundos. Testar: trocar uma chamada longa por 202 + webhook e medir conexões retidas e timeout.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "AgentCore Memory: memória de curto prazo com retenção de até 10 anos",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-bedrock-agentcore-memory-10-year-retention",
+    "resumo": "Retenção de memória curta sobe de 1 ano para 10, permitindo tratá-la como registro de longo prazo das conversas do agente. Testar: definir retenção por namespace e ler um evento antigo como se fosse memória longa.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "AgentCore Memory: resumo completo por sessão",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-bedrock-agentcore-memory-full-session-summaries",
+    "resumo": "Um registro único por sessão com chunks que cobrem a conversa inteira, em vez de só trechos. Testar: comparar esse resumo com o seu resumo rolante em cinco conversas longas.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Reduzir tokens e latência de cargas JSON no Bedrock AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/reducing-token-costs-and-latency-in-amazon-bedrock-agentcore-json-workloads/",
+    "resumo": "Payloads multi-megabyte inflam custo de token; o post dá três estratégias componíveis, começando por tirar artefatos pesados do prompt e deixá-los em armazenamento consultável. Testar: medir tokens e latência de um payload grande antes e depois do offload.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Código para regras, modelo para julgamento: cortar custo de IA generativa",
+    "url": "https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/",
+    "resumo": "A maior alavanca de custo é decidir se chama modelo; o post mapeia cada passo do fluxo para código determinístico, cache, modelo pequeno ou modelo grande. Testar: classificar cada passo do seu agente como regra ou julgamento e medir a queda de custo.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Governar e descobrir agentes com metadados tipados no AWS Agent Registry",
+    "url": "https://aws.amazon.com/blogs/machine-learning/govern-and-discover-records-with-common-metadata-in-aws-agent-registry/",
+    "resumo": "Schema customizado define campos tipados e validados que cada agente, servidor MCP e skill precisa carregar. Testar: exigir três campos obrigatórios no registro e ver o que quebra no catálogo.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "OAuth seguro entre AgentCore e Snowflake Cortex AI via MCP",
+    "url": "https://aws.amazon.com/blogs/machine-learning/secure-oauth-patterns-for-snowflake-cortex-ai-through-amazon-bedrock-agentcore/",
+    "resumo": "Três padrões testados no AgentCore Identity para agente chamando dado corporativo por MCP. Testar: aplicar o padrão de credencial de cliente num MCP seu e inspecionar o que sobra no token.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Agentes de WhatsApp no AgentCore com SMART (SDK Python + Terraform)",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-whatsapp-ai-agents-with-amazon-bedrock-agentcore/",
+    "resumo": "SMART sobe a camada de canal do WhatsApp na sua conta com um comando e aceita qualquer agente do AgentCore. Testar: subir o stack num sandbox e ligar um agente já existente; medir o que falta para produção.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Responsible AI para IA agêntica: roadmap em três fases",
+    "url": "https://aws.amazon.com/blogs/machine-learning/responsible-ai-for-agentic-ai-a-phased-roadmap-for-platform-and-application-teams/",
+    "resumo": "Governança, piloto e escala, com gate de política separado do agente — o mesmo padrão de gate determinístico que você já usa nas skills.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Agentes proativos com Schedules SDK em Managed Deep Agents",
+    "url": "https://www.langchain.com/blog/proactive-agents",
+    "resumo": "Run agendado muda o que o agente faz com memória e triagem: sai do cron simples e passa a decidir o que vale interromper. Testar: agendar um agente de triagem diária e medir quantas decisões ele toma sozinho.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "O que a LangChain aprendeu construindo agentes proativos",
+    "url": "https://www.langchain.com/blog/what-weve-learned-building-proactive-agents",
+    "resumo": "Lições de memória e de UX ao construir GTM Agent e Robin: agente que trabalha em segundo plano e só chama quando precisa.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Proteger dado sensível nos traces: novos controles no LangSmith",
+    "url": "https://www.langchain.com/blog/protect-sensitive-data-in-your-traces-new-controls-in-langsmith",
+    "resumo": "Controle de acesso a trace por papel, porque input e output de produção carregam dado de cliente. Testar: mascarar PII num trace e ver o que o eval deixa de conseguir julgar.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Teste de simulação determinística para sistemas distribuídos (Martin Fowler)",
+    "url": "https://martinfowler.com/articles/deterministic-simulation-testing.html",
+    "resumo": "A mesma falha gera traços diferentes entre execuções; simulação determinística reproduz o bug sob falha parcial e tráfego vivo. Testar: pegar um bug intermitente seu e reproduzi-lo num simulador com seed fixa.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": true
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Booking.com: 20 anos de evolução da plataforma de dados e ML",
+    "url": "https://www.infoq.com/presentations/bookingcom-ml-data-platform-evolution/",
+    "resumo": "Como escalaram topologias MySQL, aposentaram Hadoop pela nuvem e o que não saiu como planejado — caso de plataforma de dados em escala.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "CON"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Airbnb: desidentificar texto em escala antes de chegar ao modelo",
+    "url": "https://medium.com/airbnb-engineering/de-identifying-text-at-scale-how-airbnb-protects-personal-data-in-ai-training-32f3ff8ff7d0",
+    "resumo": "Detecção e substituição de dado pessoal em mensagens, reviews e atendimento antes do treino. Testar: rodar um detector de PII num corpus seu e medir falso negativo em nome de pessoa e endereço.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "CON"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Netflix: por dentro da camada de inteligência do AI Discover",
+    "url": "https://netflixtechblog.com/engineering-ai-discover-e244944cdc38",
+    "resumo": "Decisões e trade-offs da camada de IA que alimenta descoberta de conteúdo, com números de produção.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Cursor Projects: um coordenador dirigindo uma frota de agentes",
+    "url": "https://www.youtube.com/watch?v=m1TbcQjPhNw",
+    "resumo": "Workshop com SpaceXSI: um coordenador distribui trabalho grande entre vários agentes. Testar: quebrar um épico em N agentes com um coordenador e medir conflito de arquivos e retrabalho.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Curso Introduction to LangSmith, 12 aulas (tracing, evals, deployments)",
+    "url": "https://www.youtube.com/watch?v=Y8fW5LLvw10",
+    "resumo": "Série completa: tracing, Studio, datasets e evals offline, experimentos, evals online, annotation queues, insights, dashboards e alertas, fechamento do laço e Engine para automatizar o ADLC. Aula 12 em https://www.youtube.com/watch?v=_5ZDkWP8K0c",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Transformar o agente Hermes numa software factory (ZazenCodes)",
+    "url": "https://www.youtube.com/watch?v=jSfK4VjDMEc",
+    "resumo": "Padrão de fábrica de software em cima do harness que você já usa. Testar: aplicar no seu Hermes e medir quantas tarefas entram no fluxo sem você abrir sessão.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Revolut: um engenheiro construiu o serviço interno de code review com Codex",
+    "url": "https://www.youtube.com/watch?v=R_sl8zEp9ng",
+    "resumo": "Como a tarefa foi quebrada e distribuída entre agentes para virar serviço de review. Testar: decompor um serviço pequeno seu em tarefas de agente e medir taxa de aceite.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Mocks vs emulador: como o AWS Emulator muda o teste de apps",
+    "url": "https://www.youtube.com/watch?v=hvYMWwv_JdE",
+    "resumo": "Cada mock é um palpite sobre o comportamento do serviço; o vídeo mostra o palpite errado escapando e como pegar isso local e na CI. Testar: rodar a suíte de integração contra o emulador e contar quantos mocks estavam mentindo.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "EmbeddingGemma 2: como funcionam embeddings multimodais nativos",
+    "url": "https://www.youtube.com/watch?v=aRIFzzr_Mi0",
+    "resumo": "Modelo aberto e leve que mapeia texto, código, imagem, vídeo e áudio num único espaço. Testar: indexar código + captura de tela do app no mesmo índice e medir recall contra embedding só de texto.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Rodar modelo grande local e privado (Edge0-145B)",
+    "url": "https://www.youtube.com/watch?v=jkiIU2CmYXA",
+    "resumo": "Teste do modelo local do Edge0 na própria máquina, sem custo por uso. Testar: rodar uma tarefa de código real e comparar acerto e tempo com o modelo que você usa na nuvem.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "RAON-1 Nano: LLM destilado para personagem de jogo",
+    "url": "https://www.youtube.com/watch?v=IRZqAdKcNTE",
+    "resumo": "Modelo pequeno destilado de um maior para dar vida a NPC — caso de destilação com restrição de hardware. Testar: destilar um modelo seu para uma tarefa estreita e medir a perda de qualidade.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Fundamentar agentes com Looker e Knowledge Catalog",
+    "url": "https://www.youtube.com/watch?v=QsGQQYj1vEY",
+    "resumo": "Grafo de contexto empresarial com lógica de negócio governada e linhagem de dado para o agente responder com número oficial. Testar: montar a versão mínima desse grafo sobre um dataset seu e comparar respostas com RAG solto.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "2026 em LLMs, por Simon Willison (CODE Summit)",
+    "url": "https://www.youtube.com/watch?v=9RKrSF9d2SE",
+    "resumo": "Três pontos de inflexão: agente de código confiável, memória persistente e o que mudou no trabalho de quem programa.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "GPT-6.2 Astra e Sol: modelo de fronteira e cavalo de batalha mais baratos",
+    "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol",
+    "resumo": "Astra é o modelo de fronteira para tarefa difícil, Sol o eficiente do dia a dia; a OpenAI promete melhor saída profissional, coding e computer use com 20–600% menos custo segundo a Latent Space. Análise do Simon Willison em https://simonwillison.net/2026/Nov/17/gpt62-astra-and-sol/ e resenhas mistas em https://latent.space/p/ainews-gpt-6-2-astra-the-2-frontier-model-is-better-and-20-600-cheaper-but-has-mixed-reviews-6-2-sol/",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "GPT-6.2 Astra e Sol disponíveis no Amazon Bedrock",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/openai-gpt-6-2-astra-sol-amazon-bedrock/",
+    "resumo": "Os dois modelos entram em GA no Bedrock, com Astra para raciocínio de fronteira.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Copilot recebe GPT-6.2 e os novos MAI Code 2 e MAI Code 2 Flash",
+    "url": "https://github.blog/changelog/2026-11-17-openais-gpt-6-2-astra-and-gpt-6-2-sol-now-available",
+    "resumo": "GPT-6.2 Astra e Sol no Copilot para coding e code review; a Microsoft também lançou MAI Code 2 e Flash em https://github.blog/changelog/2026-11-17-mai-code-2-and-mai-code-2-flash-in-github-copilot",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Copilot Fusion: mais disponibilidade, benchmarks e modelos",
+    "url": "https://github.blog/changelog/2026-11-17-github-copilot-fusion-updates-more-availability-benchmarks-and-models",
+    "resumo": "Roteador do Copilot ganha modelos novos e resultados em dois leaderboards públicos de Terminal-Bench, o que permite comparar Fusion contra modelo único.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "GitHub Copilot Evals entra em preview público",
+    "url": "https://github.blog/changelog/2026-11-17-github-copilot-evals-is-now-in-public-preview",
+    "resumo": "Avaliar a própria configuração do Copilot quando prompt, modelo, skill ou tool mudam — evals deixam de ser projeto interno e viram recurso do produto.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "registro",
+    "destaque": true
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Copilot code review: esforço adaptativo, detecção de segredo e resultado por repo",
+    "url": "https://github.blog/changelog/2026-11-17-copilot-code-review-adaptive-effort-secret-detection-and-more",
+    "resumo": "Profundidade de review proporcional ao PR, detecção de segredo e uma página de Repository insights para ver onde o comentário do Copilot virou correção (https://github.blog/changelog/2026-11-17-track-copilot-code-review-outcomes-in-repository-insights).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Copilot no Ignite: app com Azure DevOps e GHES, JetBrains remoto, Entra e Agent 365",
+    "url": "https://github.blog/changelog/2026-11-17-github-copilot-app-microsoft-ignite-releases",
+    "resumo": "App do Copilot passa a abrir repositório do Azure DevOps e GitHub Enterprise Server; JetBrains ganha acesso remoto, ditado no dispositivo e controle de uso de navegador (https://github.blog/changelog/2026-11-17-github-copilot-in-jetbrains-ignite-releases); CLI entra com sign-in Entra em preview (https://github.blog/changelog/2026-11-17-github-copilot-cli-adds-microsoft-entra-sign-in-as-a-preview) e a atividade do agente pode ir para o Microsoft Agent 365 (https://github.blog/changelog/2026-11-17-monitor-github-copilot-activity-through-microsoft-agent-365).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Kilo Desktop em disponibilidade geral",
+    "url": "https://blog.kilo.ai/p/kilo-desktop-is-generally-available",
+    "resumo": "Rodar mais agentes e revisar cada mudança sem sair do app.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Lambda Managed Instances passam a escalar de e para zero",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-managed-instances-scale-to-zero/",
+    "resumo": "Funções em LMI desligam o ambiente de execução em ociosidade — o que faltava para tratar LMI como capacidade elástica.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "ECR com token de autenticação global para registry privado",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/global-authentication-amazon-ecr",
+    "resumo": "Um token vale para todas as regiões, em vez de pedir um por região — simplifica pipeline multi-região.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "DynamoDB caching com ElastiCache Serverless para Valkey",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/dynamodb-caching-elasticache/",
+    "resumo": "Alternativa serverless ao DAX com latência de submilissegundo, sem provisionar cluster.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "MSK Standard e Express com instâncias M8g (Graviton4)",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-msk-express-brokers-graviton4-m8g-instances/",
+    "resumo": "Até 30% mais throughput e 15% menos custo por GB comparado a M7g, nos dois tipos de broker.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "EMR 8.2 e agente de otimização de Spark no EMR Serverless",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-emr-8.2/",
+    "resumo": "EMR 8.2 traz Spark 4.1.3 e Iceberg 1.11.0 em EC2, EKS e Serverless; o agente de otimização analisa jobs concluídos e recomenda corte de custo e tempo (https://aws.amazon.com/about-aws/whats-new/2026/11/apache-spark-optimization-agent/).",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "S3 registra TLS pós-quântico no CloudTrail",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-post-quantum-tls-aws-cloudtrail/",
+    "resumo": "O algoritmo de troca de chave aparece no log, então dá para medir quais clientes já usam PQ-TLS antes da migração obrigatória; S3 Vectors e PrivateLink também ganharam suporte (https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-post-quantum-tls-key-exchange-support/).",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Corretto: atualização crítica de segurança de novembro",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-corretto-nov-2026-updates/",
+    "resumo": "CSPU para as versões LTS e FR do OpenJDK (Corretto 27.0.1.1.4, 25, 21 e anteriores) — atualizar onde roda Spring.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Config com conformance packs gerenciados e Security Hub com criticidade inferida",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-config-managed-conformance-packs",
+    "resumo": "Packs mantidos pela AWS por framework de compliance, e o Security Hub passa a inferir criticidade do recurso por software instalado e uso (https://aws.amazon.com/about-aws/whats-new/2026/11/security-hub-resource-criticality/).",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "VPC, Transit Gateway e Cloud WAN com SLA de 99,999% para tráfego entre regiões",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/vpc-tgw-cloudwan-99999-sla/",
+    "resumo": "Muda o cálculo de arquitetura multi-região: a rede entre regiões passa a ter SLA de cinco noves.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "AWS Interconnect multicloud com Azure em GA",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-announces-AWS-interconnect-multicloud-azure-ga/",
+    "resumo": "Conectividade privada entre AWS e Azure sem montar overlay próprio.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "SageMaker AI: roteamento por KV cache e NVIDIA Dynamo no HyperPod",
+    "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-ai-real-time-endpoints-now-support-kv-cache-aware-routing/",
+    "resumo": "Endpoint em tempo real manda cada requisição para a instância com o maior prefixo em cache; no HyperPod Inference, o Dynamo entra gerenciado com serving desagregado e recuperação automática de falha (https://aws.amazon.com/blogs/machine-learning/managed-nvidia-dynamo-on-amazon-sagemaker-hyperpod-inference/).",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "AgentCore com 5.000 buscas web grátis por mês",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-agentcore-free-web-search-queries/",
+    "resumo": "Web Search Tool no gateway e na API, útil para cortar dependência de scraper próprio.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "OpenTSLM no SageMaker JumpStart e Aurora DSQL com estatística por statement",
+    "url": "https://aws.amazon.com/blogs/machine-learning/reason-over-time-series-data-with-opentslm-on-amazon-sagemaker-jumpstart/",
+    "resumo": "Família aberta de modelos de série temporal no JumpStart; no Aurora DSQL, estatística por SQL vira métrica OTel no CloudWatch Database Insights (https://aws.amazon.com/about-aws/whats-new/2026/11/aurora-dsql-statement-statistics/).",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Yelp migra Cassandra para EKS reposicionando os volumes EBS",
+    "url": "https://www.infoq.com/news/2026/11/kubernetes-cassandra-eks/",
+    "resumo": "Em vez de streamar dado entre nós, o Yelp apontou os EBS existentes para os novos pods, migrando o cluster Cassandra de Kubernetes autogerenciado para EKS. Testar: num cluster de laboratório, medir tempo de troca de pod reaproveitando volume versus restauração por snapshot.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS",
+      "ING"
+    ],
+    "tipo": "experimento",
+    "destaque": true
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "PrivateLink tunnel endpoints abrem um CIDR inteiro para outra conta",
+    "url": "https://www.infoq.com/news/2026/11/aws-privatelink-tunnel-endpoints/",
+    "resumo": "Endpoint novo dá ao consumidor acesso a um segmento de rede inteiro em outra conta, inclusive com CIDR sobreposto — muda o desenho de rede entre VPC de parceiro e conta interna.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS",
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Rakbank: observabilidade centralizada a 150 GB/dia no OpenSearch",
+    "url": "https://aws.amazon.com/blogs/architecture/how-rakbank-built-centralized-observability-at-scale-with-amazon-opensearch-service/",
+    "resumo": "Desenho cross-account e Multi-AZ com Fluent Bit e camadas hot/UltraWarm/cold — caso concreto de retenção com custo controlado.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Seu pipeline de OpenTelemetry está virando gargalo?",
+    "url": "https://www.cncf.io/blog/2026/11/17/is-your-opentelemetry-pipeline-becoming-a-performance-bottleneck/",
+    "resumo": "Sobrecarga do coletor é o 'assassino silencioso' de observabilidade: o que medir antes de culpar o backend. Testar: medir CPU e fila do collector sob o seu volume atual e comparar com processador em vez de exporter.",
+    "cor": "sem-cor",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Inference engineering para engenheiro de software (Pragmatic Engineer)",
+    "url": "https://newsletter.pragmaticengineer.com/p/inference-engineering-for-software-engineers",
+    "resumo": "Quando sair da API dos labs, escolha de modelo e provedor, cache, GPU dedicada e problema de KV cache — o elo que falta entre arquitetura e custo de IA.",
+    "cor": "sem-cor",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "This Week in Spring — 18 de novembro de 2026",
+    "url": "https://spring.io/blog/2026/11/18/this-week-in-spring-november-18th-2026",
+    "resumo": "Rodada semanal do ecossistema Spring: releases, artigos e novidades do time.",
+    "cor": "sem-cor",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "LinkedIn reconstrói a linhagem de dados: do armazenamento ao compute",
+    "url": "https://www.linkedin.com/blog/engineering/infrastructure/rebuilding-data-lineage-at-linkedin-from-storage-to-compute",
+    "resumo": "Reconstrução da linhagem num ambiente grande, ligando o dado no storage ao job que o transforma — referência para governança de pipeline.",
+    "cor": "sem-cor",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "Por que pensar mais pode deixar o LLM pior (ByteByteGo)",
+    "url": "https://blog.bytebytego.com/p/why-thinking-more-can-make-an-llm",
+    "resumo": "Raciocínio longo nem sempre melhora a resposta; o post separa quando o thinking extra ajuda e quando degrada.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-18",
+    "titulo": "A próxima arquitetura de inferência de IA (4x mais rápida que GPU)",
+    "url": "https://blog.dailydoseofds.com/p/the-next-ai-inference-architecture",
+    "resumo": "LLMs autorregressivos versus difusão, e por que a arquitetura de inferência é a próxima fronteira de custo.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  }
+]} videos={[]}>
+
+# Radar · 2026-11-18
+
+Radar de 2026-11-18: 64 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 64) e 0 vídeos selecionados.
+
+## Sem cor (era anterior à classificação por cor)
+
+- [AI PRJ] 🧪 [Agent Host Protocol (AHP): sessão de agente que continua entre editor, app, celular e nuvem](https://github.blog/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices/) — Protocolo aberto da Microsoft/GitHub com canais URI-identificados (root, session, chat e opcionais de terminal, MCP e OTel), estado em reducer e servidor como árbitro; libs em Rust, TS, Kotlin, Swift, .NET e Go, com dois hosts independentes (VS Code em TypeScript, GitHub em Rust) provando a portabilidade. Testar: rodar `code agent host` e `code agent endpoints`, conectar um cliente próprio e medir reconexão em rede instável.
+- [AI] 🧪 🎯 [Como escolher o sandbox do agente: filesystem, rede, limites e microVM (LangChain)](https://www.langchain.com/blog/how-to-choose-the-right-sandbox-for-your-agent) — Guia de decisão entre container, microVM e sandbox externo com isolamento de filesystem, controle de rede e limite de recurso. Testar: rodar a mesma tarefa de código em dois sandboxes e medir tempo de boot, sobrecarga e o que escapa pela rede.
+- [AI] 🧪 [Sandboxes externos para agentes de código (Simon Willison)](https://simonwillison.net/2026/Nov/17/external-sandboxes-for-coding-agents/) — Experimento com modelos locais executando código em ambiente isolado, para testar sem risco de estragar a máquina. Testar: apontar um modelo local barato para uma tarefa e executar tudo em sandbox, comparando com o fluxo atual.
+- [AI PRJ] 📚 🎯 [Context compaction na prática: quando o harness compacta e como perder menos](https://www.theneuralmaze.com/p/a-practical-guide-to-context-compaction) — Gatilho por percentual da janela (ex.: 75%), sumarização com e sem tool calls, estratégia de notebook em vez de sumarização, TOC e recall por arquivo (lazy load) e o caso do Claude Code compactando após cerca de 1h ocioso, antes de o cache de 1h expirar. Leitura obrigatória para quem escreve harness.
+- [AI AWS] 🧪 [Datadog leva experimentação em produção para a observabilidade de agente](https://www.infoq.com/news/2026/11/datadog-ai-agent-observability/) — Online Experiments comparam versões do agente no tráfego real em vez de depender só de dataset offline. Testar: rodar duas versões do seu agente em 10% do tráfego e medir taxa de sucesso por variante.
+- [AI] 🧪 [Orquestrador que acha perguntas pendentes do agente (+30% de eficiência)](https://towardsdatascience.com/how-to-improve-coding-agent-efficiency-by-30-with-an-orchestrator/) — Um agente 'herder' prioriza perguntas paradas entre sessões, mantido por webhook ou polling barato (Haiku), em vez de caçar sessão por sessão. Testar: instrumentar suas sessões paralelas e listar perguntas pendentes sem abrir cada uma.
+- [AI PRJ] 🧪 🎯 [Governar skills de agente entre repos com plugins versionados](https://towardsdatascience.com/how-to-govern-coding-agent-skills-across-repos-with-plugins/) — Empacotar skills, regras, hooks e config de MCP como plugin versionado e distribuir por marketplace, com Claude Code e AWS no exemplo. Testar: publicar o kit de skills do vault como plugin e instalar em dois repositórios.
+- [AI] 🧪 [MCP server que deixa planejamento e autorização no host](https://towardsdatascience.com/how-to-design-mcp-servers-that-leave-orchestration-to-the-host/) — Dois tools estreitos, um resource e um prompt no SDK Python v2; workflow, estado e autorização ficam no host. Testar: refatorar um MCP seu para dois tools estreitos e medir tokens por chamada.
+- [AI AWS] 🧪 [Agentes que pausam, retomam e esperam horas por humano (Google ADK)](https://towardsdatascience.com/google-adk-agents-that-pause-resume-and-wait-hours-for-a-human/) — Webhook e recibo 202 liberam o cliente; no caso original a chamada síncrona segurava a conexão por 83 segundos. Testar: trocar uma chamada longa por 202 + webhook e medir conexões retidas e timeout.
+- [AI AWS] 🧪 [AgentCore Memory: memória de curto prazo com retenção de até 10 anos](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-bedrock-agentcore-memory-10-year-retention) — Retenção de memória curta sobe de 1 ano para 10, permitindo tratá-la como registro de longo prazo das conversas do agente. Testar: definir retenção por namespace e ler um evento antigo como se fosse memória longa.
+- [AI AWS] 🧪 [AgentCore Memory: resumo completo por sessão](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-bedrock-agentcore-memory-full-session-summaries) — Um registro único por sessão com chunks que cobrem a conversa inteira, em vez de só trechos. Testar: comparar esse resumo com o seu resumo rolante em cinco conversas longas.
+- [AI AWS] 🧪 [Reduzir tokens e latência de cargas JSON no Bedrock AgentCore](https://aws.amazon.com/blogs/machine-learning/reducing-token-costs-and-latency-in-amazon-bedrock-agentcore-json-workloads/) — Payloads multi-megabyte inflam custo de token; o post dá três estratégias componíveis, começando por tirar artefatos pesados do prompt e deixá-los em armazenamento consultável. Testar: medir tokens e latência de um payload grande antes e depois do offload.
+- [AI AWS] 🧪 [Código para regras, modelo para julgamento: cortar custo de IA generativa](https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/) — A maior alavanca de custo é decidir se chama modelo; o post mapeia cada passo do fluxo para código determinístico, cache, modelo pequeno ou modelo grande. Testar: classificar cada passo do seu agente como regra ou julgamento e medir a queda de custo.
+- [AI AWS] 🧪 [Governar e descobrir agentes com metadados tipados no AWS Agent Registry](https://aws.amazon.com/blogs/machine-learning/govern-and-discover-records-with-common-metadata-in-aws-agent-registry/) — Schema customizado define campos tipados e validados que cada agente, servidor MCP e skill precisa carregar. Testar: exigir três campos obrigatórios no registro e ver o que quebra no catálogo.
+- [AI AWS] 🧪 [OAuth seguro entre AgentCore e Snowflake Cortex AI via MCP](https://aws.amazon.com/blogs/machine-learning/secure-oauth-patterns-for-snowflake-cortex-ai-through-amazon-bedrock-agentcore/) — Três padrões testados no AgentCore Identity para agente chamando dado corporativo por MCP. Testar: aplicar o padrão de credencial de cliente num MCP seu e inspecionar o que sobra no token.
+- [AI AWS] 🧪 [Agentes de WhatsApp no AgentCore com SMART (SDK Python + Terraform)](https://aws.amazon.com/blogs/machine-learning/build-whatsapp-ai-agents-with-amazon-bedrock-agentcore/) — SMART sobe a camada de canal do WhatsApp na sua conta com um comando e aceita qualquer agente do AgentCore. Testar: subir o stack num sandbox e ligar um agente já existente; medir o que falta para produção.
+- [AI AWS] 📚 [Responsible AI para IA agêntica: roadmap em três fases](https://aws.amazon.com/blogs/machine-learning/responsible-ai-for-agentic-ai-a-phased-roadmap-for-platform-and-application-teams/) — Governança, piloto e escala, com gate de política separado do agente — o mesmo padrão de gate determinístico que você já usa nas skills.
+- [AI PRJ] 🧪 [Agentes proativos com Schedules SDK em Managed Deep Agents](https://www.langchain.com/blog/proactive-agents) — Run agendado muda o que o agente faz com memória e triagem: sai do cron simples e passa a decidir o que vale interromper. Testar: agendar um agente de triagem diária e medir quantas decisões ele toma sozinho.
+- [AI] 📚 [O que a LangChain aprendeu construindo agentes proativos](https://www.langchain.com/blog/what-weve-learned-building-proactive-agents) — Lições de memória e de UX ao construir GTM Agent e Robin: agente que trabalha em segundo plano e só chama quando precisa.
+- [AI] 🧪 [Proteger dado sensível nos traces: novos controles no LangSmith](https://www.langchain.com/blog/protect-sensitive-data-in-your-traces-new-controls-in-langsmith) — Controle de acesso a trace por papel, porque input e output de produção carregam dado de cliente. Testar: mascarar PII num trace e ver o que o eval deixa de conseguir julgar.
+- [AI PRJ] 🧪 🎯 [Teste de simulação determinística para sistemas distribuídos (Martin Fowler)](https://martinfowler.com/articles/deterministic-simulation-testing.html) — A mesma falha gera traços diferentes entre execuções; simulação determinística reproduz o bug sob falha parcial e tráfego vivo. Testar: pegar um bug intermitente seu e reproduzi-lo num simulador com seed fixa.
+- [AI CON] 📚 [Booking.com: 20 anos de evolução da plataforma de dados e ML](https://www.infoq.com/presentations/bookingcom-ml-data-platform-evolution/) — Como escalaram topologias MySQL, aposentaram Hadoop pela nuvem e o que não saiu como planejado — caso de plataforma de dados em escala.
+- [AI CON] 🧪 [Airbnb: desidentificar texto em escala antes de chegar ao modelo](https://medium.com/airbnb-engineering/de-identifying-text-at-scale-how-airbnb-protects-personal-data-in-ai-training-32f3ff8ff7d0) — Detecção e substituição de dado pessoal em mensagens, reviews e atendimento antes do treino. Testar: rodar um detector de PII num corpus seu e medir falso negativo em nome de pessoa e endereço.
+- [AI] 📚 [Netflix: por dentro da camada de inteligência do AI Discover](https://netflixtechblog.com/engineering-ai-discover-e244944cdc38) — Decisões e trade-offs da camada de IA que alimenta descoberta de conteúdo, com números de produção.
+- [AI PRJ] 🧪 [Cursor Projects: um coordenador dirigindo uma frota de agentes](https://www.youtube.com/watch?v=m1TbcQjPhNw) — Workshop com SpaceXSI: um coordenador distribui trabalho grande entre vários agentes. Testar: quebrar um épico em N agentes com um coordenador e medir conflito de arquivos e retrabalho.
+- [AI PRJ] 📚 [Curso Introduction to LangSmith, 12 aulas (tracing, evals, deployments)](https://www.youtube.com/watch?v=Y8fW5LLvw10) — Série completa: tracing, Studio, datasets e evals offline, experimentos, evals online, annotation queues, insights, dashboards e alertas, fechamento do laço e Engine para automatizar o ADLC. Aula 12 em https://www.youtube.com/watch?v=_5ZDkWP8K0c
+- [AI PRJ] 🧪 [Transformar o agente Hermes numa software factory (ZazenCodes)](https://www.youtube.com/watch?v=jSfK4VjDMEc) — Padrão de fábrica de software em cima do harness que você já usa. Testar: aplicar no seu Hermes e medir quantas tarefas entram no fluxo sem você abrir sessão.
+- [AI] 🧪 [Revolut: um engenheiro construiu o serviço interno de code review com Codex](https://www.youtube.com/watch?v=R_sl8zEp9ng) — Como a tarefa foi quebrada e distribuída entre agentes para virar serviço de review. Testar: decompor um serviço pequeno seu em tarefas de agente e medir taxa de aceite.
+- [AI AWS] 🧪 [Mocks vs emulador: como o AWS Emulator muda o teste de apps](https://www.youtube.com/watch?v=hvYMWwv_JdE) — Cada mock é um palpite sobre o comportamento do serviço; o vídeo mostra o palpite errado escapando e como pegar isso local e na CI. Testar: rodar a suíte de integração contra o emulador e contar quantos mocks estavam mentindo.
+- [AI] 🧪 [EmbeddingGemma 2: como funcionam embeddings multimodais nativos](https://www.youtube.com/watch?v=aRIFzzr_Mi0) — Modelo aberto e leve que mapeia texto, código, imagem, vídeo e áudio num único espaço. Testar: indexar código + captura de tela do app no mesmo índice e medir recall contra embedding só de texto.
+- [AI] 🧪 [Rodar modelo grande local e privado (Edge0-145B)](https://www.youtube.com/watch?v=jkiIU2CmYXA) — Teste do modelo local do Edge0 na própria máquina, sem custo por uso. Testar: rodar uma tarefa de código real e comparar acerto e tempo com o modelo que você usa na nuvem.
+- [AI] 🧪 [RAON-1 Nano: LLM destilado para personagem de jogo](https://www.youtube.com/watch?v=IRZqAdKcNTE) — Modelo pequeno destilado de um maior para dar vida a NPC — caso de destilação com restrição de hardware. Testar: destilar um modelo seu para uma tarefa estreita e medir a perda de qualidade.
+- [AI AWS] 🧪 [Fundamentar agentes com Looker e Knowledge Catalog](https://www.youtube.com/watch?v=QsGQQYj1vEY) — Grafo de contexto empresarial com lógica de negócio governada e linhagem de dado para o agente responder com número oficial. Testar: montar a versão mínima desse grafo sobre um dataset seu e comparar respostas com RAG solto.
+- [AI] 📚 [2026 em LLMs, por Simon Willison (CODE Summit)](https://www.youtube.com/watch?v=9RKrSF9d2SE) — Três pontos de inflexão: agente de código confiável, memória persistente e o que mudou no trabalho de quem programa.
+- [AI PRJ] [GPT-6.2 Astra e Sol: modelo de fronteira e cavalo de batalha mais baratos](https://openai.com/index/introducing-gpt-6-2-astra-sol) — Astra é o modelo de fronteira para tarefa difícil, Sol o eficiente do dia a dia; a OpenAI promete melhor saída profissional, coding e computer use com 20–600% menos custo segundo a Latent Space. Análise do Simon Willison em https://simonwillison.net/2026/Nov/17/gpt62-astra-and-sol/ e resenhas mistas em https://latent.space/p/ainews-gpt-6-2-astra-the-2-frontier-model-is-better-and-20-600-cheaper-but-has-mixed-reviews-6-2-sol/
+- [AI AWS] [GPT-6.2 Astra e Sol disponíveis no Amazon Bedrock](https://aws.amazon.com/about-aws/whats-new/2026/11/openai-gpt-6-2-astra-sol-amazon-bedrock/) — Os dois modelos entram em GA no Bedrock, com Astra para raciocínio de fronteira.
+- [AI PRJ] [Copilot recebe GPT-6.2 e os novos MAI Code 2 e MAI Code 2 Flash](https://github.blog/changelog/2026-11-17-openais-gpt-6-2-astra-and-gpt-6-2-sol-now-available) — GPT-6.2 Astra e Sol no Copilot para coding e code review; a Microsoft também lançou MAI Code 2 e Flash em https://github.blog/changelog/2026-11-17-mai-code-2-and-mai-code-2-flash-in-github-copilot
+- [AI PRJ] [Copilot Fusion: mais disponibilidade, benchmarks e modelos](https://github.blog/changelog/2026-11-17-github-copilot-fusion-updates-more-availability-benchmarks-and-models) — Roteador do Copilot ganha modelos novos e resultados em dois leaderboards públicos de Terminal-Bench, o que permite comparar Fusion contra modelo único.
+- [AI PRJ] 🎯 [GitHub Copilot Evals entra em preview público](https://github.blog/changelog/2026-11-17-github-copilot-evals-is-now-in-public-preview) — Avaliar a própria configuração do Copilot quando prompt, modelo, skill ou tool mudam — evals deixam de ser projeto interno e viram recurso do produto.
+- [AI PRJ] [Copilot code review: esforço adaptativo, detecção de segredo e resultado por repo](https://github.blog/changelog/2026-11-17-copilot-code-review-adaptive-effort-secret-detection-and-more) — Profundidade de review proporcional ao PR, detecção de segredo e uma página de Repository insights para ver onde o comentário do Copilot virou correção (https://github.blog/changelog/2026-11-17-track-copilot-code-review-outcomes-in-repository-insights).
+- [AI PRJ] [Copilot no Ignite: app com Azure DevOps e GHES, JetBrains remoto, Entra e Agent 365](https://github.blog/changelog/2026-11-17-github-copilot-app-microsoft-ignite-releases) — App do Copilot passa a abrir repositório do Azure DevOps e GitHub Enterprise Server; JetBrains ganha acesso remoto, ditado no dispositivo e controle de uso de navegador (https://github.blog/changelog/2026-11-17-github-copilot-in-jetbrains-ignite-releases); CLI entra com sign-in Entra em preview (https://github.blog/changelog/2026-11-17-github-copilot-cli-adds-microsoft-entra-sign-in-as-a-preview) e a atividade do agente pode ir para o Microsoft Agent 365 (https://github.blog/changelog/2026-11-17-monitor-github-copilot-activity-through-microsoft-agent-365).
+- [AI PRJ] [Kilo Desktop em disponibilidade geral](https://blog.kilo.ai/p/kilo-desktop-is-generally-available) — Rodar mais agentes e revisar cada mudança sem sair do app.
+- [AWS] [Lambda Managed Instances passam a escalar de e para zero](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-managed-instances-scale-to-zero/) — Funções em LMI desligam o ambiente de execução em ociosidade — o que faltava para tratar LMI como capacidade elástica.
+- [AWS] [ECR com token de autenticação global para registry privado](https://aws.amazon.com/about-aws/whats-new/2026/11/global-authentication-amazon-ecr) — Um token vale para todas as regiões, em vez de pedir um por região — simplifica pipeline multi-região.
+- [AWS] [DynamoDB caching com ElastiCache Serverless para Valkey](https://aws.amazon.com/about-aws/whats-new/2026/11/dynamodb-caching-elasticache/) — Alternativa serverless ao DAX com latência de submilissegundo, sem provisionar cluster.
+- [AWS] [MSK Standard e Express com instâncias M8g (Graviton4)](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-msk-express-brokers-graviton4-m8g-instances/) — Até 30% mais throughput e 15% menos custo por GB comparado a M7g, nos dois tipos de broker.
+- [AWS] [EMR 8.2 e agente de otimização de Spark no EMR Serverless](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-emr-8.2/) — EMR 8.2 traz Spark 4.1.3 e Iceberg 1.11.0 em EC2, EKS e Serverless; o agente de otimização analisa jobs concluídos e recomenda corte de custo e tempo (https://aws.amazon.com/about-aws/whats-new/2026/11/apache-spark-optimization-agent/).
+- [AWS] [S3 registra TLS pós-quântico no CloudTrail](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-post-quantum-tls-aws-cloudtrail/) — O algoritmo de troca de chave aparece no log, então dá para medir quais clientes já usam PQ-TLS antes da migração obrigatória; S3 Vectors e PrivateLink também ganharam suporte (https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-post-quantum-tls-key-exchange-support/).
+- [AWS] [Corretto: atualização crítica de segurança de novembro](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-corretto-nov-2026-updates/) — CSPU para as versões LTS e FR do OpenJDK (Corretto 27.0.1.1.4, 25, 21 e anteriores) — atualizar onde roda Spring.
+- [AWS] [Config com conformance packs gerenciados e Security Hub com criticidade inferida](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-config-managed-conformance-packs) — Packs mantidos pela AWS por framework de compliance, e o Security Hub passa a inferir criticidade do recurso por software instalado e uso (https://aws.amazon.com/about-aws/whats-new/2026/11/security-hub-resource-criticality/).
+- [AWS] [VPC, Transit Gateway e Cloud WAN com SLA de 99,999% para tráfego entre regiões](https://aws.amazon.com/about-aws/whats-new/2026/11/vpc-tgw-cloudwan-99999-sla/) — Muda o cálculo de arquitetura multi-região: a rede entre regiões passa a ter SLA de cinco noves.
+- [AWS] [AWS Interconnect multicloud com Azure em GA](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-announces-AWS-interconnect-multicloud-azure-ga/) — Conectividade privada entre AWS e Azure sem montar overlay próprio.
+- [AWS] [SageMaker AI: roteamento por KV cache e NVIDIA Dynamo no HyperPod](https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-ai-real-time-endpoints-now-support-kv-cache-aware-routing/) — Endpoint em tempo real manda cada requisição para a instância com o maior prefixo em cache; no HyperPod Inference, o Dynamo entra gerenciado com serving desagregado e recuperação automática de falha (https://aws.amazon.com/blogs/machine-learning/managed-nvidia-dynamo-on-amazon-sagemaker-hyperpod-inference/).
+- [AWS] [AgentCore com 5.000 buscas web grátis por mês](https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-agentcore-free-web-search-queries/) — Web Search Tool no gateway e na API, útil para cortar dependência de scraper próprio.
+- [AWS] [OpenTSLM no SageMaker JumpStart e Aurora DSQL com estatística por statement](https://aws.amazon.com/blogs/machine-learning/reason-over-time-series-data-with-opentslm-on-amazon-sagemaker-jumpstart/) — Família aberta de modelos de série temporal no JumpStart; no Aurora DSQL, estatística por SQL vira métrica OTel no CloudWatch Database Insights (https://aws.amazon.com/about-aws/whats-new/2026/11/aurora-dsql-statement-statistics/).
+- [AWS ING] 🧪 🎯 [Yelp migra Cassandra para EKS reposicionando os volumes EBS](https://www.infoq.com/news/2026/11/kubernetes-cassandra-eks/) — Em vez de streamar dado entre nós, o Yelp apontou os EBS existentes para os novos pods, migrando o cluster Cassandra de Kubernetes autogerenciado para EKS. Testar: num cluster de laboratório, medir tempo de troca de pod reaproveitando volume versus restauração por snapshot.
+- [AWS ING] 📚 [PrivateLink tunnel endpoints abrem um CIDR inteiro para outra conta](https://www.infoq.com/news/2026/11/aws-privatelink-tunnel-endpoints/) — Endpoint novo dá ao consumidor acesso a um segmento de rede inteiro em outra conta, inclusive com CIDR sobreposto — muda o desenho de rede entre VPC de parceiro e conta interna.
+- [AWS] 📚 [Rakbank: observabilidade centralizada a 150 GB/dia no OpenSearch](https://aws.amazon.com/blogs/architecture/how-rakbank-built-centralized-observability-at-scale-with-amazon-opensearch-service/) — Desenho cross-account e Multi-AZ com Fluent Bit e camadas hot/UltraWarm/cold — caso concreto de retenção com custo controlado.
+- [ING] 🧪 [Seu pipeline de OpenTelemetry está virando gargalo?](https://www.cncf.io/blog/2026/11/17/is-your-opentelemetry-pipeline-becoming-a-performance-bottleneck/) — Sobrecarga do coletor é o 'assassino silencioso' de observabilidade: o que medir antes de culpar o backend. Testar: medir CPU e fila do collector sob o seu volume atual e comparar com processador em vez de exporter.
+- [ING] 📚 [Inference engineering para engenheiro de software (Pragmatic Engineer)](https://newsletter.pragmaticengineer.com/p/inference-engineering-for-software-engineers) — Quando sair da API dos labs, escolha de modelo e provedor, cache, GPU dedicada e problema de KV cache — o elo que falta entre arquitetura e custo de IA.
+- [ING] 📚 [This Week in Spring — 18 de novembro de 2026](https://spring.io/blog/2026/11/18/this-week-in-spring-november-18th-2026) — Rodada semanal do ecossistema Spring: releases, artigos e novidades do time.
+- [ING] 📚 [LinkedIn reconstrói a linhagem de dados: do armazenamento ao compute](https://www.linkedin.com/blog/engineering/infrastructure/rebuilding-data-lineage-at-linkedin-from-storage-to-compute) — Reconstrução da linhagem num ambiente grande, ligando o dado no storage ao job que o transforma — referência para governança de pipeline.
+- [AI] 📚 [Por que pensar mais pode deixar o LLM pior (ByteByteGo)](https://blog.bytebytego.com/p/why-thinking-more-can-make-an-llm) — Raciocínio longo nem sempre melhora a resposta; o post separa quando o thinking extra ajuda e quando degrada.
+- [AI] 📚 [A próxima arquitetura de inferência de IA (4x mais rápida que GPU)](https://blog.dailydoseofds.com/p/the-next-ai-inference-architecture) — LLMs autorregressivos versus difusão, e por que a arquitetura de inferência é a próxima fronteira de custo.
+
+</RadarDia>

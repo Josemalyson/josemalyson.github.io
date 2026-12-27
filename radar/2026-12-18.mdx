@@ -1,0 +1,925 @@
+---
+title: "Radar · 2026-12-18"
+sidebar_label: "2026-12-18"
+description: "Radar de 2026-12-18: 69 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 69) e 0 vídeos selecionados."
+radar_data: "2026-12-18"
+radar_vermelhos: 0
+radar_amarelos: 0
+radar_verdes: 0
+radar_sem_cor: 69
+radar_videos: 0
+radar_total: 69
+---
+
+{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza data/itens/videos; a lista textual abaixo (children) existe para a busca local indexar o fonte MDX. */}
+
+import RadarDia from '@site/src/components/RadarDia';
+
+<RadarDia data="2026-12-18" itens={[
+  {
+    "data": "2026-12-18",
+    "titulo": "LangChain refez a CLI do LangSmith para agentes: 30–78% menos tokens",
+    "url": "https://www.langchain.com/blog/building-a-cli-for-coding-agents",
+    "resumo": "A maioria do tráfego da CLI do LangSmith já vem de agentes de código; a LangChain reconstruiu a CLI em torno do que um agente precisa e, em tarefas de debug, ela usa 30–78% menos tokens que a API crua. CLI desenhada para agente vira economia direta de contexto.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": true
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Freehand vs. Codex: o break-even de US$ 25 por falha em harnesses",
+    "url": "https://towardsdatascience.com/freehand-vs-codex-the-25-per-failure-break-even-for-agent-harnesses/",
+    "resumo": "Paper de dezembro/2026 no arXiv, via Towards Data Science: o Freehand cortou o custo por tarefa em 49,2% em 11 comparações frontier, mas no GPT-6 Sol passou 5,7 jobs a menos por 100 — o ponto de equilíbrio é ~US$ 25 por falha. Par direto do UberBench de ontem: custo/tarefa só decide junto com custo da falha.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": true
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Postman Orbit: benchmark de agentes em 472 integrações reais de API",
+    "url": "https://blog.postman.com/benchmarking-coding-agents-on-real-api-integration-tasks/",
+    "resumo": "Newsletter do Postman (17/12) destaca o benchmark do Orbit: Claude Code + Sonnet 4.6 em 472 tarefas reais de integração, busca web vs. índice estruturado via MCP — empate estatístico em acurácia, Orbit ~3,5x mais barato (US$ 0,11/tarefa fixo vs. até US$ 0,45 em APIs long-tail). Ressalva: juiz LLM estático, sem executar o código.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": true
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Grafana Cloud Agent Observability chega a GA",
+    "url": "https://www.infoq.com/news/2026/12/grafana-ai-agent-observability/",
+    "resumo": "InfoQ: o Grafana Cloud Agent Observability saiu em GA — monitora e avalia agentes de IA, com guards e experimentos pré-release, aceitando spans de agentes. Observabilidade de agente entrando na stack que você já usa para plataforma.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Como o Copilot Fusion escolhe o modelo (GitHub Copilot Day)",
+    "url": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
+    "resumo": "GitHub Blog Engineering responde como o Copilot Fusion escolhe modelos, além de fine-tuning de code reviews, automações e custo de IA previsível. Roteamento de modelo dentro do produto, na linha da lacuna de custo de roteamento.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Copilot na nuvem com dotfiles: skills e agentes pessoais seguem você",
+    "url": "https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/",
+    "resumo": "GitHub Changelog: dá para levar skills pessoais, agentes customizados e instruções para o Copilot na nuvem empurrando para o repo de dotfiles; as customizações acompanham as sessões cloud. Mesmo padrão do seu vault portátil entre CLIs.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Findings de Code Quality do GitHub via servidor MCP",
+    "url": "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/",
+    "resumo": "O servidor MCP do GitHub ganhou a tool list_code_quality_findings: agentes encontram e triam findings de Code Quality sem você caçar números de finding antes. Par do agentic autofix de ontem.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "1M de sandboxes em 28s: Agent Substrate no GKE para RL",
+    "url": "https://cloud.google.com/blog/topics/ai-infrastructure/scaling-agent-substrate-on-gke-1m-rl-sandboxes-in-28s/",
+    "resumo": "Google Cloud: escalar o Agent Substrate no GKE para 1 milhão de sandboxes em menos de 28 segundos para RL agêntico, onde cada passo roda milhares de tentativas paralelas. Infra de sandbox como gargalo de treino de agente.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Agentes de suporte com ADK + Cloud SQL: de 24h para 6s",
+    "url": "https://cloud.google.com/blog/topics/developers-practitioners/from-24-hours-to-6-seconds-support-agents-with-adk-and-cloud-sql/",
+    "resumo": "Google Cloud: ingestão event-driven de Markdown + indexação vetorial transacional no PostgreSQL + ADK eliminam a latência de conhecimento em resposta a incidentes (24h → 6s). RAG com frescor transacional, sem pipeline batch.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "The State of Agent Engineering (Latent Space × LangChain)",
+    "url": "https://latent.space/p/langchain-agents/",
+    "resumo": "Harrison Chase e Julia Schottenstein (LangChain) no Latent Space: o estado da engenharia de agentes, do experimento mental do agente que apaga o repo para zerar bugs em diante. Leitura de referência para o seu desenho de agentes.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Top 5 tendências de desenvolvimento com IA em 2026 (Latent Space)",
+    "url": "https://latent.space/p/top-5-ai-dev-trends-2026/",
+    "resumo": "Latent Space lista as tendências que definiram 2026 em AI engineering, incluindo dim factories, token-maxxing, rogue agents e SaaSpocalypse. Útil como mapa do que virou padrão vs. hype.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Claude Conjectures: 2,3M de leads de agentes viram 270 conjecturas",
+    "url": "https://latent.space/p/ainews-claude-conjectures/",
+    "resumo": "Latent Space AINews + anúncio da Anthropic (17/12): enxames de agentes Claude varreram dados genômicos públicos, geraram ~2,3M de leads, filtrados até 270 conjecturas de biologia molecular, 4 com confirmação preliminar em laboratório e até US$ 100M em grants para testar o resto. Funil agente→verificação em escala, com ferramentas VIA-align e mgdb liberadas.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": true
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Qwen4-35B-A3B: lookup table de 20,5B no SSD, não na RAM",
+    "url": "https://www.deeplearning.ai/the-batch",
+    "resumo": "The Batch (17/12): o Qwen4-35B-A3B (Apache 2.0) mantém uma tabela de n-gramas de 20,5B parâmetros no SSD e lê só 16 linhas por token, rodando local com pegada de memória menor; maior score open-weights abaixo de 50B no Artificial Analysis e ~1/6 do custo/tarefa do antecessor via API.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "AuraWorld: harness de agente que autoevolui código para mundo (HF Papers)",
+    "url": "https://huggingface.co/papers/2612.26709",
+    "resumo": "Daily Papers de 17/12: AuraWorld, harness de agente para autoevolução de código em direção a um modelo de mundo. Tema harness + auto-melhoria, direto para o seu desenho de agentes.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "BOXBOX: auto-melhoria recursiva de harness para otimização longa (HF)",
+    "url": "https://huggingface.co/papers/2611.09218",
+    "resumo": "Daily Papers de 17/12: BOXBOX, auto-melhoria recursiva do próprio harness voltada a otimização de performance de longa duração. Par do AuraWorld e do RSI de hoje.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Apriel Agent Preview: pós-treino eficiente para agentes enterprise (HF)",
+    "url": "https://huggingface.co/papers/2612.25636",
+    "resumo": "Daily Papers de 17/12: Apriel Agent Preview, pós-treino eficiente para agentes enterprise. Relevante para custo de especializar modelo pequeno em vez de pagar frontier em tudo.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Como avaliar APIs de busca além do benchmark (Exa, via AlphaSignal)",
+    "url": "https://exa.ai/blog/evals-at-exa",
+    "resumo": "AlphaSignal (17/12) destaca o guia de evals da Exa: benchmark público pode ser gamificado; defina o que é boa busca para o seu caso e monte um golden set com as suas queries de produção. Método transferível para avaliar qualquer retrieval do vault.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "google-gemini/gemini-skills em alta: skills oficiais da API Gemini",
+    "url": "https://github.com/google-gemini/gemini-skills",
+    "resumo": "Trending de 18/12: repo de skills para API/SDK Gemini (gemini-api-dev, gemini-api-cli, embeddings/RAG, Live) entrou no trending; o Google relata código de API correto subindo para 87% (Gemini 3 Flash) e 96% (3.1 Pro) com a skill. Vendor publicando skill como documentação executável.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "dsh-Go em alta: harness DeepSeek local no mobile",
+    "url": "https://github.com/ccch1mneyyy/dsh-Go",
+    "resumo": "Trending de 18/12: ccch1mneyyy/dsh-Go (+2.098 estrelas no dia) é um harness DeepSeek para execução local no mobile ou controle remoto do desktop. Agente portátil saindo do notebook.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Build a Personal Agent with Exa Search (AI Engineer)",
+    "url": "https://www.youtube.com/watch?v=ENfIOhcxbWg",
+    "resumo": "Vídeo do AI Engineer: Jakub Hojsan (Exa) conecta OpenRouter, Exa search highlights, Kernel e Mem0 num starter local de agente pessoal com busca, memória, browser e canal com o dono. Arquitetura parecida com a sua, em miniatura.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "CodeRabbit testou o GPT-6.3 Astra em milhares de PRs (OpenAI)",
+    "url": "https://www.youtube.com/watch?v=OdtnEOckO10",
+    "resumo": "Vídeo da OpenAI: a CodeRabbit replayou milhares de PRs open source para medir o Astra pegando bugs que cruzam arquivos; nos testes iniciais, ~20% mais comentários. Review agêntico medido em PR real, não em benchmark sintético.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Mining Agent Traces com Raven-1 (LangChain, vídeo)",
+    "url": "https://www.youtube.com/watch?v=WROpppUJ_Hc",
+    "resumo": "Vídeo da LangChain demonstrando o Raven-1 de ontem minerando traces do Claude Code e do Codex: o que dá para aprender das trajetórias de um agente. Complemento prático do lançamento.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Hydra Flash: 4 agentes baratos vs. 1 que pensa forte (Sam Witteveen)",
+    "url": "https://www.youtube.com/watch?v=vhDvDi0n1JM",
+    "resumo": "Vídeo: Perplexity Hydra 1 Flash, modelo aberto treinado para trabalhar em time, testado contra um agente Hydra único e GLM. Multiagente como arquitetura de modelo, não só de harness.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Nemotron 3.5 Decision no Ollama: decisão local sem gerar texto",
+    "url": "https://www.youtube.com/watch?v=orw_feTb_Yo",
+    "resumo": "Vídeo do Mervin Praison: Nemotron 3.5 Decision 8B rodando local no Ollama (7,2–8,9 GB), zero texto escrito, até 18,3 ms em RTX PRO 6000. Modelo de decisão como roteador/classificador barato — lacuna de roteamento.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Loyal 6GB: modelo de 27B encolhido para 6,16 GB local",
+    "url": "https://www.youtube.com/watch?v=Kuahg9h0DK4",
+    "resumo": "Vídeo: modelo de 27B comprimido de 53,8 GB para 6,16 GB, rodando local até em Apple Watch segundo o canal. Compressão extrema empurrando inferência para a borda.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "What's new for ChatGPT plugin developers (OpenAI)",
+    "url": "https://www.youtube.com/watch?v=bu_S9DR5cjs",
+    "resumo": "Vídeo da OpenAI: mais de 25 mil plugins de ChatGPT/Codex e as novidades para construir, publicar e crescer plugins. Par do openai/plugins no trending (já no seu acervo).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Os melhores agentes são mais horizontais do que você pensa (LangChain)",
+    "url": "https://www.youtube.com/watch?v=e5QtW7PJ9cY",
+    "resumo": "Vídeo da LangChain com Jean-Denis Greze (Town): agentes horizontais de trabalho em equipe vs. verticais estreitos. Contraponto ao desenho por especialidade do seu time de agentes.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Agents Are More Than the Model: o harness como aplicação (Kilo)",
+    "url": "https://blog.kilo.ai/p/agents-are-more-than-the-model-notes",
+    "resumo": "Kilo Blog (também no Gmail): notas da palestra de Kari Briski (NVIDIA) no GTC DC — o harness é 'a nova aplicação de software'. Tese central do seu trabalho com agentes, dita por quem vende GPU.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Ring Attention em LLMs, explicado visualmente (Daily Dose of DS)",
+    "url": "https://blog.dailydoseofds.com/p/ring-attention-in-llms",
+    "resumo": "Daily Dose of DS (também no Gmail) explica Ring Attention visualmente: atenção distribuída entre dispositivos para contextos longos. Base para entender custo de contexto gigante.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Granite Switch 4.1.2: augmentar modelos frontier (IBM/HF)",
+    "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+    "resumo": "Hugging Face Blog: Granite Switch 4.1.2, técnica da IBM para augmentar modelos frontier com um switch leve. Roteamento/composição de modelos de novo na pauta.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Molmo 3 no vLLM: segmentação e pointing sem texto",
+    "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+    "resumo": "Hugging Face Blog (AllenAI): segmentação e pointing text-free do Molmo 3 servidos no vLLM. Visão servida em stack que você conhece.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "SageMaker AI optimizer: agente propõe plano e roda experimentos",
+    "url": "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/",
+    "resumo": "AWS ML Blog: o otimizador do SageMaker AI é uma experiência agêntica — você descreve tarefa e barra de qualidade, o agente propõe plano, testa modelos prontos e roda experimentos de customização/hosting.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Shirudo (Cisco + OpenAI): proteção runtime open source para Linux",
+    "url": "https://www.infoq.com/news/2026/12/cisco-openai-shirudo/",
+    "resumo": "InfoQ: Cisco e OpenAI lançaram o Shirudo, plataforma open source de proteção em runtime para Linux, mirando o gap entre velocidade de ataque com IA e defesa. Segurança de host na era de agente atacante.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Kent Beck: mastery — o gênio que te faz aprender (Tidy First?)",
+    "url": "https://newsletter.kentbeck.com/p/human-need-mastery",
+    "resumo": "Kent Beck (Gmail, 17/12): como seria o 'gênio' (agente) se ele habilitasse mastery em vez de só entregar — quiz sobre o seu modelo mental, 'test-first' do aprendizado (o que quero aprender + o que quero construir). Desenho de agente que ensina, não só executa.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Shopify: PRs explodem e incidentes despencam (via Filipe Deschamps)",
+    "url": "https://filipedeschamps.com.br/newsletter",
+    "resumo": "Newsletter do Filipe (17/12): PRs mergeados/semana da Shopify saíram de ~10–20 mil (2025) para picos de 70 mil+ (nov/2026), com incidentes graves caindo de 3+ para 0,05–0,08 por 10 mil PRs. Número de produção de agente de código em escala, na linha da lacuna Netflix/Google.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": true
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Jev 1.16.0 com LTS: primeiro modelo 'LTSafe' da TypeSafe",
+    "url": "https://typesafe.ai/blog/jev-1-16",
+    "resumo": "TypeSafe AI (Gmail, 17/12): jev-1.16.0 é o primeiro modelo LTSafe — aviso de deprecação de 12 meses e vida garantida de 24 meses, 50% off até o fim de 2026; workspaces com limite de gasto e regiões EU/APAC em janeiro. Modelo como dependência com ciclo de vida, igual a software.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "llm-openai-via-codex 0.1a1 (Simon Willison)",
+    "url": "https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/",
+    "resumo": "Simon Willison corrigiu o plugin llm-openai-via-codex para as versões atuais do LLM; ele usa sua sessão existente do Codex/ChatGPT como fonte de modelos.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Copilot: contagem de agentes do VS Code corrigida nas métricas",
+    "url": "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/",
+    "resumo": "GitHub Changelog: bug contava atividade de agente do Copilot no VS Code em dobro nas métricas de uso; corrigido — o uso real não mudou, só a contagem.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Versões do app Copilot na API de métricas de uso (GA)",
+    "url": "https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga/",
+    "resumo": "GitHub Changelog: a API de métricas por usuário agora traz a versão mais recente do app Copilot de cada usuário.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "PR Overview: rerun de checks e gestão de reviews",
+    "url": "https://blog.github.com/changelog/2026-12-17-pull-request-overview-page-improvements-public-preview/",
+    "resumo": "GitHub Changelog (preview): rerun de checks que falharam e gestão de reviews direto na nova página Overview do PR.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Secret risk assessments mostram vazamentos públicos da enterprise",
+    "url": "https://blog.github.com/changelog/2026-12-17-secret-risk-assessments-show-enterprise-public-leaks/",
+    "resumo": "GitHub Changelog: avaliações de risco de segredos agora mostram quantos segredos o monitoramento público do GitHub atribuiu à sua enterprise, mesmo sem Secret Protection.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Datasette Paper: documentos markdown colaborativos no Datasette",
+    "url": "https://simonwillison.net/2026/Dec/17/datasette-paper/",
+    "resumo": "Simon Willison (Advent Day 17): Datasette Paper, documentos markdown colaborativos dentro do Datasette, demonstrado por Alex Garcia.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Kubernetes v1.38: Workload-Aware Scheduling em beta",
+    "url": "https://kubernetes.io/blog/2026/12/17/kubernetes-v1-38-workload-aware-scheduling/",
+    "resumo": "Kubernetes Blog: o núcleo de scheduling consciente de workload chega a beta na v1.38 — tratar grupo de Pods como unidade (tudo ou nada, proximidade de rede) para treino AI/ML, batch e distribuídos. Direto para EKS/Karpenter/KEDA.",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Spring Boot 4 com OpenTelemetry starter + Micrometer (CNCF)",
+    "url": "https://www.cncf.io/blog/2026/12/17/instrumenting-spring-boot-4-with-the-opentelemetry-starter-and-micrometer/",
+    "resumo": "CNCF Blog: instrumentar Spring Boot 4 com o starter OpenTelemetry e Micrometer — os dois starters configuram caminhos diferentes, escolha um antes de copiar config. Stack sua, armadilha real.",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "ByteByteGo: FanOut e FanIn, duas formas de distribuição",
+    "url": "https://blog.bytebytego.com/p/fanout-and-fanin-two-shapes-of-distribution",
+    "resumo": "ByteByteGo (também no Gmail) destrincha FanOut e FanIn como padrões de distribuição. Arquitetura clássica bem explicada.",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Chaos em agenda: experimentos de falha com Cloud Workflows",
+    "url": "https://cloud.google.com/blog/products/devops-sre/automate-fault-experiments-with-cloud-workflows/",
+    "resumo": "Google Cloud: automatizar experimentos de caos agendados com Cloud Workflows, porque produção muda e experimento velho não vale. SRE prático.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "PostgreSQL 19 no Cloud SQL (preview)",
+    "url": "https://cloud.google.com/blog/products/databases/postgresql-19-now-available-on-cloud-sql/",
+    "resumo": "Google Cloud: PostgreSQL 19 em preview no Cloud SQL logo após o GA open source, para testar as novidades cedo.",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Grafana Notebooks: evidência de investigação num documento só",
+    "url": "https://www.infoq.com/news/2026/12/grafana-notebooks/",
+    "resumo": "InfoQ: Grafana Notebooks junta gráficos, queries e achados escritos num documento compartilhável, para o cenário comum de investigação espalhada.",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Iceberg materialized views: pipeline de data lake inteiro em SQL",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/iceberg-materialized-views-for-data-pipelines/",
+    "resumo": "AWS What's New: materialized views do Apache Iceberg constroem o pipeline inteiro do data lake em SQL, com queries até 9x mais rápidas.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "CloudFormation stack alias: renomear stack sem tocar recursos",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/cloudformation-stack-aliases/",
+    "resumo": "AWS What's New: stack alias permite renomear stack existente num passo só, sem mexer nos recursos gerenciados.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Aurora PostgreSQL: database cluster groups (preview)",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/database-cluster-groups-aurora-postgresql-preview",
+    "resumo": "AWS What's New: cluster groups para Aurora PostgreSQL, gerenciar vários clusters como grupo simplificando operação e escala.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "CloudWatch ingere itens de configuração do AWS Config",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-aws-config-items/",
+    "resumo": "AWS What's New: CloudWatch passa a ingerir configuration items do AWS Config, para analisar mudança de configuração junto da telemetria operacional.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "S3 server access logs com seleção de campos via CloudWatch",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-server-access-logs-field-selection-cloudwatch",
+    "resumo": "AWS What's New: logs de acesso do S3 via CloudWatch Logs com escolha de campos — menos volume, menos custo.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Onde dividir modelos grandes entre nós GPU — parte 1: treino",
+    "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/",
+    "resumo": "AWS ML Blog: dividir modelo multi-nó do jeito errado perde quase metade do throughput para a rede; workflow consciente de placement para treino distribuído.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Onde dividir modelos grandes entre nós GPU — parte 2: inferência",
+    "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/",
+    "resumo": "AWS ML Blog: a parte 2 leva o workflow para inferência em EKS e SageMaker HyperPod, replicando modelo que não cabe num nó só.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Por que o Outlook caiu por 24 horas (Pragmatic Engineer)",
+    "url": "https://newsletter.pragmaticengineer.com/p/the-pulse-why-did-outlook-email-go",
+    "resumo": "The Pulse: por dentro da maior queda da Microsoft, além de guerra de lobby contra modelos abertos e o maior outage/incidente da IBM HashiCorp. Post-mortem de escala.",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Martin Fowler: dono da história, visuais terceirizados para a IA",
+    "url": "https://martinfowler.com/articles/never-send-slides/owning-the-story.html",
+    "resumo": "Fowler: IA gera slides e vídeos melhor depois que você fecha a narrativa; escrever a narrativa como roteiro dá à IA uma especificação apertada para desenhar contra. Método para conteúdo seu.",
+    "cor": "sem-cor",
+    "temas": [
+      "CON"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Software Factory parte 2: não faça um agente vigiar produção (Browser Use)",
+    "url": "https://browser-use.com/posts/software-factory-part-2",
+    "resumo": "Feed novo do Browser Use: deram o trabalho inteiro a um agente e ele esqueceu as próprias instruções; a parte 2 defende não usar agente como vigia de produção. Desenho de autonomia com limites, direto para o seu harness.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": true
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Neon vs Opus: o que benchmark não mede (Cognition/Devin)",
+    "url": "https://devin.ai/blog/neon-vs-opus",
+    "resumo": "Feed novo do Devin: Gemini 4 Neon e Opus 5.5 empatam em benchmark de código, mas usuários relatam experiência melhor com o Neon; a Cognition roteou sessões reais do Devin para os dois para medir o porquê. Evals em tráfego real vs. benchmark sintético.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": true
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Como avaliar modelos novos: 4 práticas de seis times (Claude Articles)",
+    "url": "https://claude.com/resources/articles/how-teams-evaluate-new-models",
+    "resumo": "Feed novo Claude Articles: times reais compartilham como montar evals a partir do trabalho de verdade e equilibrar qualidade e custo ao trocar de modelo. Par prático do item do Devin acima.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Workflow SDK da Vercel: eventos ilimitados por run com snapshot",
+    "url": "https://vercel.com/changelog/workflow-sdk-now-supports-unlimited-events-per-run",
+    "resumo": "Feed novo Vercel News: runs do Workflow SDK podem usar runtime QuickJS que faz snapshot/restaura estado em vez de replay do log de eventos inteiro; resume continua rápido conforme o log cresce. Durable execution sem replay O(n).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "OpenShell + NeMo Relay: controlar e tracear agentes duráveis (NVIDIA)",
+    "url": "https://developer.nvidia.com/blog/controlling-and-tracing-durable-simulation-agents-with-nvidia-openshell-and-nvidia-nemo-relay/",
+    "resumo": "Feed novo NVIDIA Technical Blog: agentes de simulação que rodam horas/dias com controle e tracing via OpenShell e NeMo Relay. Observabilidade de agente de longa duração, além do span curto.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "SmolSwarm: enxame de agentes 9B numa GPU só (Sam Witteveen, vídeo)",
+    "url": "https://www.youtube.com/watch?v=Q9-Jvsr2iJk",
+    "resumo": "Vídeo de hoje (18/12): SmolSwarm-9B da Hugging Face, modelo pequeno treinado nas próprias melhores execuções em time, onde 4 agentes treinados batem 16 sem treino. Multiagente como treino, não só orquestração.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Avaliação híbrida de Text-to-SQL: acurácia alta sem juiz LLM caro (TDS)",
+    "url": "https://towardsdatascience.com/hybrid-text-to-sql-evaluation-high-accuracy-for-lower-cost-than-an-llm-judge/",
+    "resumo": "Towards Data Science de hoje: claim linking + checklist de modelo de decisão melhoram a confiabilidade da avaliação de traces Text-to-SQL a custo menor que juiz LLM. Método de eval barato transferível para traces dos seus agentes.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "GitLab: engenharia agêntica governada no SDLC inteiro (InfoQ)",
+    "url": "https://www.infoq.com/news/2026/12/gitlab-agentic-engineering-sdlc/",
+    "resumo": "InfoQ de hoje: GitLab demonstra agentes de IA ao longo do SDLC com controle sobre segurança, qualidade e governança de entrega. Governança como parte do harness, não como burocracia externa.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Erros e retries em workflows n8n (freeCodeCamp)",
+    "url": "https://www.freecodecamp.org/news/n8n-error-handling-and-retries/",
+    "resumo": "Feed novo freeCodeCamp: workflow que passa no teste quebra no agendamento diário quando API para de responder ou token expira; guia de tratamento de erro e retry no n8n. Relevante para as suas rotinas agendadas.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "VS Code 1.152 (Insiders)",
+    "url": "https://code.visualstudio.com/updates/v1_152",
+    "resumo": "Feed novo do VS Code Blog: notas da versão 1.152 Insiders. Entra pelo feed oficial que substituiu a conta do X.",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "LinkedIn Database Pin: consistência em migração ao vivo Oracle→MySQL (InfoQ)",
+    "url": "https://www.infoq.com/news/2026/12/linkedin-database-pin-migration/",
+    "resumo": "InfoQ Architecture de hoje: Database Pin é roteamento por entidade para migrar sistemas financeiros de Oracle para MySQL sem downtime, com registros de vida curta e replicação bidirecional. Padrão de migração de banco em produção.",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-18",
+    "titulo": "Pós-quântico em duas frentes: Istio PQC Update + AI Scan do GitHub",
+    "url": "https://www.cncf.io/blog/2026/12/18/istio-pqc-update/",
+    "resumo": "CNCF de hoje discute o advisory da NSA sobre criptografia pós-quântica e implicações para o Istio; no mesmo dia o GitHub lançou alertas do AI Scan para criptografia fraca/clássica e preparação para PQC (https://blog.github.com/changelog/2026-12-18-ai-scan-support-for-cryptographic-strength-and-pqc-migration-alerts-public-previ/). Inventário cripto vira tarefa de plataforma.",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  }
+]} videos={[]}>
+
+# Radar · 2026-12-18
+
+Radar de 2026-12-18: 69 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 69) e 0 vídeos selecionados.
+
+## Sem cor (era anterior à classificação por cor)
+
+- [AI] 🧪 🎯 [LangChain refez a CLI do LangSmith para agentes: 30–78% menos tokens](https://www.langchain.com/blog/building-a-cli-for-coding-agents) — A maioria do tráfego da CLI do LangSmith já vem de agentes de código; a LangChain reconstruiu a CLI em torno do que um agente precisa e, em tarefas de debug, ela usa 30–78% menos tokens que a API crua. CLI desenhada para agente vira economia direta de contexto.
+- [AI] 🧪 🎯 [Freehand vs. Codex: o break-even de US$ 25 por falha em harnesses](https://towardsdatascience.com/freehand-vs-codex-the-25-per-failure-break-even-for-agent-harnesses/) — Paper de dezembro/2026 no arXiv, via Towards Data Science: o Freehand cortou o custo por tarefa em 49,2% em 11 comparações frontier, mas no GPT-6 Sol passou 5,7 jobs a menos por 100 — o ponto de equilíbrio é ~US$ 25 por falha. Par direto do UberBench de ontem: custo/tarefa só decide junto com custo da falha.
+- [AI] 🧪 🎯 [Postman Orbit: benchmark de agentes em 472 integrações reais de API](https://blog.postman.com/benchmarking-coding-agents-on-real-api-integration-tasks/) — Newsletter do Postman (17/12) destaca o benchmark do Orbit: Claude Code + Sonnet 4.6 em 472 tarefas reais de integração, busca web vs. índice estruturado via MCP — empate estatístico em acurácia, Orbit ~3,5x mais barato (US$ 0,11/tarefa fixo vs. até US$ 0,45 em APIs long-tail). Ressalva: juiz LLM estático, sem executar o código.
+- [AI] 🧪 [Grafana Cloud Agent Observability chega a GA](https://www.infoq.com/news/2026/12/grafana-ai-agent-observability/) — InfoQ: o Grafana Cloud Agent Observability saiu em GA — monitora e avalia agentes de IA, com guards e experimentos pré-release, aceitando spans de agentes. Observabilidade de agente entrando na stack que você já usa para plataforma.
+- [AI] 📚 [Como o Copilot Fusion escolhe o modelo (GitHub Copilot Day)](https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/) — GitHub Blog Engineering responde como o Copilot Fusion escolhe modelos, além de fine-tuning de code reviews, automações e custo de IA previsível. Roteamento de modelo dentro do produto, na linha da lacuna de custo de roteamento.
+- [AI] 🧪 [Copilot na nuvem com dotfiles: skills e agentes pessoais seguem você](https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/) — GitHub Changelog: dá para levar skills pessoais, agentes customizados e instruções para o Copilot na nuvem empurrando para o repo de dotfiles; as customizações acompanham as sessões cloud. Mesmo padrão do seu vault portátil entre CLIs.
+- [AI] 🧪 [Findings de Code Quality do GitHub via servidor MCP](https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/) — O servidor MCP do GitHub ganhou a tool list_code_quality_findings: agentes encontram e triam findings de Code Quality sem você caçar números de finding antes. Par do agentic autofix de ontem.
+- [AI] 🧪 [1M de sandboxes em 28s: Agent Substrate no GKE para RL](https://cloud.google.com/blog/topics/ai-infrastructure/scaling-agent-substrate-on-gke-1m-rl-sandboxes-in-28s/) — Google Cloud: escalar o Agent Substrate no GKE para 1 milhão de sandboxes em menos de 28 segundos para RL agêntico, onde cada passo roda milhares de tentativas paralelas. Infra de sandbox como gargalo de treino de agente.
+- [AI] 🧪 [Agentes de suporte com ADK + Cloud SQL: de 24h para 6s](https://cloud.google.com/blog/topics/developers-practitioners/from-24-hours-to-6-seconds-support-agents-with-adk-and-cloud-sql/) — Google Cloud: ingestão event-driven de Markdown + indexação vetorial transacional no PostgreSQL + ADK eliminam a latência de conhecimento em resposta a incidentes (24h → 6s). RAG com frescor transacional, sem pipeline batch.
+- [AI] 📚 [The State of Agent Engineering (Latent Space × LangChain)](https://latent.space/p/langchain-agents/) — Harrison Chase e Julia Schottenstein (LangChain) no Latent Space: o estado da engenharia de agentes, do experimento mental do agente que apaga o repo para zerar bugs em diante. Leitura de referência para o seu desenho de agentes.
+- [AI] 📚 [Top 5 tendências de desenvolvimento com IA em 2026 (Latent Space)](https://latent.space/p/top-5-ai-dev-trends-2026/) — Latent Space lista as tendências que definiram 2026 em AI engineering, incluindo dim factories, token-maxxing, rogue agents e SaaSpocalypse. Útil como mapa do que virou padrão vs. hype.
+- [AI] 📚 🎯 [Claude Conjectures: 2,3M de leads de agentes viram 270 conjecturas](https://latent.space/p/ainews-claude-conjectures/) — Latent Space AINews + anúncio da Anthropic (17/12): enxames de agentes Claude varreram dados genômicos públicos, geraram ~2,3M de leads, filtrados até 270 conjecturas de biologia molecular, 4 com confirmação preliminar em laboratório e até US$ 100M em grants para testar o resto. Funil agente→verificação em escala, com ferramentas VIA-align e mgdb liberadas.
+- [AI] 🧪 [Qwen4-35B-A3B: lookup table de 20,5B no SSD, não na RAM](https://www.deeplearning.ai/the-batch) — The Batch (17/12): o Qwen4-35B-A3B (Apache 2.0) mantém uma tabela de n-gramas de 20,5B parâmetros no SSD e lê só 16 linhas por token, rodando local com pegada de memória menor; maior score open-weights abaixo de 50B no Artificial Analysis e ~1/6 do custo/tarefa do antecessor via API.
+- [AI] 🧪 [AuraWorld: harness de agente que autoevolui código para mundo (HF Papers)](https://huggingface.co/papers/2612.26709) — Daily Papers de 17/12: AuraWorld, harness de agente para autoevolução de código em direção a um modelo de mundo. Tema harness + auto-melhoria, direto para o seu desenho de agentes.
+- [AI] 🧪 [BOXBOX: auto-melhoria recursiva de harness para otimização longa (HF)](https://huggingface.co/papers/2611.09218) — Daily Papers de 17/12: BOXBOX, auto-melhoria recursiva do próprio harness voltada a otimização de performance de longa duração. Par do AuraWorld e do RSI de hoje.
+- [AI] 📚 [Apriel Agent Preview: pós-treino eficiente para agentes enterprise (HF)](https://huggingface.co/papers/2612.25636) — Daily Papers de 17/12: Apriel Agent Preview, pós-treino eficiente para agentes enterprise. Relevante para custo de especializar modelo pequeno em vez de pagar frontier em tudo.
+- [AI] 🧪 [Como avaliar APIs de busca além do benchmark (Exa, via AlphaSignal)](https://exa.ai/blog/evals-at-exa) — AlphaSignal (17/12) destaca o guia de evals da Exa: benchmark público pode ser gamificado; defina o que é boa busca para o seu caso e monte um golden set com as suas queries de produção. Método transferível para avaliar qualquer retrieval do vault.
+- [AI] 🧪 [google-gemini/gemini-skills em alta: skills oficiais da API Gemini](https://github.com/google-gemini/gemini-skills) — Trending de 18/12: repo de skills para API/SDK Gemini (gemini-api-dev, gemini-api-cli, embeddings/RAG, Live) entrou no trending; o Google relata código de API correto subindo para 87% (Gemini 3 Flash) e 96% (3.1 Pro) com a skill. Vendor publicando skill como documentação executável.
+- [AI] 🧪 [dsh-Go em alta: harness DeepSeek local no mobile](https://github.com/ccch1mneyyy/dsh-Go) — Trending de 18/12: ccch1mneyyy/dsh-Go (+2.098 estrelas no dia) é um harness DeepSeek para execução local no mobile ou controle remoto do desktop. Agente portátil saindo do notebook.
+- [AI] 🧪 [Build a Personal Agent with Exa Search (AI Engineer)](https://www.youtube.com/watch?v=ENfIOhcxbWg) — Vídeo do AI Engineer: Jakub Hojsan (Exa) conecta OpenRouter, Exa search highlights, Kernel e Mem0 num starter local de agente pessoal com busca, memória, browser e canal com o dono. Arquitetura parecida com a sua, em miniatura.
+- [AI] 🧪 [CodeRabbit testou o GPT-6.3 Astra em milhares de PRs (OpenAI)](https://www.youtube.com/watch?v=OdtnEOckO10) — Vídeo da OpenAI: a CodeRabbit replayou milhares de PRs open source para medir o Astra pegando bugs que cruzam arquivos; nos testes iniciais, ~20% mais comentários. Review agêntico medido em PR real, não em benchmark sintético.
+- [AI] 🧪 [Mining Agent Traces com Raven-1 (LangChain, vídeo)](https://www.youtube.com/watch?v=WROpppUJ_Hc) — Vídeo da LangChain demonstrando o Raven-1 de ontem minerando traces do Claude Code e do Codex: o que dá para aprender das trajetórias de um agente. Complemento prático do lançamento.
+- [AI] 🧪 [Hydra Flash: 4 agentes baratos vs. 1 que pensa forte (Sam Witteveen)](https://www.youtube.com/watch?v=vhDvDi0n1JM) — Vídeo: Perplexity Hydra 1 Flash, modelo aberto treinado para trabalhar em time, testado contra um agente Hydra único e GLM. Multiagente como arquitetura de modelo, não só de harness.
+- [AI] 🧪 [Nemotron 3.5 Decision no Ollama: decisão local sem gerar texto](https://www.youtube.com/watch?v=orw_feTb_Yo) — Vídeo do Mervin Praison: Nemotron 3.5 Decision 8B rodando local no Ollama (7,2–8,9 GB), zero texto escrito, até 18,3 ms em RTX PRO 6000. Modelo de decisão como roteador/classificador barato — lacuna de roteamento.
+- [AI] 🧪 [Loyal 6GB: modelo de 27B encolhido para 6,16 GB local](https://www.youtube.com/watch?v=Kuahg9h0DK4) — Vídeo: modelo de 27B comprimido de 53,8 GB para 6,16 GB, rodando local até em Apple Watch segundo o canal. Compressão extrema empurrando inferência para a borda.
+- [AI] 🧪 [What's new for ChatGPT plugin developers (OpenAI)](https://www.youtube.com/watch?v=bu_S9DR5cjs) — Vídeo da OpenAI: mais de 25 mil plugins de ChatGPT/Codex e as novidades para construir, publicar e crescer plugins. Par do openai/plugins no trending (já no seu acervo).
+- [AI] 📚 [Os melhores agentes são mais horizontais do que você pensa (LangChain)](https://www.youtube.com/watch?v=e5QtW7PJ9cY) — Vídeo da LangChain com Jean-Denis Greze (Town): agentes horizontais de trabalho em equipe vs. verticais estreitos. Contraponto ao desenho por especialidade do seu time de agentes.
+- [AI] 📚 [Agents Are More Than the Model: o harness como aplicação (Kilo)](https://blog.kilo.ai/p/agents-are-more-than-the-model-notes) — Kilo Blog (também no Gmail): notas da palestra de Kari Briski (NVIDIA) no GTC DC — o harness é 'a nova aplicação de software'. Tese central do seu trabalho com agentes, dita por quem vende GPU.
+- [AI] 📚 [Ring Attention em LLMs, explicado visualmente (Daily Dose of DS)](https://blog.dailydoseofds.com/p/ring-attention-in-llms) — Daily Dose of DS (também no Gmail) explica Ring Attention visualmente: atenção distribuída entre dispositivos para contextos longos. Base para entender custo de contexto gigante.
+- [AI] 📚 [Granite Switch 4.1.2: augmentar modelos frontier (IBM/HF)](https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2) — Hugging Face Blog: Granite Switch 4.1.2, técnica da IBM para augmentar modelos frontier com um switch leve. Roteamento/composição de modelos de novo na pauta.
+- [AI] 🧪 [Molmo 3 no vLLM: segmentação e pointing sem texto](https://huggingface.co/blog/allenai/molmo3-vllm) — Hugging Face Blog (AllenAI): segmentação e pointing text-free do Molmo 3 servidos no vLLM. Visão servida em stack que você conhece.
+- [AWS] 🧪 [SageMaker AI optimizer: agente propõe plano e roda experimentos](https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/) — AWS ML Blog: o otimizador do SageMaker AI é uma experiência agêntica — você descreve tarefa e barra de qualidade, o agente propõe plano, testa modelos prontos e roda experimentos de customização/hosting.
+- [AI] 🧪 [Shirudo (Cisco + OpenAI): proteção runtime open source para Linux](https://www.infoq.com/news/2026/12/cisco-openai-shirudo/) — InfoQ: Cisco e OpenAI lançaram o Shirudo, plataforma open source de proteção em runtime para Linux, mirando o gap entre velocidade de ataque com IA e defesa. Segurança de host na era de agente atacante.
+- [AI] 📚 [Kent Beck: mastery — o gênio que te faz aprender (Tidy First?)](https://newsletter.kentbeck.com/p/human-need-mastery) — Kent Beck (Gmail, 17/12): como seria o 'gênio' (agente) se ele habilitasse mastery em vez de só entregar — quiz sobre o seu modelo mental, 'test-first' do aprendizado (o que quero aprender + o que quero construir). Desenho de agente que ensina, não só executa.
+- [AI] 📚 🎯 [Shopify: PRs explodem e incidentes despencam (via Filipe Deschamps)](https://filipedeschamps.com.br/newsletter) — Newsletter do Filipe (17/12): PRs mergeados/semana da Shopify saíram de ~10–20 mil (2025) para picos de 70 mil+ (nov/2026), com incidentes graves caindo de 3+ para 0,05–0,08 por 10 mil PRs. Número de produção de agente de código em escala, na linha da lacuna Netflix/Google.
+- [AI] [Jev 1.16.0 com LTS: primeiro modelo 'LTSafe' da TypeSafe](https://typesafe.ai/blog/jev-1-16) — TypeSafe AI (Gmail, 17/12): jev-1.16.0 é o primeiro modelo LTSafe — aviso de deprecação de 12 meses e vida garantida de 24 meses, 50% off até o fim de 2026; workspaces com limite de gasto e regiões EU/APAC em janeiro. Modelo como dependência com ciclo de vida, igual a software.
+- [AI] [llm-openai-via-codex 0.1a1 (Simon Willison)](https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/) — Simon Willison corrigiu o plugin llm-openai-via-codex para as versões atuais do LLM; ele usa sua sessão existente do Codex/ChatGPT como fonte de modelos.
+- [AI] [Copilot: contagem de agentes do VS Code corrigida nas métricas](https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/) — GitHub Changelog: bug contava atividade de agente do Copilot no VS Code em dobro nas métricas de uso; corrigido — o uso real não mudou, só a contagem.
+- [AI] [Versões do app Copilot na API de métricas de uso (GA)](https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga/) — GitHub Changelog: a API de métricas por usuário agora traz a versão mais recente do app Copilot de cada usuário.
+- [AI] [PR Overview: rerun de checks e gestão de reviews](https://blog.github.com/changelog/2026-12-17-pull-request-overview-page-improvements-public-preview/) — GitHub Changelog (preview): rerun de checks que falharam e gestão de reviews direto na nova página Overview do PR.
+- [AI] [Secret risk assessments mostram vazamentos públicos da enterprise](https://blog.github.com/changelog/2026-12-17-secret-risk-assessments-show-enterprise-public-leaks/) — GitHub Changelog: avaliações de risco de segredos agora mostram quantos segredos o monitoramento público do GitHub atribuiu à sua enterprise, mesmo sem Secret Protection.
+- [AI] 🧪 [Datasette Paper: documentos markdown colaborativos no Datasette](https://simonwillison.net/2026/Dec/17/datasette-paper/) — Simon Willison (Advent Day 17): Datasette Paper, documentos markdown colaborativos dentro do Datasette, demonstrado por Alex Garcia.
+- [PRJ] 🧪 [Kubernetes v1.38: Workload-Aware Scheduling em beta](https://kubernetes.io/blog/2026/12/17/kubernetes-v1-38-workload-aware-scheduling/) — Kubernetes Blog: o núcleo de scheduling consciente de workload chega a beta na v1.38 — tratar grupo de Pods como unidade (tudo ou nada, proximidade de rede) para treino AI/ML, batch e distribuídos. Direto para EKS/Karpenter/KEDA.
+- [PRJ] 🧪 [Spring Boot 4 com OpenTelemetry starter + Micrometer (CNCF)](https://www.cncf.io/blog/2026/12/17/instrumenting-spring-boot-4-with-the-opentelemetry-starter-and-micrometer/) — CNCF Blog: instrumentar Spring Boot 4 com o starter OpenTelemetry e Micrometer — os dois starters configuram caminhos diferentes, escolha um antes de copiar config. Stack sua, armadilha real.
+- [PRJ] 📚 [ByteByteGo: FanOut e FanIn, duas formas de distribuição](https://blog.bytebytego.com/p/fanout-and-fanin-two-shapes-of-distribution) — ByteByteGo (também no Gmail) destrincha FanOut e FanIn como padrões de distribuição. Arquitetura clássica bem explicada.
+- [AWS] 🧪 [Chaos em agenda: experimentos de falha com Cloud Workflows](https://cloud.google.com/blog/products/devops-sre/automate-fault-experiments-with-cloud-workflows/) — Google Cloud: automatizar experimentos de caos agendados com Cloud Workflows, porque produção muda e experimento velho não vale. SRE prático.
+- [PRJ] 🧪 [PostgreSQL 19 no Cloud SQL (preview)](https://cloud.google.com/blog/products/databases/postgresql-19-now-available-on-cloud-sql/) — Google Cloud: PostgreSQL 19 em preview no Cloud SQL logo após o GA open source, para testar as novidades cedo.
+- [PRJ] 🧪 [Grafana Notebooks: evidência de investigação num documento só](https://www.infoq.com/news/2026/12/grafana-notebooks/) — InfoQ: Grafana Notebooks junta gráficos, queries e achados escritos num documento compartilhável, para o cenário comum de investigação espalhada.
+- [AWS] [Iceberg materialized views: pipeline de data lake inteiro em SQL](https://aws.amazon.com/about-aws/whats-new/2026/12/iceberg-materialized-views-for-data-pipelines/) — AWS What's New: materialized views do Apache Iceberg constroem o pipeline inteiro do data lake em SQL, com queries até 9x mais rápidas.
+- [AWS] [CloudFormation stack alias: renomear stack sem tocar recursos](https://aws.amazon.com/about-aws/whats-new/2026/12/cloudformation-stack-aliases/) — AWS What's New: stack alias permite renomear stack existente num passo só, sem mexer nos recursos gerenciados.
+- [AWS] [Aurora PostgreSQL: database cluster groups (preview)](https://aws.amazon.com/about-aws/whats-new/2026/12/database-cluster-groups-aurora-postgresql-preview) — AWS What's New: cluster groups para Aurora PostgreSQL, gerenciar vários clusters como grupo simplificando operação e escala.
+- [AWS] [CloudWatch ingere itens de configuração do AWS Config](https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-aws-config-items/) — AWS What's New: CloudWatch passa a ingerir configuration items do AWS Config, para analisar mudança de configuração junto da telemetria operacional.
+- [AWS] [S3 server access logs com seleção de campos via CloudWatch](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-server-access-logs-field-selection-cloudwatch) — AWS What's New: logs de acesso do S3 via CloudWatch Logs com escolha de campos — menos volume, menos custo.
+- [AWS] 📚 [Onde dividir modelos grandes entre nós GPU — parte 1: treino](https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/) — AWS ML Blog: dividir modelo multi-nó do jeito errado perde quase metade do throughput para a rede; workflow consciente de placement para treino distribuído.
+- [AWS] 📚 [Onde dividir modelos grandes entre nós GPU — parte 2: inferência](https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/) — AWS ML Blog: a parte 2 leva o workflow para inferência em EKS e SageMaker HyperPod, replicando modelo que não cabe num nó só.
+- [PRJ] 📚 [Por que o Outlook caiu por 24 horas (Pragmatic Engineer)](https://newsletter.pragmaticengineer.com/p/the-pulse-why-did-outlook-email-go) — The Pulse: por dentro da maior queda da Microsoft, além de guerra de lobby contra modelos abertos e o maior outage/incidente da IBM HashiCorp. Post-mortem de escala.
+- [CON] 📚 [Martin Fowler: dono da história, visuais terceirizados para a IA](https://martinfowler.com/articles/never-send-slides/owning-the-story.html) — Fowler: IA gera slides e vídeos melhor depois que você fecha a narrativa; escrever a narrativa como roteiro dá à IA uma especificação apertada para desenhar contra. Método para conteúdo seu.
+- [AI] 🧪 🎯 [Software Factory parte 2: não faça um agente vigiar produção (Browser Use)](https://browser-use.com/posts/software-factory-part-2) — Feed novo do Browser Use: deram o trabalho inteiro a um agente e ele esqueceu as próprias instruções; a parte 2 defende não usar agente como vigia de produção. Desenho de autonomia com limites, direto para o seu harness.
+- [AI] 🧪 🎯 [Neon vs Opus: o que benchmark não mede (Cognition/Devin)](https://devin.ai/blog/neon-vs-opus) — Feed novo do Devin: Gemini 4 Neon e Opus 5.5 empatam em benchmark de código, mas usuários relatam experiência melhor com o Neon; a Cognition roteou sessões reais do Devin para os dois para medir o porquê. Evals em tráfego real vs. benchmark sintético.
+- [AI] 📚 [Como avaliar modelos novos: 4 práticas de seis times (Claude Articles)](https://claude.com/resources/articles/how-teams-evaluate-new-models) — Feed novo Claude Articles: times reais compartilham como montar evals a partir do trabalho de verdade e equilibrar qualidade e custo ao trocar de modelo. Par prático do item do Devin acima.
+- [AI] 🧪 [Workflow SDK da Vercel: eventos ilimitados por run com snapshot](https://vercel.com/changelog/workflow-sdk-now-supports-unlimited-events-per-run) — Feed novo Vercel News: runs do Workflow SDK podem usar runtime QuickJS que faz snapshot/restaura estado em vez de replay do log de eventos inteiro; resume continua rápido conforme o log cresce. Durable execution sem replay O(n).
+- [AI] 🧪 [OpenShell + NeMo Relay: controlar e tracear agentes duráveis (NVIDIA)](https://developer.nvidia.com/blog/controlling-and-tracing-durable-simulation-agents-with-nvidia-openshell-and-nvidia-nemo-relay/) — Feed novo NVIDIA Technical Blog: agentes de simulação que rodam horas/dias com controle e tracing via OpenShell e NeMo Relay. Observabilidade de agente de longa duração, além do span curto.
+- [AI] 🧪 [SmolSwarm: enxame de agentes 9B numa GPU só (Sam Witteveen, vídeo)](https://www.youtube.com/watch?v=Q9-Jvsr2iJk) — Vídeo de hoje (18/12): SmolSwarm-9B da Hugging Face, modelo pequeno treinado nas próprias melhores execuções em time, onde 4 agentes treinados batem 16 sem treino. Multiagente como treino, não só orquestração.
+- [AI] 🧪 [Avaliação híbrida de Text-to-SQL: acurácia alta sem juiz LLM caro (TDS)](https://towardsdatascience.com/hybrid-text-to-sql-evaluation-high-accuracy-for-lower-cost-than-an-llm-judge/) — Towards Data Science de hoje: claim linking + checklist de modelo de decisão melhoram a confiabilidade da avaliação de traces Text-to-SQL a custo menor que juiz LLM. Método de eval barato transferível para traces dos seus agentes.
+- [AI] 📚 [GitLab: engenharia agêntica governada no SDLC inteiro (InfoQ)](https://www.infoq.com/news/2026/12/gitlab-agentic-engineering-sdlc/) — InfoQ de hoje: GitLab demonstra agentes de IA ao longo do SDLC com controle sobre segurança, qualidade e governança de entrega. Governança como parte do harness, não como burocracia externa.
+- [AI] 🧪 [Erros e retries em workflows n8n (freeCodeCamp)](https://www.freecodecamp.org/news/n8n-error-handling-and-retries/) — Feed novo freeCodeCamp: workflow que passa no teste quebra no agendamento diário quando API para de responder ou token expira; guia de tratamento de erro e retry no n8n. Relevante para as suas rotinas agendadas.
+- [PRJ] [VS Code 1.152 (Insiders)](https://code.visualstudio.com/updates/v1_152) — Feed novo do VS Code Blog: notas da versão 1.152 Insiders. Entra pelo feed oficial que substituiu a conta do X.
+- [PRJ] 📚 [LinkedIn Database Pin: consistência em migração ao vivo Oracle→MySQL (InfoQ)](https://www.infoq.com/news/2026/12/linkedin-database-pin-migration/) — InfoQ Architecture de hoje: Database Pin é roteamento por entidade para migrar sistemas financeiros de Oracle para MySQL sem downtime, com registros de vida curta e replicação bidirecional. Padrão de migração de banco em produção.
+- [PRJ] 🧪 [Pós-quântico em duas frentes: Istio PQC Update + AI Scan do GitHub](https://www.cncf.io/blog/2026/12/18/istio-pqc-update/) — CNCF de hoje discute o advisory da NSA sobre criptografia pós-quântica e implicações para o Istio; no mesmo dia o GitHub lançou alertas do AI Scan para criptografia fraca/clássica e preparação para PQC (https://blog.github.com/changelog/2026-12-18-ai-scan-support-for-cryptographic-strength-and-pqc-migration-alerts-public-previ/). Inventário cripto vira tarefa de plataforma.
+
+</RadarDia>

@@ -1,0 +1,138 @@
+---
+title: "Radar · 2026-11-27"
+sidebar_label: "2026-11-27"
+description: "Radar de 2026-11-27: 10 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 10) e 0 vídeos selecionados."
+radar_data: "2026-11-27"
+radar_vermelhos: 0
+radar_amarelos: 0
+radar_verdes: 0
+radar_sem_cor: 10
+radar_videos: 0
+radar_total: 10
+---
+
+{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza data/itens/videos; a lista textual abaixo (children) existe para a busca local indexar o fonte MDX. */}
+
+import RadarDia from '@site/src/components/RadarDia';
+
+<RadarDia data="2026-11-27" itens={[
+  {
+    "data": "2026-11-27",
+    "titulo": "62% do que vai para o agente em cada passo é repetição: o caso do KV cache desacoplado",
+    "url": "https://blog.dailydoseofds.com/p/rethinking-kv-caching-for-production-e3a",
+    "resumo": "Estudo da Stanford mediu onde o orçamento de inferência de agente realmente vai: ~62% de cada chamada é conteúdo repetido (mesmo system prompt, mesmas definições de tool, mesmos documentos). O preço por token caiu 80% entre 2023 e 2026, mas fluxo agêntico consome 5 a 30x mais tokens por tarefa, então a conta subiu — a Uber teria queimado o orçamento de IA de 2026 inteiro em 4 meses depois de espalhar Claude Code, e a Gartner projeta 40% dos projetos de agente cancelados até 2027 por estouro de custo. O gargalo técnico: prefix caching exige prefixo byte-a-byte idêntico, então RAG com dois documentos, ordem de documento trocada e histórico crescente derrubam o cache (dado da Alibaba Cloud: 10% dos blocos servem 77% dos hits). E todo cache hoje roda dentro do processo do motor de inferência, competindo por GPU com a própria inferência — a quantização de KV do TurboQuant do Google comprime para 3 bits sem perda, mas custa 20%+ de slowdown por isso. LMCache (open source, 10k+ estrelas) separa o cache em processo próprio falando por memória de GPU compartilhada, com carregamento paralelo entre GPU/RAM/SSD/remoto: 14x mais rápido no time-to-first-token e 4x no decode em H200 com Qwen3-235B e 50 usuários; o CacheBlend (melhor paper do EuroSys 2025) resolve o caso multi-documento recomputando só os poucos tokens que atravessam fronteira de documento, 2 a 4x sem perda de qualidade. Testar: ordenar os chunks por id antes de montar o prompt e tirar timestamp do topo do system prompt — dois ajustes baratos que recuperam cache hit.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-27",
+    "titulo": "Clay reconstruiu o agente de GTM em cima de um harness de código e abandonou o \"tool loop\"",
+    "url": "https://latent.space/p/how-clay-builds-gtm-agents-jeff-barg-head-of-ai/",
+    "resumo": "Jeff Barg (Head of AI) conta a virada: o Sculptor original era um conjunto de tools em loop com system prompt muito otimizado, ótimo para \"adicione esta coluna\" e péssimo para \"monte uma campanha que gere 10 reuniões qualificadas\". Três aprendizados que valem como regra: agente de código é muito bom em Bash e Python, então as tools próprias eram expressivas de menos para encadear sozinhas; o agente não via os dados de CRM nem o resultado das campanhas, então foi preciso uma camada de contexto canônico (Audiences, resolvendo CRM + Gong); e o eval estava medindo a coisa errada — um LLM judge olhando quais tools foram chamadas, sem pegar o que as pessoas de fato faziam (analisar tabela, tabela de milhões de linhas). Hoje o agente é um agente de código rodando o CLI do Clay em sandbox, e a stack é feita à mão: BullMQ para fila de jobs, Postgres e ClickHouse para produto, Snowflake para analytics, sem Temporal e sem LangGraph; o que quebrou ao escalar foi rajada de inferência (gente rodando agente por linha numa tabela de 50 mil empresas) e justiça entre clientes pequenos e enterprise — resolvido com throttle e pausa/retomada quando o provedor limita. Duas frases para guardar: usuários odeiam o seletor de modelo (vai virar roteador automático, com o seletor mantido só para power user) e ainda não existe modelo que leia trace longo de agente e diga onde o run errou — o modelo aponta o passo lento, não o passo errado. E a matemática que reenquadra o problema: classificar as 40 milhões de empresas do banco contra um ICP custa cerca de US$ 1.500, então qualificação em massa deixou de ser cara e o valor migrou para orquestração e pesquisa profunda.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-27",
+    "titulo": "Swarms que aprendem a se organizar sozinhas: time reward no lugar de orquestrador",
+    "url": "https://huggingface.co/papers/2611.08615",
+    "resumo": "Paper da UW/HF (Faria, Stella Li, Noah Smith, Yulia Tsvetkov, Natasha Jaques) treina N cópias do mesmo modelo, sem líder, sem papel e sem ordem de turno, com duas tools: `message(to, text)` e `read_messages`, tudo assíncrono (agente ocioso não gasta token, mensagem entra como tool output quando a inferência atual termina). O reward é o resultado do time (1 se qualquer membro acerta) descontado do custo em tokens, com vantagem relativa por grupo (GRPO com o time como unidade). Resultado em agregação de informação privada: 93% de sucesso contra 35% de SFT online e 13% de reward individual — e os agentes treinados mandam menos mensagens, um broadcast cada, enquanto os controles concentram envio em poucos agentes. Com reward individual aparece o dilema do bem público: cada agente para de mandar o próprio número e espera os outros, e o time fica mudo. Generaliza sem retreinar: treinado com 4 agentes, avaliado com 8 a 12, ainda ganha dos controles; na tarefa de exploração paralela, agentes que se comunicam repetem ~50% menos salas e chegam a 4 agentes quase no nível de 6 sozinhos. Limitações honestas: duas tarefas, modelos pequenos (Qwen3-0.6B e 1.7B), um run por condição. Ler junto com o item de mil agentes em Lean de ontem: a organização emergindo do objetivo compartilhado, não do harness desenhado a priori.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-27",
+    "titulo": "Detectar benchmark memorizado embaralhando as questões: duas funções e meia hora de GPU grátis",
+    "url": "https://towardsdatascience.com/shuffle-the-questions-to-catch-an-llm-that-memorized-its-benchmark/",
+    "resumo": "Texto é ordenado, então modelo que decorou um benchmark provavelmente decorou a ordem dele. O método (de Oren et al., ICLR 2024) corta o benchmark em shards, gera 10 permutações por shard, calcula a log-probabilidade do texto inteiro em cada ordem — todas têm o mesmo comprimento, só a ordem muda — e conta quantas permutações a ordem original vence; somando os shards isso vira um z score com distribuição nula exata. O autor contaminou de propósito um Pythia-410M (24 shards, 8 épocas): z passou de -0,8 para 5,7 em uma época, com a ordem original vencendo as 10 permutações em 58% dos shards. Depois treinou um segundo braço com as mesmas questões em ordem alterada a cada época e o z ficou em 0,1 — o teste mede ordem, não conhecimento, o que é a limitação central. Nos seis modelos reais testados (Pythia-1.4B, Qwen2.5-0.5B e 1.5B, TinyLlama-1.1B, SmolLM2-1.7B, Phi-2) nada significativo apareceu, mas o autor é explícito: resultado não significativo é um \"dar de ombros\", não um atestado de limpeza — o teste é cego para contaminação fora de ordem e para dose baixa. Regra prática: z acima de 3 merece investigação; z perto de zero não prova nada.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-27",
+    "titulo": "\"Pare de construir fábricas de software\": o caso do brownfield antes de saber o que você quer",
+    "url": "https://www.youtube.com/watch?v=1S4hx3wgvBE",
+    "resumo": "Justin McCarthy (Diffusion) argumenta que a maior parte do tempo você ainda não sabe o que quer, e passar ideia nova por uma esteira de fábrica só queima tempo e token. É a crítica direta ao padrão \"spec → agente → PR → merge\" que este vault vem adotando: a esteira pressupõe um problema já formulado, e formulário mal preenchido gera PR bem formatado e inútil. Contraponto útil ao loop AI-First, não substituto: usar fábrica para o que já é conhecido (correção, migração, teste, boilerplate) e manter exploração em modo brownfield, mexendo no código real com agente ao lado.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-27",
+    "titulo": "Jason Liu: execução ficou barata, ambição não",
+    "url": "https://www.youtube.com/watch?v=bFcob2p6u3A",
+    "resumo": "Talk do AI Engineer em que o Jason Liu (DevEx da OpenAI) ataca três medos de quem constrói com agente: que IA signifique mais software ruim, que a profissão perca o sentido e que ninguém consiga revisar o volume produzido. A tese do título é a que serve de régua: com execução quase de graça, o gargalo vira escolher o que vale a pena e sustentar a decisão, não economizar token. Assistir com a pergunta de sempre neste vault: quantas das rotinas atuais existem porque executar era caro?",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-27",
+    "titulo": "Mozilla leva Mistral Small 4 (119B, Apache 2.0) para o Firefox Smart Window",
+    "url": "https://www.infoq.com/news/2026/11/mozilla-mistral-ai-smart-window/",
+    "resumo": "Parceria com a Mistral coloca um modelo aberto de 119 bilhões de parâmetros como opção recomendada no assistente do Firefox (beta), com escolha entre Gemini, Qwen e Mistral no seletor e retenção zero de dados acordada com a Mistral; conversas não ficam nos servidores da Mozilla por padrão. O sinal de mercado é o posicionamento: enquanto Chrome e Edge amarram o navegador a um fornecedor, a Mozilla aposta em multi-modelo com peso aberto e critério de qualidade multilíngue na avaliação. Vale como evidência de que modelo aberto de porte médio já é opção de produto de consumo, não só de laboratório — e como lembrete de que \"escolher modelo\" virou decisão de produto, não de engenheiro.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-27",
+    "titulo": "Claude Ship (beta): a IA abre o PR, o merge continua seu",
+    "url": "https://www.youtube.com/shorts/68dGpzzVPJY",
+    "resumo": "Fabricio Veronez relata o lançamento em beta da Anthropic que entra no fluxo de entrega: abre o PR, faz code review, corrige bug e ajusta o que o CI apontar, com aprovação humana no fim. Tratar como relato de vídeo, não como documentação — não achei página oficial do produto no escopo desta captura. O ponto arquitetural é o que já vale hoje: quanto mais o agente entra em revisão e CI, mais o gate precisa ser automático e auditável, porque o gargalo deixa de ser escrever código e passa a ser aprovar mudança.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-27",
+    "titulo": "Consultores ganharam 49 pontos com ChatGPT e não aprenderam mais",
+    "url": "https://towardsdatascience.com/chatgpt-boosted-consultants-scores-not-their-knowledge/",
+    "resumo": "Estudo separa desempenho assistido de compreensão: quem já tinha base melhorou a nota sem ganhar entendimento, enquanto aprendizes ganharam as duas coisas. É o argumento empírico para a distinção que este vault já faz entre delegar execução e delegar julgamento — e para manter o hábito de escrever a explicação em vez de aceitar a saída.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-27",
+    "titulo": "A desindividualização da voz: todo mundo soa como o mesmo modelo",
+    "url": "https://simonwillison.net/2026/Nov/26/jack-despain-zhou/",
+    "resumo": "Citação curta de Jack Despain Zhou que o Simon Willison destacou: abrir um vídeo no YouTube e ouvir Claude, entrar numa palestra e ouvir Claude, abrir o e-mail e ler Claude. Não é novidade técnica, é sintoma de um risco concreto para o que este vault produz: texto de agente sem voz própria vira ruído indistinguível. O contrapeso está no SOUL e no hábito de reescrever a saída, não de publicá-la crua.",
+    "cor": "sem-cor",
+    "temas": [],
+    "tipo": "registro",
+    "destaque": false
+  }
+]} videos={[]}>
+
+# Radar · 2026-11-27
+
+Radar de 2026-11-27: 10 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 10) e 0 vídeos selecionados.
+
+## Sem cor (era anterior à classificação por cor)
+
+- [] [62% do que vai para o agente em cada passo é repetição: o caso do KV cache desacoplado](https://blog.dailydoseofds.com/p/rethinking-kv-caching-for-production-e3a) — Estudo da Stanford mediu onde o orçamento de inferência de agente realmente vai: ~62% de cada chamada é conteúdo repetido (mesmo system prompt, mesmas definições de tool, mesmos documentos). O preço por token caiu 80% entre 2023 e 2026, mas fluxo agêntico consome 5 a 30x mais tokens por tarefa, então a conta subiu — a Uber teria queimado o orçamento de IA de 2026 inteiro em 4 meses depois de espalhar Claude Code, e a Gartner projeta 40% dos projetos de agente cancelados até 2027 por estouro de custo. O gargalo técnico: prefix caching exige prefixo byte-a-byte idêntico, então RAG com dois documentos, ordem de documento trocada e histórico crescente derrubam o cache (dado da Alibaba Cloud: 10% dos blocos servem 77% dos hits). E todo cache hoje roda dentro do processo do motor de inferência, competindo por GPU com a própria inferência — a quantização de KV do TurboQuant do Google comprime para 3 bits sem perda, mas custa 20%+ de slowdown por isso. LMCache (open source, 10k+ estrelas) separa o cache em processo próprio falando por memória de GPU compartilhada, com carregamento paralelo entre GPU/RAM/SSD/remoto: 14x mais rápido no time-to-first-token e 4x no decode em H200 com Qwen3-235B e 50 usuários; o CacheBlend (melhor paper do EuroSys 2025) resolve o caso multi-documento recomputando só os poucos tokens que atravessam fronteira de documento, 2 a 4x sem perda de qualidade. Testar: ordenar os chunks por id antes de montar o prompt e tirar timestamp do topo do system prompt — dois ajustes baratos que recuperam cache hit.
+- [] [Clay reconstruiu o agente de GTM em cima de um harness de código e abandonou o "tool loop"](https://latent.space/p/how-clay-builds-gtm-agents-jeff-barg-head-of-ai/) — Jeff Barg (Head of AI) conta a virada: o Sculptor original era um conjunto de tools em loop com system prompt muito otimizado, ótimo para "adicione esta coluna" e péssimo para "monte uma campanha que gere 10 reuniões qualificadas". Três aprendizados que valem como regra: agente de código é muito bom em Bash e Python, então as tools próprias eram expressivas de menos para encadear sozinhas; o agente não via os dados de CRM nem o resultado das campanhas, então foi preciso uma camada de contexto canônico (Audiences, resolvendo CRM + Gong); e o eval estava medindo a coisa errada — um LLM judge olhando quais tools foram chamadas, sem pegar o que as pessoas de fato faziam (analisar tabela, tabela de milhões de linhas). Hoje o agente é um agente de código rodando o CLI do Clay em sandbox, e a stack é feita à mão: BullMQ para fila de jobs, Postgres e ClickHouse para produto, Snowflake para analytics, sem Temporal e sem LangGraph; o que quebrou ao escalar foi rajada de inferência (gente rodando agente por linha numa tabela de 50 mil empresas) e justiça entre clientes pequenos e enterprise — resolvido com throttle e pausa/retomada quando o provedor limita. Duas frases para guardar: usuários odeiam o seletor de modelo (vai virar roteador automático, com o seletor mantido só para power user) e ainda não existe modelo que leia trace longo de agente e diga onde o run errou — o modelo aponta o passo lento, não o passo errado. E a matemática que reenquadra o problema: classificar as 40 milhões de empresas do banco contra um ICP custa cerca de US$ 1.500, então qualificação em massa deixou de ser cara e o valor migrou para orquestração e pesquisa profunda.
+- [] [Swarms que aprendem a se organizar sozinhas: time reward no lugar de orquestrador](https://huggingface.co/papers/2611.08615) — Paper da UW/HF (Faria, Stella Li, Noah Smith, Yulia Tsvetkov, Natasha Jaques) treina N cópias do mesmo modelo, sem líder, sem papel e sem ordem de turno, com duas tools: `message(to, text)` e `read_messages`, tudo assíncrono (agente ocioso não gasta token, mensagem entra como tool output quando a inferência atual termina). O reward é o resultado do time (1 se qualquer membro acerta) descontado do custo em tokens, com vantagem relativa por grupo (GRPO com o time como unidade). Resultado em agregação de informação privada: 93% de sucesso contra 35% de SFT online e 13% de reward individual — e os agentes treinados mandam menos mensagens, um broadcast cada, enquanto os controles concentram envio em poucos agentes. Com reward individual aparece o dilema do bem público: cada agente para de mandar o próprio número e espera os outros, e o time fica mudo. Generaliza sem retreinar: treinado com 4 agentes, avaliado com 8 a 12, ainda ganha dos controles; na tarefa de exploração paralela, agentes que se comunicam repetem ~50% menos salas e chegam a 4 agentes quase no nível de 6 sozinhos. Limitações honestas: duas tarefas, modelos pequenos (Qwen3-0.6B e 1.7B), um run por condição. Ler junto com o item de mil agentes em Lean de ontem: a organização emergindo do objetivo compartilhado, não do harness desenhado a priori.
+- [] [Detectar benchmark memorizado embaralhando as questões: duas funções e meia hora de GPU grátis](https://towardsdatascience.com/shuffle-the-questions-to-catch-an-llm-that-memorized-its-benchmark/) — Texto é ordenado, então modelo que decorou um benchmark provavelmente decorou a ordem dele. O método (de Oren et al., ICLR 2024) corta o benchmark em shards, gera 10 permutações por shard, calcula a log-probabilidade do texto inteiro em cada ordem — todas têm o mesmo comprimento, só a ordem muda — e conta quantas permutações a ordem original vence; somando os shards isso vira um z score com distribuição nula exata. O autor contaminou de propósito um Pythia-410M (24 shards, 8 épocas): z passou de -0,8 para 5,7 em uma época, com a ordem original vencendo as 10 permutações em 58% dos shards. Depois treinou um segundo braço com as mesmas questões em ordem alterada a cada época e o z ficou em 0,1 — o teste mede ordem, não conhecimento, o que é a limitação central. Nos seis modelos reais testados (Pythia-1.4B, Qwen2.5-0.5B e 1.5B, TinyLlama-1.1B, SmolLM2-1.7B, Phi-2) nada significativo apareceu, mas o autor é explícito: resultado não significativo é um "dar de ombros", não um atestado de limpeza — o teste é cego para contaminação fora de ordem e para dose baixa. Regra prática: z acima de 3 merece investigação; z perto de zero não prova nada.
+- [] ["Pare de construir fábricas de software": o caso do brownfield antes de saber o que você quer](https://www.youtube.com/watch?v=1S4hx3wgvBE) — Justin McCarthy (Diffusion) argumenta que a maior parte do tempo você ainda não sabe o que quer, e passar ideia nova por uma esteira de fábrica só queima tempo e token. É a crítica direta ao padrão "spec → agente → PR → merge" que este vault vem adotando: a esteira pressupõe um problema já formulado, e formulário mal preenchido gera PR bem formatado e inútil. Contraponto útil ao loop AI-First, não substituto: usar fábrica para o que já é conhecido (correção, migração, teste, boilerplate) e manter exploração em modo brownfield, mexendo no código real com agente ao lado.
+- [] [Jason Liu: execução ficou barata, ambição não](https://www.youtube.com/watch?v=bFcob2p6u3A) — Talk do AI Engineer em que o Jason Liu (DevEx da OpenAI) ataca três medos de quem constrói com agente: que IA signifique mais software ruim, que a profissão perca o sentido e que ninguém consiga revisar o volume produzido. A tese do título é a que serve de régua: com execução quase de graça, o gargalo vira escolher o que vale a pena e sustentar a decisão, não economizar token. Assistir com a pergunta de sempre neste vault: quantas das rotinas atuais existem porque executar era caro?
+- [] [Mozilla leva Mistral Small 4 (119B, Apache 2.0) para o Firefox Smart Window](https://www.infoq.com/news/2026/11/mozilla-mistral-ai-smart-window/) — Parceria com a Mistral coloca um modelo aberto de 119 bilhões de parâmetros como opção recomendada no assistente do Firefox (beta), com escolha entre Gemini, Qwen e Mistral no seletor e retenção zero de dados acordada com a Mistral; conversas não ficam nos servidores da Mozilla por padrão. O sinal de mercado é o posicionamento: enquanto Chrome e Edge amarram o navegador a um fornecedor, a Mozilla aposta em multi-modelo com peso aberto e critério de qualidade multilíngue na avaliação. Vale como evidência de que modelo aberto de porte médio já é opção de produto de consumo, não só de laboratório — e como lembrete de que "escolher modelo" virou decisão de produto, não de engenheiro.
+- [] [Claude Ship (beta): a IA abre o PR, o merge continua seu](https://www.youtube.com/shorts/68dGpzzVPJY) — Fabricio Veronez relata o lançamento em beta da Anthropic que entra no fluxo de entrega: abre o PR, faz code review, corrige bug e ajusta o que o CI apontar, com aprovação humana no fim. Tratar como relato de vídeo, não como documentação — não achei página oficial do produto no escopo desta captura. O ponto arquitetural é o que já vale hoje: quanto mais o agente entra em revisão e CI, mais o gate precisa ser automático e auditável, porque o gargalo deixa de ser escrever código e passa a ser aprovar mudança.
+- [] [Consultores ganharam 49 pontos com ChatGPT e não aprenderam mais](https://towardsdatascience.com/chatgpt-boosted-consultants-scores-not-their-knowledge/) — Estudo separa desempenho assistido de compreensão: quem já tinha base melhorou a nota sem ganhar entendimento, enquanto aprendizes ganharam as duas coisas. É o argumento empírico para a distinção que este vault já faz entre delegar execução e delegar julgamento — e para manter o hábito de escrever a explicação em vez de aceitar a saída.
+- [] [A desindividualização da voz: todo mundo soa como o mesmo modelo](https://simonwillison.net/2026/Nov/26/jack-despain-zhou/) — Citação curta de Jack Despain Zhou que o Simon Willison destacou: abrir um vídeo no YouTube e ouvir Claude, entrar numa palestra e ouvir Claude, abrir o e-mail e ler Claude. Não é novidade técnica, é sintoma de um risco concreto para o que este vault produz: texto de agente sem voz própria vira ruído indistinguível. O contrapeso está no SOUL e no hábito de reescrever a saída, não de publicá-la crua.
+
+</RadarDia>

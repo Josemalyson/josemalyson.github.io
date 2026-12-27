@@ -1,0 +1,314 @@
+---
+title: "Radar · 2026-12-03"
+sidebar_label: "2026-12-03"
+description: "Radar de 2026-12-03: 22 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 22) e 0 vídeos selecionados."
+radar_data: "2026-12-03"
+radar_vermelhos: 0
+radar_amarelos: 0
+radar_verdes: 0
+radar_sem_cor: 22
+radar_videos: 0
+radar_total: 22
+---
+
+{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza data/itens/videos; a lista textual abaixo (children) existe para a busca local indexar o fonte MDX. */}
+
+import RadarDia from '@site/src/components/RadarDia';
+
+<RadarDia data="2026-12-03" itens={[
+  {
+    "data": "2026-12-03",
+    "titulo": "Spring AI Agent: grafo tipado, subagentes e checkpoint por nó",
+    "url": "https://spring.io/blog/2026/12/03/spring-ai-agent-announcement",
+    "resumo": "Sébastien Deleuze apresenta o projeto incubado em spring-projects-experimental (0.8.0): `Agent<I,O>` como abstração única, `ModelGraphAgent` com grafo tipado em que o compilador pega nó ou aresta errada, `GraphAgent` orquestrando subagentes em paralelo com `SelectionPolicy.first` e timeout, propagação de contexto DELEGATED vs FORKED, e `CheckpointFeature` que salva checkpoint depois de cada nó e de cada rodada de tool, em qualquer profundidade. Também traz `Source<T>` sobre virtual threads (sem Reactor), suporte a A2A com `A2ARemoteAgent` e colaboração com o Koog da JetBrains; entra no Spring AI 3.0 em maio/2027.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-03",
+    "titulo": "Fine-tune do GLM 5.3 Flash nos traces do próprio agente fica a 0,013 do GPT-6.1 Sol e 83% mais barato",
+    "url": "https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces",
+    "resumo": "A LangChain montou benchmark de 128 perguntas reais (1 se correta e completa, 0 se falha, −0,5 se confiante e errada, média de 8 tentativas) e testou SFT, GRPO e DPO só na resposta: o DPO deu o maior ganho (0,735 contra 0,679 da base; GPT-6.1 Sol 0,748) e foi o que menos inflou pesquisa. O detalhe que interessa: SFT com professor maior fez o aluno gastar 14,5 tool calls por pergunta e subir a latência de 17 s para 75 s; online evals pegaram 18,7% das respostas acima de 30 s e derrubaram para 5,9% com instrução de concisão.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-03",
+    "titulo": "Wiki + código bate código sozinho, e mais barato",
+    "url": "https://www.langchain.com/blog/evaluating-openwiki-with-wikibench",
+    "resumo": "O WikiBench avalia wiki gerada por agente com perguntas de cobertura e de retrieval respondidas por um reader agent, com um juiz checando se o fato está ancorado na página lida. Resultado: wiki sozinha é pior que código puro; wiki + fonte dá o melhor placar com custo menor, porque a wiki funciona como índice e não como substituto. Custo e tempo variam muito por modelo (Luna US$ 0,44 e 11 min; GLM 5.2 US$ 9,18 e 50 min) e o DeepSeek Flash entrega quase o mesmo por cerca de 1/6 do custo do GLM.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-03",
+    "titulo": "MicroVM com pause/resume em milissegundos para sessão de agente",
+    "url": "https://www.infoq.com/news/2026/12/digitalocean-microvms/",
+    "resumo": "A DigitalOcean lançou MicroVMs em GA: Firecracker com kernel próprio por sessão, pausa automática quando o agente fica idle (por exemplo, esperando humano) e retomada em milissegundos, sem cobrança de compute enquanto pausado. O ponto de arquitetura é a injeção de credencial zero-trust: a chave passa pelo caminho de rede e não entra na VM, então código não confiável não consegue extrair. Tem `doctl compute microvm create` com imagem OCI, checkpoint e recuperação de workflow.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-03",
+    "titulo": "AWS Context em GA: grafo compartilhado de termos e regras, grátis para Aurora/RDS/DynamoDB/Athena",
+    "url": "https://www.infoq.com/news/2026/12/aws-context-ga/",
+    "resumo": "O serviço monta o grafo de como dados, termos e regras se relacionam e expõe por MCP tools (AgentCore, Strands, Claude Code, Kiro), herdando a permissão do IAM de quem chama e rastreando a fonte de cada resposta. Números divulgados: BBVA saiu de 54% para 89% de acerto em risco de crédito e chegou a 97% depois de correções; na 3M a precisão em perguntas de pedido de venda dobrou; internamente são 9 milhões de nós e os agentes acham o dashboard certo 40% mais vezes. Ontologies em preview e contexto para código prometido para o começo do ano.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-03",
+    "titulo": "Pass rate não mede automação de teste com IA: PRISM separa confiabilidade, percepção e intenção",
+    "url": "https://www.infoq.com/articles/scoring-ai-test-automation/",
+    "resumo": "O artigo propõe três eixos em vez de um número: reliability (timing), perception (engajar o controle certo) e intent (o veredito bater com o resultado). Avaliado pelo abstract; é a mesma correção de métrica que aparece em eval de agente, em que o placar único esconde justamente a falha que importa.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-03",
+    "titulo": "Do filesystem ao banco: o trabalho que um conector de IA não faz",
+    "url": "https://www.youtube.com/watch?v=EQHbmhPT4oY",
+    "resumo": "Joe Zein (Soal Labs) mostra o que existe entre uma pasta de private equity e um banco usável: deduplicação, parsing de documento, extração tipada e verificação. Avaliado pelo abstract (vídeo não assistido). Vale como checklist de pipeline de dados para RAG quando a fonte é acervo de arquivo, não API.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-03",
+    "titulo": "Memória de agente: cortar ou resumir, com código",
+    "url": "https://towardsdatascience.com/ai-agent-memory-explained-trimming-vs-summarization-with-the-openai-api/",
+    "resumo": "Parte 1 de uma série sobre como o agente mantém a conversa e o que fazer quando ela passa do limite, com código Python sobre a API da OpenAI. Avaliado pelo abstract; é introdutório, mas encosta no mesmo problema do nosso lazy load, em que o custo de boot cresce com o histórico.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-03",
+    "titulo": "Treinar o modelo para sair JSON confiável, com pipeline de RL completo",
+    "url": "https://blog.dailydoseofds.com/p/training-an-llm-to-generate-reliable-897",
+    "resumo": "Passo a passo de RL para structured output, com código. Avaliado pelo abstract. Interessa porque saída estruturada quebrada é o modo de falha mais chato de harness: o modelo acerta a resposta e erra o schema.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-03",
+    "titulo": "MolmoWeb 2: agente web visual aberto treinado com RL",
+    "url": "https://huggingface.co/blog/allenai/molmoweb2",
+    "resumo": "A Allen AI apresenta a segunda geração do agente web visual aberto, treinado por reinforcement learning. Avaliado pelo abstract. É a alternativa aberta ao browser controlado por modelo de fronteira, na mesma semana em que microVM e sandbox viraram produto.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-03",
+    "titulo": "Como a Ramp construiu o próprio agente de código e o review automático",
+    "url": "https://newsletter.pragmaticengineer.com/p/how-ramp-builds-with-ai",
+    "resumo": "Entrevista com o CTO e o Head of Applied AI da Ramp sobre agente de código interno, review automatizado e a transformação de ferramentas internas em produto. Avaliado pelo abstract; complementa o caso das sete decisões que entrou no radar de 02/12 pelo lado de quem operou.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-03",
+    "titulo": "EVA-Bench multilíngue: o que o placar em inglês não conta",
+    "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+    "resumo": "A ServiceNow AI estendeu o EVA-Bench para vários idiomas e mostra onde a nota em inglês não se transfere. Avaliado pelo abstract. Serve de aviso para qualquer eval que a gente rode em português.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-03",
+    "titulo": "Segurança quando a IA escreve mais código do que você revisa",
+    "url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
+    "resumo": "O GitHub descreve como combina análise estática com análise de segurança por IA dentro do fluxo de trabalho. Avaliado pelo abstract. É a resposta de plataforma ao gargalo que o Jeff Smith mediu: revisão humana não escala quando abrir PR ficou barato.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-03",
+    "titulo": "Cursor virou Grok Build",
+    "url": "https://www.youtube.com/watch?v=Yu6zWJ-xh9E",
+    "resumo": "Michael e Andrew explicam a fusão dos produtos de código do Cursor e da SpaceXSI sob a marca Grok Build: o app do Cursor passa a ser o app desktop do Grok Build, com IDE, cloud agents e catálogo de modelos. Avaliado pelo abstract. Muda nome e pacote do que ele já usa no dia a dia, então vale conferir configuração, skills e assinatura antes de atualizar.",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-03",
+    "titulo": "GitHub passa a bloquear pull_request_target por padrão",
+    "url": "https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/",
+    "resumo": "Desde 2 de dezembro, workflows com `pull_request_target` em repositórios públicos afetados ficam bloqueados sem política explícita de evento. Já estava no acervo desde 03/11 como anúncio; o fato novo é que o prazo chegou, então quem usa o gatilho em repo público precisa declarar a política ou o workflow para.",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-03",
+    "titulo": "Ops Agent: risco de mudança de código em GA e especialista de rede em preview",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/",
+    "resumo": "O AWS Ops Agent (ex-DevOps Agent) analisa a mudança de código antes do deploy usando dependência de código e comportamento da aplicação; a versão de networking entrou em preview para diagnosticar conectividade e postura de rede. Avaliado pelo abstract. É gate no lugar de revisão humana, no mesmo vocabulário do resto da semana.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-03",
+    "titulo": "Branch de banco Aurora PostgreSQL para o agente testar mudança com dado real",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/",
+    "resumo": "Preview de database branching: o agente ganha uma cópia isolada do banco para rodar a migração sem tocar produção. O vídeo irmão da AWS Developers (https://www.youtube.com/watch?v=HxUZeO0eTnk) mostra o agente tentando a mudança no branch. Avaliado pelo abstract.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-03",
+    "titulo": "Ergo agora tem preço, e o Bedrock ganhou gateway e roteador",
+    "url": "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/",
+    "resumo": "O post do re:Invent fecha os números do Amazon Ergo (400 tokens/s a US$ 1 por milhão de entrada e US$ 3 de saída; turbo a 2.200 tokens/s em preview) e acrescenta o Bedrock Gateway em preview, com orçamento por usuário e grupo, roteamento por complexidade que pode rodar em shadow mode contra tráfego real, e experimentos de agente no CloudWatch Omni. Ergo já entrou no radar de 02/12; o fato novo é preço, gateway e roteador.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-03",
+    "titulo": "Cloudflare fecha a rede e a criptografia em pós-quântico até 2027",
+    "url": "https://blog.cloudflare.com/project-quantum-leap/",
+    "resumo": "O Project Quantum Leap assume compromisso público de estar totalmente pós-quântico em 2027, acelerado por pesquisa assistida por IA. No mesmo dia, o AINews do Latent Space relatou que NSA, laboratórios de fronteira e hyperscalers subiram o alerta para migrar agora (https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/), e o Simon Willison citou Matthew Prince pedindo para não ignorar. Avaliado pelo abstract; entra como prazo de arquitetura, não como notícia de segurança.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-03",
+    "titulo": "Uber refaz o marketplace de anúncios em módulos e frotas isoladas",
+    "url": "https://www.infoq.com/news/2026/12/uber-generalized-ads-marketplace/",
+    "resumo": "A Uber separou supply, orquestração e demand providers para cobrir formatos, fontes de inventário e modelos de compra em Eats, Rider e canais offsite. Avaliado pelo abstract. É desenho de plataforma sob muitas dimensões de variação, o mesmo problema de um núcleo com N integrações que aparece em qualquer marketplace interno.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-03",
+    "titulo": "Rust 4x mais rápido que o avaliador atual, sem trabalho redundante entre linhas e árvores",
+    "url": "https://shopify.engineering/treewalker",
+    "resumo": "A Shopify conta como o TreeWalker, engine de inferência em Rust open source, avaliou o modelo de entrega quase 4x mais rápido que o avaliador atual, atacando trabalho repetido entre linhas e árvores. Avaliado pelo abstract. Vale como referência de otimização de avaliação em lote, que é o mesmo formato de eval de agente.",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-03",
+    "titulo": "Varlock entra na Cloudflare para validar env var com schema",
+    "url": "https://blog.cloudflare.com/varlock-joins-cloudflare/",
+    "resumo": "O Varlock traz validação de schema e guardrails para variáveis de ambiente, com o objetivo de padrão aberto para proteger segredo em desenvolvimento local, CI e runtime. Avaliado pelo abstract. É exatamente a fronteira onde segredo vaza: um .env sem contrato carregado por agente.",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  }
+]} videos={[]}>
+
+# Radar · 2026-12-03
+
+Radar de 2026-12-03: 22 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 22) e 0 vídeos selecionados.
+
+## Sem cor (era anterior à classificação por cor)
+
+- [AI] 🧪 [Spring AI Agent: grafo tipado, subagentes e checkpoint por nó](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement) — Sébastien Deleuze apresenta o projeto incubado em spring-projects-experimental (0.8.0): `Agent&lt;I,O&gt;` como abstração única, `ModelGraphAgent` com grafo tipado em que o compilador pega nó ou aresta errada, `GraphAgent` orquestrando subagentes em paralelo com `SelectionPolicy.first` e timeout, propagação de contexto DELEGATED vs FORKED, e `CheckpointFeature` que salva checkpoint depois de cada nó e de cada rodada de tool, em qualquer profundidade. Também traz `Source&lt;T&gt;` sobre virtual threads (sem Reactor), suporte a A2A com `A2ARemoteAgent` e colaboração com o Koog da JetBrains; entra no Spring AI 3.0 em maio/2027.
+- [AI] 🧪 [Fine-tune do GLM 5.3 Flash nos traces do próprio agente fica a 0,013 do GPT-6.1 Sol e 83% mais barato](https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces) — A LangChain montou benchmark de 128 perguntas reais (1 se correta e completa, 0 se falha, −0,5 se confiante e errada, média de 8 tentativas) e testou SFT, GRPO e DPO só na resposta: o DPO deu o maior ganho (0,735 contra 0,679 da base; GPT-6.1 Sol 0,748) e foi o que menos inflou pesquisa. O detalhe que interessa: SFT com professor maior fez o aluno gastar 14,5 tool calls por pergunta e subir a latência de 17 s para 75 s; online evals pegaram 18,7% das respostas acima de 30 s e derrubaram para 5,9% com instrução de concisão.
+- [AI] 📚 [Wiki + código bate código sozinho, e mais barato](https://www.langchain.com/blog/evaluating-openwiki-with-wikibench) — O WikiBench avalia wiki gerada por agente com perguntas de cobertura e de retrieval respondidas por um reader agent, com um juiz checando se o fato está ancorado na página lida. Resultado: wiki sozinha é pior que código puro; wiki + fonte dá o melhor placar com custo menor, porque a wiki funciona como índice e não como substituto. Custo e tempo variam muito por modelo (Luna US$ 0,44 e 11 min; GLM 5.2 US$ 9,18 e 50 min) e o DeepSeek Flash entrega quase o mesmo por cerca de 1/6 do custo do GLM.
+- [AI] 🧪 [MicroVM com pause/resume em milissegundos para sessão de agente](https://www.infoq.com/news/2026/12/digitalocean-microvms/) — A DigitalOcean lançou MicroVMs em GA: Firecracker com kernel próprio por sessão, pausa automática quando o agente fica idle (por exemplo, esperando humano) e retomada em milissegundos, sem cobrança de compute enquanto pausado. O ponto de arquitetura é a injeção de credencial zero-trust: a chave passa pelo caminho de rede e não entra na VM, então código não confiável não consegue extrair. Tem `doctl compute microvm create` com imagem OCI, checkpoint e recuperação de workflow.
+- [AWS] 🧪 [AWS Context em GA: grafo compartilhado de termos e regras, grátis para Aurora/RDS/DynamoDB/Athena](https://www.infoq.com/news/2026/12/aws-context-ga/) — O serviço monta o grafo de como dados, termos e regras se relacionam e expõe por MCP tools (AgentCore, Strands, Claude Code, Kiro), herdando a permissão do IAM de quem chama e rastreando a fonte de cada resposta. Números divulgados: BBVA saiu de 54% para 89% de acerto em risco de crédito e chegou a 97% depois de correções; na 3M a precisão em perguntas de pedido de venda dobrou; internamente são 9 milhões de nós e os agentes acham o dashboard certo 40% mais vezes. Ontologies em preview e contexto para código prometido para o começo do ano.
+- [AI] 📚 [Pass rate não mede automação de teste com IA: PRISM separa confiabilidade, percepção e intenção](https://www.infoq.com/articles/scoring-ai-test-automation/) — O artigo propõe três eixos em vez de um número: reliability (timing), perception (engajar o controle certo) e intent (o veredito bater com o resultado). Avaliado pelo abstract; é a mesma correção de métrica que aparece em eval de agente, em que o placar único esconde justamente a falha que importa.
+- [AI] 📚 [Do filesystem ao banco: o trabalho que um conector de IA não faz](https://www.youtube.com/watch?v=EQHbmhPT4oY) — Joe Zein (Soal Labs) mostra o que existe entre uma pasta de private equity e um banco usável: deduplicação, parsing de documento, extração tipada e verificação. Avaliado pelo abstract (vídeo não assistido). Vale como checklist de pipeline de dados para RAG quando a fonte é acervo de arquivo, não API.
+- [AI] 📚 [Memória de agente: cortar ou resumir, com código](https://towardsdatascience.com/ai-agent-memory-explained-trimming-vs-summarization-with-the-openai-api/) — Parte 1 de uma série sobre como o agente mantém a conversa e o que fazer quando ela passa do limite, com código Python sobre a API da OpenAI. Avaliado pelo abstract; é introdutório, mas encosta no mesmo problema do nosso lazy load, em que o custo de boot cresce com o histórico.
+- [AI] 📚 [Treinar o modelo para sair JSON confiável, com pipeline de RL completo](https://blog.dailydoseofds.com/p/training-an-llm-to-generate-reliable-897) — Passo a passo de RL para structured output, com código. Avaliado pelo abstract. Interessa porque saída estruturada quebrada é o modo de falha mais chato de harness: o modelo acerta a resposta e erra o schema.
+- [AI] 📚 [MolmoWeb 2: agente web visual aberto treinado com RL](https://huggingface.co/blog/allenai/molmoweb2) — A Allen AI apresenta a segunda geração do agente web visual aberto, treinado por reinforcement learning. Avaliado pelo abstract. É a alternativa aberta ao browser controlado por modelo de fronteira, na mesma semana em que microVM e sandbox viraram produto.
+- [AI] 📚 [Como a Ramp construiu o próprio agente de código e o review automático](https://newsletter.pragmaticengineer.com/p/how-ramp-builds-with-ai) — Entrevista com o CTO e o Head of Applied AI da Ramp sobre agente de código interno, review automatizado e a transformação de ferramentas internas em produto. Avaliado pelo abstract; complementa o caso das sete decisões que entrou no radar de 02/12 pelo lado de quem operou.
+- [AI] 📚 [EVA-Bench multilíngue: o que o placar em inglês não conta](https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual) — A ServiceNow AI estendeu o EVA-Bench para vários idiomas e mostra onde a nota em inglês não se transfere. Avaliado pelo abstract. Serve de aviso para qualquer eval que a gente rode em português.
+- [AI] 📚 [Segurança quando a IA escreve mais código do que você revisa](https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/) — O GitHub descreve como combina análise estática com análise de segurança por IA dentro do fluxo de trabalho. Avaliado pelo abstract. É a resposta de plataforma ao gargalo que o Jeff Smith mediu: revisão humana não escala quando abrir PR ficou barato.
+- [PRJ] 🧪 [Cursor virou Grok Build](https://www.youtube.com/watch?v=Yu6zWJ-xh9E) — Michael e Andrew explicam a fusão dos produtos de código do Cursor e da SpaceXSI sob a marca Grok Build: o app do Cursor passa a ser o app desktop do Grok Build, com IDE, cloud agents e catálogo de modelos. Avaliado pelo abstract. Muda nome e pacote do que ele já usa no dia a dia, então vale conferir configuração, skills e assinatura antes de atualizar.
+- [PRJ] 🧪 [GitHub passa a bloquear pull_request_target por padrão](https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/) — Desde 2 de dezembro, workflows com `pull_request_target` em repositórios públicos afetados ficam bloqueados sem política explícita de evento. Já estava no acervo desde 03/11 como anúncio; o fato novo é que o prazo chegou, então quem usa o gatilho em repo público precisa declarar a política ou o workflow para.
+- [AWS] 🧪 [Ops Agent: risco de mudança de código em GA e especialista de rede em preview](https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/) — O AWS Ops Agent (ex-DevOps Agent) analisa a mudança de código antes do deploy usando dependência de código e comportamento da aplicação; a versão de networking entrou em preview para diagnosticar conectividade e postura de rede. Avaliado pelo abstract. É gate no lugar de revisão humana, no mesmo vocabulário do resto da semana.
+- [AWS] 🧪 [Branch de banco Aurora PostgreSQL para o agente testar mudança com dado real](https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/) — Preview de database branching: o agente ganha uma cópia isolada do banco para rodar a migração sem tocar produção. O vídeo irmão da AWS Developers (https://www.youtube.com/watch?v=HxUZeO0eTnk) mostra o agente tentando a mudança no branch. Avaliado pelo abstract.
+- [AWS] 📚 [Ergo agora tem preço, e o Bedrock ganhou gateway e roteador](https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/) — O post do re:Invent fecha os números do Amazon Ergo (400 tokens/s a US$ 1 por milhão de entrada e US$ 3 de saída; turbo a 2.200 tokens/s em preview) e acrescenta o Bedrock Gateway em preview, com orçamento por usuário e grupo, roteamento por complexidade que pode rodar em shadow mode contra tráfego real, e experimentos de agente no CloudWatch Omni. Ergo já entrou no radar de 02/12; o fato novo é preço, gateway e roteador.
+- [AWS] 📚 [Cloudflare fecha a rede e a criptografia em pós-quântico até 2027](https://blog.cloudflare.com/project-quantum-leap/) — O Project Quantum Leap assume compromisso público de estar totalmente pós-quântico em 2027, acelerado por pesquisa assistida por IA. No mesmo dia, o AINews do Latent Space relatou que NSA, laboratórios de fronteira e hyperscalers subiram o alerta para migrar agora (https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/), e o Simon Willison citou Matthew Prince pedindo para não ignorar. Avaliado pelo abstract; entra como prazo de arquitetura, não como notícia de segurança.
+- [AWS] 📚 [Uber refaz o marketplace de anúncios em módulos e frotas isoladas](https://www.infoq.com/news/2026/12/uber-generalized-ads-marketplace/) — A Uber separou supply, orquestração e demand providers para cobrir formatos, fontes de inventário e modelos de compra em Eats, Rider e canais offsite. Avaliado pelo abstract. É desenho de plataforma sob muitas dimensões de variação, o mesmo problema de um núcleo com N integrações que aparece em qualquer marketplace interno.
+- [PRJ] 📚 [Rust 4x mais rápido que o avaliador atual, sem trabalho redundante entre linhas e árvores](https://shopify.engineering/treewalker) — A Shopify conta como o TreeWalker, engine de inferência em Rust open source, avaliou o modelo de entrega quase 4x mais rápido que o avaliador atual, atacando trabalho repetido entre linhas e árvores. Avaliado pelo abstract. Vale como referência de otimização de avaliação em lote, que é o mesmo formato de eval de agente.
+- [PRJ] 🧪 [Varlock entra na Cloudflare para validar env var com schema](https://blog.cloudflare.com/varlock-joins-cloudflare/) — O Varlock traz validação de schema e guardrails para variáveis de ambiente, com o objetivo de padrão aberto para proteger segredo em desenvolvimento local, CI e runtime. Avaliado pelo abstract. É exatamente a fronteira onde segredo vaza: um .env sem contrato carregado por agente.
+
+</RadarDia>

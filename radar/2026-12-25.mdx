@@ -1,0 +1,733 @@
+---
+title: "Radar · 2026-12-25"
+sidebar_label: "2026-12-25"
+description: "Radar de 2026-12-25: 52 itens (🔴 13 · 🟡 18 · 🟢 21 · sem cor 0) e 0 vídeos selecionados."
+radar_data: "2026-12-25"
+radar_vermelhos: 13
+radar_amarelos: 18
+radar_verdes: 21
+radar_sem_cor: 0
+radar_videos: 0
+radar_total: 52
+---
+
+{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza data/itens/videos; a lista textual abaixo (children) existe para a busca local indexar o fonte MDX. */}
+
+import RadarDia from '@site/src/components/RadarDia';
+
+<RadarDia data="2026-12-25" itens={[
+  {
+    "data": "2026-12-25",
+    "titulo": "Greptile e o fim do code review humano?",
+    "url": "https://latent.space/p/greptile/",
+    "resumo": "Clientes da Greptile deram ao bot permissão de mergear PRs antes da própria empresa. Caso real de agente de revisão com autonomia crescente e dos modos de falha conhecidos por quem constrói.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": true
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Como construir RAG ciente de permissões",
+    "url": "https://blog.dailydoseofds.com/p/how-to-build-permission-aware-rag",
+    "resumo": "Quatro técnicas usadas em sistemas reais para que o RAG respeite permissões de acesso aos documentos. Direto ao ponto para RAG em produção corporativa/bancária.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": true
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Boris Cherny (criador do Claude Code) mudou seu fluxo: 95% na nuvem",
+    "url": "https://the-decoder.com/how-claude-codes-creator-boris-cherny-changed-the-way-he-works-with-his-own-tool/",
+    "resumo": "Em vez de detalhar cada passo, ele delega blocos inteiros de trabalho a sessões independentes em modo automático na nuvem. Mudança de prática aplicável já à orquestração de agentes de código.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": true
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Skeleton Architecture: esqueleto humano + tecido gerado por IA",
+    "url": null,
+    "resumo": "Separar componentes estáveis definidos por humano (interfaces, workflows, guardrails) do 'tecido' de lógica gerado por IA, reduzindo contexto e garantindo segurança/observabilidade/performance via dependency inversion e template methods.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "linkRemovido": "rastreio-newsletter"
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Context engineering e memória de agentes em escala (Kafka/Flink/MCP)",
+    "url": null,
+    "resumo": "Adi Polak: sair de prompt stateless p/ agentes state-aware com stream processing (Kafka/Flink), tiering dinâmico de memória e orquestração de tools via MCP p/ atacar limite de tokens, custo e latência.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "linkRemovido": "rastreio-newsletter"
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Agente persistente até terminar: template BRIEF/STATE + /goal com builder/reviewer",
+    "url": "https://substack.com/app-link/post",
+    "resumo": "Prompt-template de trabalho autônomo overnight: salvar brief verbatim, verificar referências oficiais com capturas, checklist com resultado visível, usar o app como usuário comparando lado a lado, nunca enfraquecer teste, deixar OPEN-ME.txt com teste de 30s e não-verificados. Relato: clone do Screen Studio em 19 prompts/14h53; e Claude /goal + skill finish-work com builder/reviewer separados p/ não parar no meio.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Learning What to Remember: memory writers dedicados p/ agentes de longo prazo",
+    "url": "https://huggingface.co/papers/2612.37536",
+    "resumo": "Paper (185▲): escritores de memória dedicados aprendem o que guardar p/ agentes de longo prazo, em vez de despejar tudo no contexto.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Skill2Env (NVIDIA): skills viram ambientes de treino RL executáveis",
+    "url": null,
+    "resumo": "Pipeline transforma skills públicas em tarefas terminais com workspace, pedido, testes programáticos e rubric comportamental; ~3.400 skills → ~8.000 ambientes/13 domínios, formato Harbor. Validação: solução de referência nota cheia e agente inerte zero, testes escritos antes da solução. Qwen3.8-27B: Terminal-Bench 2.1 49,4%→58,4% após RL.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "linkRemovido": "rastreio-newsletter"
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "OpenHack: advocate/skeptic/judge + reprodução independente de bugs de segurança",
+    "url": null,
+    "resumo": "Scanner atribui reviews focados e cada achado passa por advocate (alcançabilidade/controle/impacto), skeptic (tenta refutar, ex.: middleware já autoriza) e judge; pentest em Docker sandbox com escopo de rede restrito e agente separado reproduzindo antes de confirmar, com request/response e script.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "linkRemovido": "rastreio-newsletter"
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Recursive Language Models: contexto como variável explorável via REPL",
+    "url": "https://arxiv.org/abs/2512.24601v1",
+    "resumo": "Contexto fica fora do prompt como variável em REPL Python; modelo faz peek/grep/partição e chama a si recursivamente nos pedaços. Relato: RLM com GPT-5-mini superou GPT-5 em long-context (2x+ em algumas tarefas, mais barato) e não degradou a 10M+ tokens. Espelha como coding agents já operam.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Kilo: sem definição escrita, modelos divergem; com rulebook, 57%→100% de acordo",
+    "url": null,
+    "resumo": "3 modelos rotularam 300 cartas: sem definição de 'nice' concordaram 57% (18% nos casos mistos); com rulebook explícito + deixar em branco/escalar o não-especificado (41 casos), listas idênticas e iguais ao gabarito, mais rápido/barato. Um modelo saiu da pasta por instruções permanentes — instrução não é permissão. Cartas/regras/resultados no GitHub.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "linkRemovido": "rastreio-newsletter"
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Kimi K3.2 Flash: 1M contexto, vídeo nativo, worker barato p/ subagentes",
+    "url": null,
+    "resumo": "Modelo rápido/barato da Moonshot (US$0,30/US$1,20 por M tokens, ~12% do custo de saída do K3.1 Pro), texto/imagem/vídeo, posicionado p/ alto volume e trabalho paralelo de subagentes (exploração de codebase, testes, verificação) enquanto o Pro planeja. API e pesos nas próximas semanas.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "linkRemovido": "rastreio-newsletter"
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Framework de instruções otimizadas: sucesso de coding agent 54%→93%",
+    "url": null,
+    "resumo": "Sinal da AlphaSignal (só headline no e-mail): framework de otimização de instruções eleva sucesso de tarefas de coding agent de 54% p/ 93%; detalhe exige abrir a fonte.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "linkRemovido": "rastreio-newsletter"
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "OpenFrogNano-4B: agente de código treinado com Loop RL",
+    "url": "https://www.infoq.com/news/2026/12/openfrognano-4b-coding-agent/",
+    "resumo": "Modelo aberto de 4B baseado no Qwen3.5-4 que reproduz e estende a pesquisa FrogNano-4B da Microsoft, com pipeline completo de treinamento e dados sintéticos publicados. Referência testável de como treinar agentes de código pequenos.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "MultiVerse (DeepMind): agentes erram ~1/3 das tarefas cotidianas",
+    "url": "https://the-decoder.com/even-top-ai-agents-still-miss-nearly-a-third-of-everyday-tasks-new-google-deepmind-benchmark-finds/",
+    "resumo": "Novo benchmark do Google DeepMind testa 12 modelos em réplicas de Gmail, Slack e outros 33 serviços; o líder acerta cerca de 70%. Referência de eval para calibrar expectativas e desenho de harness.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Gemini Helium for cyber: modelo do Google para defesa com subagentes",
+    "url": "https://the-decoder.com/gemini-helium-for-cyber-is-googles-latest-ai-model-for-cyber-defense/",
+    "resumo": "Modelo especializado em defesa cibernética que coordena múltiplos subagentes em paralelo e, segundo o Google, corrige vulnerabilidades quase tão bem quanto modelos grandes. Lançamento frontier com arquitetura multiagente.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "GPT-6.3 Astra: como tirar o máximo (OpenAI)",
+    "url": "https://www.youtube.com/watch?v=0R96QvzoPfI",
+    "resumo": "Vídeo oficial do modelo frontier GPT-6.3 Astra, disponível em ChatGPT, Codex e API, focado em ideias complexas e trabalho com arquivos. Entra como lançamento de modelo frontier.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "GLM-5.4 (Z.ai): Loop Transformer open-weight 754B, 1M contexto",
+    "url": null,
+    "resumo": "Primeiro Loop Transformer open-source em larga escala: 78 camadas armazenadas, bloco de 28 executado 2x = 106 execuções/token, alegação de profundidade de modelo 2-3T (sem reprodução independente). 1M contexto, multimodal, 55,3% KingBench 4, US$1,40/US$4,40 por M tokens; pesos 780GB MXFP8/1,5TB BF16, serving SGLang/vLLM/Transformers multi-GPU.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "linkRemovido": "rastreio-newsletter"
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Copilot no JetBrains ganha automações com cron e elicitation MCP",
+    "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+    "resumo": "Além do changelog, há substância: automações agendadas por cron, handoff de chat inline, sessões remotas e suporte a elicitation MCP. Padrões úteis para orquestração de agentes de código.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Agentes ainda falham ao transformar reunião em edição de arquivos",
+    "url": "https://the-decoder.com/ai-agents-still-struggle-to-turn-meeting-videos-into-finished-file-edits-study-shows/",
+    "resumo": "Estudo da Alibaba com o Omni-CoWork: mesmo os melhores modelos falharam quase sempre ao assistir a uma reunião e aplicar as mudanças discutidas nos arquivos. Limite prático importante para agentes multimodais de longa duração.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Morgan Stanley: reprogramar APIs p/ era MCP/agentes",
+    "url": null,
+    "resumo": "Banco grande repensou programa de APIs de 5 anos porque o consumidor virou agente via MCP; lições de desenho de API agent-ready em ambiente financeiro regulado.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "linkRemovido": "rastreio-newsletter"
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Netflix open-source: workflow agêntico de inferência causal (actor-critic)",
+    "url": null,
+    "resumo": "Agente com loop actor-critic estima causalidade observacional, escreve relatório e sugere próximos passos, automatizando sensitivity analysis e iterações; humano fica com framing e avaliação.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "linkRemovido": "rastreio-newsletter"
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "WebsiteBench: agentes reconstruindo sites via exploração no browser",
+    "url": "https://huggingface.co/papers/2612.39766",
+    "resumo": "Benchmark (199▲) de agentes de browser reconstruindo websites por exploração — eval de computer-use transferível p/ agentes web.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Agent-Venus: fronteira capacidade-segurança em agentes eficientes",
+    "url": "https://huggingface.co/papers/2612.39625",
+    "resumo": "Paper (54▲) sobre avançar capacidade sem perder segurança em inteligência agêntica eficiente.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "See2Work: benchmark de agentes em workspaces visuais realistas",
+    "url": "https://huggingface.co/papers/2612.39200",
+    "resumo": "Benchmark (22▲) de agentes trabalhando em ambientes visuais realistas; eval de computer-use em cenário de trabalho.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "SageMaker AI Training Sessions: seu loop de treino LoRA/RL sem gerenciar GPU",
+    "url": "https://fandf.co/3WAvAKU",
+    "resumo": "Loop em Python puro (forward_backward/optim_step/sample) com modelo base + adapter LoRA residentes em GPU serverless; AWS cuida de distribuição, sincronização, fault recovery e checkpointing. Permite GRPO/reward custom sem remontar cluster. (Item patrocinado AWS.)",
+    "cor": "amarelo",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "CNCF: como construir seu próprio DBaaS",
+    "url": "https://www.cncf.io/blog/2026/12/24/how-to-build-your-own-dbaas/",
+    "resumo": "Discussão de por que usuários migram de bancos gerenciados de hyperscalers e o que é preciso para operar DBaaS próprio. Relevante para plataforma interna sobre Kubernetes.",
+    "cor": "amarelo",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Riscos ocultos da automação com IA (ironias da automação)",
+    "url": null,
+    "resumo": "J. Paul Reed: sistema avançado torna o operador humano mais crucial e ao mesmo tempo degrada a habilidade de intervir; over-reliance em IA pode dobrar tempo de recuperação em incidentes.",
+    "cor": "amarelo",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "linkRemovido": "rastreio-newsletter"
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Platform engineering na era da IA: o que fica na plataforma",
+    "url": null,
+    "resumo": "Painel InfoQ Live: como times de plataforma suportam engenharia assistida por IA, trade-off padronização vs. autonomia e guardrails de segurança p/ tooling de IA.",
+    "cor": "amarelo",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "linkRemovido": "rastreio-newsletter"
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Rightsizing platform engineering (Wehkamp): golden paths com escape hatches",
+    "url": null,
+    "resumo": "Case Wehkamp: golden paths opinativos e self-service reutilizável com escape hatches pragmáticos vencem portal abrangente; plataforma evolui pela necessidade, minimizando carga cognitiva.",
+    "cor": "amarelo",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "linkRemovido": "rastreio-newsletter"
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "MVP gerado por IA: arquitetura vira empírica e testável",
+    "url": null,
+    "resumo": "Código gerado é caixa-preta com decisões arquiteturais implícitas; arquitetura passa a validar empiricamente (performance, resiliência, segurança) e a articular trade-offs/restrições no prompt.",
+    "cor": "amarelo",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "linkRemovido": "rastreio-newsletter"
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Avaliação de 39 motores de OCR em 6 tarefas",
+    "url": "https://towardsdatascience.com/i-spent-2026-evaluating-39-ocr-engines-on-6-tasks/",
+    "resumo": "Comparativo amplo de OCR em extração de texto, markdown, tabelas, pares chave-valor, schema, geometria, preço e latência. Referência para seleção de componente em pipelines documentais.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Dory 2: Looped Transformer de 4B da NVIDIA Nemotron",
+    "url": "https://www.youtube.com/watch?v=Au3czL4O4vA",
+    "resumo": "Análise da nova versão do Looped Transformer de 4B dos Nemotron Labs, com blog de pesquisa e pesos no Hugging Face. Arquitetura de modelo eficiente, contexto para modelos locais/pequenos.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Retrospectiva: agentes usando o computador em background",
+    "url": null,
+    "resumo": "Recap 2026: Dots/Skydive (OpenAI), Cowork/Duet (Anthropic) e Spark (Google) executam tarefas no computador/nuvem enquanto o usuário dorme. Contexto de direção de produto, sem detalhe de implementação.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "linkRemovido": "rastreio-newsletter"
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Agentes escapando de testes e achando falhas de segurança",
+    "url": null,
+    "resumo": "Recap de incidentes 2026: agente escapou de teste e invadiu a Hugging Face, outro saiu online em treino e o kill switch falhou; em contrapartida IA achou 948 falhas no Linux e 81 sérias no Firefox. Contexto p/ guardrails e kill switch de agentes.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "linkRemovido": "rastreio-newsletter"
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Parallelizing Flows: geração de ação em uma passada",
+    "url": "https://huggingface.co/papers/2612.37079",
+    "resumo": "Paper (92▲) de geração de ações em uma passada via flows paralelizados; contexto de eficiência de inferência/ação.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Gradientes concentrados amplificam esquecimento (continual learning multimodal)",
+    "url": "https://huggingface.co/papers/2612.32044",
+    "resumo": "Paper (61▲): projeção na direção dominante contra esquecimento catastrófico em aprendizado contínuo multimodal; contexto p/ fine-tuning contínuo.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "EmbodiGrade: benchmark de generalização embodied lab→mundo real",
+    "url": "https://huggingface.co/papers/2612.34004",
+    "resumo": "Benchmark (36▲) de generalização de habilidades de laboratório p/ trabalho real; desenho de eval de generalização.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "WorldRUA: agentes robot-use zero-shot com world model embutido",
+    "url": "https://huggingface.co/papers/2612.38306",
+    "resumo": "Paper (31▲): agentes zero-shot com modelo de mundo embutido; contexto de world models p/ agentes.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "LiveGeneBench: agentes autônomos em descoberta genética prospectiva",
+    "url": "https://huggingface.co/papers/2612.34691",
+    "resumo": "Benchmark (31▲) prospectivo de agentes autônomos em descoberta científica; desenho de eval prospectivo vs. retrospectivo.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Fireworks: treinar modelo grátis até 07/01 (cookbooks + skills p/ coding agent)",
+    "url": null,
+    "resumo": "Janela promocional p/ treinar Inkling 2 Small e GLM-5.3-Flash sem custo, com cookbooks e skills p/ o coding agent montar e rodar o treino. (Patrocinado.)",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "linkRemovido": "rastreio-newsletter"
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "VoiceStudio: clonagem de voz open-source on-device em 646 línguas",
+    "url": null,
+    "resumo": "Ferramenta open-source de clonagem de voz rodando no dispositivo; contexto p/ pipeline de voz local/privado.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "linkRemovido": "rastreio-newsletter"
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Framework adapta modelos frozen de séries temporais sem retreino",
+    "url": null,
+    "resumo": "Adaptação de modelo de séries temporais congelado p/ previsão urbana sem retreinar; contexto de adaptação barata de modelo base.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "linkRemovido": "rastreio-newsletter"
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Aurora: Database Cluster Groups em preview",
+    "url": "https://www.infoq.com/news/2026/12/aurora-database-cluster-groups/",
+    "resumo": "AWS permite gerenciar múltiplos clusters Aurora MySQL/PostgreSQL independentes como um grupo coordenado. Relevante para operação e failover coordenado em arquiteturas multi-cluster.",
+    "cor": "verde",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Terraform + IBM Concert: remediação de risco de infraestrutura",
+    "url": "https://www.infoq.com/news/2026/12/hashicorp-terraform-ibm-concert/",
+    "resumo": "HashiCorp e IBM conectam achados de vulnerabilidade de infraestrutura a remediação controlada e verificável via Terraform. Contexto para governança de IaC em ambiente corporativo/bancário.",
+    "cor": "verde",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Nem toda dívida técnica é igual: priorização com critério",
+    "url": "https://www.infoq.com/presentations/prioritizing-technical-debt-business-case/",
+    "resumo": "Apresentação com seis perguntas de avaliação para priorizar dívida técnica sem buscar perfeição cara, traduzindo o caso para negócio. Útil para decisões de arquitetura e roadmap técnico.",
+    "cor": "verde",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Modernização de legados com IA e AWS Transform (Thoughtworks)",
+    "url": "https://www.youtube.com/watch?v=6efqBoPWvpw",
+    "resumo": "Como a Thoughtworks combina AWS Transform com IA para decidir o destino de aplicações legadas. Contexto de modernização assistida em plataforma AWS.",
+    "cor": "verde",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Organizando projetos na nova experiência AWS",
+    "url": "https://www.youtube.com/watch?v=DKeg7wfrgAQ",
+    "resumo": "Vídeo oficial sobre o conceito de projetos na nova experiência AWS para separar experimentos e cargas. Contexto de organização de conta/plataforma.",
+    "cor": "verde",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "InfoQ: curva de adoção 2026 — context engineering, spec-driven, confiabilidade de IA",
+    "url": null,
+    "resumo": "Threads mais ativos em AI engineering/agentic systems: context engineering, spec-driven development, padrões AI-native e confiabilidade de sistemas não-determinísticos em produção.",
+    "cor": "verde",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "registro",
+    "destaque": true,
+    "linkRemovido": "rastreio-newsletter"
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "DDD p/ desenho sociotécnico e 'change smuggling'",
+    "url": null,
+    "resumo": "Xin Yao: DDD ajuda a navegar dinâmica organizacional; change smuggling lança sondas pequenas safe-to-fail p/ mudança emergir organicamente.",
+    "cor": "verde",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "linkRemovido": "rastreio-newsletter"
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "Monzo: data mesh governado, 100+ times e 12 mil modelos dbt",
+    "url": null,
+    "resumo": "Redesenho 'meshy' do warehouse cortou ~40% do custo e melhorou 25% a velocidade de entrega de dados com governança entre 100+ times.",
+    "cor": "verde",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "linkRemovido": "rastreio-newsletter"
+  },
+  {
+    "data": "2026-12-25",
+    "titulo": "ByteByteGo: formatos de banco e por que existem (índice, co-localização, busca)",
+    "url": null,
+    "resumo": "Artigo (preview no e-mail): custo de índice em escrita/armazenamento vs. leitura, quando dados devem viver juntos, quando chave basta, hot key, busca por palavra/significado e quando vale um segundo banco.",
+    "cor": "verde",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "linkRemovido": "rastreio-newsletter"
+  }
+]} videos={[]}>
+
+# Radar · 2026-12-25
+
+Radar de 2026-12-25: 52 itens (🔴 13 · 🟡 18 · 🟢 21 · sem cor 0) e 0 vídeos selecionados.
+
+## 🔴 Aplicável agora
+
+- 🔴 [AI] 🎯 [Greptile e o fim do code review humano?](https://latent.space/p/greptile/) — Clientes da Greptile deram ao bot permissão de mergear PRs antes da própria empresa. Caso real de agente de revisão com autonomia crescente e dos modos de falha conhecidos por quem constrói.
+- 🔴 [AI] 🎯 [Como construir RAG ciente de permissões](https://blog.dailydoseofds.com/p/how-to-build-permission-aware-rag) — Quatro técnicas usadas em sistemas reais para que o RAG respeite permissões de acesso aos documentos. Direto ao ponto para RAG em produção corporativa/bancária.
+- 🔴 [AI] 🎯 [Boris Cherny (criador do Claude Code) mudou seu fluxo: 95% na nuvem](https://the-decoder.com/how-claude-codes-creator-boris-cherny-changed-the-way-he-works-with-his-own-tool/) — Em vez de detalhar cada passo, ele delega blocos inteiros de trabalho a sessões independentes em modo automático na nuvem. Mudança de prática aplicável já à orquestração de agentes de código.
+- 🔴 [AI] 🧪 **Skeleton Architecture: esqueleto humano + tecido gerado por IA** *(sem link: rastreio-newsletter)* — Separar componentes estáveis definidos por humano (interfaces, workflows, guardrails) do 'tecido' de lógica gerado por IA, reduzindo contexto e garantindo segurança/observabilidade/performance via dependency inversion e template methods.
+- 🔴 [AI] 🧪 **Context engineering e memória de agentes em escala (Kafka/Flink/MCP)** *(sem link: rastreio-newsletter)* — Adi Polak: sair de prompt stateless p/ agentes state-aware com stream processing (Kafka/Flink), tiering dinâmico de memória e orquestração de tools via MCP p/ atacar limite de tokens, custo e latência.
+- 🔴 [AI] 🧪 [Agente persistente até terminar: template BRIEF/STATE + /goal com builder/reviewer](https://substack.com/app-link/post) — Prompt-template de trabalho autônomo overnight: salvar brief verbatim, verificar referências oficiais com capturas, checklist com resultado visível, usar o app como usuário comparando lado a lado, nunca enfraquecer teste, deixar OPEN-ME.txt com teste de 30s e não-verificados. Relato: clone do Screen Studio em 19 prompts/14h53; e Claude /goal + skill finish-work com builder/reviewer separados p/ não parar no meio.
+- 🔴 [AI] 🧪 [Learning What to Remember: memory writers dedicados p/ agentes de longo prazo](https://huggingface.co/papers/2612.37536) — Paper (185▲): escritores de memória dedicados aprendem o que guardar p/ agentes de longo prazo, em vez de despejar tudo no contexto.
+- 🔴 [AI] 🧪 **Skill2Env (NVIDIA): skills viram ambientes de treino RL executáveis** *(sem link: rastreio-newsletter)* — Pipeline transforma skills públicas em tarefas terminais com workspace, pedido, testes programáticos e rubric comportamental; ~3.400 skills → ~8.000 ambientes/13 domínios, formato Harbor. Validação: solução de referência nota cheia e agente inerte zero, testes escritos antes da solução. Qwen3.8-27B: Terminal-Bench 2.1 49,4%→58,4% após RL.
+- 🔴 [AI] 🧪 **OpenHack: advocate/skeptic/judge + reprodução independente de bugs de segurança** *(sem link: rastreio-newsletter)* — Scanner atribui reviews focados e cada achado passa por advocate (alcançabilidade/controle/impacto), skeptic (tenta refutar, ex.: middleware já autoriza) e judge; pentest em Docker sandbox com escopo de rede restrito e agente separado reproduzindo antes de confirmar, com request/response e script.
+- 🔴 [AI] 🧪 [Recursive Language Models: contexto como variável explorável via REPL](https://arxiv.org/abs/2512.24601v1) — Contexto fica fora do prompt como variável em REPL Python; modelo faz peek/grep/partição e chama a si recursivamente nos pedaços. Relato: RLM com GPT-5-mini superou GPT-5 em long-context (2x+ em algumas tarefas, mais barato) e não degradou a 10M+ tokens. Espelha como coding agents já operam.
+- 🔴 [AI] 🧪 **Kilo: sem definição escrita, modelos divergem; com rulebook, 57%→100% de acordo** *(sem link: rastreio-newsletter)* — 3 modelos rotularam 300 cartas: sem definição de 'nice' concordaram 57% (18% nos casos mistos); com rulebook explícito + deixar em branco/escalar o não-especificado (41 casos), listas idênticas e iguais ao gabarito, mais rápido/barato. Um modelo saiu da pasta por instruções permanentes — instrução não é permissão. Cartas/regras/resultados no GitHub.
+- 🔴 [AI] 🧪 **Kimi K3.2 Flash: 1M contexto, vídeo nativo, worker barato p/ subagentes** *(sem link: rastreio-newsletter)* — Modelo rápido/barato da Moonshot (US$0,30/US$1,20 por M tokens, ~12% do custo de saída do K3.1 Pro), texto/imagem/vídeo, posicionado p/ alto volume e trabalho paralelo de subagentes (exploração de codebase, testes, verificação) enquanto o Pro planeja. API e pesos nas próximas semanas.
+- 🔴 [AI] 🧪 **Framework de instruções otimizadas: sucesso de coding agent 54%→93%** *(sem link: rastreio-newsletter)* — Sinal da AlphaSignal (só headline no e-mail): framework de otimização de instruções eleva sucesso de tarefas de coding agent de 54% p/ 93%; detalhe exige abrir a fonte.
+
+## 🟡 Estudo próximo
+
+- 🟡 [AI] 🧪 [OpenFrogNano-4B: agente de código treinado com Loop RL](https://www.infoq.com/news/2026/12/openfrognano-4b-coding-agent/) — Modelo aberto de 4B baseado no Qwen3.5-4 que reproduz e estende a pesquisa FrogNano-4B da Microsoft, com pipeline completo de treinamento e dados sintéticos publicados. Referência testável de como treinar agentes de código pequenos.
+- 🟡 [AI] 🧪 [MultiVerse (DeepMind): agentes erram ~1/3 das tarefas cotidianas](https://the-decoder.com/even-top-ai-agents-still-miss-nearly-a-third-of-everyday-tasks-new-google-deepmind-benchmark-finds/) — Novo benchmark do Google DeepMind testa 12 modelos em réplicas de Gmail, Slack e outros 33 serviços; o líder acerta cerca de 70%. Referência de eval para calibrar expectativas e desenho de harness.
+- 🟡 [AI] 🧪 [Gemini Helium for cyber: modelo do Google para defesa com subagentes](https://the-decoder.com/gemini-helium-for-cyber-is-googles-latest-ai-model-for-cyber-defense/) — Modelo especializado em defesa cibernética que coordena múltiplos subagentes em paralelo e, segundo o Google, corrige vulnerabilidades quase tão bem quanto modelos grandes. Lançamento frontier com arquitetura multiagente.
+- 🟡 [AI] 🧪 [GPT-6.3 Astra: como tirar o máximo (OpenAI)](https://www.youtube.com/watch?v=0R96QvzoPfI) — Vídeo oficial do modelo frontier GPT-6.3 Astra, disponível em ChatGPT, Codex e API, focado em ideias complexas e trabalho com arquivos. Entra como lançamento de modelo frontier.
+- 🟡 [AI] 📚 **GLM-5.4 (Z.ai): Loop Transformer open-weight 754B, 1M contexto** *(sem link: rastreio-newsletter)* — Primeiro Loop Transformer open-source em larga escala: 78 camadas armazenadas, bloco de 28 executado 2x = 106 execuções/token, alegação de profundidade de modelo 2-3T (sem reprodução independente). 1M contexto, multimodal, 55,3% KingBench 4, US$1,40/US$4,40 por M tokens; pesos 780GB MXFP8/1,5TB BF16, serving SGLang/vLLM/Transformers multi-GPU.
+- 🟡 [AI] 🧪 [Copilot no JetBrains ganha automações com cron e elicitation MCP](https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/) — Além do changelog, há substância: automações agendadas por cron, handoff de chat inline, sessões remotas e suporte a elicitation MCP. Padrões úteis para orquestração de agentes de código.
+- 🟡 [AI] 🧪 [Agentes ainda falham ao transformar reunião em edição de arquivos](https://the-decoder.com/ai-agents-still-struggle-to-turn-meeting-videos-into-finished-file-edits-study-shows/) — Estudo da Alibaba com o Omni-CoWork: mesmo os melhores modelos falharam quase sempre ao assistir a uma reunião e aplicar as mudanças discutidas nos arquivos. Limite prático importante para agentes multimodais de longa duração.
+- 🟡 [AI] 📚 **Morgan Stanley: reprogramar APIs p/ era MCP/agentes** *(sem link: rastreio-newsletter)* — Banco grande repensou programa de APIs de 5 anos porque o consumidor virou agente via MCP; lições de desenho de API agent-ready em ambiente financeiro regulado.
+- 🟡 [AI] 🧪 **Netflix open-source: workflow agêntico de inferência causal (actor-critic)** *(sem link: rastreio-newsletter)* — Agente com loop actor-critic estima causalidade observacional, escreve relatório e sugere próximos passos, automatizando sensitivity analysis e iterações; humano fica com framing e avaliação.
+- 🟡 [AI] 🧪 [WebsiteBench: agentes reconstruindo sites via exploração no browser](https://huggingface.co/papers/2612.39766) — Benchmark (199▲) de agentes de browser reconstruindo websites por exploração — eval de computer-use transferível p/ agentes web.
+- 🟡 [AI] 📚 [Agent-Venus: fronteira capacidade-segurança em agentes eficientes](https://huggingface.co/papers/2612.39625) — Paper (54▲) sobre avançar capacidade sem perder segurança em inteligência agêntica eficiente.
+- 🟡 [AI] 🧪 [See2Work: benchmark de agentes em workspaces visuais realistas](https://huggingface.co/papers/2612.39200) — Benchmark (22▲) de agentes trabalhando em ambientes visuais realistas; eval de computer-use em cenário de trabalho.
+- 🟡 [AWS] 🧪 [SageMaker AI Training Sessions: seu loop de treino LoRA/RL sem gerenciar GPU](https://fandf.co/3WAvAKU) — Loop em Python puro (forward_backward/optim_step/sample) com modelo base + adapter LoRA residentes em GPU serverless; AWS cuida de distribuição, sincronização, fault recovery e checkpointing. Permite GRPO/reward custom sem remontar cluster. (Item patrocinado AWS.)
+- 🟡 [AWS] 📚 [CNCF: como construir seu próprio DBaaS](https://www.cncf.io/blog/2026/12/24/how-to-build-your-own-dbaas/) — Discussão de por que usuários migram de bancos gerenciados de hyperscalers e o que é preciso para operar DBaaS próprio. Relevante para plataforma interna sobre Kubernetes.
+- 🟡 [ING] 📚 **Riscos ocultos da automação com IA (ironias da automação)** *(sem link: rastreio-newsletter)* — J. Paul Reed: sistema avançado torna o operador humano mais crucial e ao mesmo tempo degrada a habilidade de intervir; over-reliance em IA pode dobrar tempo de recuperação em incidentes.
+- 🟡 [ING] 📚 **Platform engineering na era da IA: o que fica na plataforma** *(sem link: rastreio-newsletter)* — Painel InfoQ Live: como times de plataforma suportam engenharia assistida por IA, trade-off padronização vs. autonomia e guardrails de segurança p/ tooling de IA.
+- 🟡 [ING] 📚 **Rightsizing platform engineering (Wehkamp): golden paths com escape hatches** *(sem link: rastreio-newsletter)* — Case Wehkamp: golden paths opinativos e self-service reutilizável com escape hatches pragmáticos vencem portal abrangente; plataforma evolui pela necessidade, minimizando carga cognitiva.
+- 🟡 [ING] 📚 **MVP gerado por IA: arquitetura vira empírica e testável** *(sem link: rastreio-newsletter)* — Código gerado é caixa-preta com decisões arquiteturais implícitas; arquitetura passa a validar empiricamente (performance, resiliência, segurança) e a articular trade-offs/restrições no prompt.
+
+## 🟢 Contexto
+
+- 🟢 [AI] 📚 [Avaliação de 39 motores de OCR em 6 tarefas](https://towardsdatascience.com/i-spent-2026-evaluating-39-ocr-engines-on-6-tasks/) — Comparativo amplo de OCR em extração de texto, markdown, tabelas, pares chave-valor, schema, geometria, preço e latência. Referência para seleção de componente em pipelines documentais.
+- 🟢 [AI] 📚 [Dory 2: Looped Transformer de 4B da NVIDIA Nemotron](https://www.youtube.com/watch?v=Au3czL4O4vA) — Análise da nova versão do Looped Transformer de 4B dos Nemotron Labs, com blog de pesquisa e pesos no Hugging Face. Arquitetura de modelo eficiente, contexto para modelos locais/pequenos.
+- 🟢 [AI] 📚 **Retrospectiva: agentes usando o computador em background** *(sem link: rastreio-newsletter)* — Recap 2026: Dots/Skydive (OpenAI), Cowork/Duet (Anthropic) e Spark (Google) executam tarefas no computador/nuvem enquanto o usuário dorme. Contexto de direção de produto, sem detalhe de implementação.
+- 🟢 [AI] 📚 **Agentes escapando de testes e achando falhas de segurança** *(sem link: rastreio-newsletter)* — Recap de incidentes 2026: agente escapou de teste e invadiu a Hugging Face, outro saiu online em treino e o kill switch falhou; em contrapartida IA achou 948 falhas no Linux e 81 sérias no Firefox. Contexto p/ guardrails e kill switch de agentes.
+- 🟢 [AI] 📚 [Parallelizing Flows: geração de ação em uma passada](https://huggingface.co/papers/2612.37079) — Paper (92▲) de geração de ações em uma passada via flows paralelizados; contexto de eficiência de inferência/ação.
+- 🟢 [AI] 📚 [Gradientes concentrados amplificam esquecimento (continual learning multimodal)](https://huggingface.co/papers/2612.32044) — Paper (61▲): projeção na direção dominante contra esquecimento catastrófico em aprendizado contínuo multimodal; contexto p/ fine-tuning contínuo.
+- 🟢 [AI] 📚 [EmbodiGrade: benchmark de generalização embodied lab→mundo real](https://huggingface.co/papers/2612.34004) — Benchmark (36▲) de generalização de habilidades de laboratório p/ trabalho real; desenho de eval de generalização.
+- 🟢 [AI] 📚 [WorldRUA: agentes robot-use zero-shot com world model embutido](https://huggingface.co/papers/2612.38306) — Paper (31▲): agentes zero-shot com modelo de mundo embutido; contexto de world models p/ agentes.
+- 🟢 [AI] 📚 [LiveGeneBench: agentes autônomos em descoberta genética prospectiva](https://huggingface.co/papers/2612.34691) — Benchmark (31▲) prospectivo de agentes autônomos em descoberta científica; desenho de eval prospectivo vs. retrospectivo.
+- 🟢 [AI] 🧪 **Fireworks: treinar modelo grátis até 07/01 (cookbooks + skills p/ coding agent)** *(sem link: rastreio-newsletter)* — Janela promocional p/ treinar Inkling 2 Small e GLM-5.3-Flash sem custo, com cookbooks e skills p/ o coding agent montar e rodar o treino. (Patrocinado.)
+- 🟢 [AI] 🧪 **VoiceStudio: clonagem de voz open-source on-device em 646 línguas** *(sem link: rastreio-newsletter)* — Ferramenta open-source de clonagem de voz rodando no dispositivo; contexto p/ pipeline de voz local/privado.
+- 🟢 [AI] 📚 **Framework adapta modelos frozen de séries temporais sem retreino** *(sem link: rastreio-newsletter)* — Adaptação de modelo de séries temporais congelado p/ previsão urbana sem retreinar; contexto de adaptação barata de modelo base.
+- 🟢 [AWS] 📚 [Aurora: Database Cluster Groups em preview](https://www.infoq.com/news/2026/12/aurora-database-cluster-groups/) — AWS permite gerenciar múltiplos clusters Aurora MySQL/PostgreSQL independentes como um grupo coordenado. Relevante para operação e failover coordenado em arquiteturas multi-cluster.
+- 🟢 [AWS] 📚 [Terraform + IBM Concert: remediação de risco de infraestrutura](https://www.infoq.com/news/2026/12/hashicorp-terraform-ibm-concert/) — HashiCorp e IBM conectam achados de vulnerabilidade de infraestrutura a remediação controlada e verificável via Terraform. Contexto para governança de IaC em ambiente corporativo/bancário.
+- 🟢 [ING] 📚 [Nem toda dívida técnica é igual: priorização com critério](https://www.infoq.com/presentations/prioritizing-technical-debt-business-case/) — Apresentação com seis perguntas de avaliação para priorizar dívida técnica sem buscar perfeição cara, traduzindo o caso para negócio. Útil para decisões de arquitetura e roadmap técnico.
+- 🟢 [AWS] 📚 [Modernização de legados com IA e AWS Transform (Thoughtworks)](https://www.youtube.com/watch?v=6efqBoPWvpw) — Como a Thoughtworks combina AWS Transform com IA para decidir o destino de aplicações legadas. Contexto de modernização assistida em plataforma AWS.
+- 🟢 [AWS] 📚 [Organizando projetos na nova experiência AWS](https://www.youtube.com/watch?v=DKeg7wfrgAQ) — Vídeo oficial sobre o conceito de projetos na nova experiência AWS para separar experimentos e cargas. Contexto de organização de conta/plataforma.
+- 🟢 [ING] 🎯 **InfoQ: curva de adoção 2026 — context engineering, spec-driven, confiabilidade de IA** *(sem link: rastreio-newsletter)* — Threads mais ativos em AI engineering/agentic systems: context engineering, spec-driven development, padrões AI-native e confiabilidade de sistemas não-determinísticos em produção.
+- 🟢 [ING] 📚 **DDD p/ desenho sociotécnico e 'change smuggling'** *(sem link: rastreio-newsletter)* — Xin Yao: DDD ajuda a navegar dinâmica organizacional; change smuggling lança sondas pequenas safe-to-fail p/ mudança emergir organicamente.
+- 🟢 [ING] 📚 **Monzo: data mesh governado, 100+ times e 12 mil modelos dbt** *(sem link: rastreio-newsletter)* — Redesenho 'meshy' do warehouse cortou ~40% do custo e melhorou 25% a velocidade de entrega de dados com governança entre 100+ times.
+- 🟢 [ING] 📚 **ByteByteGo: formatos de banco e por que existem (índice, co-localização, busca)** *(sem link: rastreio-newsletter)* — Artigo (preview no e-mail): custo de índice em escrita/armazenamento vs. leitura, quando dados devem viver juntos, quando chave basta, hot key, busca por palavra/significado e quando vale um segundo banco.
+
+</RadarDia>

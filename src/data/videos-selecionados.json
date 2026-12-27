@@ -1,0 +1,367 @@
+[
+  {
+    "dataSelecao": "2026-12-20",
+    "titulo": "An Agent That Tests Every Pull Request's Preview Link from Slack",
+    "canal": "LangChain",
+    "dataVideo": "2026-12-14",
+    "temas": [
+      "AI",
+      "ING"
+    ],
+    "resumo": "Um agente de QA (Quinn, montado com Managed Agents) que testa o link de preview de cada pull request a partir do Slack. Serve à missão [AI] [ING]: verificação de agente dentro do fluxo de PR, como gate prático do harness — não como revisão manual depois do merge.",
+    "url": "https://www.youtube.com/watch?v=jqRJYfaDUGs",
+    "diaOrigem": "2026-12-20"
+  },
+  {
+    "dataSelecao": "2026-12-20",
+    "titulo": "Leading teams in an agentic world",
+    "canal": "AWS Events",
+    "dataVideo": "2026-12-16",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "resumo": "Toda organização que adota IA descobre o mesmo: a tecnologia muda mais rápido que os times que a usam, e papéis, habilidades e modelos operacionais de seis meses atrás já ficaram para trás. Serve à missão [AI] [PRJ]: é o modelo operacional e de liderança do time híbrido humano+agente que ele vai ter de assumir como responsável técnico.",
+    "url": "https://www.youtube.com/watch?v=B6IEKSHP0BU",
+    "diaOrigem": "2026-12-20"
+  },
+  {
+    "dataSelecao": "2026-12-20",
+    "titulo": "Linear CEO on Why Software Factories Miss the Point | Karri Saarinen",
+    "canal": "Peter Yang",
+    "dataVideo": "2026-12-13",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "resumo": "O contraponto à tese da software factory: para o CEO da Linear, o gargalo do desenvolvimento de produto já não é código. Serve à missão [AI] [PRJ]: é a crítica que obriga o desenho do time híbrido a mirar o gargalo real, não só acelerar a geração de código.",
+    "url": "https://www.youtube.com/watch?v=i2dEwBIu6-E",
+    "diaOrigem": "2026-12-20"
+  },
+  {
+    "dataSelecao": "2026-12-20",
+    "titulo": "The Old Security Playbook Is Dead",
+    "canal": "AWS Events",
+    "dataVideo": "2026-12-16",
+    "temas": [
+      "AI",
+      "ING"
+    ],
+    "resumo": "A janela entre uma vulnerabilidade existir e ser explorada colapsou de anos para minutos, e práticas padrão como SLA de patch e revisão shift-left já não acompanham esse ritmo. Serve à missão [AI] [ING]: segurança e governança de agentes precisam de loop contínuo e determinístico, não de revisão pontual.",
+    "url": "https://www.youtube.com/watch?v=KHksobk_M2w",
+    "diaOrigem": "2026-12-20"
+  },
+  {
+    "dataSelecao": "2026-12-20",
+    "titulo": "What must be true: How to win in the age of AI, and why most will not — Pragmatism in Practice",
+    "canal": "Thoughtworks",
+    "dataVideo": "2026-12-17",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "resumo": "Por que programas de IA falham mesmo com os dashboards verdes, na conversa entre Esteban Kolsky (Constellation Research) e John Elliott (Thoughtworks). Serve à missão [AI] [PRJ]: é o critério de governança para distinguir adoção de IA que entrega resultado de métrica que só parece boa.",
+    "url": "https://www.youtube.com/watch?v=JpSzswNeeQA",
+    "diaOrigem": "2026-12-20"
+  },
+  {
+    "dataSelecao": "2026-12-16",
+    "titulo": "Agentic Code Review with Omnigent — Elise Gonzales & Bradford Chang, Databricks",
+    "canal": "AI Engineer",
+    "dataVideo": "2026-12-13",
+    "temas": [
+      "AI",
+      "ING"
+    ],
+    "resumo": "Revisão automática de PR só vale se o achado vira correção testada; o time da Databricks monta esse loop combinando agentes de código, GitHub Actions e testes. Serve à missão [AI] [ING]: é o gate de revisão que fecha o ciclo achado → fix → teste no time híbrido.",
+    "url": "https://www.youtube.com/watch?v=TqWEJhxcWzk",
+    "diaOrigem": "2026-12-16"
+  },
+  {
+    "dataSelecao": "2026-12-16",
+    "titulo": "Building a Safe Software Factory — Andrew Finch, Sonar",
+    "canal": "AI Engineer",
+    "dataVideo": "2026-12-10",
+    "temas": [
+      "AI",
+      "ING"
+    ],
+    "resumo": "Gerar mais código desloca o gargalo para a confiança; a Sonar mostra a software factory segura em quatro loops conectados — checagem de PR, verificação pós-deploy e o que vem depois. Serve à missão [AI] [ING]: segurança e verificação viram loop de processo, não pedido no prompt.",
+    "url": "https://www.youtube.com/watch?v=c3Zw3I_aowU",
+    "diaOrigem": "2026-12-16"
+  },
+  {
+    "dataSelecao": "2026-12-16",
+    "titulo": "Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory",
+    "canal": "AI Engineer",
+    "dataVideo": "2026-12-12",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "resumo": "Um agente de código que roda o tempo todo precisa conquistar confiança; a Factory conta como saiu de Missions para Workstreams, com metas persistentes, times de agentes, memória compartilhada e sandbox. Serve à missão [AI] [PRJ]: é o modelo de delegação e verificação para o harness dele, onde agente só ganha autonomia depois de provar resultado.",
+    "url": "https://www.youtube.com/watch?v=PEkRWqhBbl4",
+    "diaOrigem": "2026-12-16"
+  },
+  {
+    "dataSelecao": "2026-12-16",
+    "titulo": "Keep the Harness, Own Your Inference — Francisco Javier Arceo, Baseten",
+    "canal": "AI Engineer",
+    "dataVideo": "2026-12-13",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "resumo": "Manter o harness de código não obriga a entregar a inferência ao provedor; o talk mostra a vLLM Agentic API ligando ferramentas conhecidas a modelos abertos, com estado de conversa e ferramentas. Serve à missão [AI] [PRJ]: é a aposta de arquitetura para o harness dele ficar neutro de provedor e controlar a inferência.",
+    "url": "https://www.youtube.com/watch?v=8qaJcrhTraA",
+    "diaOrigem": "2026-12-16"
+  },
+  {
+    "dataSelecao": "2026-12-16",
+    "titulo": "Multiplayer Software Factories — Patrick Debois, Tessl",
+    "canal": "AI Engineer",
+    "dataVideo": "2026-12-14",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "resumo": "Quando todo mundo do time roda agentes de código, um tronco único e um backlog compartilhado viram problema de coordenação; o talk mapeia a passagem do coding solo para a software factory multiplayer. Serve à missão [AI] [PRJ]: é o desenho de processo de time híbrido humano+agente que ele vai ter de assumir como responsável técnico.",
+    "url": "https://www.youtube.com/watch?v=jff02Et8VvA",
+    "diaOrigem": "2026-12-16"
+  },
+  {
+    "dataSelecao": "2026-12-06",
+    "titulo": "AWS re:Invent 2026 – Customer Keynote: Delta Air Lines",
+    "canal": "AWS Events",
+    "dataVideo": "2026-12-03",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "resumo": "A arquiteta-chefe da Delta conta que tratou agentic AI como trata cada voo: preflight checklist antes; o que a empresa exige checar antes de um agente agir em produção. Serve à missão [AI] [PRJ]: é o padrão de processo para o time híbrido — o que vira checklist obrigatório antes de liberar agente com permissão de agir.",
+    "url": "https://www.youtube.com/watch?v=ig5Wg_Z71h0",
+    "diaOrigem": "2026-12-06"
+  },
+  {
+    "dataSelecao": "2026-12-06",
+    "titulo": "Build an automated secure coding loop with CodeMender",
+    "canal": "Google Cloud Tech",
+    "dataVideo": "2026-12-01",
+    "temas": [
+      "AI",
+      "ING"
+    ],
+    "resumo": "Agente de código acelera a entrega, mas também multiplica superfície de falha; o vídeo monta o loop de segurança automatizado (scan, verificação e correção) em cima de um harness afinado para segurança. Serve à missão [AI] [ING]: segurança e governança de agente entram como gate determinístico, não como pedido no prompt.",
+    "url": "https://www.youtube.com/watch?v=yWZFXxyJ8NI",
+    "diaOrigem": "2026-12-06"
+  },
+  {
+    "dataSelecao": "2026-12-06",
+    "titulo": "Engine Goals: Improve Agents Based on Your Priorities",
+    "canal": "LangChain",
+    "dataVideo": "2026-12-03",
+    "temas": [
+      "AI",
+      "ING"
+    ],
+    "resumo": "Você declara o resultado esperado do agente e o Engine usa esse objetivo para decidir quais traces investigar e o que melhorar no agente. Serve à missão [AI] [ING]: avaliação de agente por resultado, não por sensação — critério de pronto para os cards de agente.",
+    "url": "https://www.youtube.com/watch?v=jQdwBmKmsqo",
+    "diaOrigem": "2026-12-06"
+  },
+  {
+    "dataSelecao": "2026-12-06",
+    "titulo": "How Anthropic Actually Uses Claude Code on Their Hardest Problems (Copy This)",
+    "canal": "Cole Medin",
+    "dataVideo": "2026-11-30",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "resumo": "O material que a Anthropic publicou sobre como ela usou o Claude Code e a própria \"AI software factory\" para migrar um codebase grande, com o que copiar do processo. Serve à missão [AI] [PRJ]: é o caso real de harness + processo de time híbrido que ele vai ter de desenhar como responsável técnico.",
+    "url": "https://www.youtube.com/watch?v=I2uKGtp57r8",
+    "diaOrigem": "2026-12-06"
+  },
+  {
+    "dataSelecao": "2026-12-06",
+    "titulo": "How to update an agent harness from traces, with a human in the loop",
+    "canal": "LangChain (Harrison Chase)",
+    "dataVideo": "2026-12-01",
+    "temas": [
+      "AI",
+      "PRJ",
+      "ING"
+    ],
+    "resumo": "Como melhorar o harness do agente partindo dos traces: olhar as execuções, achar o problema e mudar o harness, com o humano revisando a mudança. Serve à missão [AI] [PRJ]: é exatamente o loop de verificação que falta no harness dele hoje — hoje a regra muda por intuição, não por evidência de trace.",
+    "url": "https://www.youtube.com/shorts/EoBi4486d24",
+    "diaOrigem": "2026-12-06"
+  },
+  {
+    "dataSelecao": "2026-11-29",
+    "titulo": "Don't Lock Your Agent Harness Into a Single Model Provider — Harrison Chase",
+    "canal": "LangChain",
+    "dataVideo": "2026-11-24",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "resumo": "Por que o harness do agente tem de ser neutro de modelo, para trocar assim que aparecer um modelo melhor e não ficar preso a um provedor. Serve à missão [AI] [PRJ]: regra de arquitetura para o harness dele, hoje amarrado a um provedor por conveniência.",
+    "url": "https://www.youtube.com/shorts/1Gg4ejXFAYw",
+    "diaOrigem": "2026-11-29"
+  },
+  {
+    "dataSelecao": "2026-11-29",
+    "titulo": "How 21 People Built a $100M+ Agent Company — Quinn Slack, Amp",
+    "canal": "AI Engineer",
+    "dataVideo": "2026-11-25",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "resumo": "A Amp saiu da Sourcegraph com 21 pessoas e passou um ano sem contratar: sem task tracker, sem PM, uma reunião só, com agentes absorvendo a coordenação. Serve à missão [PRJ]: é caso real de processo de time híbrido humano+agente, o desenho que ele vai ter de assumir como responsável técnico.",
+    "url": "https://www.youtube.com/watch?v=Xyb1Bn_L2U4",
+    "diaOrigem": "2026-11-29"
+  },
+  {
+    "dataSelecao": "2026-11-29",
+    "titulo": "The Best Defense Against This Wave of AI Attacks: Hack Yourself First — Cole Medin",
+    "canal": "Cole Medin",
+    "dataVideo": "2026-11-25",
+    "temas": [
+      "AI",
+      "ING"
+    ],
+    "resumo": "Atacar o próprio agente antes que outro ataque: red team do agente e do ambiente onde ele roda. Serve à missão [AI] [ING]: segurança e governança de agentes, que precisa entrar no gate antes de dar tool e credencial a um agente.",
+    "url": "https://www.youtube.com/watch?v=f1gAilgILeI",
+    "diaOrigem": "2026-11-29"
+  },
+  {
+    "dataSelecao": "2026-11-29",
+    "titulo": "Why Cloudflare Became a Neolab — Michelle Chen, Cloudflare",
+    "canal": "AI Engineer",
+    "dataVideo": "2026-11-27",
+    "temas": [
+      "AWS",
+      "AI"
+    ],
+    "resumo": "A aposta de que os modelos ficariam menores e a latência mandaria virou servir modelos de trilhões de parâmetros; ela conta como a empresa reorganizou plataforma e decisões \"System 1\" em torno de inferência. Serve à missão [AWS]: plataforma e infra para IA em escala, leitura direta para desenhar inferência no app.",
+    "url": "https://www.youtube.com/watch?v=cYcYfM9Mvwo",
+    "diaOrigem": "2026-11-29"
+  },
+  {
+    "dataSelecao": "2026-11-22",
+    "titulo": "Clay's Head of AI on Reading Traces With Hundreds of Tool Calls",
+    "canal": "LangChain",
+    "dataVideo": "2026-11-20",
+    "temas": [
+      "ING"
+    ],
+    "resumo": "Como ler traces com centenas de chamadas de tool sem afogar em ruído. Serve à missão [AI] [PRJ]: observabilidade dos seus agentes com many-tool calls.",
+    "url": "https://www.youtube.com/shorts/tPszikxVpgE",
+    "diaOrigem": "2026-11-22"
+  },
+  {
+    "dataSelecao": "2026-11-22",
+    "titulo": "LangSmith Tool Gateway: Secure, Governed Tool Use for Agents",
+    "canal": "LangChain",
+    "dataVideo": "2026-11-19",
+    "temas": [
+      "ING"
+    ],
+    "resumo": "Gateway de tools com uso governado e seguro para agentes. Serve à missão [AI] [ING]: o gate de permissões por tool que você já discute no board.",
+    "url": "https://www.youtube.com/watch?v=achbbrgQnRA",
+    "diaOrigem": "2026-11-22"
+  },
+  {
+    "dataSelecao": "2026-11-22",
+    "titulo": "Offline and Online Evals Work Like Hiring a Teammate",
+    "canal": "LangChain",
+    "dataVideo": "2026-11-18",
+    "temas": [
+      "ING"
+    ],
+    "resumo": "Eval offline e online como contratação de colega: o que medir antes e depois de liberar o agente. Serve à missão [AI] [PRJ]: critério de pronto dos cards e gates do app.",
+    "url": "https://www.youtube.com/shorts/FWk1txbbdiY",
+    "diaOrigem": "2026-11-22"
+  },
+  {
+    "dataSelecao": "2026-11-22",
+    "titulo": "Your design system has a new user: AI",
+    "canal": null,
+    "dataVideo": null,
+    "temas": [
+      "CON"
+    ],
+    "resumo": "Thoughtworks, 21/11 (XConf Americas 2026). Design system passa a ser consumido por agente, não só humano — muda contrato, tokens e documentação. Serve à missão [PRJ]: seu harness e as skills precisam expor comportamento legível por agente.",
+    "url": "https://www.youtube.com/watch?v=tJN_d5fS6os",
+    "diaOrigem": "2026-11-22"
+  },
+  {
+    "dataSelecao": "2026-11-15",
+    "titulo": "Building the Claude API for the Frontier",
+    "canal": "Claude",
+    "dataVideo": "2026-11-12",
+    "temas": [
+      "AI",
+      "ING"
+    ],
+    "resumo": "Jake Dejno e Lucca Siaudzionis (Claude Platform) explicam como a API acompanha cada lançamento de modelo (controles novos, depreciações, versionamento e migração), práticas para mudar o esforço no meio da conversa sem quebrar o prompt cache, gestão de custo, e como Mythos e Fable usam os mesmos pesos com salvaguardas diferentes. Serve às decisões de plataforma e de integração do harness.",
+    "url": "https://www.youtube.com/watch?v=p2xvJAbF-i4",
+    "diaOrigem": "2026-11-15"
+  },
+  {
+    "dataSelecao": "2026-11-15",
+    "titulo": "Cyber at the Frontier: Introducing Daybreak Red Team & Daybreak Defense Factory",
+    "canal": "OpenAI",
+    "dataVideo": "2026-11-12",
+    "temas": [
+      "AI",
+      "ING",
+      "AWS"
+    ],
+    "resumo": "No evento Cyber at the Frontier, a OpenAI apresentou o Daybreak como plugin unificado do Codex: o Defense Factory automatiza o loop de achar, validar e corrigir vulnerabilidades em ambientes isolados na nuvem, com patch proposto e resultado de teste para o engenheiro revisar antes do merge; o Red Team (early access) usa frotas de agentes para testar uma aplicação em execução dentro de limites do time e rechecar os consertos. Serve à governança e segurança de agentes; os modelos Daybreak no Bedrock já estavam na W46, este vídeo é o anúncio dos produtos.",
+    "url": "https://www.youtube.com/watch?v=YmxpxJZvm4M",
+    "diaOrigem": "2026-11-15"
+  },
+  {
+    "dataSelecao": "2026-11-15",
+    "titulo": "Fable 5.2 or Opus? When to use each model in Claude Code",
+    "canal": "Claude",
+    "dataVideo": "2026-11-11",
+    "temas": [
+      "AI",
+      "PRJ",
+      "ING"
+    ],
+    "resumo": "Guia oficial curto de quando começar no Opus 5.5, subir para o Fable 5.2 ou descer para Sonnet 5.5 / Haiku 5.5, e como partir um trabalho entre modelos. Serve à lacuna de custo de roteamento e ao desenho do harness; o lançamento do Fable 5.2 em si já está no acervo, este vídeo é o critério de uso no Claude Code.",
+    "url": "https://www.youtube.com/watch?v=C33hJGt-ySg",
+    "diaOrigem": "2026-11-15"
+  },
+  {
+    "dataSelecao": "2026-11-15",
+    "titulo": "Pick Problems That Survive When AI Solves Coding",
+    "canal": "AI Engineer / Ara Khan (Cline)",
+    "dataVideo": "2026-11-10",
+    "temas": [
+      "AI",
+      "CON",
+      "ING"
+    ],
+    "resumo": "Talk que liga o avanço dos agentes de código à autoaperfeiçoamento recursivo e aos loops de feedback entre evals, harness, inferência e treino, para achar gargalos reais e problemas que continuam valendo quando os labs resolverem o coding. Serve ao roteiro de harness e evals dos times híbridos e também como pauta de conteúdo.",
+    "url": "https://www.youtube.com/watch?v=iK9gmxXyBR0",
+    "diaOrigem": "2026-11-15"
+  },
+  {
+    "dataSelecao": "2026-11-15",
+    "titulo": "Should Agents Say \"I Don't Know\"?",
+    "canal": "LangChain / Pedro Rodriguez (Airbnb), Interrupt 26",
+    "dataVideo": "2026-11-09",
+    "temas": [
+      "AI",
+      "ING",
+      "CON"
+    ],
+    "resumo": "Short de conferência: o time de ML da Airbnb deixa o agente se abster quando não tem certeza e encaminha o caso a um humano, porque num contexto de alto risco (por exemplo aprovar crédito ou pagar sinistro) uma resposta errada com confiança é um dos piores resultados, e é preciso explicar o raciocínio. Serve como padrão de produção de time híbrido e governança (human-in-the-loop).",
+    "url": "https://www.youtube.com/shorts/kmPF75rTgh8",
+    "diaOrigem": "2026-11-15"
+  }
+]

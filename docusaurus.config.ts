@@ -70,6 +70,18 @@ const config: Config = {
       },
     ],
     [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'radar',
+        path: 'radar',
+        routeBasePath: 'radar',
+        sidebarPath: require.resolve('./sidebarsRadar.ts'),
+        breadcrumbs: true,
+        showLastUpdateTime: false,
+        showLastUpdateAuthor: false,
+      },
+    ],
+    [
       '@docusaurus/plugin-client-redirects',
       {
         redirects: [
@@ -78,6 +90,22 @@ const config: Config = {
             to: '/playbook/ai-first/',
           },
         ],
+      },
+    ],
+  ],
+  themes: [
+    [
+      require.resolve('@easyops-cn/docusaurus-search-local'),
+      {
+        hashed: true,
+        language: ['pt', 'en'],
+        indexDocs: true,
+        indexBlog: true,
+        indexPages: true,
+        docsDir: ['docs', 'radar', 'playbook', 'guias/matt-pocock', 'guias/bmad'],
+        docsRouteBasePath: ['docs', 'radar', 'playbook/ai-first', 'guias/matt-pocock', 'guias/bmad'],
+        explicitSearchResultPath: true,
+        highlightSearchTermsOnTargetPage: true,
       },
     ],
   ],
@@ -98,7 +126,7 @@ const config: Config = {
           blogDescription:
             'Curadoria semanal de engenharia de software, IA aplicada e plataforma, com links para as fontes originais.',
           blogSidebarTitle: 'Posts recentes',
-          blogSidebarCount: 'ALL',
+          blogSidebarCount: 10,
           feedOptions: {
             type: ['rss', 'atom'],
             xslt: true,
@@ -126,7 +154,7 @@ const config: Config = {
       {name: 'twitter:card', content: 'summary_large_image'},
     ],
     colorMode: {
-      defaultMode: 'light',
+      defaultMode: 'dark',
       respectPrefersColorScheme: true,
       disableSwitch: false,
     },
@@ -139,49 +167,19 @@ const config: Config = {
         height: 32,
       },
       items: [
+        {to: '/radar/', label: 'Radar', position: 'left'},
+        {to: '/videos/', label: 'Vídeos', position: 'left'},
         {to: '/blog/', label: 'Blog', position: 'left'},
         {to: '/trilhas/', label: 'Trilhas', position: 'left'},
-        {to: '/videos/', label: 'Vídeos', position: 'left'},
         {
           type: 'dropdown',
-          label: 'Guias de bolso',
+          label: 'Guias',
           position: 'left',
           items: [
-            {
-              to: '/guias/matt-pocock/',
-              label: 'Matt Pocock',
-              activeBasePath: '/guias/matt-pocock/',
-            },
-            {
-              to: '/guias/bmad/',
-              label: 'BMAD',
-              activeBasePath: '/guias/bmad/',
-            },
+            {to: '/playbook/ai-first/', label: 'Playbook AI-First', activeBasePath: '/playbook/ai-first/'},
+            {to: '/guias/matt-pocock/', label: 'Matt Pocock', activeBasePath: '/guias/matt-pocock/'},
+            {to: '/guias/bmad/', label: 'BMAD', activeBasePath: '/guias/bmad/'},
           ],
-        },
-        {
-          to: '/playbook/ai-first/',
-          label: 'Playbook',
-          position: 'left',
-          activeBasePath: '/playbook/ai-first/',
-        },
-        {
-          to: '/#tutoriais',
-          label: 'Tutoriais',
-          position: 'left',
-          activeBaseRegex: 'a^',
-        },
-        {
-          to: '/#opensource',
-          label: 'Open source',
-          position: 'left',
-          activeBaseRegex: 'a^',
-        },
-        {
-          to: '/#acompanhe',
-          label: 'Acompanhe',
-          position: 'left',
-          activeBaseRegex: 'a^',
         },
         {
           href: 'https://github.com/Josemalyson',
@@ -192,14 +190,16 @@ const config: Config = {
       ],
     },
     footer: {
-      style: 'light',
+      style: 'dark',
       links: [
         {
           title: 'Mapa',
           items: [
+            {label: 'Radar diário', to: '/radar/'},
             {label: 'Blog', to: '/blog/'},
             {label: 'Trilhas', to: '/trilhas/'},
             {label: 'Vídeos', to: '/videos/'},
+            {label: 'Apoiar', to: '/apoiar/'},
             {label: 'Tutoriais', to: '/#tutoriais'},
             {label: 'Open source', to: '/#opensource'},
             {label: 'Playbook', to: '/playbook/ai-first/'},

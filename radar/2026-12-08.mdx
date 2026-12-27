@@ -1,0 +1,665 @@
+---
+title: "Radar · 2026-12-08"
+sidebar_label: "2026-12-08"
+description: "Radar de 2026-12-08: 49 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 49) e 0 vídeos selecionados."
+radar_data: "2026-12-08"
+radar_vermelhos: 0
+radar_amarelos: 0
+radar_verdes: 0
+radar_sem_cor: 49
+radar_videos: 0
+radar_total: 49
+---
+
+{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza data/itens/videos; a lista textual abaixo (children) existe para a busca local indexar o fonte MDX. */}
+
+import RadarDia from '@site/src/components/RadarDia';
+
+<RadarDia data="2026-12-08" itens={[
+  {
+    "data": "2026-12-08",
+    "titulo": "Apaguei 90% do meu harness e ficou melhor",
+    "url": "https://www.youtube.com/watch?v=AnUH-wLTizU",
+    "resumo": "Philipp Schmid (Google DeepMind) compara quatro harnesses em ~350 tarefas de código, trabalho de conhecimento e terminal e mostra que um agente pode acertar a tarefa gastando muito mais token do que precisa; o eixo é o que no harness não paga o próprio custo em contexto e turnos. Avaliado pelo abstract do feed (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "O setup de Claude Code que sobrou do modelo anterior",
+    "url": "https://www.youtube.com/watch?v=-K91f75tYjU",
+    "resumo": "Cole Medin argumenta que a cada modelo novo parte do setup vira peso morto e pode piorar o agente, e apresenta um \"harness audit\" para achar exatamente esse resíduo. Avaliado pelo abstract do feed (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Coding agent com LangSmith Managed Agents (Patch)",
+    "url": "https://www.youtube.com/watch?v=iMHmJ11AUNA",
+    "resumo": "O Patch é um agente de código feito com Managed Deep Agents: quando alguém o marca numa thread do Slack descrevendo uma feature, ele abre PR com a mudança e a descrição; o vídeo mostra a montagem ponta a ponta. Avaliado pelo abstract do feed (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Migração de agente com ast-grep, uma regra e uma skill descartável",
+    "url": "https://www.youtube.com/watch?v=BLXKd0IUqM8",
+    "resumo": "Justin Poehnelt (Helen's Foundry) mostra que migração pode compilar, passar no teste e ainda deixar dois jeitos incompatíveis de fazer tudo; a saída é regra de análise estática, ignore list encolhendo aos poucos e skill temporária que morre no fim da migração. Avaliado pelo abstract do feed (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Como escolher um harness de código vendor-neutral",
+    "url": "https://www.cncf.io/blog/2026/12/07/choosing-a-vendor-neutral-ai-coding-harness/",
+    "resumo": "Post do CNCF põe o harness como parte da toolchain do maintainer e organiza os critérios de escolha (o que é harness, o que fica no repo e o que fica no fornecedor); serve de contraponto direto ao comparativo do Philipp Schmid do mesmo dia.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Dá para confiar num LLM como juiz? Perguntas de eval de agente",
+    "url": "https://www.youtube.com/watch?v=ft1asCiFVGM",
+    "resumo": "Divya Santhanam (LangChain) responde dez perguntas de eval de agente, uma por minuto, começando por confiabilidade do juiz LLM; é o material de entrada para montar suíte de eval. Avaliado pelo abstract do feed (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Agentic OS: como o AWS Quick roda e coordena agentes",
+    "url": "https://aws.amazon.com/blogs/machine-learning/agentic-os-how-aws-quick-runs-and-coordinates-agents/",
+    "resumo": "O AWS Quick roda os agentes sobre um \"agentic OS\": coordenador determinístico sobre workers isolados e sessões em event log append-only durável, o que mantém agente longo vivo, tolerante a crash e coordenável; é o desenho de harness que ele vem perseguindo (coordenador ≠ modelo).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Memória semântica compartilhada entre agentes no AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/cross-agent-semantic-memory-with-amazon-bedrock-agentcore/",
+    "resumo": "Arquitetura para agentes de vendas, suporte e recomendação usarem um único memory store que aprende continuamente, sem sincronização custom entre agentes; ataca o problema de memória por agente que hoje está no Home_Repo e no ai-memory.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Escalar um agent CLI pronto com AWS Batch",
+    "url": "https://aws.amazon.com/blogs/machine-learning/scale-your-existing-agent-cli-with-aws-batch-and-amazon-bedrock/",
+    "resumo": "O CLI que funciona num item só passa a rodar sem alteração em milhares de itens, com um container por item no AWS Batch e Bedrock por trás; é o caminho barato para trabalho em lote com agente, sem escrever orquestrador.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Agent Tokenomics Framework: governar custo de agente em produção",
+    "url": "https://aws.amazon.com/blogs/opensource/introducing-agent-tokenomics-framework-govern-and-optimize-agentic-ai-costs-on-amazon-bedrock-agentcore/",
+    "resumo": "Framework aberto para medir e otimizar custo de token de cargas agênticas no AgentCore, onde multi-step, tool call repetida e re-leitura de contexto tornam o custo difícil de explicar.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Prompt caching em modelo open-weight no SageMaker (SGLang)",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/",
+    "resumo": "Ponto central: prompt caching é propriedade do inference engine, não só recurso de API gerenciada — o post liga o prefix caching do SGLang e mede o ganho em modelo aberto no SageMaker AI.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "AgentCore Gateway: uma autenticação para várias tools via MCP",
+    "url": "https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/",
+    "resumo": "Agente que alcança vários backends hoje carrega uma credencial por serviço; o post põe tudo atrás de um único endpoint MCP com três padrões de saída (complementa o interceptor Skyflow de 20/11, que era filtro de dado, não autenticação).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Guardrails com Policy no AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/enforce-content-safety-with-guardrails-with-policy-in-amazon-bedrock-agentcore/",
+    "resumo": "Como aplicar conteúdo seguro no agente e na tool atrás do AgentCore Gateway, avaliando request e saída de tool antes de executar, com Bedrock Guardrails nativo.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Cache em camadas para busca de documento e imagem com AgentCore + ElastiCache",
+    "url": "https://aws.amazon.com/blogs/machine-learning/high-performance-document-and-image-search-using-a-multi-tiered-cache-with-amazon-bedrock-agentcore-and-amazon-elasticache/",
+    "resumo": "Agente de documento rebaixa, reextrai e re-invoca modelo de visão a cada pergunta mesmo com o arquivo igual; o post monta cache multi-camada para cortar essa repetição.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Decisão confiável com componente probabilístico e \"sealed decision manifest\"",
+    "url": "https://www.infoq.com/articles/dependable-ai-sealed-decision-manifests/",
+    "resumo": "Modelo probabilístico quebra o contrato determinístico: repetir o input dá saída diferente e o bug fica irreproduzível; o blueprint registra garantias distribucionais e sela a decisão num manifest auditável — é o tipo de contrato que falta em pipeline com LLM.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "CI/CD e AgentOps para data agents do BigQuery",
+    "url": "https://cloud.google.com/blog/products/data-analytics/how-to-build-cicd-pipelines-for-bigquery-data-agents/",
+    "resumo": "Com o Conversational Analytics em GA, o gargalo virou pôr o agente no ar em várias orgs: o post mostra pipeline de CI/CD e operação de agente de dados, com promoção por ambiente.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Copilot Fusion: primeiro em agente de código com um terço do custo",
+    "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+    "resumo": "O Fusion escolhe modelo, workflow e reasoning effort a cada turno da tarefa agêntica; ficou em primeiro no Coding Agent Index da Artificial Analysis custando ~1/3 — é o dado público que faltava do lado de roteamento dentro do harness.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Treinar agente de banco biomédico com RL no AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/optimize-biomedical-database-agents-on-agentcore-with-reinforcement-learning/",
+    "resumo": "AWS e Phylo usam o AgentCore RL Toolkit para treinar dois agentes de banco de dados por reforço e os expõem como tools MCP para agentes de fronteira; mostra RL aplicado ao comportamento do agente, não ao modelo base.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Stack de agentes da Orange: fundação, evals e governança",
+    "url": "https://www.youtube.com/watch?v=eCgau90RSq0",
+    "resumo": "Usman Javaid (Group Chief AI Officer da Orange) conversa com Harrison Chase sobre como a operadora organiza base de confiança, evals e governança do stack de agentes. Avaliado pelo abstract do feed (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Fundação primeiro: abordagem agêntica para desenvolver modelo de fundação",
+    "url": "https://aws.amazon.com/blogs/machine-learning/foundation-first-an-agentic-approach-to-foundation-model-development/",
+    "resumo": "Propõe começar pelo sistema em volta do modelo (dados, tools, guardrails) e só depois o modelo, em vez de esperar o modelo resolver.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Top 100 papers de 2026 e field report da NeurIPS 2026",
+    "url": "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/",
+    "resumo": "Notas de campo de Sydney e quatro papers escolhidos do episódio da NeurIPS com a alphaXiv, além da lista dos 100 papers do ano; é leitura de base para decidir o que estudar em 2027.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Como funciona constrained decoding",
+    "url": "https://blog.dailydoseofds.com/p/how-constrained-decoding-works",
+    "resumo": "Explica como o inference engine faz o LLM seguir o schema pedido em vez de torcer para ele seguir; é a base de qualquer saída estruturada de agente.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "llm CLI com reasoning, endpoints OpenAI e integração com Datasette",
+    "url": "https://simonwillison.net/2026/Dec/7/llm/",
+    "resumo": "Sétimo dia do Advent do Datasette: o `llm` ganhou reasoning e endpoints compatíveis com OpenAI, e o post mostra o uso junto do Datasette; é CLI que serve de tool de agente e de bancada de teste de modelo.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Cohere Transcribe 2 (Apache 2.0) e app web de transcrição ao vivo",
+    "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+    "resumo": "Dois modelos de fala-para-texto, um grande e um \"nano\", ambos Apache 2.0, e um app web para rodar transcrição ao vivo; o interessante é o custo/latência do nano para fluxo contínuo.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "magnitude: engine de inferência que espalha o modelo por GPU, RAM e SSD",
+    "url": "https://github.com/magnitudedev/magnitude",
+    "resumo": "Engine open source em Rust que divide o modelo entre GPU, RAM e SSD para rodar em Mac e PC comuns (Apple Silicon, NVIDIA, AMD, Intel ou só CPU); 12,3 mil estrelas e +1.026 no dia. É o tipo de runner que serve para laboratório offline em máquina sem GPU grande.",
+    "cor": "sem-cor",
+    "temas": [
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Import AI 484: pesquisa de IA semiautônoma e o LLM de célula do Google",
+    "url": "https://importai.substack.com/p/import-ai-484-semi-autonomous-ai",
+    "resumo": "Rodada semanal de pesquisa com semi-autonomia de pesquisa em IA e o modelo de célula do Google, além dos bastidores de decisão sobre a Lua; leitura de radar científico.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "How FurtherAI constrói agentes para seguro com GPT-6",
+    "url": "https://www.youtube.com/watch?v=rS0mS78XcGY",
+    "resumo": "Case com engenharia: o agente leva uma ligação de troca de endereço até a apólice atualizada, operando dentro do software que a seguradora já usa, com o OpenAI Agents SDK. Avaliado pelo abstract do feed (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Agent Substrate em resumo",
+    "url": "https://www.youtube.com/watch?v=u8e19aDgm_c",
+    "resumo": "O vídeo ataca o tradeoff de rodar agente stateful sobre primitivas tradicionais do Kubernetes: container padrão arrisca o kernel compartilhado do host, e isolar tudo em VM dedicada custa caro; é o problema de isolamento que o keynote de 26/11 já tinha tocado. Avaliado pelo abstract do feed (vídeo não assistido).",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Curso intensivo de avaliação de IA do Google e Kaggle (jan/2027)",
+    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+    "resumo": "Curso gratuito de avaliação de IA começando em janeiro de 2027; encaixa direto na trilha de evals de agente.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "uv vence pip e Poetry no teste de instalação com cache",
+    "url": "https://towardsdatascience.com/pip-vs-poetry-vs-uv-tested-uv-wins-cached-installs-at-689-seconds/",
+    "resumo": "Cinco rodadas no Windows 11 com Python 3.12 medindo instalação fria, com cache e sincronização de lockfile para NumPy, Pandas e JupyterLab; uv ganhou com 6,89 s no cenário com cache — número útil para justificar a escolha no time.",
+    "cor": "sem-cor",
+    "temas": [
+      "CON"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Amazon API Gateway ganha API Portal com inventário de APIs e endpoints de IA",
+    "url": "https://www.infoq.com/news/2026/12/aws-api-gateway-api-portal/",
+    "resumo": "O portal monta o inventário de APIs da organização atrás de API Gateway, ALB e CloudFront e sinaliza endpoints MCP, A2A e LLM; é o catálogo que faltava para governar tool de agente em escala.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Novo console do Amazon Bedrock (bedrock-runtime)",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-new-console-runtime/",
+    "resumo": "Console redesenhado em torno do endpoint bedrock-runtime para construir, governar e escalar aplicação de genAI na organização.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Web Search no Bedrock passa a valer para modelos GPT da OpenAI no bedrock-runtime",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-web-search-runtime/",
+    "resumo": "A busca web gerenciada do Bedrock, que já existia no bedrock-agent, chega ao bedrock-runtime para todos os modelos GPT de fronteira da OpenAI suportados no Bedrock.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "MSK Express passa a suportar a API DeleteRecords do Kafka",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/msk-express-deleterecords-api/",
+    "resumo": "Permite apagar registros antes de um offset em broker Express, o que faltava para operar retenção e replay sem sair do serviço gerenciado.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "SageMaker HyperPod no Studio: treino, deploy e observabilidade",
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-training-model-deployment-and-observability-capabilities-for-sagemaker-hyperpod-eks-in-sagemaker-studio/",
+    "resumo": "Submissão de job PyTorch e Ray, deploy de modelo e observabilidade do HyperPod EKS passam a viver no SageMaker Studio, tirando o cluster do terminal.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "SSH pós-quântico no Hugging Face Hub",
+    "url": "https://huggingface.co/blog/ssh-post-quantum",
+    "resumo": "O Hub passa a aceitar SSH pós-quântico para git; é mudança de transporte que afeta quem automatiza clone de modelo em pipeline.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "This Week in Spring, 08/12/2026",
+    "url": "https://spring.io/blog/2026/12/08/this-week-in-spring-december-8th-2026",
+    "resumo": "Rodada semanal do ecossistema Spring publicada durante o YOW! em Brisbane.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Java News Roundup: JDK 28 em rampdown, grupo do JDK 29 e point releases",
+    "url": "https://www.infoq.com/news/2026/12/java-news-roundup-nov30-2026/",
+    "resumo": "JDK 28 entra na fase um de rampdown, forma-se o Expert Group do JDK 29 e saem point releases de MicroProfile, JobRunr e JHipster.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Meta doa o Velox para a Linux Foundation",
+    "url": "https://engineering.fb.com/2026/12/07/open-source/meta-is-contributing-velox-to-the-linux-foundation/",
+    "resumo": "O engine de execução unificado open source do Meta (base de Presto e Spark acelerado) passa para a fundação, ganhando neutralidade e governança; muda a aposta de quem depende do projeto a longo prazo.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Aposentar o loop de consumer Kafka com MSK e Lambda",
+    "url": "https://aws.amazon.com/blogs/architecture/retire-your-kafka-consumer-loop-with-amazon-msk-and-aws-lambda/",
+    "resumo": "Migrar o loop escrito à mão para MSK + Lambda move polling, claim de trabalho, retry e dead-letter de código que você opera para configuração; o post mostra quando essa troca compensa e o que se perde.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Meltwater dobra performance de Elasticsearch com Graviton4",
+    "url": "https://aws.amazon.com/blogs/architecture/how-meltwater-boosted-elasticsearch-performance-with-aws-graviton4/",
+    "resumo": "Migração do warm tier de um cluster de 300+ nós Elasticsearch de Intel I3en para EC2 I8ge (Graviton4) deu mais de 2x de performance com menos nós e menor custo.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Governança de access key IAM na IBM: 49,3% para 100% em 26 dias",
+    "url": "https://aws.amazon.com/blogs/architecture/how-ibm-automated-iam-access-key-governance-at-enterprise-scale/",
+    "resumo": "O Hyperscaler Center of Excellence da IBM automatizou o ciclo de vida de access key em 200+ contas AWS e levou a conformidade de 49,3% a 100% em 26 dias; o desenho de detecção e rotação é reaproveitável.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Istanbul Bridge Pattern: Local Zone como firewall de PII para genAI",
+    "url": "https://aws.amazon.com/blogs/architecture/the-istanbul-bridge-pattern-aws-local-zones-as-a-pii-firewall-for-generative-ai/",
+    "resumo": "Para indústria regulada que precisa manter PII no país e só tem modelo de fronteira na região vizinha, a Local Zone detecta e tokeniza o dado sensível antes de chamar o modelo — padrão de arquitetura para residência de dado com LLM.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Bajaj: busca de log em menos de 1 s com OpenSearch",
+    "url": "https://aws.amazon.com/blogs/architecture/how-bajaj-general-insurance-achieved-sub-second-log-search-with-amazon-opensearch-service/",
+    "resumo": "Observabilidade centralizada saindo de 15 TB em PostgreSQL para OpenSearch com tiered storage e ElastiCache; é o caminho de quem estourou o banco relacional como store de log.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "ASEA do Meta: agente que otimiza a frota de inferência de ads",
+    "url": "https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/",
+    "resumo": "Agente de orquestração de topo que coordena otimização de capacidade na frota de inferência de ads do Meta e permite engenheiro escalar trabalho que antes era manual; é agente operando infraestrutura de produção, não código.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": true
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Stack de anúncios do ChatGPT: orquestrador LLM, retrieval semântico e leilão separado",
+    "url": "https://www.infoq.com/news/2026/12/openai-chatgpt-llm-ad-stack/",
+    "resumo": "A arquitetura separa a decisão de anúncio (orquestrador LLM + retrieval semântico sobre o contexto da conversa) do serviço de leilão; o desenho de separar geração de contexto e decisão transacional vale fora de ads.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Telia escala agentes de time no AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-telia-scales-team-owned-ai-agents-on-amazon-bedrock-agentcore/",
+    "resumo": "Menos da metade dos pilotos de IA corporativa chega à produção; a Telia Play fez o inverso, com cada time dono do agente do seu domínio atrás de uma camada de orquestração compartilhada e verificação de identidade.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Inferência de genAI governada no Bedrock",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-a-governed-generative-ai-inference-solution-on-amazon-bedrock/",
+    "resumo": "Time de plataforma que libera Claude, OpenAI e modelo aberto no Bedrock reconstrói login, política de modelo e região e medição de uso para cada cliente; o post entrega o deploy dessa camada governada.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-08",
+    "titulo": "Cortar custo de sumarização de imagem com prompt engineering",
+    "url": "https://aws.amazon.com/blogs/machine-learning/best-practices-for-reducing-image-summarization-costs-with-prompt-engineering-strategies/",
+    "resumo": "Decomposição de tarefa, guardrail antifabricação e ajuste de prompt por tier reduziram custo de inferência de sumarização de imagem mantendo ou subindo a qualidade — número e receita aplicáveis a qualquer pipeline multimodal.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  }
+]} videos={[]}>
+
+# Radar · 2026-12-08
+
+Radar de 2026-12-08: 49 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 49) e 0 vídeos selecionados.
+
+## Sem cor (era anterior à classificação por cor)
+
+- [AI] 🧪 [Apaguei 90% do meu harness e ficou melhor](https://www.youtube.com/watch?v=AnUH-wLTizU) — Philipp Schmid (Google DeepMind) compara quatro harnesses em ~350 tarefas de código, trabalho de conhecimento e terminal e mostra que um agente pode acertar a tarefa gastando muito mais token do que precisa; o eixo é o que no harness não paga o próprio custo em contexto e turnos. Avaliado pelo abstract do feed (vídeo não assistido).
+- [AI] 🧪 [O setup de Claude Code que sobrou do modelo anterior](https://www.youtube.com/watch?v=-K91f75tYjU) — Cole Medin argumenta que a cada modelo novo parte do setup vira peso morto e pode piorar o agente, e apresenta um "harness audit" para achar exatamente esse resíduo. Avaliado pelo abstract do feed (vídeo não assistido).
+- [AI] 🧪 [Coding agent com LangSmith Managed Agents (Patch)](https://www.youtube.com/watch?v=iMHmJ11AUNA) — O Patch é um agente de código feito com Managed Deep Agents: quando alguém o marca numa thread do Slack descrevendo uma feature, ele abre PR com a mudança e a descrição; o vídeo mostra a montagem ponta a ponta. Avaliado pelo abstract do feed (vídeo não assistido).
+- [AI] 🧪 [Migração de agente com ast-grep, uma regra e uma skill descartável](https://www.youtube.com/watch?v=BLXKd0IUqM8) — Justin Poehnelt (Helen's Foundry) mostra que migração pode compilar, passar no teste e ainda deixar dois jeitos incompatíveis de fazer tudo; a saída é regra de análise estática, ignore list encolhendo aos poucos e skill temporária que morre no fim da migração. Avaliado pelo abstract do feed (vídeo não assistido).
+- [AI] 📚 [Como escolher um harness de código vendor-neutral](https://www.cncf.io/blog/2026/12/07/choosing-a-vendor-neutral-ai-coding-harness/) — Post do CNCF põe o harness como parte da toolchain do maintainer e organiza os critérios de escolha (o que é harness, o que fica no repo e o que fica no fornecedor); serve de contraponto direto ao comparativo do Philipp Schmid do mesmo dia.
+- [AI] 📚 [Dá para confiar num LLM como juiz? Perguntas de eval de agente](https://www.youtube.com/watch?v=ft1asCiFVGM) — Divya Santhanam (LangChain) responde dez perguntas de eval de agente, uma por minuto, começando por confiabilidade do juiz LLM; é o material de entrada para montar suíte de eval. Avaliado pelo abstract do feed (vídeo não assistido).
+- [AI] 🧪 [Agentic OS: como o AWS Quick roda e coordena agentes](https://aws.amazon.com/blogs/machine-learning/agentic-os-how-aws-quick-runs-and-coordinates-agents/) — O AWS Quick roda os agentes sobre um "agentic OS": coordenador determinístico sobre workers isolados e sessões em event log append-only durável, o que mantém agente longo vivo, tolerante a crash e coordenável; é o desenho de harness que ele vem perseguindo (coordenador ≠ modelo).
+- [AI] 🧪 [Memória semântica compartilhada entre agentes no AgentCore](https://aws.amazon.com/blogs/machine-learning/cross-agent-semantic-memory-with-amazon-bedrock-agentcore/) — Arquitetura para agentes de vendas, suporte e recomendação usarem um único memory store que aprende continuamente, sem sincronização custom entre agentes; ataca o problema de memória por agente que hoje está no Home_Repo e no ai-memory.
+- [AI] 🧪 [Escalar um agent CLI pronto com AWS Batch](https://aws.amazon.com/blogs/machine-learning/scale-your-existing-agent-cli-with-aws-batch-and-amazon-bedrock/) — O CLI que funciona num item só passa a rodar sem alteração em milhares de itens, com um container por item no AWS Batch e Bedrock por trás; é o caminho barato para trabalho em lote com agente, sem escrever orquestrador.
+- [AI] 🧪 [Agent Tokenomics Framework: governar custo de agente em produção](https://aws.amazon.com/blogs/opensource/introducing-agent-tokenomics-framework-govern-and-optimize-agentic-ai-costs-on-amazon-bedrock-agentcore/) — Framework aberto para medir e otimizar custo de token de cargas agênticas no AgentCore, onde multi-step, tool call repetida e re-leitura de contexto tornam o custo difícil de explicar.
+- [AI] 🧪 [Prompt caching em modelo open-weight no SageMaker (SGLang)](https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/) — Ponto central: prompt caching é propriedade do inference engine, não só recurso de API gerenciada — o post liga o prefix caching do SGLang e mede o ganho em modelo aberto no SageMaker AI.
+- [AI] 🧪 [AgentCore Gateway: uma autenticação para várias tools via MCP](https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/) — Agente que alcança vários backends hoje carrega uma credencial por serviço; o post põe tudo atrás de um único endpoint MCP com três padrões de saída (complementa o interceptor Skyflow de 20/11, que era filtro de dado, não autenticação).
+- [AWS] 🧪 [Guardrails com Policy no AgentCore](https://aws.amazon.com/blogs/machine-learning/enforce-content-safety-with-guardrails-with-policy-in-amazon-bedrock-agentcore/) — Como aplicar conteúdo seguro no agente e na tool atrás do AgentCore Gateway, avaliando request e saída de tool antes de executar, com Bedrock Guardrails nativo.
+- [AI] 🧪 [Cache em camadas para busca de documento e imagem com AgentCore + ElastiCache](https://aws.amazon.com/blogs/machine-learning/high-performance-document-and-image-search-using-a-multi-tiered-cache-with-amazon-bedrock-agentcore-and-amazon-elasticache/) — Agente de documento rebaixa, reextrai e re-invoca modelo de visão a cada pergunta mesmo com o arquivo igual; o post monta cache multi-camada para cortar essa repetição.
+- [AI] 📚 [Decisão confiável com componente probabilístico e "sealed decision manifest"](https://www.infoq.com/articles/dependable-ai-sealed-decision-manifests/) — Modelo probabilístico quebra o contrato determinístico: repetir o input dá saída diferente e o bug fica irreproduzível; o blueprint registra garantias distribucionais e sela a decisão num manifest auditável — é o tipo de contrato que falta em pipeline com LLM.
+- [AWS] 🧪 [CI/CD e AgentOps para data agents do BigQuery](https://cloud.google.com/blog/products/data-analytics/how-to-build-cicd-pipelines-for-bigquery-data-agents/) — Com o Conversational Analytics em GA, o gargalo virou pôr o agente no ar em várias orgs: o post mostra pipeline de CI/CD e operação de agente de dados, com promoção por ambiente.
+- [AI] 🧪 [Copilot Fusion: primeiro em agente de código com um terço do custo](https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/) — O Fusion escolhe modelo, workflow e reasoning effort a cada turno da tarefa agêntica; ficou em primeiro no Coding Agent Index da Artificial Analysis custando ~1/3 — é o dado público que faltava do lado de roteamento dentro do harness.
+- [AI] 🧪 [Treinar agente de banco biomédico com RL no AgentCore](https://aws.amazon.com/blogs/machine-learning/optimize-biomedical-database-agents-on-agentcore-with-reinforcement-learning/) — AWS e Phylo usam o AgentCore RL Toolkit para treinar dois agentes de banco de dados por reforço e os expõem como tools MCP para agentes de fronteira; mostra RL aplicado ao comportamento do agente, não ao modelo base.
+- [AI] 📚 [Stack de agentes da Orange: fundação, evals e governança](https://www.youtube.com/watch?v=eCgau90RSq0) — Usman Javaid (Group Chief AI Officer da Orange) conversa com Harrison Chase sobre como a operadora organiza base de confiança, evals e governança do stack de agentes. Avaliado pelo abstract do feed (vídeo não assistido).
+- [AI] 📚 [Fundação primeiro: abordagem agêntica para desenvolver modelo de fundação](https://aws.amazon.com/blogs/machine-learning/foundation-first-an-agentic-approach-to-foundation-model-development/) — Propõe começar pelo sistema em volta do modelo (dados, tools, guardrails) e só depois o modelo, em vez de esperar o modelo resolver.
+- [AI] 📚 [Top 100 papers de 2026 e field report da NeurIPS 2026](https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/) — Notas de campo de Sydney e quatro papers escolhidos do episódio da NeurIPS com a alphaXiv, além da lista dos 100 papers do ano; é leitura de base para decidir o que estudar em 2027.
+- [AI] 📚 [Como funciona constrained decoding](https://blog.dailydoseofds.com/p/how-constrained-decoding-works) — Explica como o inference engine faz o LLM seguir o schema pedido em vez de torcer para ele seguir; é a base de qualquer saída estruturada de agente.
+- [AI] 🧪 [llm CLI com reasoning, endpoints OpenAI e integração com Datasette](https://simonwillison.net/2026/Dec/7/llm/) — Sétimo dia do Advent do Datasette: o `llm` ganhou reasoning e endpoints compatíveis com OpenAI, e o post mostra o uso junto do Datasette; é CLI que serve de tool de agente e de bancada de teste de modelo.
+- [AI] 🧪 [Cohere Transcribe 2 (Apache 2.0) e app web de transcrição ao vivo](https://simonwillison.net/2026/Dec/7/transcribe-2/) — Dois modelos de fala-para-texto, um grande e um "nano", ambos Apache 2.0, e um app web para rodar transcrição ao vivo; o interessante é o custo/latência do nano para fluxo contínuo.
+- [PRJ] 🧪 [magnitude: engine de inferência que espalha o modelo por GPU, RAM e SSD](https://github.com/magnitudedev/magnitude) — Engine open source em Rust que divide o modelo entre GPU, RAM e SSD para rodar em Mac e PC comuns (Apple Silicon, NVIDIA, AMD, Intel ou só CPU); 12,3 mil estrelas e +1.026 no dia. É o tipo de runner que serve para laboratório offline em máquina sem GPU grande.
+- [AI] 📚 [Import AI 484: pesquisa de IA semiautônoma e o LLM de célula do Google](https://importai.substack.com/p/import-ai-484-semi-autonomous-ai) — Rodada semanal de pesquisa com semi-autonomia de pesquisa em IA e o modelo de célula do Google, além dos bastidores de decisão sobre a Lua; leitura de radar científico.
+- [AI] 📚 [How FurtherAI constrói agentes para seguro com GPT-6](https://www.youtube.com/watch?v=rS0mS78XcGY) — Case com engenharia: o agente leva uma ligação de troca de endereço até a apólice atualizada, operando dentro do software que a seguradora já usa, com o OpenAI Agents SDK. Avaliado pelo abstract do feed (vídeo não assistido).
+- [AWS] 📚 [Agent Substrate em resumo](https://www.youtube.com/watch?v=u8e19aDgm_c) — O vídeo ataca o tradeoff de rodar agente stateful sobre primitivas tradicionais do Kubernetes: container padrão arrisca o kernel compartilhado do host, e isolar tudo em VM dedicada custa caro; é o problema de isolamento que o keynote de 26/11 já tinha tocado. Avaliado pelo abstract do feed (vídeo não assistido).
+- [AI] 📚 [Curso intensivo de avaliação de IA do Google e Kaggle (jan/2027)](https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/) — Curso gratuito de avaliação de IA começando em janeiro de 2027; encaixa direto na trilha de evals de agente.
+- [CON] 🧪 [uv vence pip e Poetry no teste de instalação com cache](https://towardsdatascience.com/pip-vs-poetry-vs-uv-tested-uv-wins-cached-installs-at-689-seconds/) — Cinco rodadas no Windows 11 com Python 3.12 medindo instalação fria, com cache e sincronização de lockfile para NumPy, Pandas e JupyterLab; uv ganhou com 6,89 s no cenário com cache — número útil para justificar a escolha no time.
+- [AWS] [Amazon API Gateway ganha API Portal com inventário de APIs e endpoints de IA](https://www.infoq.com/news/2026/12/aws-api-gateway-api-portal/) — O portal monta o inventário de APIs da organização atrás de API Gateway, ALB e CloudFront e sinaliza endpoints MCP, A2A e LLM; é o catálogo que faltava para governar tool de agente em escala.
+- [AWS] [Novo console do Amazon Bedrock (bedrock-runtime)](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-new-console-runtime/) — Console redesenhado em torno do endpoint bedrock-runtime para construir, governar e escalar aplicação de genAI na organização.
+- [AWS] [Web Search no Bedrock passa a valer para modelos GPT da OpenAI no bedrock-runtime](https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-web-search-runtime/) — A busca web gerenciada do Bedrock, que já existia no bedrock-agent, chega ao bedrock-runtime para todos os modelos GPT de fronteira da OpenAI suportados no Bedrock.
+- [AWS] [MSK Express passa a suportar a API DeleteRecords do Kafka](https://aws.amazon.com/about-aws/whats-new/2026/12/msk-express-deleterecords-api/) — Permite apagar registros antes de um offset em broker Express, o que faltava para operar retenção e replay sem sair do serviço gerenciado.
+- [AWS] [SageMaker HyperPod no Studio: treino, deploy e observabilidade](https://aws.amazon.com/blogs/machine-learning/introducing-training-model-deployment-and-observability-capabilities-for-sagemaker-hyperpod-eks-in-sagemaker-studio/) — Submissão de job PyTorch e Ray, deploy de modelo e observabilidade do HyperPod EKS passam a viver no SageMaker Studio, tirando o cluster do terminal.
+- [AI] [SSH pós-quântico no Hugging Face Hub](https://huggingface.co/blog/ssh-post-quantum) — O Hub passa a aceitar SSH pós-quântico para git; é mudança de transporte que afeta quem automatiza clone de modelo em pipeline.
+- [AWS] [This Week in Spring, 08/12/2026](https://spring.io/blog/2026/12/08/this-week-in-spring-december-8th-2026) — Rodada semanal do ecossistema Spring publicada durante o YOW! em Brisbane.
+- [AWS] [Java News Roundup: JDK 28 em rampdown, grupo do JDK 29 e point releases](https://www.infoq.com/news/2026/12/java-news-roundup-nov30-2026/) — JDK 28 entra na fase um de rampdown, forma-se o Expert Group do JDK 29 e saem point releases de MicroProfile, JobRunr e JHipster.
+- [AWS] [Meta doa o Velox para a Linux Foundation](https://engineering.fb.com/2026/12/07/open-source/meta-is-contributing-velox-to-the-linux-foundation/) — O engine de execução unificado open source do Meta (base de Presto e Spark acelerado) passa para a fundação, ganhando neutralidade e governança; muda a aposta de quem depende do projeto a longo prazo.
+- [AWS] 🧪 [Aposentar o loop de consumer Kafka com MSK e Lambda](https://aws.amazon.com/blogs/architecture/retire-your-kafka-consumer-loop-with-amazon-msk-and-aws-lambda/) — Migrar o loop escrito à mão para MSK + Lambda move polling, claim de trabalho, retry e dead-letter de código que você opera para configuração; o post mostra quando essa troca compensa e o que se perde.
+- [AWS] [Meltwater dobra performance de Elasticsearch com Graviton4](https://aws.amazon.com/blogs/architecture/how-meltwater-boosted-elasticsearch-performance-with-aws-graviton4/) — Migração do warm tier de um cluster de 300+ nós Elasticsearch de Intel I3en para EC2 I8ge (Graviton4) deu mais de 2x de performance com menos nós e menor custo.
+- [AWS] 🧪 [Governança de access key IAM na IBM: 49,3% para 100% em 26 dias](https://aws.amazon.com/blogs/architecture/how-ibm-automated-iam-access-key-governance-at-enterprise-scale/) — O Hyperscaler Center of Excellence da IBM automatizou o ciclo de vida de access key em 200+ contas AWS e levou a conformidade de 49,3% a 100% em 26 dias; o desenho de detecção e rotação é reaproveitável.
+- [AWS] [Istanbul Bridge Pattern: Local Zone como firewall de PII para genAI](https://aws.amazon.com/blogs/architecture/the-istanbul-bridge-pattern-aws-local-zones-as-a-pii-firewall-for-generative-ai/) — Para indústria regulada que precisa manter PII no país e só tem modelo de fronteira na região vizinha, a Local Zone detecta e tokeniza o dado sensível antes de chamar o modelo — padrão de arquitetura para residência de dado com LLM.
+- [AWS] [Bajaj: busca de log em menos de 1 s com OpenSearch](https://aws.amazon.com/blogs/architecture/how-bajaj-general-insurance-achieved-sub-second-log-search-with-amazon-opensearch-service/) — Observabilidade centralizada saindo de 15 TB em PostgreSQL para OpenSearch com tiered storage e ElastiCache; é o caminho de quem estourou o banco relacional como store de log.
+- [AI] 🎯 [ASEA do Meta: agente que otimiza a frota de inferência de ads](https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/) — Agente de orquestração de topo que coordena otimização de capacidade na frota de inferência de ads do Meta e permite engenheiro escalar trabalho que antes era manual; é agente operando infraestrutura de produção, não código.
+- [AI] [Stack de anúncios do ChatGPT: orquestrador LLM, retrieval semântico e leilão separado](https://www.infoq.com/news/2026/12/openai-chatgpt-llm-ad-stack/) — A arquitetura separa a decisão de anúncio (orquestrador LLM + retrieval semântico sobre o contexto da conversa) do serviço de leilão; o desenho de separar geração de contexto e decisão transacional vale fora de ads.
+- [AI] [Telia escala agentes de time no AgentCore](https://aws.amazon.com/blogs/machine-learning/how-telia-scales-team-owned-ai-agents-on-amazon-bedrock-agentcore/) — Menos da metade dos pilotos de IA corporativa chega à produção; a Telia Play fez o inverso, com cada time dono do agente do seu domínio atrás de uma camada de orquestração compartilhada e verificação de identidade.
+- [AI] [Inferência de genAI governada no Bedrock](https://aws.amazon.com/blogs/machine-learning/build-a-governed-generative-ai-inference-solution-on-amazon-bedrock/) — Time de plataforma que libera Claude, OpenAI e modelo aberto no Bedrock reconstrói login, política de modelo e região e medição de uso para cada cliente; o post entrega o deploy dessa camada governada.
+- [AI] 🧪 [Cortar custo de sumarização de imagem com prompt engineering](https://aws.amazon.com/blogs/machine-learning/best-practices-for-reducing-image-summarization-costs-with-prompt-engineering-strategies/) — Decomposição de tarefa, guardrail antifabricação e ajuste de prompt por tier reduziram custo de inferência de sumarização de imagem mantendo ou subindo a qualidade — número e receita aplicáveis a qualquer pipeline multimodal.
+
+</RadarDia>

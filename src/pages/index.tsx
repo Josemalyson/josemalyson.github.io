@@ -7,50 +7,157 @@ import {
   areas,
   formatDate,
   headline,
-  heroLead,
   methodNote,
   methodSteps,
   projects,
-  references,
   text,
   tutorials,
 } from '@site/src/data/site';
 import {trailCount, trailThemes} from '@site/src/data/trails';
 import styles from './index.module.css';
 
-function External({href, children}: {href: string; children: ReactNode}) {
+function External({
+  href,
+  className,
+  children,
+}: {
+  href: string;
+  className?: string;
+  children: ReactNode;
+}) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer">
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
       {children}
     </a>
   );
 }
 
+/** Legenda das cores do Radar: cor + texto, nunca só cor. */
+const radarCores = [
+  {
+    classe: 'alta',
+    nome: {'pt-BR': 'Vermelho — prioridade alta', en: 'Red — high priority'},
+    uso: {
+      'pt-BR': 'Ler ou agir hoje. Mudança que afeta decisão, segurança ou o que estou construindo.',
+      en: 'Read or act today. A change that affects a decision, security, or what I am building.',
+    },
+  },
+  {
+    classe: 'media',
+    nome: {'pt-BR': 'Amarelo — prioridade média', en: 'Yellow — medium priority'},
+    uso: {
+      'pt-BR': 'Acompanhar. Relevante para os temas que estudo, sem urgência de hoje.',
+      en: 'Keep an eye on it. Relevant to the topics I study, with no urgency today.',
+    },
+  },
+  {
+    classe: 'baixa',
+    nome: {'pt-BR': 'Verde — registro', en: 'Green — for the record'},
+    uso: {
+      'pt-BR': 'Contexto guardado. Entra na nota do dia para consulta, não pede ação.',
+      en: 'Stored context. It goes into the daily note for reference and asks for no action.',
+    },
+  },
+  {
+    classe: 'nenhuma',
+    nome: {'pt-BR': 'Sem cor — sem classificação', en: 'No color — unclassified'},
+    uso: {
+      'pt-BR': 'Coletado e registrado, ainda sem juízo de prioridade.',
+      en: 'Collected and recorded, with no priority judgment yet.',
+    },
+  },
+] as const;
+
 export default function Home(): ReactNode {
   const {i18n} = useDocusaurusContext();
   const locale = i18n.currentLocale;
   const en = locale === 'en';
+  // projetos públicos exibidos aqui (lista curta, sem inventário completo)
+  const publicProjects = projects.filter((p) => p.name === 'custom-skills');
 
   return (
     <Layout
-      title={en ? 'Tutorials, trails, and open source' : 'Tutoriais, trilhas e open source'}
-      description={text(heroLead, locale)}>
+      title={en ? 'Radar, tutorials, trails, and videos' : 'Radar, tutoriais, trilhas e vídeos'}
+      description={
+        en
+          ? 'Josemalyson Oliveira, Staff Engineer. Daily Radar of what I read and select, versioned tutorials, runnable trails, and study videos.'
+          : 'Josemalyson Oliveira, Staff Engineer. Radar diário do que leio e seleciono, tutoriais com versão, trilhas executáveis e vídeos de estudo.'
+      }>
       <main>
         <section className={styles.hero} aria-labelledby="hero-title">
-          <p className={styles.eyebrow}>{en ? 'Entry point' : 'Entrada'}</p>
-          <h1 id="hero-title">Josemalyson Oliveira</h1>
-          <p className={styles.lead}>{text(headline, locale)}</p>
-          <p className={styles.support}>{text(heroLead, locale)}</p>
-          <div className={styles.actions}>
-            <a className={styles.primary} href="#tutoriais">
-              {en ? 'See tutorials' : 'Ver tutoriais'}
-            </a>
-            <External href="https://br.linkedin.com/in/josemalysonoliveira">
-              <span className={styles.secondary}>
-                {en ? 'Follow on LinkedIn' : 'Acompanhe no LinkedIn'}
-              </span>
-            </External>
+          <div className={styles.heroText}>
+            <p className={styles.eyebrow}>
+              {en ? 'Staff Engineer · Brazil' : 'Staff Engineer · Brasil'}
+            </p>
+            <h1 id="hero-title">Josemalyson Oliveira</h1>
+            <p className={styles.lead}>{text(headline, locale)}</p>
+            <p className={styles.support}>
+              {en
+                ? 'I build and operate corporate systems, and I publish here what I study: a daily Radar of sources I actually read, versioned tutorials, runnable trails, and selected videos. No summary without a source link.'
+                : 'Construo e opero sistemas corporativos e publico aqui o que estudo: um Radar diário das fontes que realmente leio, tutoriais com versão, trilhas executáveis e vídeos selecionados. Sem resumo sem link de fonte.'}
+            </p>
+            <div className={styles.actions}>
+              <Link className={styles.primary} to="/radar/">
+                {en ? "Today's Radar" : 'Radar de hoje'}
+              </Link>
+              <Link className={styles.secondary} to="/videos/">
+                {en ? 'Videos' : 'Vídeos'}
+              </Link>
+              <Link className={styles.secondary} to="/blog/">
+                Blog
+              </Link>
+            </div>
           </div>
+          <figure className={styles.heroFigure}>
+            <img
+              className={styles.heroAvatar}
+              src="/img/avatar-pixel.svg"
+              alt={
+                en
+                  ? 'Josemalyson in pixel art working on a laptop'
+                  : 'Josemalyson em pixel art trabalhando no laptop'
+              }
+              width={480}
+              height={480}
+            />
+            <figcaption className={styles.heroCaption}>
+              {en ? 'Pixel art avatar' : 'Avatar em pixel art'}
+            </figcaption>
+          </figure>
+        </section>
+
+        <section className={styles.section} aria-labelledby="radar-title" id="radar">
+          <div className={styles.sectionHead}>
+            <h2 id="radar-title">Radar</h2>
+            <Link to="/radar/">{en ? 'Radar index' : 'Índice do Radar'}</Link>
+          </div>
+          <p className={styles.sectionLead}>
+            {en
+              ? 'Every day I collect what came out in the sources I follow, read it, and record what matters with a priority color and the source link. What is noise is discarded; what stays is on the day page, filterable by priority and theme. Videos worth watching are selected in the same pass.'
+              : 'Todo dia coleto o que saiu nas fontes que acompanho, leio e registro o que importa com uma cor de prioridade e o link da fonte. O que é ruído é descartado; o que fica está na página do dia, filtrável por prioridade e tema. Os vídeos que valem o tempo são selecionados na mesma passada.'}
+          </p>
+          <div className={styles.grid2}>
+            {radarCores.map((cor) => (
+              <article
+                key={cor.classe}
+                className={clsx(styles.card, styles.radarCard, styles[`radar_${cor.classe}`])}>
+                <h3>
+                  <span
+                    className={clsx(styles.radarDot, styles[`dot_${cor.classe}`])}
+                    aria-hidden="true"
+                  />
+                  {text(cor.nome, locale)}
+                </h3>
+                <p>{text(cor.uso, locale)}</p>
+              </article>
+            ))}
+          </div>
+          <p className={styles.links}>
+            <Link to="/radar/">{en ? "Open today's Radar" : 'Abrir o Radar de hoje'}</Link>
+            <Link to="/videos/">
+              {en ? 'Videos selected by the Radar' : 'Vídeos selecionados pelo Radar'}
+            </Link>
+          </p>
         </section>
 
         <section className={styles.section} aria-labelledby="areas-title" id="estudo">
@@ -67,7 +174,7 @@ export default function Home(): ReactNode {
 
         <section className={styles.section} aria-labelledby="tutorials-title" id="tutoriais">
           <h2 id="tutorials-title">
-            {en ? 'Tutorials and playbooks' : 'Tutoriais e playbooks'}
+            {en ? 'Playbook, pocket guides, and articles' : 'Playbook, guias de bolso e artigos'}
           </h2>
           <div className={styles.stack}>
             {tutorials.map((item) => {
@@ -118,8 +225,13 @@ export default function Home(): ReactNode {
         <section className={styles.section} aria-labelledby="trails-title">
           <div className={styles.sectionHead}>
             <h2 id="trails-title">{en ? 'Learning trails' : 'Trilhas'}</h2>
-            <Link to="/trilhas">{en ? 'All trails' : 'Todas as trilhas'}</Link>
+            <Link to="/trilhas/">{en ? 'All trails' : 'Todas as trilhas'}</Link>
           </div>
+          <p className={styles.sectionLead}>
+            {en
+              ? `${trailCount} self-contained labs, grouped by theme, in study order. Each lab runs in the browser and keeps progress locally.`
+              : `${trailCount} labs autocontidos, agrupados por tema, na ordem de estudo. Cada lab roda no navegador e guarda o progresso localmente.`}
+          </p>
           <div className={styles.grid3}>
             {trailThemes.map((theme) => (
               <article key={theme.id} className={styles.card}>
@@ -129,23 +241,18 @@ export default function Home(): ReactNode {
                   </span>
                 </div>
                 <h3>
-                  <Link to={`/trilhas#${theme.id}`}>{text(theme.title, locale)}</Link>
+                  <Link to={`/trilhas/#${theme.id}`}>{text(theme.title, locale)}</Link>
                 </h3>
                 <p>{text(theme.summary, locale)}</p>
               </article>
             ))}
           </div>
-          <p className={styles.links}>
-            <Link to="/trilhas">
-              {en ? `All ${trailCount} trails` : `Todas as ${trailCount} trilhas`}
-            </Link>
-          </p>
         </section>
 
         <section className={styles.section} aria-labelledby="oss-title" id="opensource">
           <h2 id="oss-title">Open source</h2>
           <div className={styles.grid3}>
-            {projects.map((project) => (
+            {publicProjects.map((project) => (
               <article key={project.name} className={styles.card}>
                 <div className={styles.meta}>
                   <span>GitHub</span>
@@ -157,28 +264,21 @@ export default function Home(): ReactNode {
                 <p>{text(project.why, locale)}</p>
               </article>
             ))}
-          </div>
-        </section>
-
-        <section className={styles.section} aria-labelledby="refs-title" id="referencias">
-          <h2 id="refs-title">{en ? 'References' : 'Referências'}</h2>
-          <p className={styles.sectionLead}>
-            {en
-              ? 'Third-party tools I use. The repositories belong to their authors.'
-              : 'Ferramentas de terceiros que eu uso. Os repositórios são dos autores.'}
-          </p>
-          <div className={styles.stack}>
-            {references.map((item) => (
-              <article key={item.name} className={styles.card}>
-                <div className={styles.meta}>
-                  <span>{item.author}</span>
-                </div>
-                <h3>
-                  <External href={item.href}>{item.name}</External>
-                </h3>
-                <p>{text(item.why, locale)}</p>
-              </article>
-            ))}
+            <article className={styles.card}>
+              <div className={styles.meta}>
+                <span>GitHub</span>
+              </div>
+              <h3>
+                <External href="https://github.com/Josemalyson">
+                  {en ? 'All repositories' : 'Todos os repositórios'}
+                </External>
+              </h3>
+              <p>
+                {en
+                  ? 'The rest of the public work lives on GitHub, with the code and the history.'
+                  : 'O restante do trabalho público está no GitHub, com código e histórico.'}
+              </p>
+            </article>
           </div>
         </section>
 
@@ -205,13 +305,12 @@ export default function Home(): ReactNode {
           <div className={styles.card}>
             <p>
               {en
-                ? 'Study notes also go out on LinkedIn, GitHub, and X.'
-                : 'Notas de estudo também saem no LinkedIn, no GitHub e no X.'}
+                ? 'The Radar is published here first. Study notes also go out on LinkedIn, GitHub, and X.'
+                : 'O Radar sai aqui primeiro. Notas de estudo também saem no LinkedIn, no GitHub e no X.'}
             </p>
             <p className={styles.links}>
-              <External href="https://br.linkedin.com/in/josemalysonoliveira">
-                {en ? 'Follow on LinkedIn' : 'Acompanhe no LinkedIn'}
-              </External>
+              <Link to="/radar/">{en ? "Today's Radar" : 'Radar de hoje'}</Link>
+              <External href="https://br.linkedin.com/in/josemalysonoliveira">LinkedIn</External>
               <External href="https://github.com/Josemalyson">GitHub</External>
               <External href="https://x.com/josemalyson">X</External>
             </p>

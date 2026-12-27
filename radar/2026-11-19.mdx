@@ -1,0 +1,887 @@
+---
+title: "Radar · 2026-11-19"
+sidebar_label: "2026-11-19"
+description: "Radar de 2026-11-19: 65 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 65) e 0 vídeos selecionados."
+radar_data: "2026-11-19"
+radar_vermelhos: 0
+radar_amarelos: 0
+radar_verdes: 0
+radar_sem_cor: 65
+radar_videos: 0
+radar_total: 65
+---
+
+{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza data/itens/videos; a lista textual abaixo (children) existe para a busca local indexar o fonte MDX. */}
+
+import RadarDia from '@site/src/components/RadarDia';
+
+<RadarDia data="2026-11-19" itens={[
+  {
+    "data": "2026-11-19",
+    "titulo": "Matt Pocock mostra o fluxo inteiro: 21 mil linhas de uma ideia ao merge",
+    "url": "https://www.aihero.dev/watch-me-ship-a-21-000-line-feature-with-mattpocock-skills~ez95n",
+    "resumo": "Walkthrough do W2 num repo real: rota pelo tamanho do diff, glossário de ~560 linhas como modelo de dados, protótipo em subagente, to-spec com ~47 user stories e 9 sub-issues, compact e implement-spec AFK, review em stacked diffs (two-way doors até o one-way door) e retro virando lint rule com ratchet.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": true
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "GitHub CLI passa a esperar evento de PR em vez de polling",
+    "url": "https://github.blog/changelog/2026-11-18-wait-for-pull-request-events-with-github-cli",
+    "resumo": "gh v2.105 com Event Streams: um comando espera o PR mudar, o que remove o sleep/poll dos seus laços de agente. Testar: trocar o polling do seu script por `gh pr ... --wait` e medir chamadas ao GitHub e tempo de reação.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Sashiko: como o Google construiu revisão de código agêntica para o Linux",
+    "url": "https://cloud.google.com/blog/products/application-development/lessons-from-building-sashiko-an-agentic-code-review-system/",
+    "resumo": "O gargalo de projeto grande é review, não geração; o post detalha o que um revisor agêntico precisa ter para escalar review de kernel. Testar: rodar seu diff recente por um revisor agêntico com e sem contexto do histórico do arquivo e comparar comentários úteis.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": true
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Stack agêntico no Envoy: rotear modelos, tokens e MCP no proxy",
+    "url": "https://cloud.google.com/blog/products/networking/the-envoy-agentic-stack-routing-models-tokens-and-mcp/",
+    "resumo": "Envoy como camada única para roteamento de modelo, contagem de token e transporte MCP — infraestrutura de agente sem SDK na aplicação. Testar: pôr um Envoy na frente de dois provedores e medir latência e tokens contados versus o SDK direto.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Teste de resiliência de agente: injetar falha na tool, não no modelo",
+    "url": "https://aws.amazon.com/blogs/architecture/resilience-testing-your-agents-on-amazon-bedrock-agentcore/",
+    "resumo": "O post injeta falhas no nível da tool (chamada cancelada, resposta corrompida, campo removido) para ver se o agente falha seguro ou inventa. Testar: rodar o seu agente com uma tool devolvendo lixo e medir quantas vezes ele fabrica resposta.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Airbnb opera agentes de código por custo por tarefa no Bedrock",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-airbnb-uses-cost-per-task-to-operate-coding-agents-on-amazon-bedrock/",
+    "resumo": "Evals em tarefas reais de engenharia e observabilidade do Bedrock para escolher modelo e controlar custo de produção — número de produção que faltava no lado do custo por tarefa. Testar: rodar as suas 20 tarefas mais comuns em dois modelos e medir custo por tarefa concluída, não por token.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": true
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "LangSmith amarra o gasto do agente de código ao PR que ele produziu",
+    "url": "https://www.langchain.com/blog/langsmith-coding-agents-roi",
+    "resumo": "Relatório específico de agente de código que liga custo a PR — é o custo por PR aceito que faltava nas suas lacunas. Testar: instrumentar uma semana de sessões e cruzar custo com PRs mergeados.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Sua conta de agente de código dobrou: onde está o gasto",
+    "url": "https://www.langchain.com/blog/fix-your-coding-agent-bill",
+    "resumo": "Como rastrear, comparar e governar gasto entre Claude Code, Cursor e Copilot num só lugar, em vez de olhar fatura de fornecedor. Testar: exportar o uso de dois harnesses por uma semana e achar a tarefa que consome mais.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "OKF v0.3: markdown e YAML como camada de conhecimento do agente, agora com skills",
+    "url": "https://cloud.google.com/blog/products/data-analytics/introducing-okf-v0-3/",
+    "resumo": "A v0.3 do Open Knowledge Format traz casos de uso e skills — encaixa direto no export OKF do seu vault. Testar: exportar o vault em OKF v0.3 e medir o que o agente responde melhor com o bundle do que com busca livre.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "PRJ"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "OpenSearch Memory em GA: memória persistente para agente, serverless",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-opensearch-memory-generally-available/",
+    "resumo": "Memória gerenciada para agente dentro do OpenSearch Service, sem montar vector store e index próprio. Testar: guardar as decisões de uma sessão e recuperar em outra, comparando com o seu MEMORIA atual.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Elephant-Goldfish Model: revisor de olhos frescos para spec e código",
+    "url": "https://www.youtube.com/watch?v=6P1polyfAqM",
+    "resumo": "Projeto aberto do Google que separa o trabalho em dois contextos — o que lembra tudo e o que olha de fora — para o agente não herdar o seu ponto cego. Testar: revisar uma spec sua com um agente de contexto zerado e comparar com a revisão do agente que escreveu.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Pós-treinamento do Gemini 4 para trabalho real de engenharia",
+    "url": "https://www.youtube.com/watch?v=fTHByDwTxGM",
+    "resumo": "Palestra do CODE Summit 2026: passar no teste não significa resolver o problema, e o time mostra como endurece tarefa e avaliação.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Cognition: 40x mais PRs mergeados com 2,7x mais engenheiros",
+    "url": "https://www.youtube.com/watch?v=U92J5mCDLMc",
+    "resumo": "PRs autônomos por padrão e pods pequenos donos do ciclo inteiro, com número de um ano — caso raro de produtividade medida.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "O que \"plataforma\" significa na era dos agentes",
+    "url": "https://www.youtube.com/watch?v=-JhrXpTgKSM",
+    "resumo": "Podcast da Thoughtworks sobre o que muda no conceito de plataforma quando agentes consomem a plataforma como cliente.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Monitorar 18 mil GPUs nas quais você não pode entrar",
+    "url": "https://www.youtube.com/watch?v=omXaPJRmaB0",
+    "resumo": "XConf Americas: observabilidade de frota de GPU sem shell nas máquinas — telemetria como única interface.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Evals para engenheiro de IA: os três abismos do app com LLM",
+    "url": "https://blog.bytebytego.com/p/evals-for-ai-engineers",
+    "resumo": "Trecho do livro novo que organiza onde app com LLM quebra — bom roteiro para montar suíte mínima.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Filas de anotação no LangSmith: revisar log e virar dataset",
+    "url": "https://www.langchain.com/blog/announcing-data-annotation-queue",
+    "resumo": "Transforma log de produção em dataset anotado sem planilha paralela. Testar: mandar 50 traces ruins para fila e treinar o próximo eval em cima do que foi anotado.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "LangSmith Alerts: falha avisa antes do cliente",
+    "url": "https://www.langchain.com/blog/langsmith-alerts",
+    "resumo": "Notificação em tempo real sobre taxa de erro, latência e feedback — o alerta que faltava para agente em produção. Testar: definir limiar de erro por rota e ver quantos falsos positivos aparecem numa semana.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "OpenRouter: como times escolhem modelo e provedor",
+    "url": "https://www.youtube.com/watch?v=6UJPFP09lro",
+    "resumo": "Alex Atallah explica por que empresas acumulam famílias de modelo e como o gateway muda a decisão — insumo direto para a lacuna de roteamento.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "AgentCore Gateway falando com API privada em rede hub-and-spoke",
+    "url": "https://aws.amazon.com/blogs/machine-learning/connect-amazon-bedrock-agentcore-gateway-to-private-apis-in-a-hub-and-spoke-network-with-centralized-inspection/",
+    "resumo": "Padrão testado para o gateway do agente alcançar API interna com firewall central inspecionando — o desenho que falta em quase todo piloto corporativo. Testar: montar o caminho numa conta de laboratório e medir o que o firewall ver.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS",
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Resposta de RAG rastreável com pgvector e Guardrails no Aurora",
+    "url": "https://aws.amazon.com/blogs/machine-learning/design-responsible-ai-controls-for-amazon-aurora-postgresql/",
+    "resumo": "Logar fonte, score e trace do guardrail em SQL, para auditar por que o chatbot respondeu aquilo. Testar: gravar o trace de 20 respostas e conferir quais citações batem com o chunk.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Astra 6.2 contra Fable 5.2 contra Gemini 4: comparação de uso real",
+    "url": "https://www.youtube.com/watch?v=NTnV2dxIaDE",
+    "resumo": "Bateria prática de tarefas com os modelos da semana — serve como segunda opinião aos índices públicos.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Software factories e review de código: 5 mil PRs por mês e US$ 250 mil de IA",
+    "url": "https://newsletter.pragmaticengineer.com/p/software-factories-and-code-reviews",
+    "resumo": "O CEO da CodeRabbit defende que review humano acabou e mostra o custo real do arranjo — número concreto para discutir review no seu fluxo.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "This Week in AI: a semana filtrada por quem constrói",
+    "url": "https://www.youtube.com/watch?v=cj6zk9fWCUI",
+    "resumo": "Rodada semanal da Thoughtworks com o que importou para quem implementa, não para quem noticia.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Stenberg: 185 mil linhas de C viraram 340 mil de Rust com agentes no curl",
+    "url": "https://simonwillison.net/2026/Nov/18/daniel-stenberg/",
+    "resumo": "Números do próprio maintainer: mais de 300 commits mergeados no curl durante a conversão — referência para discutir reescrita assistida.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Por que seu fine-tuning demora mais que os FLOPs dizem",
+    "url": "https://huggingface.co/blog/Dharma-AI/predicting-fine-tuning-time",
+    "resumo": "O gargalo está fora do compute: dado, I/O e checkpoint. Testar: medir tempo de GPU ociosa num job seu e comparar com o tempo total.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "DaisyRose-27B e a fronteira da eficiência de pós-treinamento",
+    "url": "https://huggingface.co/blog/RadixArk/daisyrose-27b-pushing-the-frontier-of-post-trainin",
+    "resumo": "Como um 27B compete por eficiência de pós-treino em vez de tamanho — argumento contra subir parâmetro por padrão.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Gemini 4 Neon é o novo modelo do meio da linha",
+    "url": "https://deepmind.google/blog/introducing-gemini-4-neon/",
+    "resumo": "Anunciado pela DeepMind com foco em código agêntico e uso de ferramenta em várias etapas; já entrou no Copilot.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Gemini 4 Neon no GitHub Copilot",
+    "url": "https://github.blog/changelog/2026-11-18-gemini-4-neon-in-github-copilot",
+    "resumo": "Modelo disponível em GA no Copilot, posicionado para código agêntico e trabalho de conhecimento.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "llm-gemini 0.38 e o preço confuso da linha Gemini 4",
+    "url": "https://simonwillison.net/2026/Nov/18/llm-gemini/",
+    "resumo": "Plugin do Simon para o CLI llm já suporta o Neon, e ele mostra por que o preço da série ficou ainda mais difícil de prever.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Genie 4 disponível",
+    "url": "https://deepmind.google/blog/genie-4-is-now-available/",
+    "resumo": "Nova geração do modelo de mundo do DeepMind liberada para uso.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Clairic e Clairic-flash saem com pesos abertos no Workers AI",
+    "url": "https://blog.cloudflare.com/open-clairic/",
+    "resumo": "Modelos de extração em open-weight e um time novo de superinteligência dentro da Cloudflare — extração estruturada sem depender de API fechada.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Lambda com GPU em Lambda Managed Instances",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-gpu-managed-instances/",
+    "resumo": "Funções por evento com GPU (série G) para inferência e processamento de mídia sem cluster próprio.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "SageMaker AI com roteamento de inferência entre regiões",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-cross-region-routing/",
+    "resumo": "Quando a região não tem capacidade, a requisição vai para endpoint em outra região — caminho direto para não derrubar inferência.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Full fine-tuning no SageMaker Serverless Model Customization",
+    "url": "https://aws.amazon.com/blogs/machine-learning/full-fine-tuning-fft-on-sagemaker-ai-serverless-model-customization/",
+    "resumo": "FFT passa a ser opção, com comparação contra LoRA e análise espectral de peso — decide quando o ajuste total compensa.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS",
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "RDS para MySQL aceita a major 9.7 (LTS)",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-rds-mysql-974-available/",
+    "resumo": "Nova major LTS disponível no serviço, com a 9.7.4 da comunidade.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "EKS Hybrid Nodes cobra no máximo 32 vCPU por nó",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-eks-hybrid-nodes-pricing-change/",
+    "resumo": "Teto de cobrança por nó grande — muda a conta de quem roda híbrido com máquina parruda.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "ExtendDB 1.0: adaptador open source compatível com DynamoDB",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-extenddb-1-0/",
+    "resumo": "Primeira versão estável do adaptador aberto, compatível com a API do DynamoDB — alternativa para sair do serviço gerenciado sem reescrever aplicação.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Copilot com plugins compartilhados por time",
+    "url": "https://github.blog/changelog/2026-11-18-customize-github-copilot-for-your-team",
+    "resumo": "Customizações de time em GA: publicar plugin uma vez em vez de cada pessoa repetir setup — mesmo problema que você resolve com skills versionadas.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Copilot conecta Supabase, Box, Calendly e mais via MCP",
+    "url": "https://github.blog/changelog/2026-11-18-connect-supabase-box-calendly-and-more-to-copilot",
+    "resumo": "Oito conectores novos com MCP verificado pelo GitHub, em preview público.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Leaderboard do SageMaker JumpStart compara 70+ modelos por qualidade, velocidade e custo",
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-sagemaker-jumpstart-model-leaderboard/",
+    "resumo": "Benchmark da própria AWS dentro do Studio — útil para escolher modelo com custo no mesmo lugar.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS",
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Discord reescreve desktop e mobile em Rust com o GPUI do Zed",
+    "url": "https://www.infoq.com/news/2026/11/discord-rust-rewrite-gpui-zed/",
+    "resumo": "Saída do Electron e do React Native cortando camadas de abstração — reescrita de cliente grande, com o framework de renderização do Zed.",
+    "cor": "sem-cor",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "RIIIR: reescrever em Rust idiomático com IA (Matsakis)",
+    "url": "https://www.infoq.com/presentations/rust-ai-symposium-agent-client-protocol/",
+    "resumo": "O autor do borrow checker defende que IA torna Rust viável mais cedo, com o compilador como guardrail, e apresenta o Symposium, protocolo orientado a agente.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI",
+      "ING"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "LinkedIn corta falha de shuffle de 750 para 20 por dia com Apache Celeborn",
+    "url": "https://www.infoq.com/news/2026/11/linkedin-celeborn-remote-shuffle/",
+    "resumo": "Shuffle remoto compartilhado para Spark e Flink em escala — número de produção sobre a peça que mais quebra job grande.",
+    "cor": "sem-cor",
+    "temas": [
+      "ING",
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "GKE com IPv6 single-stack para carga de IA/ML",
+    "url": "https://cloud.google.com/blog/products/networking/run-aiml-workloads-on-ipv6-only-gke-clusters/",
+    "resumo": "Nós e pods sem IPv4 privado, em preview para TPU v6e e pools de CPU — resolve escassez de endereço em cluster grande.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "GitHub Actions runners em EKS Auto Mode",
+    "url": "https://aws.amazon.com/blogs/containers/running-github-actions-runners-with-amazon-eks-auto-mode/",
+    "resumo": "Actions Runner Controller com Auto Mode, Spot e Graviton para escalar CI sob demanda — desenho de plataforma pronto para copiar.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Onde o custo de admission do Kyverno com CEL realmente vai",
+    "url": "https://www.cncf.io/blog/2026/11/18/optimizing-kubernetes-admission-control-where-kyvernos-cel-admission-cost-actually-goes/",
+    "resumo": "Profile mostra que o custo não está na avaliação CEL como se supõe — leitura obrigatória antes de culpar a policy pela latência do pod.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Data contracts: descrever conteúdo e garantia do dataset",
+    "url": "https://martinfowler.com/articles/data-contracts.html",
+    "resumo": "Simon Harrer e Arif Wider aplicam prática de design de API a dado, com o contrato como artefato entre produtor e consumidor.",
+    "cor": "sem-cor",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "United Airlines streama CDC para Iceberg com Data Firehose",
+    "url": "https://aws.amazon.com/blogs/architecture/how-united-airlines-streams-database-changes-to-apache-iceberg-with-amazon-data-firehose/",
+    "resumo": "Aurora MySQL para tabela Iceberg aberta em quase tempo real com DMS, Kinesis e Firehose — pipeline de CDC completo com decisão de arquitetura.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Aderant troca lote de 15 min por pipeline event-driven com Iceberg e Lambda",
+    "url": "https://aws.amazon.com/blogs/architecture/aderant-modernizes-analytics-data-pipeline-with-apache-iceberg-and-aws-lambda/",
+    "resumo": "Medallion com Iceberg e Glue saindo do batch — caso de migração de analytics com desenho.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Meta usa agentes para escalar inovação de ML no ranking de anúncios",
+    "url": "https://engineering.fb.com/2026/11/18/ml-applications/ai-agents-to-scale-ml-innovations-across-ads-ranking-models/",
+    "resumo": "O Ranking Engineer Agent gera hipótese, desenha experimento e prova técnica nova sobre modelo em produção — agente fazendo pesquisa de ML.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Meta: um ecossistema de ML dirigido por template",
+    "url": "https://engineering.fb.com/2026/11/18/ml-applications/design-once-deploy-at-scale-template-driven-ml-ecosystem/",
+    "resumo": "Com muitos modelos em produção, o gargalo deixa de ser inventar técnica e passa a ser entregar de forma confiável — mesmo problema de plataforma que você vive.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Lambda com runtime gerenciado pelo cliente",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-customer-managed-runtimes/",
+    "resumo": "Runtime vira recurso próprio, desacoplado da função, com controle central de conteúdo e atualização pelo time de plataforma.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "⚠️ Java4Shell (CVE-2026-114938): falha crítica no decoder Base64 do OpenJDK",
+    "url": "https://blog.cloudflare.com/java4shell-waf-protection/",
+    "resumo": "Corrupção de memória que leva a execução remota; a Cloudflare publicou seis regras de WAF. O que fazer: conferir a versão do JDK onde roda o Spring e atualizar agora.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Exa sobe 50% o throughput de embedding nos chips de IA da AWS",
+    "url": "https://aws.amazon.com/blogs/machine-learning/exa-boosts-embedding-throughput-by-50-to-index-billions-of-documents-on-aws-ai-chips/",
+    "resumo": "Como otimizar embedding em escala de bilhões de documentos olhando economia unitária, não latência isolada.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS",
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "HyperPod com recuperação de carga de trabalho e checagem de infraestrutura",
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-workload-recovery-and-expanded-infrastructure-checks-on-amazon-sagemaker-hyperpod/",
+    "resumo": "Job grande trava ou calcula errado com todos os nós 'saudáveis' — agora o serviço detecta e recupera.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "CloudFront passa a aceitar WebSocket e gRPC com mTLS na origem",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudfront-origin-mtls-websockets-grpc/",
+    "resumo": "Autenticação mútua entre CDN e origem para tráfego persistente — abre caminho para streaming de token via CloudFront.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "CloudFront Functions passa a fazer chamada de rede",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/cloudfront-functions-network-calls/",
+    "resumo": "Função leve na borda agora consulta e age sobre a resposta no mesmo request — antes só valia para real-time log.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Agente de otimização de Spark no Glue ETL",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/apache-spark-aws-glue-etl/",
+    "resumo": "Analisa job concluído e devolve recomendação de custo e tempo em minutos, em vez de tuning manual.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Bedrock AgentCore Identity aceita autoridade certificadora privada",
+    "url": "https://aws.amazon.com/blogs/machine-learning/private-certificate-authority-support-in-amazon-bedrock-agentcore-identity/",
+    "resumo": "Agente conecta em provedor de identidade interno com CA privada — remove o bloqueio comum de piloto corporativo.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "S3 audit log com OIDC chega ao GHE.com",
+    "url": "https://github.blog/changelog/2026-11-19-s3-audit-log-streaming-with-openid-connect-expands-to-ghe-com",
+    "resumo": "Stream de log de auditoria para S3 sem chave estática, agora também no GitHub Enterprise Cloud com residência de dado.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Cognito com point-in-time recovery",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/cognito-point-in-time-recovery/",
+    "resumo": "Restaurar user pool para um instante anterior, em vez de só backup diário — muda o plano de recuperação de auth.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Route 53 Resolver DNS Firewall com regras gerenciadas da Infoblox",
+    "url": "https://aws.amazon.com/blogs/architecture/block-dns-threats-with-infoblox-rules-in-amazon-route-53-resolver-dns-firewall/",
+    "resumo": "Inteligência de ameaça de parceiro como regra gerenciada, em preview, para bloquear domínio malicioso na saída.",
+    "cor": "sem-cor",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Arquitetura de GPU explicada: o limite é banda de memória, não compute",
+    "url": "https://blog.dailydoseofds.com/p/gpu-architecture-clearly-explained",
+    "resumo": "Por que a taxa de token é ditada por banda de memória e cache — o modelo mental que falta para dimensionar inferência.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-11-19",
+    "titulo": "Gemini 4 Neon no resumo do AINews",
+    "url": "https://latent.space/p/ainews-gemini-4-neon-gdm-s-opus-sol-contender/",
+    "resumo": "Leitura da semana sobre o modelo do meio da linha do Google, com os índices que o time usa para comparar.",
+    "cor": "sem-cor",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  }
+]} videos={[]}>
+
+# Radar · 2026-11-19
+
+Radar de 2026-11-19: 65 itens (🔴 0 · 🟡 0 · 🟢 0 · sem cor 65) e 0 vídeos selecionados.
+
+## Sem cor (era anterior à classificação por cor)
+
+- [AI] 🎯 [Matt Pocock mostra o fluxo inteiro: 21 mil linhas de uma ideia ao merge](https://www.aihero.dev/watch-me-ship-a-21-000-line-feature-with-mattpocock-skills~ez95n) — Walkthrough do W2 num repo real: rota pelo tamanho do diff, glossário de ~560 linhas como modelo de dados, protótipo em subagente, to-spec com ~47 user stories e 9 sub-issues, compact e implement-spec AFK, review em stacked diffs (two-way doors até o one-way door) e retro virando lint rule com ratchet.
+- [AI] 🧪 [GitHub CLI passa a esperar evento de PR em vez de polling](https://github.blog/changelog/2026-11-18-wait-for-pull-request-events-with-github-cli) — gh v2.105 com Event Streams: um comando espera o PR mudar, o que remove o sleep/poll dos seus laços de agente. Testar: trocar o polling do seu script por `gh pr ... --wait` e medir chamadas ao GitHub e tempo de reação.
+- [AI] 🎯 [Sashiko: como o Google construiu revisão de código agêntica para o Linux](https://cloud.google.com/blog/products/application-development/lessons-from-building-sashiko-an-agentic-code-review-system/) — O gargalo de projeto grande é review, não geração; o post detalha o que um revisor agêntico precisa ter para escalar review de kernel. Testar: rodar seu diff recente por um revisor agêntico com e sem contexto do histórico do arquivo e comparar comentários úteis.
+- [AI AWS] 🧪 [Stack agêntico no Envoy: rotear modelos, tokens e MCP no proxy](https://cloud.google.com/blog/products/networking/the-envoy-agentic-stack-routing-models-tokens-and-mcp/) — Envoy como camada única para roteamento de modelo, contagem de token e transporte MCP — infraestrutura de agente sem SDK na aplicação. Testar: pôr um Envoy na frente de dois provedores e medir latência e tokens contados versus o SDK direto.
+- [AI AWS] 🧪 [Teste de resiliência de agente: injetar falha na tool, não no modelo](https://aws.amazon.com/blogs/architecture/resilience-testing-your-agents-on-amazon-bedrock-agentcore/) — O post injeta falhas no nível da tool (chamada cancelada, resposta corrompida, campo removido) para ver se o agente falha seguro ou inventa. Testar: rodar o seu agente com uma tool devolvendo lixo e medir quantas vezes ele fabrica resposta.
+- [AI AWS] 🎯 [Airbnb opera agentes de código por custo por tarefa no Bedrock](https://aws.amazon.com/blogs/machine-learning/how-airbnb-uses-cost-per-task-to-operate-coding-agents-on-amazon-bedrock/) — Evals em tarefas reais de engenharia e observabilidade do Bedrock para escolher modelo e controlar custo de produção — número de produção que faltava no lado do custo por tarefa. Testar: rodar as suas 20 tarefas mais comuns em dois modelos e medir custo por tarefa concluída, não por token.
+- [AI] 🧪 [LangSmith amarra o gasto do agente de código ao PR que ele produziu](https://www.langchain.com/blog/langsmith-coding-agents-roi) — Relatório específico de agente de código que liga custo a PR — é o custo por PR aceito que faltava nas suas lacunas. Testar: instrumentar uma semana de sessões e cruzar custo com PRs mergeados.
+- [AI] 🧪 [Sua conta de agente de código dobrou: onde está o gasto](https://www.langchain.com/blog/fix-your-coding-agent-bill) — Como rastrear, comparar e governar gasto entre Claude Code, Cursor e Copilot num só lugar, em vez de olhar fatura de fornecedor. Testar: exportar o uso de dois harnesses por uma semana e achar a tarefa que consome mais.
+- [AI PRJ] 🧪 [OKF v0.3: markdown e YAML como camada de conhecimento do agente, agora com skills](https://cloud.google.com/blog/products/data-analytics/introducing-okf-v0-3/) — A v0.3 do Open Knowledge Format traz casos de uso e skills — encaixa direto no export OKF do seu vault. Testar: exportar o vault em OKF v0.3 e medir o que o agente responde melhor com o bundle do que com busca livre.
+- [AI AWS] 🧪 [OpenSearch Memory em GA: memória persistente para agente, serverless](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-opensearch-memory-generally-available/) — Memória gerenciada para agente dentro do OpenSearch Service, sem montar vector store e index próprio. Testar: guardar as decisões de uma sessão e recuperar em outra, comparando com o seu MEMORIA atual.
+- [AI] 🧪 [Elephant-Goldfish Model: revisor de olhos frescos para spec e código](https://www.youtube.com/watch?v=6P1polyfAqM) — Projeto aberto do Google que separa o trabalho em dois contextos — o que lembra tudo e o que olha de fora — para o agente não herdar o seu ponto cego. Testar: revisar uma spec sua com um agente de contexto zerado e comparar com a revisão do agente que escreveu.
+- [AI] 📚 [Pós-treinamento do Gemini 4 para trabalho real de engenharia](https://www.youtube.com/watch?v=fTHByDwTxGM) — Palestra do CODE Summit 2026: passar no teste não significa resolver o problema, e o time mostra como endurece tarefa e avaliação.
+- [AI] 📚 [Cognition: 40x mais PRs mergeados com 2,7x mais engenheiros](https://www.youtube.com/watch?v=U92J5mCDLMc) — PRs autônomos por padrão e pods pequenos donos do ciclo inteiro, com número de um ano — caso raro de produtividade medida.
+- [AI] 📚 [O que "plataforma" significa na era dos agentes](https://www.youtube.com/watch?v=-JhrXpTgKSM) — Podcast da Thoughtworks sobre o que muda no conceito de plataforma quando agentes consomem a plataforma como cliente.
+- [AI] 📚 [Monitorar 18 mil GPUs nas quais você não pode entrar](https://www.youtube.com/watch?v=omXaPJRmaB0) — XConf Americas: observabilidade de frota de GPU sem shell nas máquinas — telemetria como única interface.
+- [AI] 📚 [Evals para engenheiro de IA: os três abismos do app com LLM](https://blog.bytebytego.com/p/evals-for-ai-engineers) — Trecho do livro novo que organiza onde app com LLM quebra — bom roteiro para montar suíte mínima.
+- [AI] 🧪 [Filas de anotação no LangSmith: revisar log e virar dataset](https://www.langchain.com/blog/announcing-data-annotation-queue) — Transforma log de produção em dataset anotado sem planilha paralela. Testar: mandar 50 traces ruins para fila e treinar o próximo eval em cima do que foi anotado.
+- [AI] 🧪 [LangSmith Alerts: falha avisa antes do cliente](https://www.langchain.com/blog/langsmith-alerts) — Notificação em tempo real sobre taxa de erro, latência e feedback — o alerta que faltava para agente em produção. Testar: definir limiar de erro por rota e ver quantos falsos positivos aparecem numa semana.
+- [AI] 📚 [OpenRouter: como times escolhem modelo e provedor](https://www.youtube.com/watch?v=6UJPFP09lro) — Alex Atallah explica por que empresas acumulam famílias de modelo e como o gateway muda a decisão — insumo direto para a lacuna de roteamento.
+- [AWS AI] 🧪 [AgentCore Gateway falando com API privada em rede hub-and-spoke](https://aws.amazon.com/blogs/machine-learning/connect-amazon-bedrock-agentcore-gateway-to-private-apis-in-a-hub-and-spoke-network-with-centralized-inspection/) — Padrão testado para o gateway do agente alcançar API interna com firewall central inspecionando — o desenho que falta em quase todo piloto corporativo. Testar: montar o caminho numa conta de laboratório e medir o que o firewall ver.
+- [AI AWS] 🧪 [Resposta de RAG rastreável com pgvector e Guardrails no Aurora](https://aws.amazon.com/blogs/machine-learning/design-responsible-ai-controls-for-amazon-aurora-postgresql/) — Logar fonte, score e trace do guardrail em SQL, para auditar por que o chatbot respondeu aquilo. Testar: gravar o trace de 20 respostas e conferir quais citações batem com o chunk.
+- [AI] 📚 [Astra 6.2 contra Fable 5.2 contra Gemini 4: comparação de uso real](https://www.youtube.com/watch?v=NTnV2dxIaDE) — Bateria prática de tarefas com os modelos da semana — serve como segunda opinião aos índices públicos.
+- [AI] 📚 [Software factories e review de código: 5 mil PRs por mês e US$ 250 mil de IA](https://newsletter.pragmaticengineer.com/p/software-factories-and-code-reviews) — O CEO da CodeRabbit defende que review humano acabou e mostra o custo real do arranjo — número concreto para discutir review no seu fluxo.
+- [AI] 📚 [This Week in AI: a semana filtrada por quem constrói](https://www.youtube.com/watch?v=cj6zk9fWCUI) — Rodada semanal da Thoughtworks com o que importou para quem implementa, não para quem noticia.
+- [AI] 📚 [Stenberg: 185 mil linhas de C viraram 340 mil de Rust com agentes no curl](https://simonwillison.net/2026/Nov/18/daniel-stenberg/) — Números do próprio maintainer: mais de 300 commits mergeados no curl durante a conversão — referência para discutir reescrita assistida.
+- [AI AWS] 🧪 [Por que seu fine-tuning demora mais que os FLOPs dizem](https://huggingface.co/blog/Dharma-AI/predicting-fine-tuning-time) — O gargalo está fora do compute: dado, I/O e checkpoint. Testar: medir tempo de GPU ociosa num job seu e comparar com o tempo total.
+- [AI] 📚 [DaisyRose-27B e a fronteira da eficiência de pós-treinamento](https://huggingface.co/blog/RadixArk/daisyrose-27b-pushing-the-frontier-of-post-trainin) — Como um 27B compete por eficiência de pós-treino em vez de tamanho — argumento contra subir parâmetro por padrão.
+- [AI] [Gemini 4 Neon é o novo modelo do meio da linha](https://deepmind.google/blog/introducing-gemini-4-neon/) — Anunciado pela DeepMind com foco em código agêntico e uso de ferramenta em várias etapas; já entrou no Copilot.
+- [AI] [Gemini 4 Neon no GitHub Copilot](https://github.blog/changelog/2026-11-18-gemini-4-neon-in-github-copilot) — Modelo disponível em GA no Copilot, posicionado para código agêntico e trabalho de conhecimento.
+- [AI] [llm-gemini 0.38 e o preço confuso da linha Gemini 4](https://simonwillison.net/2026/Nov/18/llm-gemini/) — Plugin do Simon para o CLI llm já suporta o Neon, e ele mostra por que o preço da série ficou ainda mais difícil de prever.
+- [AI] [Genie 4 disponível](https://deepmind.google/blog/genie-4-is-now-available/) — Nova geração do modelo de mundo do DeepMind liberada para uso.
+- [AI AWS] [Clairic e Clairic-flash saem com pesos abertos no Workers AI](https://blog.cloudflare.com/open-clairic/) — Modelos de extração em open-weight e um time novo de superinteligência dentro da Cloudflare — extração estruturada sem depender de API fechada.
+- [AWS] [Lambda com GPU em Lambda Managed Instances](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-gpu-managed-instances/) — Funções por evento com GPU (série G) para inferência e processamento de mídia sem cluster próprio.
+- [AWS] [SageMaker AI com roteamento de inferência entre regiões](https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-cross-region-routing/) — Quando a região não tem capacidade, a requisição vai para endpoint em outra região — caminho direto para não derrubar inferência.
+- [AWS AI] [Full fine-tuning no SageMaker Serverless Model Customization](https://aws.amazon.com/blogs/machine-learning/full-fine-tuning-fft-on-sagemaker-ai-serverless-model-customization/) — FFT passa a ser opção, com comparação contra LoRA e análise espectral de peso — decide quando o ajuste total compensa.
+- [AWS] [RDS para MySQL aceita a major 9.7 (LTS)](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-rds-mysql-974-available/) — Nova major LTS disponível no serviço, com a 9.7.4 da comunidade.
+- [AWS] [EKS Hybrid Nodes cobra no máximo 32 vCPU por nó](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-eks-hybrid-nodes-pricing-change/) — Teto de cobrança por nó grande — muda a conta de quem roda híbrido com máquina parruda.
+- [AWS] [ExtendDB 1.0: adaptador open source compatível com DynamoDB](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-extenddb-1-0/) — Primeira versão estável do adaptador aberto, compatível com a API do DynamoDB — alternativa para sair do serviço gerenciado sem reescrever aplicação.
+- [AI] [Copilot com plugins compartilhados por time](https://github.blog/changelog/2026-11-18-customize-github-copilot-for-your-team) — Customizações de time em GA: publicar plugin uma vez em vez de cada pessoa repetir setup — mesmo problema que você resolve com skills versionadas.
+- [AI] [Copilot conecta Supabase, Box, Calendly e mais via MCP](https://github.blog/changelog/2026-11-18-connect-supabase-box-calendly-and-more-to-copilot) — Oito conectores novos com MCP verificado pelo GitHub, em preview público.
+- [AWS AI] [Leaderboard do SageMaker JumpStart compara 70+ modelos por qualidade, velocidade e custo](https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-sagemaker-jumpstart-model-leaderboard/) — Benchmark da própria AWS dentro do Studio — útil para escolher modelo com custo no mesmo lugar.
+- [ING] [Discord reescreve desktop e mobile em Rust com o GPUI do Zed](https://www.infoq.com/news/2026/11/discord-rust-rewrite-gpui-zed/) — Saída do Electron e do React Native cortando camadas de abstração — reescrita de cliente grande, com o framework de renderização do Zed.
+- [AI ING] [RIIIR: reescrever em Rust idiomático com IA (Matsakis)](https://www.infoq.com/presentations/rust-ai-symposium-agent-client-protocol/) — O autor do borrow checker defende que IA torna Rust viável mais cedo, com o compilador como guardrail, e apresenta o Symposium, protocolo orientado a agente.
+- [ING AWS] [LinkedIn corta falha de shuffle de 750 para 20 por dia com Apache Celeborn](https://www.infoq.com/news/2026/11/linkedin-celeborn-remote-shuffle/) — Shuffle remoto compartilhado para Spark e Flink em escala — número de produção sobre a peça que mais quebra job grande.
+- [AWS] [GKE com IPv6 single-stack para carga de IA/ML](https://cloud.google.com/blog/products/networking/run-aiml-workloads-on-ipv6-only-gke-clusters/) — Nós e pods sem IPv4 privado, em preview para TPU v6e e pools de CPU — resolve escassez de endereço em cluster grande.
+- [AWS] [GitHub Actions runners em EKS Auto Mode](https://aws.amazon.com/blogs/containers/running-github-actions-runners-with-amazon-eks-auto-mode/) — Actions Runner Controller com Auto Mode, Spot e Graviton para escalar CI sob demanda — desenho de plataforma pronto para copiar.
+- [AWS] [Onde o custo de admission do Kyverno com CEL realmente vai](https://www.cncf.io/blog/2026/11/18/optimizing-kubernetes-admission-control-where-kyvernos-cel-admission-cost-actually-goes/) — Profile mostra que o custo não está na avaliação CEL como se supõe — leitura obrigatória antes de culpar a policy pela latência do pod.
+- [ING] [Data contracts: descrever conteúdo e garantia do dataset](https://martinfowler.com/articles/data-contracts.html) — Simon Harrer e Arif Wider aplicam prática de design de API a dado, com o contrato como artefato entre produtor e consumidor.
+- [AWS] [United Airlines streama CDC para Iceberg com Data Firehose](https://aws.amazon.com/blogs/architecture/how-united-airlines-streams-database-changes-to-apache-iceberg-with-amazon-data-firehose/) — Aurora MySQL para tabela Iceberg aberta em quase tempo real com DMS, Kinesis e Firehose — pipeline de CDC completo com decisão de arquitetura.
+- [AWS] [Aderant troca lote de 15 min por pipeline event-driven com Iceberg e Lambda](https://aws.amazon.com/blogs/architecture/aderant-modernizes-analytics-data-pipeline-with-apache-iceberg-and-aws-lambda/) — Medallion com Iceberg e Glue saindo do batch — caso de migração de analytics com desenho.
+- [AI] [Meta usa agentes para escalar inovação de ML no ranking de anúncios](https://engineering.fb.com/2026/11/18/ml-applications/ai-agents-to-scale-ml-innovations-across-ads-ranking-models/) — O Ranking Engineer Agent gera hipótese, desenha experimento e prova técnica nova sobre modelo em produção — agente fazendo pesquisa de ML.
+- [AI] [Meta: um ecossistema de ML dirigido por template](https://engineering.fb.com/2026/11/18/ml-applications/design-once-deploy-at-scale-template-driven-ml-ecosystem/) — Com muitos modelos em produção, o gargalo deixa de ser inventar técnica e passa a ser entregar de forma confiável — mesmo problema de plataforma que você vive.
+- [AWS] [Lambda com runtime gerenciado pelo cliente](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-customer-managed-runtimes/) — Runtime vira recurso próprio, desacoplado da função, com controle central de conteúdo e atualização pelo time de plataforma.
+- [AWS] [⚠️ Java4Shell (CVE-2026-114938): falha crítica no decoder Base64 do OpenJDK](https://blog.cloudflare.com/java4shell-waf-protection/) — Corrupção de memória que leva a execução remota; a Cloudflare publicou seis regras de WAF. O que fazer: conferir a versão do JDK onde roda o Spring e atualizar agora.
+- [AWS AI] [Exa sobe 50% o throughput de embedding nos chips de IA da AWS](https://aws.amazon.com/blogs/machine-learning/exa-boosts-embedding-throughput-by-50-to-index-billions-of-documents-on-aws-ai-chips/) — Como otimizar embedding em escala de bilhões de documentos olhando economia unitária, não latência isolada.
+- [AWS] [HyperPod com recuperação de carga de trabalho e checagem de infraestrutura](https://aws.amazon.com/blogs/machine-learning/introducing-workload-recovery-and-expanded-infrastructure-checks-on-amazon-sagemaker-hyperpod/) — Job grande trava ou calcula errado com todos os nós 'saudáveis' — agora o serviço detecta e recupera.
+- [AWS] [CloudFront passa a aceitar WebSocket e gRPC com mTLS na origem](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudfront-origin-mtls-websockets-grpc/) — Autenticação mútua entre CDN e origem para tráfego persistente — abre caminho para streaming de token via CloudFront.
+- [AWS] [CloudFront Functions passa a fazer chamada de rede](https://aws.amazon.com/about-aws/whats-new/2026/11/cloudfront-functions-network-calls/) — Função leve na borda agora consulta e age sobre a resposta no mesmo request — antes só valia para real-time log.
+- [AWS] [Agente de otimização de Spark no Glue ETL](https://aws.amazon.com/about-aws/whats-new/2026/11/apache-spark-aws-glue-etl/) — Analisa job concluído e devolve recomendação de custo e tempo em minutos, em vez de tuning manual.
+- [AWS] [Bedrock AgentCore Identity aceita autoridade certificadora privada](https://aws.amazon.com/blogs/machine-learning/private-certificate-authority-support-in-amazon-bedrock-agentcore-identity/) — Agente conecta em provedor de identidade interno com CA privada — remove o bloqueio comum de piloto corporativo.
+- [AWS] [S3 audit log com OIDC chega ao GHE.com](https://github.blog/changelog/2026-11-19-s3-audit-log-streaming-with-openid-connect-expands-to-ghe-com) — Stream de log de auditoria para S3 sem chave estática, agora também no GitHub Enterprise Cloud com residência de dado.
+- [AWS] [Cognito com point-in-time recovery](https://aws.amazon.com/about-aws/whats-new/2026/11/cognito-point-in-time-recovery/) — Restaurar user pool para um instante anterior, em vez de só backup diário — muda o plano de recuperação de auth.
+- [AWS] [Route 53 Resolver DNS Firewall com regras gerenciadas da Infoblox](https://aws.amazon.com/blogs/architecture/block-dns-threats-with-infoblox-rules-in-amazon-route-53-resolver-dns-firewall/) — Inteligência de ameaça de parceiro como regra gerenciada, em preview, para bloquear domínio malicioso na saída.
+- [AI] 📚 [Arquitetura de GPU explicada: o limite é banda de memória, não compute](https://blog.dailydoseofds.com/p/gpu-architecture-clearly-explained) — Por que a taxa de token é ditada por banda de memória e cache — o modelo mental que falta para dimensionar inferência.
+- [AI] 📚 [Gemini 4 Neon no resumo do AINews](https://latent.space/p/ainews-gemini-4-neon-gdm-s-opus-sol-contender/) — Leitura da semana sobre o modelo do meio da linha do Google, com os índices que o time usa para comparar.
+
+</RadarDia>
