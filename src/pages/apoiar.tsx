@@ -25,6 +25,14 @@ export default function Apoiar(): React.ReactElement {
           valendo a pena”.
         </p>
         <p>
+          <img
+            src="/img/avatar-cafe.gif"
+            alt="Avatar de Josemalyson digitando, com uma caneca de café ao lado"
+            width={320}
+            height={320}
+          />
+        </p>
+        <p>
           <img src="/img/pix-qr.svg" alt="QR Code Pix" width={240} height={240} />
         </p>
         <p>Chave Pix (aleatória):</p>
