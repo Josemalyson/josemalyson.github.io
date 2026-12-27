@@ -4,6 +4,7 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import {formatDate, text} from '@site/src/data/site';
 import {trailCount, trailThemes, type Trail} from '@site/src/data/trails';
+import {MissionBadge, SectionBanner} from '@site/src/components/identidade';
 import styles from '../index.module.css';
 
 function TrailCard({trail, locale, en}: {trail: Trail; locale: string; en: boolean}): ReactNode {
@@ -45,22 +46,19 @@ export default function TrailsPage(): ReactNode {
       }>
       <main>
         <header className={styles.pageHead}>
-          <p className={styles.eyebrow}>{en ? 'Learning trails' : 'Trilhas'}</p>
+          <MissionBadge>{en ? 'Runnable labs' : 'Labs executáveis'}</MissionBadge>
           <h1>{en ? 'Learning trails' : 'Trilhas'}</h1>
           <p className={styles.support}>
             {en
               ? `${trailCount} self-contained labs, in the study order of the ten themes. Progress stays in this browser. The lab files are in Portuguese.`
               : `${trailCount} labs autocontidos, na ordem de estudo dos dez temas. O progresso fica neste navegador.`}
           </p>
-          <img
-            className={styles.pageBanner}
-            src="/img/trilhas-banner.jpg"
-            alt={en ? 'Dark pixel art desk with laptop and coffee mug' : 'Mesa em pixel art escura com laptop e caneca de café'}
-            width={1600}
-            height={640}
-            loading="lazy"
-            decoding="async"
-          />
+          <div style={{marginTop: '1.25rem'}}>
+            <SectionBanner
+              src="/img/trilhas-banner.jpg"
+              alt={en ? 'Dark pixel art lab trail up a mountain' : 'Trilha de labs em pixel art escura subindo a montanha'}
+            />
+          </div>
         </header>
         {trailThemes.map((theme) => (
           <section

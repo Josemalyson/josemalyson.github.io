@@ -1,5 +1,6 @@
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
+import {MissionBadge} from '@site/src/components/identidade';
 import styles from './styles.module.css';
 
 /**
@@ -16,6 +17,9 @@ export default function ChamadaRadar({
 }): ReactNode {
   return (
     <aside className={styles.chamada} aria-label={en ? 'Follow the Radar' : 'Acompanhe o Radar'}>
+      <p>
+        <MissionBadge>{en ? 'Daily briefing' : 'Briefing diário'}</MissionBadge>
+      </p>
       <p className={styles.texto}>
         {en
           ? 'Get this Radar by email every morning, free. If it saves you time, a coffee keeps it running.'

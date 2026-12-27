@@ -2,8 +2,10 @@
   margin-top: 2.5rem;
   padding: 1.1rem 1.2rem;
   border: 1px solid var(--hairline, #333);
-  border-radius: 12px;
+  border-top: 3px solid var(--signal-red, #dc2626);
+  border-radius: var(--radius-lg, 12px);
   background: var(--surface, transparent);
+  box-shadow: var(--shadow-card, none);
 }
 .texto { margin: 0 0 0.8rem; }
 .acoes { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 0; }

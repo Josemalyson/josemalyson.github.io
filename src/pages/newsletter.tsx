@@ -1,5 +1,6 @@
 import React from 'react';
 import Layout from '@theme/Layout';
+import {MissionBadge, SectionBanner, SignalLegend} from '@site/src/components/identidade';
 
 export default function Newsletter(): React.ReactElement {
   return (
@@ -7,20 +8,21 @@ export default function Newsletter(): React.ReactElement {
       title="Newsletter — Radar de IA"
       description="Receba o Radar de IA de Josemalyson por e-mail, todo dia.">
       <main className="container margin-vert--lg" style={{maxWidth: 640}}>
-        <img
+        <SectionBanner
           src="/img/newsletter-banner.jpg"
-          alt="Josemalyson em pixel art escura tomando café no laptop"
-          width={1600}
-          height={640}
-          decoding="async"
-          style={{display: 'block', width: '100%', height: 'auto', aspectRatio: '5 / 2', objectFit: 'cover', borderRadius: 12, marginBottom: '1.5rem'}}
+          alt="Josemalyson em pixel art escura tomando café no laptop, envelopes saindo da tela"
+          eager
         />
+        <p style={{marginTop: '1.25rem'}}>
+          <MissionBadge>Newsletter grátis · briefing diário</MissionBadge>
+        </p>
         <h1>Radar de IA · Josemalyson</h1>
         <p>
           Todo dia, os destaques do Radar de IA e agentes no seu e-mail:
           o que importa, com link para a fonte original, e o mapa completo
           do dia aqui no site. Sem spam; descadastro em um clique.
         </p>
+        <SignalLegend compact />
         <form
           action="https://buttondown.com/api/emails/embed-subscribe/josemalyson"
           method="post"

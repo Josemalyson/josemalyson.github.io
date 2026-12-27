@@ -14,6 +14,13 @@ import {
   tutorials,
 } from '@site/src/data/site';
 import {trailCount, trailThemes} from '@site/src/data/trails';
+import {
+  CtaNewsletter,
+  MissionBadge,
+  SectionBanner,
+  SectionCard,
+  SignalLegend,
+} from '@site/src/components/identidade';
 import styles from './index.module.css';
 
 function External({
@@ -31,42 +38,6 @@ function External({
     </a>
   );
 }
-
-/** Legenda das cores do Radar: cor + texto, nunca só cor. */
-const radarCores = [
-  {
-    classe: 'alta',
-    nome: {'pt-BR': 'Vermelho — prioridade alta', en: 'Red — high priority'},
-    uso: {
-      'pt-BR': 'Ler ou agir hoje. Mudança que afeta decisão, segurança ou o que estou construindo.',
-      en: 'Read or act today. A change that affects a decision, security, or what I am building.',
-    },
-  },
-  {
-    classe: 'media',
-    nome: {'pt-BR': 'Amarelo — prioridade média', en: 'Yellow — medium priority'},
-    uso: {
-      'pt-BR': 'Acompanhar. Relevante para os temas que estudo, sem urgência de hoje.',
-      en: 'Keep an eye on it. Relevant to the topics I study, with no urgency today.',
-    },
-  },
-  {
-    classe: 'baixa',
-    nome: {'pt-BR': 'Verde — registro', en: 'Green — for the record'},
-    uso: {
-      'pt-BR': 'Contexto guardado. Entra na nota do dia para consulta, não pede ação.',
-      en: 'Stored context. It goes into the daily note for reference and asks for no action.',
-    },
-  },
-  {
-    classe: 'nenhuma',
-    nome: {'pt-BR': 'Sem cor — sem classificação', en: 'No color — unclassified'},
-    uso: {
-      'pt-BR': 'Coletado e registrado, ainda sem juízo de prioridade.',
-      en: 'Collected and recorded, with no priority judgment yet.',
-    },
-  },
-] as const;
 
 export default function Home(): ReactNode {
   const {i18n} = useDocusaurusContext();
@@ -86,10 +57,13 @@ export default function Home(): ReactNode {
       <main>
         <section className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.heroText}>
-            <p className={styles.eyebrow}>
-              {en ? 'Staff Engineer · Brazil' : 'Staff Engineer · Brasil'}
+            <MissionBadge>{en ? 'Daily mission · AI Radar' : 'Missão diária · Radar de IA'}</MissionBadge>
+            <h1 id="hero-title">Radar de IA · Josemalyson</h1>
+            <p className={styles.lead}>
+              {en
+                ? 'Signals, targets, and combat strength in AI.'
+                : 'Sinais, alvos e força de combate em IA.'}
             </p>
-            <h1 id="hero-title">Josemalyson Oliveira</h1>
             <p className={styles.lead}>{text(headline, locale)}</p>
             <p className={styles.support}>
               {en
@@ -116,22 +90,62 @@ export default function Home(): ReactNode {
             </div>
           </div>
           <figure className={styles.heroFigure}>
-            <img
-              className={styles.heroAvatar}
-              src="/img/avatar-pixel.svg"
+            <SectionBanner
+              src="/img/radar-banner.jpg"
               alt={
                 en
-                  ? 'Josemalyson in pixel art working on a laptop'
-                  : 'Josemalyson em pixel art trabalhando no laptop'
+                  ? 'Josemalyson in dark pixel art at the radar screen, coffee in hand'
+                  : 'Josemalyson em pixel art escura diante da tela do radar, café na mão'
               }
-              width={480}
-              height={480}
-              decoding="async"
+              eager
             />
             <figcaption className={styles.heroCaption}>
-              {en ? 'Pixel art avatar' : 'Avatar em pixel art'}
+              {en ? 'The Radar finds the targets' : 'O Radar encontra os alvos'}
             </figcaption>
           </figure>
+        </section>
+
+
+        <section className={styles.section} aria-labelledby="frentes-title" id="frentes">
+          <h2 id="frentes-title">{en ? 'Mission fronts' : 'Frentes da missão'}</h2>
+          <div className={styles.grid2}>
+            <SectionCard
+              to="/radar/"
+              img="/img/radar-banner.jpg"
+              alt={en ? 'Dark pixel art radar sweep with signal dots' : 'Varredura de radar em pixel art escura com sinais'}
+              badge={en ? 'Daily briefing' : 'Briefing diário'}
+              title="Radar"
+              description={en ? 'The day edition: priority targets, recon and terrain, with source links.' : 'A edição do dia: alvos prioritários, reconhecimento e terreno, com link para a fonte.'}
+              cta={en ? "Open today's Radar" : 'Abrir o Radar de hoje'}
+            />
+            <SectionCard
+              to="/newsletter/"
+              img="/img/newsletter-banner.jpg"
+              alt={en ? 'Envelopes leaving the laptop in dark pixel art' : 'Envelopes saindo do laptop em pixel art escura'}
+              badge={en ? 'Free newsletter' : 'Newsletter grátis'}
+              title="Newsletter"
+              description={en ? 'The daily briefing in your inbox every morning. No spam.' : 'O briefing diário no seu e-mail toda manhã. Sem spam.'}
+              cta={en ? 'Subscribe free' : 'Assinar grátis'}
+            />
+            <SectionCard
+              to="/videos/"
+              img="/img/videos-banner.jpg"
+              alt={en ? 'Video screen with play button in dark pixel art' : 'Tela de vídeo com botão de play em pixel art escura'}
+              badge={en ? 'Selected videos' : 'Vídeos selecionados'}
+              title={en ? 'Videos' : 'Vídeos'}
+              description={en ? 'Talks and videos the Radar selected as worth your time.' : 'Talks e vídeos que o Radar selecionou como valendo seu tempo.'}
+              cta={en ? 'Watch the selection' : 'Ver a seleção'}
+            />
+            <SectionCard
+              to="/trilhas/"
+              img="/img/trilhas-banner.jpg"
+              alt={en ? 'Lab trail up a mountain in dark pixel art' : 'Trilha de labs subindo a montanha em pixel art escura'}
+              badge={en ? 'Runnable labs' : 'Labs executáveis'}
+              title={en ? 'Trails' : 'Trilhas'}
+              description={en ? 'Self-contained labs in study order, progress kept in your browser.' : 'Labs autocontidos na ordem de estudo, progresso guardado no navegador.'}
+              cta={en ? 'Start a trail' : 'Começar uma trilha'}
+            />
+          </div>
         </section>
 
         <section className={styles.section} aria-labelledby="radar-title" id="radar">
@@ -144,22 +158,7 @@ export default function Home(): ReactNode {
               ? 'Every day I collect what came out in the sources I follow, read it, and record what matters with a priority color and the source link. What is noise is discarded; what stays is on the day page, filterable by priority and theme. Videos worth watching are selected in the same pass.'
               : 'Todo dia coleto o que saiu nas fontes que acompanho, leio e registro o que importa com uma cor de prioridade e o link da fonte. O que é ruído é descartado; o que fica está na página do dia, filtrável por prioridade e tema. Os vídeos que valem o tempo são selecionados na mesma passada.'}
           </p>
-          <div className={styles.grid2}>
-            {radarCores.map((cor) => (
-              <article
-                key={cor.classe}
-                className={clsx(styles.card, styles.radarCard, styles[`radar_${cor.classe}`])}>
-                <h3>
-                  <span
-                    className={clsx(styles.radarDot, styles[`dot_${cor.classe}`])}
-                    aria-hidden="true"
-                  />
-                  {text(cor.nome, locale)}
-                </h3>
-                <p>{text(cor.uso, locale)}</p>
-              </article>
-            ))}
-          </div>
+          <SignalLegend en={en} />
           <p className={styles.links}>
             <Link to="/radar/">{en ? "Open today's Radar" : 'Abrir o Radar de hoje'}</Link>
             <Link to="/videos/">
@@ -306,6 +305,10 @@ export default function Home(): ReactNode {
             ))}
           </ol>
           <p className={clsx(styles.card, styles.note)}>{text(methodNote, locale)}</p>
+        </section>
+
+        <section className={styles.section} aria-label={en ? 'Newsletter' : 'Newsletter'}>
+          <CtaNewsletter origem="home-cta" en={en} />
         </section>
 
         <section className={styles.section} aria-labelledby="follow-title" id="acompanhe">

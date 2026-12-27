@@ -24,6 +24,15 @@
   --brand-silver-bright: #f4f4f5;
   --brand-amber: #d8a24a;
   --brand-amber-ink: #8a5a12;
+  /* identidade Radar de IA (2026-12-27): sinal e varredura */
+  --signal-red: #dc2626;
+  --signal-yellow: #eab308;
+  --radar-green: #22c55e;
+  --badge-bg: #f4f4f5;
+  --badge-ink: #111214;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-card: 0 12px 32px rgb(0 0 0 / 0.35);
 
   --ink: #f4f4f5;
   --muted: #c9ccd1;
@@ -104,6 +113,12 @@ html[data-theme='light'] {
   --on-accent: #ffffff;
   --focus: #8a5a12;
   --code-bg: #111214;
+  --signal-red: #b42318;
+  --signal-yellow: #8a5a12;
+  --radar-green: #177245;
+  --badge-bg: #111214;
+  --badge-ink: #f4f4f5;
+  --shadow-card: 0 12px 32px rgb(17 18 20 / 0.12);
 
   --priority-alta: #b42318;
   --priority-alta-bg: #fdf0ee;
@@ -295,3 +310,20 @@ html.plugin-id-playbook .docs-doc-page .container { max-width: 88rem; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* títulos com a identidade: grandes, brancos no escuro, filete de sinal */
+h1, h2, h3 { letter-spacing: -0.02em; }
+.markdown h1, .theme-doc-markdown h1 { font-weight: 700; }
+
+/* blog nos mesmos tokens (cards e títulos) */
+.blog-list-page article,
+.blog-post-page article {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+.blog-list-page article h2 a { color: var(--ink); text-decoration: none; }
+.blog-list-page article h2 a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.18em; }

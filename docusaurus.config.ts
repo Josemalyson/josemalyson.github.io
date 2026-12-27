@@ -250,10 +250,10 @@ const config: Config = {
       disableSwitch: false,
     },
     navbar: {
-      title: 'Josemalyson Oliveira',
+      title: 'Radar de IA · Josemalyson',
       logo: {
-        alt: 'Josemalyson Oliveira',
-        src: 'img/mark.svg',
+        alt: 'Avatar de Josemalyson em pixel art',
+        src: 'img/avatar-pixel.svg',
         width: 32,
         height: 32,
       },
@@ -316,7 +316,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: 'Josemalyson Oliveira',
+      copyright: 'Radar de IA · Josemalyson — Sinais, alvos e força de combate em IA',
     },
     prism: {
       theme: prismThemes.vsDark,

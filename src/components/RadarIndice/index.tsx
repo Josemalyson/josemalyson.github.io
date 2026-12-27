@@ -2,6 +2,7 @@ import React, {useMemo, useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import ChamadaRadar from '@site/src/components/ChamadaRadar';
+import {MissionBadge, SectionBanner, SignalLegend} from '@site/src/components/identidade';
 import styles from './styles.module.css';
 
 /**
@@ -145,16 +146,15 @@ export default function RadarIndice({
           <a href="/radar/">Open the original pt-BR index</a>.
         </p>
       ) : null}
-      <img
-        className={styles.banner}
-        src="/img/radar-banner.jpg"
-        alt={en ? 'Josemalyson in dark pixel art typing at his laptop with coffee' : 'Josemalyson em pixel art escura digitando no laptop, com café'}
-        width={1600}
-        height={640}
-        decoding="async"
-      />
+      <div style={{marginBottom: '1rem'}}>
+        <SectionBanner
+          src="/img/radar-banner.jpg"
+        alt={en ? 'Josemalyson in dark pixel art typing at his laptop with coffee, radar sweep on screen' : 'Josemalyson em pixel art escura digitando no laptop com café, varredura de radar na tela'}
+          eager
+        />
+      </div>
       <header className={styles.hero}>
-        <p className={styles.eyebrow}>{en ? 'Daily AI Radar' : 'Radar diário de IA'}</p>
+        <MissionBadge>{en ? 'Daily mission · AI Radar' : 'Missão diária · Radar de IA'}</MissionBadge>
         <p className={styles.heroTexto}>
           {en ? 'Daily curation of AI, engineering, and platform topics — only what is worth studying, with source and original link. Content in Portuguese.' : 'Curadoria diária de IA, engenharia e plataforma — só o que vale estudar, com fonte e link original.'}
         </p>
@@ -176,12 +176,7 @@ export default function RadarIndice({
             <dd>{totais.videos}</dd>
           </div>
         </dl>
-        <p className={styles.legenda}>
-          <span><i className={`${styles.ponto} ${styles.ponto_alta}`} /> {en ? 'apply now' : 'aplicar agora'}</span>
-          <span><i className={`${styles.ponto} ${styles.ponto_media}`} /> {en ? 'study next' : 'estudar em seguida'}</span>
-          <span><i className={`${styles.ponto} ${styles.ponto_baixa}`} /> {en ? 'context' : 'contexto'}</span>
-          <span><i className={`${styles.ponto} ${styles.ponto_nenhuma}`} /> {en ? 'pre-classification era' : 'era anterior à classificação'}</span>
-        </p>
+        <SignalLegend en={en} compact />
       </header>
 
       <ChamadaRadar origem="radar-indice" />

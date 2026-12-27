@@ -5,6 +5,7 @@ import Layout from '@theme/Layout';
 import {formatDate} from '@site/src/data/site';
 import videos from '@site/src/data/videos.json';
 import selecionadosRaw from '@site/src/data/videos-selecionados.json';
+import {MissionBadge, SectionBanner} from '@site/src/components/identidade';
 import home from './index.module.css';
 import styles from './videos.module.css';
 
@@ -226,21 +227,19 @@ export default function VideosPage(): ReactNode {
       }>
       <main>
         <header className={home.pageHead}>
-          <p className={home.eyebrow}>{en ? 'Radar + reference library' : 'Radar + biblioteca de referência'}</p>
+          <MissionBadge>{en ? 'Radar + reference library' : 'Radar + biblioteca de referência'}</MissionBadge>
           <h1>{en ? 'Videos' : 'Vídeos'}</h1>
           <p className={home.support}>
             {en
               ? 'First, what the Radar selected day by day. Below, the full catalog of talks and videos I use as a study reference. The content belongs to the channels and the speakers. Summaries stay in Portuguese.'
               : 'Primeiro, o que o Radar selecionou dia a dia. Abaixo, o catálogo completo de talks e vídeos que uso como referência de estudo. O conteúdo é dos canais e de quem fala.'}
           </p>
-          <img
-            className={home.pageBanner}
-            src="/img/videos-banner.jpg"
-            alt={en ? 'Josemalyson in dark pixel art at his laptop with coffee' : 'Josemalyson em pixel art escura no laptop, com café'}
-            width={1600}
-            height={640}
-            decoding="async"
-          />
+          <div style={{marginTop: '1.25rem'}}>
+            <SectionBanner
+              src="/img/videos-banner.jpg"
+              alt={en ? 'Josemalyson in dark pixel art at his laptop with coffee' : 'Josemalyson em pixel art escura no laptop, com café'}
+            />
+          </div>
         </header>
 
         <section className={styles.library} aria-labelledby="selecionados-title">

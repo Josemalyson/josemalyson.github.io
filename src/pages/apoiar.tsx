@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
 import Layout from '@theme/Layout';
+import {CtaNewsletter, MissionBadge} from '@site/src/components/identidade';
 
 const CHAVE = '5209b921-da8f-4dde-bd31-9a9586a894cd';
 
@@ -16,6 +17,9 @@ export default function Apoiar(): React.ReactElement {
   return (
     <Layout title="Apoiar" description="Apoie o Radar de IA · Josemalyson via Pix ou Ko-fi.">
       <main className="container margin-vert--lg" style={{maxWidth: 640}}>
+        <p>
+          <MissionBadge>Apoio · mantenha o Radar no ar</MissionBadge>
+        </p>
         <h1>Apoiar o Radar de IA</h1>
         <p>
           O Radar roda movido a curiosidade, código e café. Se ele já te
@@ -56,6 +60,7 @@ export default function Apoiar(): React.ReactElement {
           iniciativa e ajude o Radar a continuar no ar, um cafezinho de cada
           vez.
         </p>
+        <CtaNewsletter origem="apoiar" />
       </main>
     </Layout>
   );
