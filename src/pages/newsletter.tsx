@@ -7,6 +7,14 @@ export default function Newsletter(): React.ReactElement {
       title="Newsletter — Radar de IA"
       description="Receba o Radar de IA de Josemalyson por e-mail, todo dia.">
       <main className="container margin-vert--lg" style={{maxWidth: 640}}>
+        <img
+          src="/img/newsletter-banner.jpg"
+          alt="Josemalyson em pixel art escura tomando café no laptop"
+          width={1600}
+          height={640}
+          decoding="async"
+          style={{display: 'block', width: '100%', height: 'auto', aspectRatio: '5 / 2', objectFit: 'cover', borderRadius: 12, marginBottom: '1.5rem'}}
+        />
         <h1>Radar de IA · Josemalyson</h1>
         <p>
           Todo dia, os destaques do Radar de IA e agentes no seu e-mail:

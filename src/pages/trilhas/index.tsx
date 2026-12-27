@@ -52,6 +52,15 @@ export default function TrailsPage(): ReactNode {
               ? `${trailCount} self-contained labs, in the study order of the ten themes. Progress stays in this browser. The lab files are in Portuguese.`
               : `${trailCount} labs autocontidos, na ordem de estudo dos dez temas. O progresso fica neste navegador.`}
           </p>
+          <img
+            className={styles.pageBanner}
+            src="/img/trilhas-banner.jpg"
+            alt={en ? 'Dark pixel art desk with laptop and coffee mug' : 'Mesa em pixel art escura com laptop e caneca de café'}
+            width={1600}
+            height={640}
+            loading="lazy"
+            decoding="async"
+          />
         </header>
         {trailThemes.map((theme) => (
           <section

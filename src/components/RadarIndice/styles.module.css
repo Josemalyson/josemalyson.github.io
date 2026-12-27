@@ -1,3 +1,15 @@
+.banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 2;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 12px;
+  background: var(--brand-black);
+}
+
 .indice { min-width: 0; }
 
 /* hero */

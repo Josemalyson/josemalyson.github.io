@@ -336,3 +336,15 @@
   .section { padding-top: 2.5rem; }
   .section h2 { line-height: 1.25; letter-spacing: -0.02em; }
 }
+
+.pageBanner {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 2;
+  object-fit: cover;
+  margin-top: 1.25rem;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 12px;
+  background: var(--brand-black);
+}

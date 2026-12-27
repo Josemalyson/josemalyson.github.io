@@ -145,6 +145,14 @@ export default function RadarIndice({
           <a href="/radar/">Open the original pt-BR index</a>.
         </p>
       ) : null}
+      <img
+        className={styles.banner}
+        src="/img/radar-banner.jpg"
+        alt={en ? 'Josemalyson in dark pixel art typing at his laptop with coffee' : 'Josemalyson em pixel art escura digitando no laptop, com café'}
+        width={1600}
+        height={640}
+        decoding="async"
+      />
       <header className={styles.hero}>
         <p className={styles.eyebrow}>{en ? 'Daily AI Radar' : 'Radar diário de IA'}</p>
         <p className={styles.heroTexto}>
