@@ -2,25 +2,23 @@ import React, {useMemo, useState, type ReactNode} from 'react';
 import styles from './styles.module.css';
 
 /**
- * RadarDia — lista filtrável de um dia do Radar.
+ * RadarDia — edição de um dia do Radar.
  *
- * Contrato de dados (quem gera a página do dia monta estes objetos):
- * - cor: 'vermelho' | 'amarelo' | 'verde' | 'sem-cor'
- * - url: link da fonte, ou null quando não há fonte linkável
- * - temas: lista livre (ex.: ['agentes', 'seguranca'])
- * - tipo: texto livre (ex.: 'release', 'artigo', 'video', 'paper')
+ * Cabeçalho com data por extenso e contagens, filtros por prioridade e
+ * tema, e itens agrupados em seções por prioridade (aplicar agora /
+ * estudar em seguida / contexto / sem classificação). Card limpo:
+ * título linkado, resumo e chips discretos de fonte, tipo e tema —
+ * sem repetir data nem badge em cada item.
  *
- * Renderiza todo o texto no HTML inicial (estado padrão = sem filtro),
- * então a busca local indexa título/resumo/temas. Filtro é só
- * client-side, sobre o que já está na página.
+ * Contrato: cor 'vermelho'|'amarelo'|'verde'|'sem-cor'; url ou null;
+ * temas lista livre; tipo texto livre. Todo o texto vai no HTML
+ * inicial (sem filtro), então a busca local indexa título/resumo.
  */
 
 export type RadarCor = 'vermelho' | 'amarelo' | 'verde' | 'sem-cor';
 
 export type RadarItem = {
-  /** chave estável; se ausente, usa url+titulo */
   id?: string;
-  /** AAAA-MM-DD */
   data: string;
   titulo: string;
   url: string | null;
@@ -36,52 +34,62 @@ export type RadarVideo = {
   url: string;
   canal?: string;
   resumo?: string;
-  /** AAAA-MM-DD (seleção) */
   data?: string;
-  /** thumbnail pronta; se ausente e a url for YouTube, deriva do id */
   thumbnail?: string;
 };
 
 export type RadarDiaProps = {
   itens: RadarItem[];
   videos?: RadarVideo[];
-  /** AAAA-MM-DD do dia; usado no cabeçalho interno, se informado */
   data?: string;
   locale?: 'pt-BR' | 'en';
 };
 
 const COR_ORDER: RadarCor[] = ['vermelho', 'amarelo', 'verde', 'sem-cor'];
 
-const COR_LABEL: Record<RadarCor, {pt: string; en: string; classe: string}> = {
-  vermelho: {pt: 'Prioridade alta', en: 'High priority', classe: 'alta'},
-  amarelo: {pt: 'Prioridade média', en: 'Medium priority', classe: 'media'},
-  verde: {pt: 'Registro', en: 'For the record', classe: 'baixa'},
-  'sem-cor': {pt: 'Sem classificação', en: 'Unclassified', classe: 'nenhuma'},
+const SECAO: Record<RadarCor, {pt: string; en: string; emoji: string; classe: string}> = {
+  vermelho: {pt: 'Aplicar agora', en: 'Apply now', emoji: '🔴', classe: 'alta'},
+  amarelo: {pt: 'Estudar em seguida', en: 'Study next', emoji: '🟡', classe: 'media'},
+  verde: {pt: 'Contexto', en: 'Context', emoji: '🟢', classe: 'baixa'},
+  'sem-cor': {pt: 'Sem classificação', en: 'Unclassified', emoji: '⚪', classe: 'nenhuma'},
 };
 
-const COR_NOME: Record<RadarCor, {pt: string; en: string}> = {
-  vermelho: {pt: 'vermelho', en: 'red'},
-  amarelo: {pt: 'amarelo', en: 'yellow'},
-  verde: {pt: 'verde', en: 'green'},
-  'sem-cor': {pt: 'sem cor', en: 'no color'},
-};
+const MESES = [
+  'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
+  'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro',
+];
+const DIAS_SEMANA = [
+  'domingo', 'segunda-feira', 'terça-feira', 'quarta-feira',
+  'quinta-feira', 'sexta-feira', 'sábado',
+];
 
-function formatData(iso: string, en: boolean): string {
+function dataExtenso(iso: string, en: boolean): string {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso ?? '');
   if (!m) return iso ?? '';
-  return new Intl.DateTimeFormat(en ? 'en-US' : 'pt-BR', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))));
+  const ano = Number(m[1]);
+  const mes = Number(m[2]);
+  const dia = Number(m[3]);
+  if (en) {
+    return new Intl.DateTimeFormat('en-US', {
+      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+      timeZone: 'UTC',
+    }).format(new Date(Date.UTC(ano, mes - 1, dia)));
+  }
+  const semana = DIAS_SEMANA[new Date(Date.UTC(ano, mes - 1, dia)).getUTCDay()];
+  return `${semana}, ${dia} de ${MESES[mes - 1]} de ${ano}`;
+}
+
+function dominio(url: string | null): string | null {
+  if (!url) return null;
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return null;
+  }
 }
 
 function youtubeThumb(url: string): string | null {
-  const m =
-    /(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/.exec(
-      url ?? '',
-    );
+  const m = /(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/.exec(url ?? '');
   return m ? `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg` : null;
 }
 
@@ -107,9 +115,7 @@ export default function RadarDia({
   const temasPresentes = useMemo(() => {
     const counts = new Map<string, number>();
     for (const item of itens) {
-      for (const t of item.temas ?? []) {
-        counts.set(t, (counts.get(t) ?? 0) + 1);
-      }
+      for (const t of item.temas ?? []) counts.set(t, (counts.get(t) ?? 0) + 1);
     }
     return [...counts.entries()]
       .map(([nome, total]) => ({nome, total}))
@@ -133,50 +139,47 @@ export default function RadarDia({
   };
 
   return (
-    <section className={styles.radar} aria-label={en ? 'Radar items' : 'Itens do Radar'}>
+    <section className={styles.radar} aria-label={en ? 'Radar edition' : 'Edição do Radar'}>
+      <header className={styles.cabecalho}>
+        {data ? <p className={styles.dataExtenso}>{dataExtenso(data, en)}</p> : null}
+        <p className={styles.resumoDia}>
+          {coresPresentes.map(({cor: c, total}) => (
+            <span key={c} className={styles.resumoItem}>
+              <i className={`${styles.ponto} ${styles[`ponto_${SECAO[c].classe}`]}`} />
+              {total} {en ? SECAO[c].en.toLowerCase() : SECAO[c].pt.toLowerCase()}
+            </span>
+          ))}
+          {videos.length > 0 ? (
+            <span className={styles.resumoItem}>
+              🎬 {videos.length} {en ? 'videos' : 'vídeos'}
+            </span>
+          ) : null}
+        </p>
+      </header>
+
       <div className={styles.filtros}>
-        <div
-          className={styles.grupo}
-          role="group"
-          aria-label={en ? 'Filter by priority' : 'Filtrar por prioridade'}>
-          <span className={styles.grupoTitulo} aria-hidden="true">
-            {en ? 'Priority' : 'Prioridade'}
-          </span>
-          <button
-            type="button"
-            className={styles.chip}
-            aria-pressed={cor === 'todas'}
-            onClick={() => setCor('todas')}>
+        <div className={styles.grupo} role="group" aria-label={en ? 'Filter by priority' : 'Filtrar por prioridade'}>
+          <button type="button" className={styles.chip} aria-pressed={cor === 'todas'} onClick={() => setCor('todas')}>
             {en ? 'All' : 'Todas'} <span className={styles.contagem}>{itens.length}</span>
           </button>
           {coresPresentes.map(({cor: c, total}) => (
             <button
               key={c}
               type="button"
-              className={`${styles.chip} ${styles[`chip_${COR_LABEL[c].classe}`]}`}
+              className={`${styles.chip} ${styles[`chip_${SECAO[c].classe}`]}`}
               aria-pressed={cor === c}
               onClick={() => setCor(cor === c ? 'todas' : c)}>
               <span className={styles.ponto} aria-hidden="true" />
-              {en ? COR_LABEL[c].en : COR_LABEL[c].pt} ({en ? COR_NOME[c].en : COR_NOME[c].pt}){' '}
+              {SECAO[c].emoji} {en ? SECAO[c].en : SECAO[c].pt}{' '}
               <span className={styles.contagem}>{total}</span>
             </button>
           ))}
         </div>
 
-        {temasPresentes.length > 0 ? (
-          <div
-            className={styles.grupo}
-            role="group"
-            aria-label={en ? 'Filter by theme' : 'Filtrar por tema'}>
-            <span className={styles.grupoTitulo} aria-hidden="true">
-              {en ? 'Theme' : 'Tema'}
-            </span>
-            <button
-              type="button"
-              className={styles.chip}
-              aria-pressed={tema === 'todos'}
-              onClick={() => setTema('todos')}>
-              {en ? 'All' : 'Todos'}
+        {temasPresentes.length > 1 ? (
+          <div className={styles.grupo} role="group" aria-label={en ? 'Filter by theme' : 'Filtrar por tema'}>
+            <button type="button" className={styles.chip} aria-pressed={tema === 'todos'} onClick={() => setTema('todos')}>
+              {en ? 'All themes' : 'Todos os temas'}
             </button>
             {temasPresentes.map(({nome, total}) => (
               <button
@@ -191,114 +194,91 @@ export default function RadarDia({
           </div>
         ) : null}
 
-        <p className={styles.resultado} role="status" aria-live="polite">
-          {filtrando
-            ? en
-              ? `${visiveis.length} of ${itens.length} items`
-              : `${visiveis.length} de ${itens.length} itens`
-            : en
-              ? `${itens.length} items${data ? ` on ${formatData(data, en)}` : ''}`
-              : `${itens.length} itens${data ? ` em ${formatData(data, en)}` : ''}`}
-          {filtrando ? (
-            <>
-              {' · '}
-              <button type="button" className={styles.limpar} onClick={limpar}>
-                {en ? 'Clear filters' : 'Limpar filtros'}
-              </button>
-            </>
-          ) : null}
-        </p>
+        {filtrando ? (
+          <p className={styles.resultado} role="status" aria-live="polite">
+            {en ? `${visiveis.length} of ${itens.length} items` : `${visiveis.length} de ${itens.length} itens`}
+            {' · '}
+            <button type="button" className={styles.limpar} onClick={limpar}>
+              {en ? 'Clear filters' : 'Limpar filtros'}
+            </button>
+          </p>
+        ) : null}
       </div>
 
       {itens.length === 0 ? (
         <p className={styles.vazio}>
-          {en
-            ? 'No items recorded for this day.'
-            : 'Nenhum item registrado neste dia.'}
+          {en ? 'No items recorded for this day.' : 'Nenhum item registrado neste dia.'}
         </p>
       ) : visiveis.length === 0 ? (
         <div className={styles.vazio}>
-          <p>
-            {en
-              ? 'No items match this filter combination.'
-              : 'Nenhum item corresponde a esta combinação de filtros.'}
-          </p>
+          <p>{en ? 'No items match this filter combination.' : 'Nenhum item corresponde a esta combinação de filtros.'}</p>
           <button type="button" className={styles.chip} onClick={limpar}>
             {en ? 'Clear filters' : 'Limpar filtros'}
           </button>
         </div>
       ) : (
-        <ol className={styles.lista}>
-          {visiveis.map((item) => {
-            const rotulo = COR_LABEL[item.cor] ?? COR_LABEL['sem-cor'];
-            return (
-              <li
-                key={item.id ?? `${item.url ?? ''}-${item.titulo}`}
-                className={`${styles.card} ${styles[`card_${rotulo.classe}`]}`}>
-                <article>
-                  <div className={styles.meta}>
-                    <span className={`${styles.badge} ${styles[`badge_${rotulo.classe}`]}`}>
-                      <span className={styles.ponto} aria-hidden="true" />
-                      {en ? rotulo.en : rotulo.pt} ·{' '}
-                      {en ? COR_NOME[item.cor].en : COR_NOME[item.cor].pt}
-                    </span>
-                    {item.tipo ? <span>{item.tipo}</span> : null}
-                    {item.data ? (
-                      <time dateTime={item.data}>{formatData(item.data, en)}</time>
-                    ) : null}
-                  </div>
-                  <h3 className={styles.titulo}>
-                    {item.url ? (
-                      <a href={item.url} target="_blank" rel="noopener noreferrer">
-                        {item.titulo}
-                        <span aria-hidden="true"> ↗</span>
-                        <span className={styles.srOnly}>
-                          {en ? ' (opens in a new tab)' : ' (abre em nova aba)'}
-                        </span>
-                      </a>
-                    ) : (
-                      item.titulo
-                    )}
-                  </h3>
-                  {item.resumo ? <p className={styles.resumo}>{item.resumo}</p> : null}
-                  <div className={styles.rodape}>
-                    {(item.temas ?? []).length > 0 ? (
-                      <ul
-                        className={styles.temas}
-                        aria-label={en ? 'Themes' : 'Temas'}>
-                        {item.temas.map((t) => (
-                          <li key={t}>
+        COR_ORDER.map((c) => {
+          const grupo = visiveis.filter((i) => i.cor === c);
+          if (grupo.length === 0) return null;
+          const secao = SECAO[c];
+          return (
+            <section key={c} className={styles.secao} aria-label={`${secao.emoji} ${en ? secao.en : secao.pt}`}>
+              <h2 className={styles.secaoTitulo}>
+                <span aria-hidden="true">{secao.emoji}</span> {en ? secao.en : secao.pt}
+                <span className={styles.secaoTotal}>{grupo.length}</span>
+              </h2>
+              <ol className={styles.lista}>
+                {grupo.map((item) => {
+                  const fonte = dominio(item.url);
+                  return (
+                    <li key={item.id ?? `${item.url ?? ''}-${item.titulo}`} className={`${styles.card} ${styles[`card_${secao.classe}`]}`}>
+                      <article>
+                        <h3 className={styles.titulo}>
+                          {item.url ? (
+                            <a href={item.url} target="_blank" rel="noopener noreferrer">
+                              {item.titulo}
+                              <span aria-hidden="true"> ↗</span>
+                              <span className={styles.srOnly}>{en ? ' (opens in a new tab)' : ' (abre em nova aba)'}</span>
+                            </a>
+                          ) : (
+                            item.titulo
+                          )}
+                        </h3>
+                        {item.resumo ? <p className={styles.resumo}>{item.resumo}</p> : null}
+                        <div className={styles.rodape}>
+                          {fonte ? (
+                            <span className={styles.fonte}>{fonte}</span>
+                          ) : (
+                            <span className={styles.semFonte}>{en ? 'No source link' : 'Sem link de fonte'}</span>
+                          )}
+                          {item.tipo ? <span className={styles.tipo}>{item.tipo}</span> : null}
+                          {(item.temas ?? []).map((t) => (
                             <button
+                              key={t}
                               type="button"
                               className={styles.tema}
                               aria-pressed={tema === t}
                               onClick={() => setTema(tema === t ? 'todos' : t)}>
                               {t}
                             </button>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                    {!item.url ? (
-                      <span className={styles.semFonte}>
-                        {en ? 'No source link' : 'Sem link de fonte'}
-                      </span>
-                    ) : null}
-                  </div>
-                </article>
-              </li>
-            );
-          })}
-        </ol>
+                          ))}
+                        </div>
+                      </article>
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
+          );
+        })
       )}
 
       {videos.length > 0 ? (
-        <section
-          className={styles.videos}
-          aria-labelledby="radar-dia-videos">
-          <h3 id="radar-dia-videos">
-            {en ? 'Videos selected this day' : 'Vídeos selecionados neste dia'}
-          </h3>
+        <section className={styles.secao} aria-labelledby="radar-dia-videos">
+          <h2 className={styles.secaoTitulo} id="radar-dia-videos">
+            🎬 {en ? 'Videos selected this day' : 'Vídeos selecionados neste dia'}
+            <span className={styles.secaoTotal}>{videos.length}</span>
+          </h2>
           <ul className={styles.videoLista}>
             {videos.map((video) => {
               const thumb = video.thumbnail ?? youtubeThumb(video.url);
@@ -310,33 +290,20 @@ export default function RadarDia({
                       href={video.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${en ? 'Watch' : 'Assistir'}: ${video.titulo}${
-                        en ? ' (opens in a new tab)' : ' (abre em nova aba)'
-                      }`}>
+                      aria-label={`${en ? 'Watch' : 'Assistir'}: ${video.titulo}${en ? ' (opens in a new tab)' : ' (abre em nova aba)'}`}>
                       <img src={thumb} alt="" width={320} height={180} loading="lazy" />
-                      <span className={styles.play} aria-hidden="true">
-                        ▶
-                      </span>
+                      <span className={styles.play} aria-hidden="true">▶</span>
                     </a>
                   ) : null}
                   <div>
-                    <h4 className={styles.videoTitulo}>
+                    <h3 className={styles.videoTitulo}>
                       <a href={video.url} target="_blank" rel="noopener noreferrer">
                         {video.titulo}
                         <span aria-hidden="true"> ↗</span>
-                        <span className={styles.srOnly}>
-                          {en ? ' (opens in a new tab)' : ' (abre em nova aba)'}
-                        </span>
+                        <span className={styles.srOnly}>{en ? ' (opens in a new tab)' : ' (abre em nova aba)'}</span>
                       </a>
-                    </h4>
-                    {video.canal || video.data ? (
-                      <p className={styles.meta}>
-                        {video.canal ? <span>{video.canal}</span> : null}
-                        {video.data ? (
-                          <time dateTime={video.data}>{formatData(video.data, en)}</time>
-                        ) : null}
-                      </p>
-                    ) : null}
+                    </h3>
+                    {video.canal ? <p className={styles.fonte}>{video.canal}</p> : null}
                     {video.resumo ? <p className={styles.resumo}>{video.resumo}</p> : null}
                   </div>
                 </li>

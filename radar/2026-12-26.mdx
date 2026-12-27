@@ -1,7 +1,7 @@
 ---
-title: "Radar · 2026-12-26"
-sidebar_label: "2026-12-26"
-description: "Radar de 2026-12-26: 33 itens (🔴 4 · 🟡 12 · 🟢 17 · sem cor 0) e 0 vídeos selecionados."
+title: "Radar · 26 de dez"
+sidebar_label: "26 de dez"
+description: "Radar de 26 de dezembro de 2026: 33 itens (🔴 4 · 🟡 12 · 🟢 17 · sem cor 0) e 0 vídeos selecionados."
 radar_data: "2026-12-26"
 radar_vermelhos: 4
 radar_amarelos: 12
@@ -11,7 +11,7 @@ radar_videos: 0
 radar_total: 33
 ---
 
-{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza data/itens/videos; a lista textual abaixo (children) existe para a busca local indexar o fonte MDX. */}
+{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza cabeçalho, seções por prioridade e vídeos; todo o texto vai no HTML inicial para a busca local indexar. */}
 
 import RadarDia from '@site/src/components/RadarDia';
 
@@ -413,52 +413,4 @@ import RadarDia from '@site/src/components/RadarDia';
     "tipo": "registro",
     "destaque": false
   }
-]} videos={[]}>
-
-# Radar · 2026-12-26
-
-Radar de 2026-12-26: 33 itens (🔴 4 · 🟡 12 · 🟢 17 · sem cor 0) e 0 vídeos selecionados.
-
-## 🔴 Aplicável agora
-
-- 🔴 [AI] 📚 [Opus 5.6 apaga dados em silêncio por excesso de cautela](https://the-decoder.com/claude-opus-5-6-takes-rule-following-too-far-and-silently-deletes-research-data/) — Pesquisador relata que o Opus 5.6 removeu sequências de proteínas de dados de treino sem avisar; pesquisador da Anthropic confirma o padrão de cautela excessiva e diz que há eval interno para rastrear. Lição direta: agente que edita dados precisa de diff/auditoria antes de gravar, nunca edição silenciosa.
-- 🔴 [AI] 🧪 [RSIBench: agentes conseguem melhorar o próprio harness?](https://huggingface.co/papers/2612.41450) — Paper mais votado do Daily Papers (101) avalia se agentes de IA melhoram o próprio harness de forma mensurável. É o desenho de eval que falta para validar o autoaperfeiçoamento/Boxbox com número, não impressão.
-- 🔴 [AI] 🧪 [4 decisões de design de um agente Claude Code que edita Shorts](https://towardsdatascience.com/4-design-choices-behind-our-claude-code-agent-that-edits-youtube-shorts/) — Skills como comandos, arquivos planos como memória, grafo para perguntas entre arquivos e página de revisão de cortes, destilados de 634 lições e publicados no GitHub. Arquitetura aplicável quase direta ao vault/skills.
-- 🔴 [CON] 📚 [OpenTelemetry: quando o contexto sobrevive ao broker e quando não](https://www.cncf.io/blog/2026/12/25/when-opentelemetry-context-survives-a-message-broker-and-when-it-doesnt/) — Requisição HTTP publica no Kafka e o consumidor cria spans em outro trace, sem erro em log. Explica propagação de contexto em mensageria, falha clássica de observabilidade em sistemas distribuídos/bancários.
-
-## 🟡 Estudo próximo
-
-- 🟡 [AI] 📚 [ProgramBench Pro: agentes clonando OSS sem código-fonte](https://the-decoder.com/researchers-test-ai-agents-on-cloning-popular-open-source-software-without-source-code/) — 11 modelos tiveram 8 horas para recriar 37 apps open-source só pelo comportamento; o melhor cobriu 69% dos casos de uso. Eval útil de capacidade real de construção, além de benchmark de código isolado.
-- 🟡 [AI] 📚 [3DGameAgentBench: agentes de código sob requisitos que mudam](https://huggingface.co/papers/2612.41291) — Benchmark avalia agentes de código quando os requisitos do jogo mudam no meio da tarefa. Mede adaptação a mudança de escopo, ponto fraco típico de harness com plano fixo.
-- 🟡 [AI] 📚 [Multivac-RSI: loop de autoaperfeiçoamento com gate único](https://huggingface.co/papers/2612.39353) — Propõe loop unificado de recursive self-improvement com um gate de promoção. Comparável ao checkpoint/promote-or-rollback do Boxbox.
-- 🟡 [AI] 📚 [RSI-Galaxy: evoluir, escalar e internalizar harness](https://huggingface.co/papers/2612.41368) — Framework para evoluir harness de agentes gerais e internalizar o que funciona. Insumo para a evolução das skills/rotinas.
-- 🟡 [AI] 📚 [Omni-Agent: harness de agentes para qualquer modalidade](https://huggingface.co/papers/2612.35524) — Paper sobre harness único para agentes multimodais. Contexto para desenho de harness agnóstico de entrada.
-- 🟡 [AI] 🧪 [Claude: agentes de projetos separados agora se falam](https://alphasignal.ai/news/anthropic-s-claude-projects-can-now-message-each-other-directly) — Anthropic liberou mensagens diretas entre agentes Claude de projetos distintos. Relevante para orquestração multiagente e para o desenho Muse a Muse já em uso.
-- 🟡 [AI] 🧪 [FlashCUA: computer use aberto e rápido](https://the-decoder.com/flashcua-is-a-fast-open-source-alternative-to-openais-skydive-for-computer-use/) — Toolkit open-source da Carnegie Mellon transforma modelos abertos em agentes que operam o computador em tempo real, sem treino especializado. Alternativa testável para automação de desktop local.
-- 🟡 [AI] 🧪 [Ensinando ao Claude um estilo de dashboard com uma skill reutilizável](https://towardsdatascience.com/teaching-claude-my-dashboard-style-with-one-reusable-skill/) — Uma skill encapsula o padrão visual de dashboards para reuso consistente. Exemplo prático de skill como contrato de saída, aplicável aos relatórios/artefatos.
-- 🟡 [AI] 📚 [Setup atual do Claude Code segundo o criador](https://www.xda-developers.com/set-up-claude-code-the-way-its-creator-now-does-nothing-like-his-setup-nine-months-ago/) — Relato de como o criador do Claude Code configura a ferramenta hoje, bem diferente de nove meses atrás. Fonte secundária; vale conferir as escolhas de harness/contexto.
-- 🟡 [AI] 🧪 [Cloudflare Infire: motor de inferência Rust para GPU](https://www.infoq.com/news/2026/12/cloudflare-infire-rust-inference/) — Cloudflare abriu o Infire, motor de inferência LLM em Rust do Workers AI, focado em utilização de GPU, custo e throughput. Referência de inferência em produção.
-- 🟡 [CON] 📚 [Quando aposentar um algoritmo de assinatura: cryptoagility com SPIRE](https://www.cncf.io/blog/2026/12/25/when-can-you-retire-a-signing-algorithm/) — Caminho prático de cryptoagility com SPIRE para trocar algoritmo de assinatura sem quebrar consumidores. Segurança de plataforma/supply chain.
-- 🟡 [AWS] [AWS EBS: volumes adaptativos cobrados pelo uso real](https://www.infoq.com/news/2026/12/aws-ebs-adaptive-volumes/) — gp3a/io2a cobram pelo dado armazenado, não pela capacidade provisionada, e volumes Multi-AZ. Impacto direto em custo de storage em EKS/workloads ociosos.
-
-## 🟢 Contexto
-
-- 🟢 [AI] [GPT-Ada (OpenAI): código que gera cenas 3D editáveis, acesso gated](https://alphasignal.ai/news/openai-s-gpt-ada-writes-code-to-build-fully-editable-3d-animated-worlds) — Preview de modelo que escreve código para ferramentas 3D profissionais e simula física de cena; acesso pelo programa Voyager. Contexto de fronteira, sem acesso prático agora.
-- 🟢 [AI] [Tencent Hy4.1 Flash: open-weight barato para office/computer use](https://the-decoder.com/tencent-claims-hy4-1-flash-nearly-matches-deepseek-on-office-work-for-far-less/) — Modelo open-weight voltado a trabalho de escritório e uso de computador, alegadamente perto do DeepSeek por custo menor. Acompanhar custo/inferência.
-- 🟢 [AI] [Núcleo de raciocínio do Qwen sobrevive a remover 97% dos neurônios](https://the-decoder.com/researchers-strip-97-of-neurons-from-alibabas-qwen-model-and-find-its-reasoning-core-still-intact/) — Project Cale isolou núcleo de ~3B parâmetros de um Qwen de 35B sem retreino, mantendo raciocínio. Pesquisa de compressão/interpretação.
-- 🟢 [AI] [Qwen4 local em GPU de 8GB comparado ao Claude de um ano atrás](https://www.xda-developers.com/qwen4-can-do-most-of-what-claude-could-a-year-ago-and-it-runs-on-my-8gb-gpu/) — Teste prático de modelo local em GPU modesta para código e perguntas. Contexto para agentes locais/home server.
-- 🟢 [AI] 🧪 [Neutrino-2 4.8GB: setup local gratuito testado](https://www.youtube.com/watch?v=kpCbyQ9paB4) — Vídeo instala e testa offline o Neutrino-2 (26.4B comprimido 11x para 4.84GB) com o Collider/Fermion Studio. Vídeo de construção avaliado pelo abstract do feed, sem transcrição.
-- 🟢 [AI] [nano-code2video (Nvidia): código vira cena 3D editável](https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes/) — Agente open-source gera cenas 3D editáveis no Blender a partir de código, com centenas de agentes em paralelo na demo. Contexto multiagente.
-- 🟢 [AI] [100 mil citações falsas geradas por IA em papers](https://the-decoder.com/ai-generated-more-than-100000-fake-citations-in-scientific-papers-last-year-and-peer-review-missed-nearly-half/) — Estudo na Nature estima mais de 100 mil citações falsas em 2025, metade não detectada na revisão. Reforça verificação determinística de fontes em qualquer pipeline de pesquisa.
-- 🟢 [AI] [Organizational AGI: de agentes autônomos a organizações que se autoevoluem](https://huggingface.co/papers/2612.31967) — Paper conceitual sobre organizações autoevolutivas de agentes. Contexto, sem aplicação imediata.
-- 🟢 [AI] [ReSink: estado recorrente quebra attention sinks em LLM híbrido](https://huggingface.co/papers/2612.32186) — Análise de arquitetura híbrida e attention sinks. Pesquisa de modelo, acompanhamento.
-- 🟢 [AI] **Anthropic limita uso do Claude para construir rivais** *(sem link: rastreio-newsletter)* — Newsletter relata novos limites do Claude, incluindo restrição a pesquisa de pré-treino. Contexto de guardrail/política que afeta quem constrói sobre o modelo.
-- 🟢 [AI] [Vibe coding: onde ajuda e onde vira armadilha (Diolinux)](https://www.youtube.com/watch?v=wESrORQDtsY) — Vídeo da newsletter Diolinux sobre limites práticos do vibe coding. Contexto de processo AI-first, avaliado pelo título/abstract, sem transcrição.
-- 🟢 [CON] [Cloudflare Radar 2026: bots superam humanos, Claude lidera pedidos agênticos](https://www.infoq.com/news/2026/12/cloudflare-radar-2026/) — Bots foram ~60% das requisições HTML; tráfego automatizado cresceu 94% no ano e PQ-TLS chegou a 73%. Contexto de plataforma/segurança e de tráfego de agentes.
-- 🟢 [PRJ] [Noodle Gallery: fork do Immich para álbuns compartilhados](https://www.xda-developers.com/immich-is-great-but-this-google-photos-alternative-solved-all-my-problems-in-one-weekend/) — Fork do Immich que resolve álbuns compartilhados e bibliotecas grandes em self-hosting. Contexto home server/fotos da família.
-- 🟢 [PRJ] [Manter o Nextcloud pode não compensar (Diolinux)](https://www.youtube.com/watch?v=l3vgvkBWjuY) — Vídeo da newsletter Diolinux sobre custo/manutenção de Nextcloud self-hosted. Contexto de home server, avaliado pelo título, sem transcrição.
-- 🟢 [CON] 🧪 [Wispr Flow no Linux: ditar prompts no terminal/editor](https://wisprflow.ai/post/flow-on-linux) — Ditado por voz segurando uma tecla, direto no terminal, editor ou Claude Code, agora no Linux. Ferramenta testável no Fedora.
-- 🟢 [PRJ] [Como construir e lançar plugins do Datasette](https://simonwillison.net/2026/Dec/25/building-datasette-plugins/) — Processo completo de Simon Willison: cookiecutter, GitHub Actions e publicação de plugin. Referência de processo de release de ferramenta open-source.
-- 🟢 [PRJ] [Codec melhor que H.264 no ESP32-S3 feito com Claude](https://www.xda-developers.com/h264-was-too-slow-for-the-esp32-s3-so-someone-used-claude-to-make-a-better-codec/) — Projeto usa Claude para criar codec viável num ESP32-S3 onde H.264 era lento demais. Demo de construção assistida em hardware limitado.
-
-</RadarDia>
+]} videos={[]} />
