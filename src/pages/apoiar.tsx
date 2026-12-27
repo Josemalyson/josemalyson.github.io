@@ -26,8 +26,8 @@ export default function Apoiar(): React.ReactElement {
         </p>
         <p>
           <img
-            src="/img/avatar-cafe.gif"
-            alt="Avatar de Josemalyson digitando, com uma caneca de café ao lado"
+            src="/img/avatar-pixel.svg"
+            alt="Josemalyson em pixel art trabalhando no laptop"
             width={320}
             height={320}
           />
