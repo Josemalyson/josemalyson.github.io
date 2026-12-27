@@ -162,3 +162,10 @@
 @media (prefers-reduced-motion: reduce) {
   .badge::before { animation: none; }
 }
+
+/* ícones por seção (2026-12-27, sem emoji) */
+.sinalTitulo { display: flex; align-items: center; gap: 0.5rem; }
+.sectionCardTitulo { display: flex; align-items: center; gap: 0.55rem; }
+.sectionCardIcone { color: var(--signal-red); flex: none; }
+.ctaTitulo { display: flex; align-items: center; gap: 0.6rem; }
+.ctaTitulo svg { color: var(--signal-red); flex: none; }

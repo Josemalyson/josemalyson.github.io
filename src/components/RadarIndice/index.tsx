@@ -2,7 +2,7 @@ import React, {useMemo, useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import ChamadaRadar from '@site/src/components/ChamadaRadar';
-import {MissionBadge, SectionBanner, SignalLegend} from '@site/src/components/identidade';
+import {Icon, MissionBadge, SectionBanner, SignalLegend} from '@site/src/components/identidade';
 import styles from './styles.module.css';
 
 /**
@@ -74,14 +74,50 @@ function Barra({dia}: {dia: RadarDiaResumo}): ReactNode {
 }
 
 function Contagens({dia}: {dia: RadarDiaResumo}): ReactNode {
-  const partesTexto: string[] = [];
-  if (dia.vermelhos > 0) partesTexto.push(`🔴 ${dia.vermelhos}`);
-  if (dia.amarelos > 0) partesTexto.push(`🟡 ${dia.amarelos}`);
-  if (dia.verdes > 0) partesTexto.push(`🟢 ${dia.verdes}`);
-  if (dia.semCor > 0 && partesTexto.length === 0) {
-    partesTexto.push(`${dia.semCor} sem classificação`);
+  const partes: ReactNode[] = [];
+  if (dia.vermelhos > 0) {
+    partes.push(
+      <span key="v" className={styles.contagemItem}>
+        <span style={{color: 'var(--signal-red)', display: 'inline-flex'}}>
+          <Icon name="alvo" size={15} />
+        </span>{' '}
+        {dia.vermelhos}
+      </span>,
+    );
   }
-  return <span className={styles.contagens}>{partesTexto.join(' · ')}</span>;
+  if (dia.amarelos > 0) {
+    partes.push(
+      <span key="a" className={styles.contagemItem}>
+        <span style={{color: 'var(--signal-yellow)', display: 'inline-flex'}}>
+          <Icon name="reconhecimento" size={15} />
+        </span>{' '}
+        {dia.amarelos}
+      </span>,
+    );
+  }
+  if (dia.verdes > 0) {
+    partes.push(
+      <span key="g" className={styles.contagemItem}>
+        <span style={{color: 'var(--radar-green)', display: 'inline-flex'}}>
+          <Icon name="terreno" size={15} />
+        </span>{' '}
+        {dia.verdes}
+      </span>,
+    );
+  }
+  if (dia.semCor > 0 && partes.length === 0) {
+    partes.push(<span key="s">{dia.semCor} sem classificação</span>);
+  }
+  return (
+    <span className={styles.contagens}>
+      {partes.map((parte, i) => (
+        <span key={i}>
+          {i > 0 ? ' · ' : ''}
+          {parte}
+        </span>
+      ))}
+    </span>
+  );
 }
 
 export default function RadarIndice({
@@ -168,7 +204,12 @@ export default function RadarIndice({
             <dd>{totais.itens.toLocaleString('pt-BR')}</dd>
           </div>
           <div>
-            <dt>{en ? '🔴 apply now' : '🔴 aplicar agora'}</dt>
+            <dt className={styles.totalRotulo}>
+              <span style={{color: 'var(--signal-red)', display: 'inline-flex'}}>
+                <Icon name="alvo" size={15} />
+              </span>{' '}
+              {en ? 'apply now' : 'aplicar agora'}
+            </dt>
             <dd>{totais.vermelhos}</dd>
           </div>
           <div>
@@ -230,7 +271,12 @@ export default function RadarIndice({
                     <span className={styles.cardData}>{dataCurta(dia.data)}</span>
                     <span className={styles.cardTotal}>
                       {dia.total} {dia.total === 1 ? 'item' : 'itens'}
-                      {dia.videos > 0 ? ` · 🎬 ${dia.videos}` : ''}
+                      {dia.videos > 0 ? (
+                        <>
+                          {' · '}
+                          <Icon name="videos" size={14} /> {dia.videos}
+                        </>
+                      ) : null}
                     </span>
                   </span>
                   <Barra dia={dia} />

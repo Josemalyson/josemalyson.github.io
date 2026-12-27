@@ -2,6 +2,7 @@ import React, {useMemo, useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import ChamadaRadar from '@site/src/components/ChamadaRadar';
+import {Icon, type IconName} from '@site/src/components/identidade/icons';
 import styles from './styles.module.css';
 
 /**
@@ -50,11 +51,11 @@ export type RadarDiaProps = {
 
 const COR_ORDER: RadarCor[] = ['vermelho', 'amarelo', 'verde', 'sem-cor'];
 
-const SECAO: Record<RadarCor, {pt: string; en: string; emoji: string; classe: string}> = {
-  vermelho: {pt: 'Aplicar agora', en: 'Apply now', emoji: '🔴', classe: 'alta'},
-  amarelo: {pt: 'Estudar em seguida', en: 'Study next', emoji: '🟡', classe: 'media'},
-  verde: {pt: 'Contexto', en: 'Context', emoji: '🟢', classe: 'baixa'},
-  'sem-cor': {pt: 'Sem classificação', en: 'Unclassified', emoji: '⚪', classe: 'nenhuma'},
+const SECAO: Record<RadarCor, {pt: string; en: string; icone: IconName; classe: string}> = {
+  vermelho: {pt: 'Aplicar agora', en: 'Apply now', icone: 'alvo', classe: 'alta'},
+  amarelo: {pt: 'Estudar em seguida', en: 'Study next', icone: 'reconhecimento', classe: 'media'},
+  verde: {pt: 'Contexto', en: 'Context', icone: 'terreno', classe: 'baixa'},
+  'sem-cor': {pt: 'Sem classificação', en: 'Unclassified', icone: 'sinal', classe: 'nenhuma'},
 };
 
 const MESES = [
@@ -172,7 +173,7 @@ export default function RadarDia({
           ))}
           {videos.length > 0 ? (
             <span className={styles.resumoItem}>
-              🎬 {videos.length} {en ? 'videos' : 'vídeos'}
+              <Icon name="videos" size={16} /> {videos.length} {en ? 'videos' : 'vídeos'}
             </span>
           ) : null}
           <span className={styles.resumoItem}>
@@ -197,7 +198,7 @@ export default function RadarDia({
               aria-pressed={cor === c}
               onClick={() => setCor(cor === c ? 'todas' : c)}>
               <span className={styles.ponto} aria-hidden="true" />
-              {SECAO[c].emoji} {en ? SECAO[c].en : SECAO[c].pt}{' '}
+              <Icon name={SECAO[c].icone} size={16} /> {en ? SECAO[c].en : SECAO[c].pt}{' '}
               <span className={styles.contagem}>{total}</span>
             </button>
           ))}
@@ -249,9 +250,12 @@ export default function RadarDia({
           if (grupo.length === 0) return null;
           const secao = SECAO[c];
           return (
-            <section key={c} className={styles.secao} aria-label={`${secao.emoji} ${en ? secao.en : secao.pt}`}>
+            <section key={c} className={styles.secao} aria-label={en ? secao.en : secao.pt}>
               <h2 className={styles.secaoTitulo}>
-                <span aria-hidden="true">{secao.emoji}</span> {en ? secao.en : secao.pt}
+                <span className={`${styles.secaoIcone} ${styles[`secaoIcone_${secao.classe}`]}`}>
+                  <Icon name={secao.icone} size={22} />
+                </span>{' '}
+                {en ? secao.en : secao.pt}
                 <span className={styles.secaoTotal}>{grupo.length}</span>
               </h2>
               <ol className={styles.lista}>
@@ -303,7 +307,10 @@ export default function RadarDia({
       {videos.length > 0 ? (
         <section className={styles.secao} aria-labelledby="radar-dia-videos">
           <h2 className={styles.secaoTitulo} id="radar-dia-videos">
-            🎬 {en ? 'Videos selected this day' : 'Vídeos selecionados neste dia'}
+            <span className={styles.secaoIcone}>
+              <Icon name="videos" size={22} />
+            </span>{' '}
+            {en ? 'Videos selected this day' : 'Vídeos selecionados neste dia'}
             <span className={styles.secaoTotal}>{videos.length}</span>
           </h2>
           <ul className={styles.videoLista}>
@@ -319,7 +326,7 @@ export default function RadarDia({
                       rel="noopener noreferrer"
                       aria-label={`${en ? 'Watch' : 'Assistir'}: ${video.titulo}${en ? ' (opens in a new tab)' : ' (abre em nova aba)'}`}>
                       <img src={thumb} alt="" width={320} height={180} loading="lazy" />
-                      <span className={styles.play} aria-hidden="true">▶</span>
+                      <span className={styles.play} aria-hidden="true"><Icon name="play" size={22} /></span>
                     </a>
                   ) : null}
                   <div>

@@ -4,7 +4,7 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import {formatDate, text} from '@site/src/data/site';
 import {trailCount, trailThemes, type Trail} from '@site/src/data/trails';
-import {MissionBadge, SectionBanner} from '@site/src/components/identidade';
+import {Icon, MissionBadge, SectionBanner} from '@site/src/components/identidade';
 import styles from '../index.module.css';
 
 function TrailCard({trail, locale, en}: {trail: Trail; locale: string; en: boolean}): ReactNode {
@@ -47,7 +47,7 @@ export default function TrailsPage(): ReactNode {
       <main>
         <header className={styles.pageHead}>
           <MissionBadge>{en ? 'Runnable labs' : 'Labs executáveis'}</MissionBadge>
-          <h1>{en ? 'Learning trails' : 'Trilhas'}</h1>
+          <h1 className="titulo-pagina"><Icon name="trilhas" size={30} /> {en ? 'Learning trails' : 'Trilhas'}</h1>
           <p className={styles.support}>
             {en
               ? `${trailCount} self-contained labs, in the study order of the ten themes. Progress stays in this browser. The lab files are in Portuguese.`

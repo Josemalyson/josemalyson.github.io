@@ -168,3 +168,8 @@
 .destaque:hover { transform: translateY(-2px); }
 .chip { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .chip:active { transform: scale(0.97); }
+
+/* ícones sem emoji (2026-12-27) */
+.contagemItem { display: inline-flex; align-items: center; gap: 0.3rem; }
+.totalRotulo { display: flex; align-items: center; gap: 0.35rem; }
+.cardTotal { display: inline-flex; align-items: center; gap: 0.3rem; }

@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import Layout from '@theme/Layout';
-import {CtaNewsletter, MissionBadge} from '@site/src/components/identidade';
+import {CtaNewsletter, Icon, MissionBadge} from '@site/src/components/identidade';
 import styles from './apoiar.module.css';
 
 const CHAVE = '5209b921-da8f-4dde-bd31-9a9586a894cd';
@@ -21,7 +21,7 @@ export default function Apoiar(): React.ReactElement {
         <p>
           <MissionBadge>Apoio · mantenha o Radar no ar</MissionBadge>
         </p>
-        <h1>Apoiar o Radar de IA</h1>
+        <h1 className="titulo-pagina"><Icon name="cafe" size={30} /> Apoiar o Radar de IA</h1>
         <p>
           O Radar roda movido a curiosidade, código e café. Se ele já te
           economizou tempo ou te mostrou algo que você não teria visto, que

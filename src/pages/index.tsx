@@ -16,6 +16,7 @@ import {
 import {trailCount, trailThemes} from '@site/src/data/trails';
 import {
   CtaNewsletter,
+  Icon,
   MissionBadge,
   SectionBanner,
   SectionCard,
@@ -107,9 +108,10 @@ export default function Home(): ReactNode {
 
 
         <section className={styles.section} aria-labelledby="frentes-title" id="frentes">
-          <h2 id="frentes-title">{en ? 'Mission fronts' : 'Frentes da missão'}</h2>
+          <h2 id="frentes-title" className={styles.tituloIcone}><Icon name="sinal" size={24} /> {en ? 'Mission fronts' : 'Frentes da missão'}</h2>
           <div className={styles.frentes}>
             <SectionCard
+              icon="radar"
               featured
               to="/radar/"
               img="/img/radar-banner.jpg"
@@ -119,6 +121,7 @@ export default function Home(): ReactNode {
               cta={en ? "Open today's Radar" : 'Abrir o Radar de hoje'}
             />
             <SectionCard
+              icon="newsletter"
               to="/newsletter/"
               img="/img/newsletter-banner.jpg"
               alt={en ? 'Envelopes leaving the laptop in dark pixel art' : 'Envelopes saindo do laptop em pixel art escura'}
@@ -127,6 +130,7 @@ export default function Home(): ReactNode {
               cta={en ? 'Subscribe free' : 'Assinar grátis'}
             />
             <SectionCard
+              icon="videos"
               to="/videos/"
               img="/img/videos-banner.jpg"
               alt={en ? 'Video screen with play button in dark pixel art' : 'Tela de vídeo com botão de play em pixel art escura'}
@@ -135,6 +139,7 @@ export default function Home(): ReactNode {
               cta={en ? 'Watch the selection' : 'Ver a seleção'}
             />
             <SectionCard
+              icon="trilhas"
               to="/trilhas/"
               img="/img/trilhas-banner.jpg"
               alt={en ? 'Lab trail up a mountain in dark pixel art' : 'Trilha de labs subindo a montanha em pixel art escura'}
@@ -147,7 +152,7 @@ export default function Home(): ReactNode {
 
         <section className={styles.section} aria-labelledby="radar-title" id="radar">
           <div className={styles.sectionHead}>
-            <h2 id="radar-title">Radar</h2>
+            <h2 id="radar-title" className={styles.tituloIcone}><Icon name="radar" size={24} /> Radar</h2>
             <Link to="/radar/">{en ? 'Radar index' : 'Índice do Radar'}</Link>
           </div>
           <p className={styles.sectionLead}>
@@ -165,7 +170,7 @@ export default function Home(): ReactNode {
         </section>
 
         <section className={styles.section} aria-labelledby="areas-title" id="estudo">
-          <h2 id="areas-title">{en ? 'What I study and use' : 'O que eu estudo e uso'}</h2>
+          <h2 id="areas-title" className={styles.tituloIcone}><Icon name="reconhecimento" size={24} /> {en ? 'What I study and use' : 'O que eu estudo e uso'}</h2>
           <div className={styles.grid3}>
             {areas.map((area) => (
               <article key={text(area.title, 'pt-BR')} className={styles.card}>
@@ -177,7 +182,8 @@ export default function Home(): ReactNode {
         </section>
 
         <section className={styles.section} aria-labelledby="tutorials-title" id="tutoriais">
-          <h2 id="tutorials-title">
+          <h2 id="tutorials-title" className={styles.tituloIcone}>
+            <Icon name="blog" size={24} />{' '}
             {en ? 'Playbook, pocket guides, and articles' : 'Playbook, guias de bolso e artigos'}
           </h2>
           <div className={styles.stack}>
@@ -228,7 +234,7 @@ export default function Home(): ReactNode {
 
         <section className={styles.section} aria-labelledby="trails-title">
           <div className={styles.sectionHead}>
-            <h2 id="trails-title">{en ? 'Learning trails' : 'Trilhas'}</h2>
+            <h2 id="trails-title" className={styles.tituloIcone}><Icon name="trilhas" size={24} /> {en ? 'Learning trails' : 'Trilhas'}</h2>
             <Link to="/trilhas/">{en ? 'All trails' : 'Todas as trilhas'}</Link>
           </div>
           <p className={styles.sectionLead}>
@@ -254,7 +260,7 @@ export default function Home(): ReactNode {
         </section>
 
         <section className={styles.section} aria-labelledby="oss-title" id="opensource">
-          <h2 id="oss-title">Open source</h2>
+          <h2 id="oss-title" className={styles.tituloIcone}><Icon name="guias" size={24} /> Open source</h2>
           <div className={styles.grid3}>
             {publicProjects.map((project) => (
               <article key={project.name} className={styles.card}>
@@ -287,7 +293,7 @@ export default function Home(): ReactNode {
         </section>
 
         <section className={styles.section} aria-labelledby="method-title" id="metodo">
-          <h2 id="method-title">{en ? 'How I study' : 'Como eu estudo'}</h2>
+          <h2 id="method-title" className={styles.tituloIcone}><Icon name="alvo" size={24} /> {en ? 'How I study' : 'Como eu estudo'}</h2>
           <ol className={styles.steps}>
             {methodSteps.map((step, index) => (
               <li key={text(step.title, 'pt-BR')}>
@@ -309,7 +315,7 @@ export default function Home(): ReactNode {
         </section>
 
         <section className={styles.section} aria-labelledby="follow-title" id="acompanhe">
-          <h2 id="follow-title">{en ? 'Follow' : 'Acompanhe'}</h2>
+          <h2 id="follow-title" className={styles.tituloIcone}><Icon name="sinal" size={24} /> {en ? 'Follow' : 'Acompanhe'}</h2>
           <div className={styles.card}>
             <p>
               {en

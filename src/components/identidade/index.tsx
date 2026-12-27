@@ -1,6 +1,9 @@
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import styles from './styles.module.css';
+import {Icon, type IconName} from './icons';
+
+export {Icon, type IconName};
 
 /**
  * Identidade Radar de IA · Josemalyson (aprovada em 2026-12-27):
@@ -42,7 +45,7 @@ export function SectionBanner({
 const sinais = [
   {
     classe: 'alta',
-    emoji: '🔴',
+    icone: 'alvo' as IconName, cor: 'var(--signal-red)',
     nome: {'pt-BR': 'Alvo prioritário', en: 'Priority target'},
     uso: {
       'pt-BR': 'Aplicar agora: muda decisão, segurança ou o que você está construindo.',
@@ -51,7 +54,7 @@ const sinais = [
   },
   {
     classe: 'media',
-    emoji: '🟡',
+    icone: 'reconhecimento' as IconName, cor: 'var(--signal-yellow)',
     nome: {'pt-BR': 'Reconhecimento', en: 'Recon'},
     uso: {
       'pt-BR': 'Estudar em seguida: relevante para os temas acompanhados, sem urgência de hoje.',
@@ -60,7 +63,7 @@ const sinais = [
   },
   {
     classe: 'baixa',
-    emoji: '🟢',
+    icone: 'terreno' as IconName, cor: 'var(--radar-green)',
     nome: {'pt-BR': 'Terreno', en: 'Terrain'},
     uso: {
       'pt-BR': 'Contexto guardado para consulta; não pede ação.',
@@ -81,9 +84,9 @@ export function SignalLegend({
     return (
       <p className={styles.legendaCompacta}>
         {sinais.map((s) => (
-          <span key={s.classe}>
-            <i className={`${styles.ponto} ${styles[`ponto_${s.classe}`]}`} aria-hidden="true" />
-            {s.emoji} {s.nome[locale]}
+          <span key={s.classe} style={{color: s.cor}}>
+            <Icon name={s.icone} size={16} />
+            <span style={{color: 'var(--muted)'}}>{s.nome[locale]}</span>
           </span>
         ))}
       </p>
@@ -93,8 +96,11 @@ export function SignalLegend({
     <div className={styles.legenda}>
       {sinais.map((s) => (
         <article key={s.classe} className={`${styles.sinal} ${styles[`sinal_${s.classe}`]}`}>
-          <h3>
-            <span aria-hidden="true">{s.emoji}</span> {s.nome[locale]}
+          <h3 className={styles.sinalTitulo}>
+            <span style={{color: s.cor, display: 'inline-flex'}}>
+              <Icon name={s.icone} size={22} />
+            </span>{' '}
+            {s.nome[locale]}
           </h3>
           <p>{s.uso[locale]}</p>
         </article>
@@ -111,6 +117,7 @@ export function SectionCard({
   description,
   cta,
   featured = false,
+  icon,
 }: {
   to: string;
   img: string;
@@ -119,6 +126,7 @@ export function SectionCard({
   description: string;
   cta: string;
   featured?: boolean;
+  icon?: IconName;
 }): ReactNode {
   return (
     <article className={`${styles.sectionCard} ${featured ? styles.sectionCardFeatured : ''}`}>
@@ -126,7 +134,8 @@ export function SectionCard({
         <img src={img} alt={alt} width={1600} height={640} loading="lazy" decoding="async" />
       </Link>
       <div className={styles.sectionCardBody}>
-        <h3>
+        <h3 className={styles.sectionCardTitulo}>
+          {icon ? <Icon name={icon} size={22} className={styles.sectionCardIcone} /> : null}
           <Link to={to}>{title}</Link>
         </h3>
         <p>{description}</p>
@@ -148,7 +157,7 @@ export function CtaNewsletter({
   return (
     <aside className={styles.cta} aria-label={en ? 'Radar newsletter' : 'Newsletter do Radar'}>
       <MissionBadge>{en ? 'Free newsletter' : 'Newsletter grátis'}</MissionBadge>
-      <h2>{en ? 'Get the daily briefing by email' : 'Receba o briefing diário por e-mail'}</h2>
+      <h2 className={styles.ctaTitulo}><Icon name="newsletter" size={24} /> {en ? 'Get the daily briefing by email' : 'Receba o briefing diário por e-mail'}</h2>
       <p>
         {en
           ? 'The priority targets of the day, with source links, every morning. No spam; unsubscribe in one click.'
@@ -171,7 +180,7 @@ export function CtaApoio({origem, en = false}: {origem: string; en?: boolean}): 
   return (
     <aside className={styles.cta} aria-label={en ? 'Support the Radar' : 'Apoie o Radar'}>
       <MissionBadge>{en ? 'Support' : 'Apoio'}</MissionBadge>
-      <h2>{en ? 'Keep the Radar running' : 'Mantenha o Radar no ar'}</h2>
+      <h2 className={styles.ctaTitulo}><Icon name="cafe" size={24} /> {en ? 'Keep the Radar running' : 'Mantenha o Radar no ar'}</h2>
       <p>
         {en
           ? 'If the Radar saves you time, a coffee keeps the mission going.'

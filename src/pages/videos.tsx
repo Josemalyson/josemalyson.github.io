@@ -5,7 +5,7 @@ import Layout from '@theme/Layout';
 import {formatDate} from '@site/src/data/site';
 import videos from '@site/src/data/videos.json';
 import selecionadosRaw from '@site/src/data/videos-selecionados.json';
-import {MissionBadge, SectionBanner} from '@site/src/components/identidade';
+import {Icon, MissionBadge, SectionBanner} from '@site/src/components/identidade';
 import home from './index.module.css';
 import styles from './videos.module.css';
 
@@ -228,7 +228,7 @@ export default function VideosPage(): ReactNode {
       <main>
         <header className={home.pageHead}>
           <MissionBadge>{en ? 'Radar + reference library' : 'Radar + biblioteca de referência'}</MissionBadge>
-          <h1>{en ? 'Videos' : 'Vídeos'}</h1>
+          <h1 className="titulo-pagina"><Icon name="videos" size={30} /> {en ? 'Videos' : 'Vídeos'}</h1>
           <p className={home.support}>
             {en
               ? 'First, what the Radar selected day by day. Below, the full catalog of talks and videos I use as a study reference. The content belongs to the channels and the speakers. Summaries stay in Portuguese.'

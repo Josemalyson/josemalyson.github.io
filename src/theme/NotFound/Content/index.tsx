@@ -1,7 +1,7 @@
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {MissionBadge, SectionBanner} from '@site/src/components/identidade';
+import {Icon, MissionBadge, SectionBanner} from '@site/src/components/identidade';
 
 /** 404 com volta útil: Radar, newsletter e home, em vez de beco sem saída. */
 export default function NotFoundContent(): ReactNode {
@@ -18,7 +18,7 @@ export default function NotFoundContent(): ReactNode {
           <p style={{marginTop: '1.25rem'}}>
             <MissionBadge>{en ? 'No signal here' : 'Sem sinal aqui'}</MissionBadge>
           </p>
-          <h1>{en ? 'Page not found' : 'Página não encontrada'}</h1>
+          <h1 className="titulo-pagina"><Icon name="sinal" size={30} /> {en ? 'Page not found' : 'Página não encontrada'}</h1>
           <p>
             {en
               ? 'This page does not exist or moved. The daily Radar, the newsletter and the home page are one click away:'

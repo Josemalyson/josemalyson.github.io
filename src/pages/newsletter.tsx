@@ -1,6 +1,6 @@
 import React from 'react';
 import Layout from '@theme/Layout';
-import {MissionBadge, SectionBanner, SignalLegend} from '@site/src/components/identidade';
+import {Icon, MissionBadge, SectionBanner, SignalLegend} from '@site/src/components/identidade';
 import styles from './newsletter.module.css';
 
 export default function Newsletter(): React.ReactElement {
@@ -17,7 +17,7 @@ export default function Newsletter(): React.ReactElement {
         <p className={styles.badgeRow}>
           <MissionBadge>Newsletter grátis · briefing diário</MissionBadge>
         </p>
-        <h1>Radar de IA · Josemalyson</h1>
+        <h1 className="titulo-pagina"><Icon name="newsletter" size={30} /> Radar de IA · Josemalyson</h1>
         <p>
           Todo dia, os destaques do Radar de IA e agentes no seu e-mail:
           o que importa, com link para a fonte original, e o mapa completo

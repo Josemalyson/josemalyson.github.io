@@ -165,3 +165,9 @@
 .chip:active, .tema:active { transform: scale(0.97); }
 .thumbLink img { transition: transform 0.35s ease-out; }
 .thumbLink:hover img { transform: scale(1.03); }
+
+/* ícones de seção sem emoji (2026-12-27) */
+.secaoIcone { display: inline-flex; align-items: center; color: var(--muted); }
+.secaoIcone_alta { color: var(--signal-red); }
+.secaoIcone_media { color: var(--signal-yellow); }
+.secaoIcone_baixa { color: var(--radar-green); }

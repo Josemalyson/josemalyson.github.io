@@ -370,3 +370,7 @@
 
 /* taste-skill motion-lint + UI/UX Pro Max: hover sem snap */
 .textAction { transition: color 0.15s ease-out; }
+
+/* título de seção com ícone próprio (2026-12-27) */
+.tituloIcone { display: flex; align-items: center; gap: 0.6rem; }
+.tituloIcone svg { color: var(--signal-red); flex: none; }
