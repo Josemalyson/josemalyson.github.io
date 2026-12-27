@@ -46,5 +46,9 @@
   "item.label.BMAD": {
     "message": "BMAD",
     "description": "Navbar item with label BMAD"
+  },
+  "item.label.Blog": {
+    "message": "Blog",
+    "description": "Navbar item with label Blog"
   }
 }

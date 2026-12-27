@@ -197,6 +197,7 @@ const config: Config = {
         {
           title: 'Mapa',
           items: [
+            {label: 'Blog', to: '/blog/'},
             {label: 'Trilhas', to: '/trilhas/'},
             {label: 'Vídeos', to: '/videos/'},
             {label: 'Tutoriais', to: '/#tutoriais'},

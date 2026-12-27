@@ -54,5 +54,9 @@
   "link.item.label.Guia BMAD": {
     "message": "BMAD guide",
     "description": "The label of footer link with label=Guia BMAD linking to /guias/bmad/"
+  },
+  "link.item.label.Blog": {
+    "message": "Blog",
+    "description": "The label of footer link with label=Blog linking to /blog/"
   }
 }
