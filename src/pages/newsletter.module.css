@@ -21,3 +21,5 @@
 .submit:active { transform: scale(0.98); }
 .hint { margin-top: 0.9rem; color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
 @media (max-width: 480px) { .submit { width: 100%; } }
+
+.input { transition: border-color 0.15s ease-out; }

@@ -367,3 +367,6 @@
 .primary:active, .secondary:active { transform: scale(0.98); }
 .card { transition: border-color 0.18s ease-out; }
 .card:hover { border-color: var(--hairline-strong); }
+
+/* taste-skill motion-lint + UI/UX Pro Max: hover sem snap */
+.textAction { transition: color 0.15s ease-out; }

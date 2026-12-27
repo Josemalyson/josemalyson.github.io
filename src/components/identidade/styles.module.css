@@ -157,3 +157,8 @@
   .sectionCardFeatured .sectionCardBody { flex: 1; align-self: center; padding: 2rem; }
   .sectionCardFeatured .sectionCardBody h3 { font-size: 1.6rem; }
 }
+
+.sectionCardBody h3 a { transition: color 0.15s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .badge::before { animation: none; }
+}
