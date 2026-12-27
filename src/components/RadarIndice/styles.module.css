@@ -44,7 +44,7 @@
 }
 .totais dd {
   margin: 0.15rem 0 0;
-  font-size: 1.6rem; font-weight: 650; letter-spacing: -0.02em;
+  font-size: 1.35rem; font-weight: 650; letter-spacing: -0.02em;
   color: var(--ink); font-variant-numeric: tabular-nums;
 }
 .legenda {
@@ -68,7 +68,6 @@
   display: grid; gap: 0.7rem;
   margin-top: 1rem; padding: 1.25rem;
   border: 1px solid var(--hairline-strong);
-  border-left: 4px solid var(--accent-solid);
   border-radius: 12px;
   background: var(--ifm-background-color);
   color: var(--ink); text-decoration: none;
@@ -158,3 +157,14 @@
   font-size: 0.8125rem; color: var(--subtle);
   font-variant-numeric: tabular-nums; white-space: nowrap;
 }
+
+.hero {
+  background:
+    radial-gradient(circle at 94% 12%, transparent 0 48px, rgb(34 197 94 / 0.10) 49px 50px, transparent 51px 96px, rgb(34 197 94 / 0.06) 97px 98px, transparent 99px),
+    var(--surface);
+}
+.totais { border-top: 1px solid var(--hairline); padding-top: 1rem; }
+.destaque { transition: border-color 0.18s ease-out, transform 0.18s ease-out; }
+.destaque:hover { transform: translateY(-2px); }
+.chip { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.chip:active { transform: scale(0.97); }

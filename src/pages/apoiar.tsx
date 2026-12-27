@@ -1,6 +1,7 @@
 import React, {useState} from 'react';
 import Layout from '@theme/Layout';
 import {CtaNewsletter, MissionBadge} from '@site/src/components/identidade';
+import styles from './apoiar.module.css';
 
 const CHAVE = '5209b921-da8f-4dde-bd31-9a9586a894cd';
 
@@ -16,7 +17,7 @@ export default function Apoiar(): React.ReactElement {
   };
   return (
     <Layout title="Apoiar" description="Apoie o Radar de IA · Josemalyson via Pix ou Ko-fi.">
-      <main className="container margin-vert--lg" style={{maxWidth: 640}}>
+      <main className={`container margin-vert--lg ${styles.main}`}>
         <p>
           <MissionBadge>Apoio · mantenha o Radar no ar</MissionBadge>
         </p>
@@ -38,18 +39,18 @@ export default function Apoiar(): React.ReactElement {
             muted
             loop
             playsInline
-            style={{maxWidth: '100%', height: 'auto', borderRadius: 12}}
+            className={styles.video}
             aria-label="Avatar de Josemalyson digitando e tomando café"
           />
         </p>
         <p>
-          <img src="/img/pix-qr.svg" alt="QR Code Pix" width={240} height={240} />
+          <img className={styles.qr} src="/img/pix-qr.svg" alt="QR Code Pix" width={240} height={240} />
         </p>
         <p>Chave Pix (aleatória):</p>
         <p>
-          <code style={{wordBreak: 'break-all'}}>{CHAVE}</code>
+          <code className={styles.chave}>{CHAVE}</code>
         </p>
-        <button className="button button--primary" onClick={copiar}>
+        <button className={styles.copiar} onClick={copiar} aria-live="polite">
           {copiado ? 'Chave copiada' : 'Copiar chave Pix'}
         </button>
         <h2>Fora do Brasil: Ko-fi</h2>

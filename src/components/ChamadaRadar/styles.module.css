@@ -1,8 +1,8 @@
 .chamada {
   margin-top: 2.5rem;
   padding: 1.1rem 1.2rem;
+  position: relative;
   border: 1px solid var(--hairline, #333);
-  border-top: 3px solid var(--signal-red, #dc2626);
   border-radius: var(--radius-lg, 12px);
   background: var(--surface, transparent);
   box-shadow: var(--shadow-card, none);
@@ -16,3 +16,14 @@
 }
 .primaria { font-weight: 600; }
 .primaria:hover, .secundaria:hover, .rss:hover { text-decoration: underline; }
+
+.chamada::before {
+  content: ''; position: absolute; top: 1.1rem; left: 1.2rem;
+  width: 3rem; height: 3px; border-radius: 999px; background: var(--signal-red, #dc2626);
+}
+.chamada { padding-top: 2rem; }
+.primaria { background: var(--ink); color: var(--ifm-background-color); border-color: var(--ink); }
+.primaria:hover { background: var(--accent-solid); border-color: var(--accent-solid); color: var(--on-accent); text-decoration: none; }
+.secundaria, .rss { color: var(--ink); }
+.secundaria:hover, .rss:hover { border-color: var(--accent-solid); color: var(--accent); text-decoration: none; }
+.primaria:active, .secundaria:active, .rss:active { transform: scale(0.98); }

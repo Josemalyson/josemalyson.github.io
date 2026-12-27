@@ -32,6 +32,8 @@ export function SectionBanner({
       width={1600}
       height={640}
       loading={eager ? 'eager' : 'lazy'}
+      fetchPriority={eager ? 'high' : 'auto'}
+      sizes="(max-width: 996px) 100vw, 76rem"
       decoding="async"
     />
   );
@@ -105,32 +107,31 @@ export function SectionCard({
   to,
   img,
   alt,
-  badge,
   title,
   description,
   cta,
+  featured = false,
 }: {
   to: string;
   img: string;
   alt: string;
-  badge: string;
   title: string;
   description: string;
   cta: string;
+  featured?: boolean;
 }): ReactNode {
   return (
-    <article className={styles.sectionCard}>
+    <article className={`${styles.sectionCard} ${featured ? styles.sectionCardFeatured : ''}`}>
       <Link to={to} className={styles.sectionCardImg} aria-hidden="true" tabIndex={-1}>
         <img src={img} alt={alt} width={1600} height={640} loading="lazy" decoding="async" />
       </Link>
       <div className={styles.sectionCardBody}>
-        <MissionBadge>{badge}</MissionBadge>
         <h3>
           <Link to={to}>{title}</Link>
         </h3>
         <p>{description}</p>
         <p className={styles.sectionCardCta}>
-          <Link to={to}>{cta} →</Link>
+          <Link to={to}>{cta}</Link>
         </p>
       </div>
     </article>

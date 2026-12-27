@@ -64,7 +64,7 @@ export default function Home(): ReactNode {
                 ? 'Signals, targets, and combat strength in AI.'
                 : 'Sinais, alvos e força de combate em IA.'}
             </p>
-            <p className={styles.lead}>{text(headline, locale)}</p>
+            <p className={styles.support}>{text(headline, locale)}</p>
             <p className={styles.support}>
               {en
                 ? 'I build and operate corporate systems, and I publish here what I study: a daily Radar of sources I actually read, versioned tutorials, runnable trails, and selected videos. No summary without a source link.'
@@ -74,10 +74,10 @@ export default function Home(): ReactNode {
               <Link className={styles.primary} to="/radar/">
                 {en ? "Today's Radar" : 'Radar de hoje'}
               </Link>
-              <Link className={styles.secondary} to="/videos/">
+              <Link className={styles.textAction} to="/videos/">
                 {en ? 'Videos' : 'Vídeos'}
               </Link>
-              <Link className={styles.secondary} to="/blog/">
+              <Link className={styles.textAction} to="/blog/">
                 Blog
               </Link>
               <Link
@@ -108,12 +108,12 @@ export default function Home(): ReactNode {
 
         <section className={styles.section} aria-labelledby="frentes-title" id="frentes">
           <h2 id="frentes-title">{en ? 'Mission fronts' : 'Frentes da missão'}</h2>
-          <div className={styles.grid2}>
+          <div className={styles.frentes}>
             <SectionCard
+              featured
               to="/radar/"
               img="/img/radar-banner.jpg"
               alt={en ? 'Dark pixel art radar sweep with signal dots' : 'Varredura de radar em pixel art escura com sinais'}
-              badge={en ? 'Daily briefing' : 'Briefing diário'}
               title="Radar"
               description={en ? 'The day edition: priority targets, recon and terrain, with source links.' : 'A edição do dia: alvos prioritários, reconhecimento e terreno, com link para a fonte.'}
               cta={en ? "Open today's Radar" : 'Abrir o Radar de hoje'}
@@ -122,7 +122,6 @@ export default function Home(): ReactNode {
               to="/newsletter/"
               img="/img/newsletter-banner.jpg"
               alt={en ? 'Envelopes leaving the laptop in dark pixel art' : 'Envelopes saindo do laptop em pixel art escura'}
-              badge={en ? 'Free newsletter' : 'Newsletter grátis'}
               title="Newsletter"
               description={en ? 'The daily briefing in your inbox every morning. No spam.' : 'O briefing diário no seu e-mail toda manhã. Sem spam.'}
               cta={en ? 'Subscribe free' : 'Assinar grátis'}
@@ -131,7 +130,6 @@ export default function Home(): ReactNode {
               to="/videos/"
               img="/img/videos-banner.jpg"
               alt={en ? 'Video screen with play button in dark pixel art' : 'Tela de vídeo com botão de play em pixel art escura'}
-              badge={en ? 'Selected videos' : 'Vídeos selecionados'}
               title={en ? 'Videos' : 'Vídeos'}
               description={en ? 'Talks and videos the Radar selected as worth your time.' : 'Talks e vídeos que o Radar selecionou como valendo seu tempo.'}
               cta={en ? 'Watch the selection' : 'Ver a seleção'}
@@ -140,7 +138,6 @@ export default function Home(): ReactNode {
               to="/trilhas/"
               img="/img/trilhas-banner.jpg"
               alt={en ? 'Lab trail up a mountain in dark pixel art' : 'Trilha de labs subindo a montanha em pixel art escura'}
-              badge={en ? 'Runnable labs' : 'Labs executáveis'}
               title={en ? 'Trails' : 'Trilhas'}
               description={en ? 'Self-contained labs in study order, progress kept in your browser.' : 'Labs autocontidos na ordem de estudo, progresso guardado no navegador.'}
               cta={en ? 'Start a trail' : 'Começar uma trilha'}

@@ -22,7 +22,6 @@
 .selectedCard {
   min-width: 0; display: grid; gap: 0.8rem; align-content: start;
   padding: 1rem; border: 1px solid var(--hairline);
-  border-top: 3px solid var(--accent-solid);
   border-radius: 12px; background: var(--ifm-background-color);
 }
 .selectedTitle, .itemTitle {
@@ -153,3 +152,10 @@
   .item .thumbLink img { width: 100%; }
   .more { width: 100%; }
 }
+
+.selectedCard, .item { transition: border-color 0.18s ease-out; }
+.selectedCard:hover { border-color: var(--hairline-strong); }
+.thumbLink img { transition: transform 0.35s ease-out; }
+.thumbLink:hover img { transform: scale(1.03); }
+.more:active { transform: scale(0.98); }
+.index a:active { transform: scale(0.97); }

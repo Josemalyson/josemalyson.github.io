@@ -1,0 +1,18 @@
+.main { max-width: 640px; }
+.badgeRow { margin: 0; }
+.video {
+  display: block; max-width: 100%; height: auto;
+  border: 1px solid var(--hairline-strong); border-radius: var(--radius-lg);
+  background: var(--brand-black);
+}
+.qr { border: 1px solid var(--hairline); border-radius: var(--radius-md); background: #fff; padding: 0.5rem; }
+.chave { word-break: break-all; }
+.copiar {
+  min-height: 48px; padding: 0.65rem 1.25rem; border-radius: var(--radius-md);
+  border: 1px solid var(--ink); background: var(--ink);
+  color: var(--ifm-background-color); font: inherit; font-size: 0.9375rem;
+  font-weight: 600; cursor: pointer;
+  transition: background-color 0.15s ease-out, border-color 0.15s ease-out, transform 0.1s ease-out;
+}
+.copiar:hover { background: var(--accent-solid); border-color: var(--accent-solid); color: var(--on-accent); }
+.copiar:active { transform: scale(0.98); }

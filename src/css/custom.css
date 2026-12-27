@@ -327,3 +327,14 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 }
 .blog-list-page article h2 a { color: var(--ink); text-decoration: none; }
 .blog-list-page article h2 a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.18em; }
+
+/* superfícies do navegador na paleta (craft floor) */
+::selection { background: var(--accent-solid); color: var(--on-accent); }
+html { scrollbar-color: var(--hairline-strong) var(--ifm-background-color); }
+input, textarea, select { caret-color: var(--accent); }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+a { text-underline-offset: 0.18em; }
+button, .button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+input[type='email'], input[type='search'], input[type='text'] { font-size: 1rem; }
+.meta, time { font-variant-numeric: tabular-nums; }

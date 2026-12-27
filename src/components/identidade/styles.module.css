@@ -40,13 +40,12 @@
   min-width: 0;
   padding: 1.25rem;
   border: 1px solid var(--hairline);
-  border-left: 4px solid var(--priority-nenhuma);
   border-radius: var(--radius-lg);
-  background: var(--ifm-background-color);
+  background: var(--priority-nenhuma-bg);
 }
-.sinal_alta { border-left-color: var(--signal-red); }
-.sinal_media { border-left-color: var(--signal-yellow); }
-.sinal_baixa { border-left-color: var(--radar-green); }
+.sinal_alta { background: var(--priority-alta-bg); }
+.sinal_media { background: var(--priority-media-bg); }
+.sinal_baixa { background: var(--priority-baixa-bg); }
 .sinal h3 { margin: 0 0 0.5rem; color: var(--ink); font-size: 1.02rem; }
 .sinal p { margin: 0; color: var(--muted); line-height: 1.65; }
 
@@ -101,8 +100,8 @@
 .cta {
   margin-top: 2.5rem;
   padding: 1.5rem;
+  position: relative;
   border: 1px solid var(--hairline-strong);
-  border-top: 3px solid var(--signal-red);
   border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--shadow-card);
@@ -126,3 +125,35 @@
 .botaoPrimario:hover { background: var(--accent-solid); border-color: var(--accent-solid); color: var(--on-accent); text-decoration: none; }
 .botaoSecundario { background: transparent; color: var(--ink); border: 1px solid var(--hairline-strong); }
 .botaoSecundario:hover { border-color: var(--accent-solid); color: var(--accent); text-decoration: none; }
+
+/* filete de sinal: curto e interno, não barra de card genérica */
+.cta::before {
+  content: ''; position: absolute; top: 1.5rem; left: 1.5rem;
+  width: 3rem; height: 3px; border-radius: 999px; background: var(--signal-red);
+}
+.cta { padding-top: 2.4rem; }
+.badge { gap: 0.45rem; }
+.badge::before {
+  content: ''; width: 0.5rem; height: 0.5rem; border-radius: 999px;
+  background: var(--signal-red); flex: none;
+  animation: sinalPulso 2.4s ease-out infinite;
+}
+@keyframes sinalPulso {
+  0% { box-shadow: 0 0 0 0 rgb(220 38 38 / 0.45); }
+  70% { box-shadow: 0 0 0 7px rgb(220 38 38 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(220 38 38 / 0); }
+}
+.sectionCard { transition: border-color 0.18s ease-out, transform 0.18s ease-out; }
+.sectionCard:hover { border-color: var(--hairline-strong); transform: translateY(-2px); }
+.sectionCardImg { overflow: hidden; }
+.sectionCardImg img { transition: transform 0.35s ease-out; }
+.sectionCard:hover .sectionCardImg img { transform: scale(1.025); }
+.botaoPrimario, .botaoSecundario { transition: background-color 0.15s ease-out, color 0.15s ease-out, border-color 0.15s ease-out, transform 0.1s ease-out; }
+.botaoPrimario:active, .botaoSecundario:active { transform: scale(0.98); }
+@media (min-width: 997px) {
+  .sectionCardFeatured { flex-direction: row; }
+  .sectionCardFeatured .sectionCardImg { flex: 1.15; }
+  .sectionCardFeatured .sectionCardImg img { height: 100%; aspect-ratio: auto; }
+  .sectionCardFeatured .sectionCardBody { flex: 1; align-self: center; padding: 2rem; }
+  .sectionCardFeatured .sectionCardBody h3 { font-size: 1.6rem; }
+}

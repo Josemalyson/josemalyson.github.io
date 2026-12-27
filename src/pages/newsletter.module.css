@@ -1,0 +1,23 @@
+.main { max-width: 640px; }
+.badgeRow { margin: 1.25rem 0 0; }
+.form { margin-top: 1.5rem; }
+.label { display: block; margin-bottom: 0.45rem; font-weight: 600; color: var(--ink); }
+.row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+.input {
+  flex: 1 1 16rem; min-width: 0; min-height: 48px; padding: 0.65rem 0.9rem;
+  border: 1px solid var(--hairline-strong); border-radius: var(--radius-md);
+  background: var(--surface); color: var(--ink); font: inherit; font-size: 1rem;
+}
+.input::placeholder { color: var(--subtle); }
+.input:hover { border-color: var(--accent-solid); }
+.submit {
+  min-height: 48px; padding: 0.65rem 1.25rem; border-radius: var(--radius-md);
+  border: 1px solid var(--ink); background: var(--ink);
+  color: var(--ifm-background-color); font: inherit; font-size: 0.9375rem;
+  font-weight: 600; cursor: pointer;
+  transition: background-color 0.15s ease-out, border-color 0.15s ease-out, transform 0.1s ease-out;
+}
+.submit:hover { background: var(--accent-solid); border-color: var(--accent-solid); color: var(--on-accent); }
+.submit:active { transform: scale(0.98); }
+.hint { margin-top: 0.9rem; color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+@media (max-width: 480px) { .submit { width: 100%; } }

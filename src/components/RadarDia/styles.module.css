@@ -8,9 +8,10 @@
 .cabecalho {
   padding: 1.25rem;
   border: 1px solid var(--hairline);
-  border-left: 4px solid var(--accent-solid);
   border-radius: 12px;
-  background: var(--surface);
+  background:
+    radial-gradient(circle at 96% 0%, transparent 0 44px, rgb(34 197 94 / 0.10) 45px 46px, transparent 47px 88px, rgb(34 197 94 / 0.06) 89px 90px, transparent 91px),
+    var(--surface);
   margin-bottom: 1.25rem;
 }
 .dataExtenso {
@@ -86,13 +87,13 @@
 .card {
   min-width: 0; padding: 1.05rem 1.15rem;
   border: 1px solid var(--hairline);
-  border-left: 4px solid var(--priority-nenhuma);
   border-radius: 12px; background: var(--ifm-background-color);
+  transition: border-color 0.18s ease-out;
 }
-.card_alta { border-left-color: var(--priority-alta); }
-.card_media { border-left-color: var(--priority-media); }
-.card_baixa { border-left-color: var(--priority-baixa); }
-.card_nenhuma { border-left-color: var(--priority-nenhuma); }
+.card:hover { border-color: var(--hairline-strong); }
+.card_alta { background: var(--priority-alta-bg); }
+.card_media { background: var(--priority-media-bg); }
+.card_baixa { background: var(--priority-baixa-bg); }
 .titulo {
   margin: 0 0 0.45rem; font-size: 1.05rem;
   letter-spacing: -0.015em; line-height: 1.35; overflow-wrap: anywhere;
@@ -116,7 +117,7 @@
   letter-spacing: 0.03em; text-transform: uppercase;
 }
 .tema {
-  min-height: 32px; padding: 0.2rem 0.6rem;
+  min-height: 44px; padding: 0.2rem 0.7rem;
   border: 1px solid var(--hairline); border-radius: 999px;
   background: var(--surface); color: var(--muted);
   font: inherit; font-family: var(--ifm-font-family-monospace);
@@ -159,3 +160,8 @@
 }
 .videoTitulo a { color: var(--ink); text-decoration: none; }
 .videoTitulo a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.18em; }
+
+.chip, .tema, .limpar { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.chip:active, .tema:active { transform: scale(0.97); }
+.thumbLink img { transition: transform 0.35s ease-out; }
+.thumbLink:hover img { transform: scale(1.03); }
