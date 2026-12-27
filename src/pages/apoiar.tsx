@@ -18,9 +18,11 @@ export default function Apoiar(): React.ReactElement {
       <main className="container margin-vert--lg" style={{maxWidth: 640}}>
         <h1>Apoiar o Radar de IA</h1>
         <p>
-          Este site é meu frontend de estudos: todo dia o Radar registra as
-          fontes, os vídeos e as pesquisas em um único ponto. Se o conteúdo
-          te ajuda, um Pix de qualquer valor mantém a rotina rodando.
+          O Radar roda movido a curiosidade, código e café. Se ele já te
+          economizou tempo ou te mostrou algo que você não teria visto, que
+          tal pagar um cafezinho para a iniciativa? Sem compromisso e sem
+          valor sugerido: o apoio é só um jeito de dizer “continua, que está
+          valendo a pena”.
         </p>
         <p>
           <img src="/img/pix-qr.svg" alt="QR Code Pix" width={240} height={240} />
@@ -34,9 +36,11 @@ export default function Apoiar(): React.ReactElement {
         </button>
         <h2>Fora do Brasil: Ko-fi</h2>
         <p>
-          A página <a href="https://ko-fi.com/josemalyson">ko-fi.com/josemalyson</a>{' '}
-          tem a meta “Manter o Radar no ar” (US$ 20/mês, custo das
-          ferramentas) e aceita apoio via PayPal.
+          Prefere apoiar de fora? A página{' '}
+          <a href="https://ko-fi.com/josemalyson">ko-fi.com/josemalyson</a>{' '}
+          é o cantinho do café internacional: passe lá, deixe seu apoio à
+          iniciativa e ajude o Radar a continuar no ar, um cafezinho de cada
+          vez.
         </p>
       </main>
     </Layout>
