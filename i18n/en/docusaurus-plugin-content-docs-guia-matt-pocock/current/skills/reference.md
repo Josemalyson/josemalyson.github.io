@@ -23,7 +23,7 @@ A camada reutilizável que outras skills chamam. Raramente se usa sozinha.
 
 Agrupadas nos 6 grupos do próprio Matt em [aihero.dev/skills](https://www.aihero.dev/skills). Cada card traz o que eu li na fonte indicada.
 
-### `grilling` · primitiva
+### `grilling` · primitiva {#grilling}
 
 A entrevista em rodadas por trás de grill-me, grill-with-docs, triage, wayfinder e improve-codebase-architecture.
 
@@ -39,7 +39,7 @@ A entrevista em rodadas por trás de grill-me, grill-with-docs, triage, wayfinde
 
 fonte: página da skill [fonte original](https://www.aihero.dev/skills-grilling)
 
-### `pr` · agente pode chamar
+### `pr` · agente pode chamar {#pr}
 
 Define a forma do corpo de um Pull Request: um Summary visual, Evidence de que funciona, e Merge Danger (porta de mão única ou dupla).
 
@@ -55,7 +55,7 @@ Define a forma do corpo de um Pull Request: um Summary visual, Evidence de que f
 
 fonte: página + CHANGELOG 1.3.0 [fonte original](https://www.aihero.dev/skills-pr)
 
-### `codebase-design` · agente pode chamar
+### `codebase-design` · agente pode chamar {#codebase-design}
 
 O vocabulário para desenhar módulos profundos: módulo, interface, profundidade, seam, adaptador, alavancagem, localidade.
 
@@ -71,7 +71,7 @@ O vocabulário para desenhar módulos profundos: módulo, interface, profundidad
 
 fonte: página da skill [fonte original](https://www.aihero.dev/skills-codebase-design)
 
-### `domain-modeling` · agente pode chamar
+### `domain-modeling` · agente pode chamar {#domain-modeling}
 
 Desafia termos ambíguos e registra o vocabulário e as decisões difíceis de reverter, à medida que o modelo muda.
 
@@ -87,7 +87,7 @@ Desafia termos ambíguos e registra o vocabulário e as decisões difíceis de r
 
 fonte: página + SKILL.md [fonte original](https://www.aihero.dev/skills-domain-modeling)
 
-### `tdd` · agente pode chamar
+### `tdd` · agente pode chamar {#tdd}
 
 Material de referência para vermelho, verde, uma fatia vertical de cada vez. Não é um condutor de fases.
 

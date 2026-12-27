@@ -23,7 +23,7 @@ Configure uma vez, depois se oriente.
 
 Agrupadas nos 6 grupos do próprio Matt em [aihero.dev/skills](https://www.aihero.dev/skills). Cada card traz o que eu li na fonte indicada.
 
-### `/setup-matt-pocock-skills` · você digita
+### `/setup-matt-pocock-skills` · você digita {#setup-matt-pocock-skills}
 
 Lê o git remote, o CLAUDE.md e o GLOSSARY.md, propõe o que encontrou e espera sua confirmação antes de escrever.
 
@@ -39,7 +39,7 @@ Lê o git remote, o CLAUDE.md e o GLOSSARY.md, propõe o que encontrou e espera 
 
 fonte: página da skill [fonte original](https://www.aihero.dev/skills-setup-matt-pocock-skills)
 
-### `/ask-matt` · roteador
+### `/ask-matt` · roteador {#ask-matt}
 
 Recebe sua situação e devolve a skill ou sequência, com os pontos onde as decisões são suas. Não grava nada. Desde outubro, lê as skills instaladas antes de rotear (commit b645f47, título do commit).
 
