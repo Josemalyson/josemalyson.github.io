@@ -1,6 +1,63 @@
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import {themes as prismThemes} from 'prism-react-renderer';
+import * as fs from 'fs';
+import * as path from 'path';
+
+/**
+ * Feed RSS do Radar diário, gerado no postBuild a partir do front
+ * matter de radar/AAAA-MM-DD.mdx (título, descrição, data). Sem
+ * dependência nova e sem arquivo estático que envelhece: cada build
+ * regenera /radar/rss.xml com as edições existentes.
+ */
+function radarFeedPlugin() {
+  return {
+    name: 'radar-feed',
+    async postBuild({outDir}: {outDir: string}) {
+      const dir = path.join(process.cwd(), 'radar');
+      const esc = (t: string) =>
+        t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const itens = fs
+        .readdirSync(dir)
+        .filter((f) => /^\d{4}-\d{2}-\d{2}\.mdx$/.test(f))
+        .sort()
+        .reverse()
+        .slice(0, 30)
+        .map((f) => {
+          const texto = fs.readFileSync(path.join(dir, f), 'utf8');
+          const campo = (nome: string) => {
+            const m = new RegExp(`^${nome}:\\s*"?([^"\\n]+)"?`, 'm').exec(texto);
+            return m ? m[1].trim() : '';
+          };
+          const data = f.replace('.mdx', '');
+          const url = `https://josemalyson.github.io/radar/${data}/`;
+          return [
+            '    <item>',
+            `      <title>${esc(campo('title') || `Radar ${data}`)}</title>`,
+            `      <link>${url}</link>`,
+            `      <guid isPermaLink="true">${url}</guid>`,
+            `      <pubDate>${new Date(`${data}T11:40:00Z`).toUTCString()}</pubDate>`,
+            `      <description>${esc(campo('description'))}</description>`,
+            '    </item>',
+          ].join('\n');
+        });
+      const xml = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<rss version="2.0"><channel>',
+        '  <title>Radar diário · Josemalyson Oliveira</title>',
+        '  <link>https://josemalyson.github.io/radar/</link>',
+        '  <description>Curadoria diária de IA, engenharia e plataforma, com fonte e link original.</description>',
+        '  <language>pt-BR</language>',
+        ...itens,
+        '</channel></rss>',
+        '',
+      ].join('\n');
+      const destino = path.join(outDir, 'radar');
+      fs.mkdirSync(destino, {recursive: true});
+      fs.writeFileSync(path.join(destino, 'rss.xml'), xml);
+    },
+  };
+}
 
 const config: Config = {
   title: 'Josemalyson Oliveira',
@@ -40,6 +97,7 @@ const config: Config = {
     },
   },
   plugins: [
+    radarFeedPlugin,
     [
       '@docusaurus/plugin-content-docs',
       {
@@ -153,12 +211,26 @@ const config: Config = {
       } satisfies Preset.Options,
     ],
   ],
+  headTags: [
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'alternate',
+        type: 'application/rss+xml',
+        title: 'Radar diário · Josemalyson Oliveira',
+        href: 'https://josemalyson.github.io/radar/rss.xml',
+      },
+    },
+  ],
   themeConfig: {
     image: 'img/og.png',
     metadata: [
       {name: 'author', content: 'Josemalyson Oliveira'},
       {property: 'og:type', content: 'website'},
+      {property: 'og:site_name', content: 'Josemalyson Oliveira'},
       {name: 'twitter:card', content: 'summary_large_image'},
+      {name: 'twitter:site', content: '@josemalyson'},
+      {name: 'theme-color', content: '#161516'},
     ],
     colorMode: {
       defaultMode: 'dark',
@@ -188,6 +260,8 @@ const config: Config = {
             {to: '/guias/bmad/', label: 'BMAD', activeBasePath: '/guias/bmad/'},
           ],
         },
+        {to: '/newsletter/', label: 'Newsletter', position: 'right'},
+        {to: '/apoiar/', label: 'Apoiar', position: 'right'},
         {
           href: 'https://github.com/Josemalyson',
           label: 'GitHub',

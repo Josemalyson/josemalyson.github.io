@@ -6,6 +6,7 @@ Source for [josemalyson.github.io](https://josemalyson.github.io/). Docusaurus 3
 npm ci
 npm start
 npm run build
+npm run check:rotas   # pós-deploy: rotas principais ao vivo (scripts/check_rotas.py)
 ```
 
 Deploy is GitHub Actions: `.github/workflows/deploy.yml` runs `npm ci` and
@@ -40,7 +41,9 @@ title/description/sidebar, author and tag labels live in `options.json`,
 `authors.yml` and `tags.yml` in that same folder. Routes: `/blog/`,
 `/blog/<slug>/`, `/en/blog/`, `/en/blog/<slug>/`, tags at
 `/blog/tags/<permalink>/`, author at `/blog/authors/josemalyson/`. Feeds:
-`/blog/rss.xml` and `/blog/atom.xml` (and under `/en/blog/`).
+`/blog/rss.xml` and `/blog/atom.xml` (and under `/en/blog/`). The daily
+Radar feed `/radar/rss.xml` is generated at build time from the front
+matter of `radar/YYYY-MM-DD.mdx` (plugin in `docusaurus.config.ts`).
 
 Before publishing, run the privacy check: no employer or client names, family
 details, financial values, internal paths, private-vault links, or newsletter

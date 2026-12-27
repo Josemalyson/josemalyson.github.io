@@ -10,7 +10,8 @@
     "swizzle": "docusaurus swizzle",
     "clear": "docusaurus clear",
     "typecheck": "tsc",
-    "write-translations": "docusaurus write-translations"
+    "write-translations": "docusaurus write-translations",
+    "check:rotas": "python3 scripts/check_rotas.py"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",

@@ -106,6 +106,13 @@ export default function Home(): ReactNode {
               <Link className={styles.secondary} to="/blog/">
                 Blog
               </Link>
+              <Link
+                className={styles.secondary}
+                to="/newsletter/"
+                data-umami-event="cta-newsletter"
+                data-umami-event-origem="home-hero">
+                Newsletter
+              </Link>
             </div>
           </div>
           <figure className={styles.heroFigure}>
@@ -119,6 +126,7 @@ export default function Home(): ReactNode {
               }
               width={480}
               height={480}
+              decoding="async"
             />
             <figcaption className={styles.heroCaption}>
               {en ? 'Pixel art avatar' : 'Avatar em pixel art'}
@@ -310,6 +318,18 @@ export default function Home(): ReactNode {
             </p>
             <p className={styles.links}>
               <Link to="/radar/">{en ? "Today's Radar" : 'Radar de hoje'}</Link>
+              <Link
+                to="/newsletter/"
+                data-umami-event="cta-newsletter"
+                data-umami-event-origem="home-acompanhe">
+                Newsletter
+              </Link>
+              <Link
+                to="/apoiar/"
+                data-umami-event="cta-apoiar"
+                data-umami-event-origem="home-acompanhe">
+                {en ? 'Buy me a coffee' : 'Pagar um café'}
+              </Link>
               <External href="https://br.linkedin.com/in/josemalysonoliveira">LinkedIn</External>
               <External href="https://github.com/Josemalyson">GitHub</External>
               <External href="https://x.com/josemalyson">X</External>

@@ -1,5 +1,6 @@
 import React, {useMemo, useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
+import ChamadaRadar from '@site/src/components/ChamadaRadar';
 import styles from './styles.module.css';
 
 /**
@@ -165,6 +166,8 @@ export default function RadarIndice({
           <span><i className={`${styles.ponto} ${styles.ponto_nenhuma}`} /> era anterior à classificação</span>
         </p>
       </header>
+
+      <ChamadaRadar origem="radar-indice" />
 
       {recente ? (
         <Link className={styles.destaque} to={`/radar/${recente.data}/`}>

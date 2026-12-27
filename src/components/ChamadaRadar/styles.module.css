@@ -1,0 +1,16 @@
+.chamada {
+  margin-top: 2.5rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--hairline, #333);
+  border-radius: 12px;
+  background: var(--surface, transparent);
+}
+.texto { margin: 0 0 0.8rem; }
+.acoes { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 0; }
+.primaria, .secundaria, .rss {
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding: 0.45rem 1rem; border-radius: 8px; text-decoration: none;
+  border: 1px solid var(--hairline, #333);
+}
+.primaria { font-weight: 600; }
+.primaria:hover, .secundaria:hover, .rss:hover { text-decoration: underline; }

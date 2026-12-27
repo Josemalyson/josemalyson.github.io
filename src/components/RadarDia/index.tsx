@@ -1,4 +1,6 @@
 import React, {useMemo, useState, type ReactNode} from 'react';
+import Link from '@docusaurus/Link';
+import ChamadaRadar from '@site/src/components/ChamadaRadar';
 import styles from './styles.module.css';
 
 /**
@@ -132,6 +134,16 @@ export default function RadarDia({
     [itens, cor, tema],
   );
 
+  const minutosLeitura = Math.max(
+    1,
+    Math.round(
+      itens.reduce(
+        (n, i) => n + `${i.titulo} ${i.resumo ?? ''}`.split(/\s+/).filter(Boolean).length,
+        0,
+      ) / 200,
+    ),
+  );
+
   const filtrando = cor !== 'todas' || tema !== 'todos';
   const limpar = () => {
     setCor('todas');
@@ -154,6 +166,12 @@ export default function RadarDia({
               🎬 {videos.length} {en ? 'videos' : 'vídeos'}
             </span>
           ) : null}
+          <span className={styles.resumoItem}>
+            {itens.length} {en ? 'items' : 'itens'} · ~{minutosLeitura} min
+          </span>
+        </p>
+        <p className={styles.resumoDia}>
+          <Link to="/radar/">{en ? '← All editions' : '← Todas as edições'}</Link>
         </p>
       </header>
 
@@ -235,7 +253,7 @@ export default function RadarDia({
                       <article>
                         <h3 className={styles.titulo}>
                           {item.url ? (
-                            <a href={item.url} target="_blank" rel="noopener noreferrer">
+                            <a href={item.url} target="_blank" rel="noopener noreferrer" data-umami-event="fonte-externa" data-umami-event-dominio={fonte ?? undefined}>
                               {item.titulo}
                               <span aria-hidden="true"> ↗</span>
                               <span className={styles.srOnly}>{en ? ' (opens in a new tab)' : ' (abre em nova aba)'}</span>
@@ -312,6 +330,8 @@ export default function RadarDia({
           </ul>
         </section>
       ) : null}
+
+      <ChamadaRadar origem="radar-dia" en={en} />
     </section>
   );
 }
