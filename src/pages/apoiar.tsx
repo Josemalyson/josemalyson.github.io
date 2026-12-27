@@ -36,8 +36,7 @@ export default function Apoiar(): React.ReactElement {
         <p>
           A página <a href="https://ko-fi.com/josemalyson">ko-fi.com/josemalyson</a>{' '}
           tem a meta “Manter o Radar no ar” (US$ 20/mês, custo das
-          ferramentas). O recebimento via PayPal/Stripe ainda está sendo
-          conectado; até lá, o Pix acima é o canal que já funciona.
+          ferramentas) e aceita apoio via PayPal.
         </p>
       </main>
     </Layout>
