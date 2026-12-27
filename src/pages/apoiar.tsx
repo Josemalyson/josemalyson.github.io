@@ -14,7 +14,7 @@ export default function Apoiar(): React.ReactElement {
     }
   };
   return (
-    <Layout title="Apoiar" description="Apoie o Radar de IA · Josemalyson via Pix.">
+    <Layout title="Apoiar" description="Apoie o Radar de IA · Josemalyson via Pix ou Ko-fi.">
       <main className="container margin-vert--lg" style={{maxWidth: 640}}>
         <h1>Apoiar o Radar de IA</h1>
         <p>
@@ -32,6 +32,13 @@ export default function Apoiar(): React.ReactElement {
         <button className="button button--primary" onClick={copiar}>
           {copiado ? 'Chave copiada' : 'Copiar chave Pix'}
         </button>
+        <h2>Fora do Brasil: Ko-fi</h2>
+        <p>
+          A página <a href="https://ko-fi.com/josemalyson">ko-fi.com/josemalyson</a>{' '}
+          tem a meta “Manter o Radar no ar” (US$ 20/mês, custo das
+          ferramentas). O recebimento via PayPal/Stripe ainda está sendo
+          conectado; até lá, o Pix acima é o canal que já funciona.
+        </p>
       </main>
     </Layout>
   );

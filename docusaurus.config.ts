@@ -16,6 +16,13 @@ const config: Config = {
   projectName: 'josemalyson.github.io',
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'warn',
+  scripts: [
+    {
+      src: 'https://cloud.umami.is/script.js',
+      defer: true,
+      'data-website-id': 'fffdf2e1-2fb1-4f78-a946-09c827f3aa42',
+    },
+  ],
   i18n: {
     defaultLocale: 'pt-BR',
     locales: ['pt-BR', 'en'],
@@ -200,6 +207,7 @@ const config: Config = {
             {label: 'Trilhas', to: '/trilhas/'},
             {label: 'Vídeos', to: '/videos/'},
             {label: 'Apoiar', to: '/apoiar/'},
+            {label: 'Newsletter', to: '/newsletter/'},
             {label: 'Tutoriais', to: '/#tutoriais'},
             {label: 'Open source', to: '/#opensource'},
             {label: 'Playbook', to: '/playbook/ai-first/'},
@@ -216,6 +224,8 @@ const config: Config = {
               href: 'https://br.linkedin.com/in/josemalysonoliveira',
             },
             {label: 'GitHub', href: 'https://github.com/Josemalyson'},
+            {label: 'Newsletter — Radar de IA', href: 'https://buttondown.com/josemalyson'},
+            {label: 'Ko-fi', href: 'https://ko-fi.com/josemalyson'},
             {label: 'X', href: 'https://x.com/josemalyson'},
           ],
         },
