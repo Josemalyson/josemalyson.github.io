@@ -11,7 +11,7 @@ radar_videos: 0
 radar_total: 37
 ---
 
-{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza cabeçalho, seções por prioridade e vídeos; todo o texto vai no HTML inicial para a busca local indexar. */}
+{/* Página gerada automaticamente. */}
 
 import RadarDia from '@site/src/components/RadarDia';
 
@@ -56,7 +56,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-28",
     "titulo": "Evolução de harness guiada por rubrica comportamental (RHE)",
     "url": "https://academy.dair.ai/papers/from-failures-to-evolution-behavioral-rubrics-for-self-evolving-agent-harnesses-2612.33053",
-    "resumo": "Em vez de ir da evidência de execução direto à edição do harness, o método escreve uma rubrica do comportamento desejado, contextos e limites, e edita prompts, memória, ferramentas ou middleware para satisfazê-la, guardando evidência, rubrica e edição em memória hierárquica. SWE-bench Verified 76,73% com GLM-5 e AppWorld 93,52% com GPT-5, acima de métodos anteriores de autoaperfeiçoamento. Modelo para o loop de autoaperfeiçoamento do vault: separar o que deve acontecer de como o harness implementa.",
+    "resumo": "Em vez de ir da evidência de execução direto à edição do harness, o método escreve uma rubrica do comportamento desejado, contextos e limites, e edita prompts, memória, ferramentas ou middleware para satisfazê-la, guardando evidência, rubrica e edição em memória hierárquica.",
     "cor": "vermelho",
     "temas": [
       "AI"
@@ -68,7 +68,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-28",
     "titulo": "Skill lock-in: bibliotecas de skills autoevolutivas retêm skills nocivas (PAWL, AWS)",
     "url": "https://academy.dair.ai/papers/skill-lock-in-silent-retirement-failures-in-self-evolving-llm-skill-libraries-2612.38463",
-    "resumo": "Uso esparso, feedback otimista do juiz e mudança de roteamento mantêm o dano medido de uma skill ruim abaixo do limiar de remoção; contar sucessos não é política de remoção. O PAWL retém aleatoriamente cada skill em algumas tarefas para ter controle pareado e decide remoção/admissão com limites de confiança válidos sob inspeção repetida: aposentou 16 de 18 skills nocivas plantadas contra 2 do baseline. Aplicável direto ao catálogo de skills e ao Boxbox.",
+    "resumo": "Uso esparso, feedback otimista do juiz e mudança de roteamento mantêm o dano medido de uma skill ruim abaixo do limiar de remoção; contar sucessos não é política de remoção. O PAWL retém aleatoriamente cada skill em algumas tarefas para ter controle pareado e decide remoção/admissão com limites de confiança válidos sob inspeção repetida: aposentou 16 de 18 skills nocivas plantadas contra 2 do baseline.",
     "cor": "vermelho",
     "temas": [
       "AI"
@@ -99,7 +99,6 @@ import RadarDia from '@site/src/components/RadarDia';
     ],
     "tipo": "leitura",
     "destaque": false,
-    "linkRemovido": "rastreio-newsletter"
   },
   {
     "data": "2026-12-28",
@@ -261,7 +260,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-28",
     "titulo": "Blood, linguagem feita para agentes escreverem: 6 apps reconstruídos e testados (Unwind AI)",
     "url": "https://www.theunwindai.com/p/everyone-s-rebuilding-apps-in-blood-your-agent-can-too",
-    "resumo": "Linguagem pré-alfa da OpenCode, memory-safe sem garbage collector, funções declarando o que tocam na assinatura e skill file no repo para o agente; em cinco dias saíram browser headless de 26 MB que empata com Chromium em script Playwright, canvas de design em HTML puro e gravador de tela de 385 KB. A lição transferível não é a linguagem: é pegar ferramenta pesada de função estreita, reconstruir pequena com agente e um juiz que não é você, sabendo a conta de tokens e longe de senha, pagamento e criptografia.",
+    "resumo": "Linguagem pré-alfa da OpenCode, memory-safe sem garbage collector, funções declarando o que tocam na assinatura e skill file no repo para o agente; em cinco dias saíram browser headless de 26 MB que empata com Chromium em script Playwright, canvas de design em HTML puro e gravador de tela de 385 KB.",
     "cor": "amarelo",
     "temas": [
       "AI"
@@ -273,7 +272,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-28",
     "titulo": "Oito skills do Claude que realmente funcionam (vídeo Simon Scrapes)",
     "url": "https://www.youtube.com/watch?v=eNxW99ua70Y",
-    "resumo": "Vídeo instala oito skills do Claude e mostra o uso prático de cada uma. Avaliado pelo abstract do feed, sem transcrição. Material de construção para comparar com o catálogo próprio de skills.",
+    "resumo": "Vídeo instala oito skills do Claude e mostra o uso prático de cada uma. Material de construção para comparar com o catálogo próprio de skills.",
     "cor": "amarelo",
     "temas": [
       "AI"
@@ -285,7 +284,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-28",
     "titulo": "Agentes pessoais explicados para 2027: Grok Bot, Muse, Dots, Duet, Instinct (vídeo Peter Yang)",
     "url": "https://www.youtube.com/watch?v=2hVMu9GBxDA",
-    "resumo": "Josh Elman, sócio da a16z, mapeia a geração de agentes pessoais always-on e o que cada um faz. Avaliado pelo abstract do feed, sem transcrição. Mapa competitivo do espaço onde o Radar e o vault operam.",
+    "resumo": "Josh Elman, sócio da a16z, mapeia a geração de agentes pessoais always-on e o que cada um faz.",
     "cor": "amarelo",
     "temas": [
       "AI"
@@ -297,7 +296,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-28",
     "titulo": "Ollama ganha agente de terminal local no estilo Claude Code (vídeo Mervin Praison)",
     "url": "https://www.youtube.com/watch?v=95xwX-Laq7Q",
-    "resumo": "Vídeo monta o agente de código embutido no Ollama, rodando local sem chave de API nem assinatura. Avaliado pelo abstract do feed, sem transcrição. Teste prático da camada local da stack de agentes.",
+    "resumo": "Vídeo monta o agente de código embutido no Ollama, rodando local sem chave de API nem assinatura. Teste prático da camada local da stack de agentes.",
     "cor": "amarelo",
     "temas": [
       "AI"
@@ -309,7 +308,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-28",
     "titulo": "Entendendo o DFlash2 e como avaliar para o seu caso (vídeo Sam Witteveen)",
     "url": "https://www.youtube.com/watch?v=a40aNSnpexI",
-    "resumo": "Explicação do método DFlash2 com paper e blog de referência, e como avaliar a adoção. Avaliado pelo abstract do feed, sem transcrição. Contexto de inferência e especulação para custo de serving.",
+    "resumo": "Explicação do método DFlash2 com paper e blog de referência, e como avaliar a adoção. Contexto de inferência e especulação para custo de serving.",
     "cor": "amarelo",
     "temas": [
       "AI"
@@ -369,7 +368,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-28",
     "titulo": "2026 em IA: de nota de voz a equipes de cem agentes (vídeo Hugging Face)",
     "url": "https://www.youtube.com/watch?v=2_AWrXSZmZY",
-    "resumo": "Retrospectiva de menos de cinco minutos do ano em IA, do OpenClaw aos modelos abertos de código. Avaliado pelo abstract do feed, sem transcrição. Contexto de fim de ano.",
+    "resumo": "Retrospectiva de menos de cinco minutos do ano em IA, do OpenClaw aos modelos abertos de código. Contexto de fim de ano.",
     "cor": "verde",
     "temas": [
       "AI"
@@ -381,7 +380,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-28",
     "titulo": "Seis repos gratuitos do GitHub para agentes (vídeo AI Jason)",
     "url": "https://www.youtube.com/watch?v=s5Y-9NBg8Ac",
-    "resumo": "Vídeo apresenta seis repositórios gratuitos ligáveis a agentes, com workshop passo a passo. Avaliado pelo abstract do feed, sem transcrição. Contexto de descoberta de ferramentas, com ceticismo ao enquadramento de ganho fácil.",
+    "resumo": "Vídeo apresenta seis repositórios gratuitos ligáveis a agentes, com workshop passo a passo. Contexto de descoberta de ferramentas, com ceticismo ao enquadramento de ganho fácil.",
     "cor": "verde",
     "temas": [
       "AI"

@@ -11,7 +11,7 @@ radar_videos: 0
 radar_total: 27
 ---
 
-{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza cabeçalho, seções por prioridade e vídeos; todo o texto vai no HTML inicial para a busca local indexar. */}
+{/* Página gerada automaticamente. */}
 
 import RadarDia from '@site/src/components/RadarDia';
 
@@ -54,7 +54,7 @@ import RadarDia from '@site/src/components/RadarDia';
   },
   {
     "data": "2026-12-21",
-    "titulo": "Pix duplicado por chunking fixo: regra de negócio quebrada em 512 tokens no RAG (Dennis Rojas, via Gmail)",
+    "titulo": "Pix duplicado por chunking fixo: regra de negócio quebrada em 512 tokens no RAG",
     "url": "https://pt.linkedin.com/comm/pulse/ia-da-nossa-fintech-mandou-o-cliente-fazer-pix-novamente-dennis-rojas-1mbif",
     "resumo": "Tech na Prática: assistente mandou repetir Pix de R$ 5.000 após timeout TPX-504 e o cliente pagou R$ 10.000; LLM, vetor e docs estavam saudáveis — o chunking por tamanho fixo separou a regra 'pode repetir' da exceção 'timeout exige consultar estado antes'. Falha de RAG em produção com causa raiz em ingestão, não em alucinação.",
     "cor": "sem-cor",
@@ -66,7 +66,7 @@ import RadarDia from '@site/src/components/RadarDia';
   },
   {
     "data": "2026-12-21",
-    "titulo": "Looped transformers: reusar camadas do meio troca VRAM por compute e sobe SWE-bench de 50,3% a 61,8% (AlphaSignal, via Gmail)",
+    "titulo": "Looped transformers: reusar camadas do meio troca VRAM por compute e sobe SWE-bench de 50,3% a 61,8%",
     "url": null,
     "resumo": "AlphaSignal: Inkling 2 Mini (26,4B, ~20GB, empata Qwen3.8 27B sendo ~6x mais barato e 4x mais rápido) e Dory 1.0 4B (3,2GB; 1 loop 50,3% → 4 loops 61,8% no SWE-bench Verified) reusam camadas intermediárias; retrofit de Gemma 4 31B via OPSD chegou a 85,9% vs. 83,1% do base com erros a 1/6. Trade-offs: recall factual não muda, menos CoT visível, KV cache cresce por loop. Inferência local sem GPU maior.",
     "cor": "sem-cor",
@@ -75,7 +75,6 @@ import RadarDia from '@site/src/components/RadarDia';
     ],
     "tipo": "experimento",
     "destaque": false,
-    "linkRemovido": "url-sem-destino-canonico"
   },
   {
     "data": "2026-12-21",
@@ -112,7 +111,6 @@ import RadarDia from '@site/src/components/RadarDia';
     ],
     "tipo": "experimento",
     "destaque": false,
-    "linkRemovido": "rastreio-newsletter"
   },
   {
     "data": "2026-12-21",
@@ -130,7 +128,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-21",
     "titulo": "System design na era AI-native: arquiteturas que evoluem sem drift (podcast InfoQ)",
     "url": "https://www.infoq.com/podcasts/evolving-architectures-avoiding-drift-iterating/",
-    "resumo": "InfoQ (abstract do feed): Mandeep Singh sobre o papel evolutivo de system design na era da IA — nenhuma arquitetura é final, desenho iterativo contra drift. Par do software factory de ontem.",
+    "resumo": "Par do software factory de ontem.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -142,7 +140,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-21",
     "titulo": "Como abordar qualquer problema de AI system design (The Neural Maze)",
     "url": "https://www.theneuralmaze.com/p/how-to-approach-any-ai-system-design-870",
-    "resumo": "The Neural Maze (abstract do feed): Office Hours com solução do desafio Year in Review, slides e os três melhores designs. Método de desenho de sistema de IA com exemplos julgados.",
+    "resumo": "Método de desenho de sistema de IA com exemplos julgados.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -154,7 +152,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-21",
     "titulo": "RAG local privado com Open Notebook + embedding substitui o Gemini Notebook (XDA)",
     "url": "https://www.xda-developers.com/gemini-notebook-made-my-notes-searchable-but-a-local-rag-setup-made-them-private-too/",
-    "resumo": "XDA (abstract do feed): Open Notebook com modelo de embedding tornou notas pesquisáveis localmente, com privacidade que o app do Google não dá. RAG local sobre notas pessoais, direto para o vault.",
+    "resumo": "",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -176,22 +174,21 @@ import RadarDia from '@site/src/components/RadarDia';
   },
   {
     "data": "2026-12-21",
-    "titulo": "Mistral 5 Nano/Flash no Ollama: 95B/7B ativos, 1M de contexto, launch para Claude Code/Codex (Gmail Ollama)",
+    "titulo": "Mistral 5 Nano/Flash no Ollama: 95B/7B ativos, 1M de contexto, launch para Claude Code/Codex",
     "url": null,
-    "resumo": "Ollama (via Gmail): Mistral 5 Nano (95B, 7B ativos, download 54GB, 64GB+ VRAM/unified) e Flash (422B, 24B ativos, 232GB, 512GB+) multimodais com 1M de contexto, com ollama launch para Claude Code e Codex. Custo de memória decide onde o agente local cabe.",
+    "resumo": "Custo de memória decide onde o agente local cabe.",
     "cor": "sem-cor",
     "temas": [
       "AI"
     ],
     "tipo": "experimento",
     "destaque": false,
-    "linkRemovido": "url-sem-destino-canonico"
   },
   {
     "data": "2026-12-21",
     "titulo": "180B local streamando do SSD NVMe sem GPU de US$ 5.000: Magnitude testado ao vivo (vídeo Mervin Praison)",
     "url": "https://www.youtube.com/watch?v=NUwvGA90UdQ",
-    "resumo": "Vídeo (abstract do feed): Magnitude v0.3.44 streama modelo de 180B do SSD NVMe comum, testado ao vivo em NVIDIA, sem placa de US$ 5.000. Inferência local por streaming de pesos, custo de hardware despenca se a latência aguentar.",
+    "resumo": "Inferência local por streaming de pesos, custo de hardware despenca se a latência aguentar.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -203,7 +200,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-21",
     "titulo": "Cohere Transcribe 2 Nano: 450M open-weights roda em Mac/iPhone/iPad (vídeo Sam Witteveen)",
     "url": "https://www.youtube.com/watch?v=xS8Ff7uLJTE",
-    "resumo": "Vídeo (abstract do feed): dois modelos de transcrição, Nano de 450M open-weights rodando local em Mac/iPhone/iPad e versão maior de 2B. Transcrição local para agente de voz/notas sem API.",
+    "resumo": "Transcrição local para agente de voz/notas sem API.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -246,7 +243,6 @@ import RadarDia from '@site/src/components/RadarDia';
     ],
     "tipo": "leitura",
     "destaque": false,
-    "linkRemovido": "rastreio-newsletter"
   },
   {
     "data": "2026-12-21",
@@ -264,7 +260,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-21",
     "titulo": "jcode em alta: harness de agente de código em Rust para multiagente pesado",
     "url": "https://github.com/1jehuang/jcode",
-    "resumo": "Trending de 21/12: 1jehuang/jcode é harness de coding agent de alta performance em Rust voltado a workflows multiagente pesados. Harness como produto, comparável aos seus.",
+    "resumo": "Trending de 21/12: 1jehuang/jcode é harness de coding agent de alta performance em Rust voltado a workflows multiagente pesados.",
     "cor": "sem-cor",
     "temas": [
       "AI"

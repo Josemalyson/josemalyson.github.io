@@ -11,7 +11,7 @@ radar_videos: 0
 radar_total: 21
 ---
 
-{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza cabeçalho, seções por prioridade e vídeos; todo o texto vai no HTML inicial para a busca local indexar. */}
+{/* Página gerada automaticamente. */}
 
 import RadarDia from '@site/src/components/RadarDia';
 
@@ -68,7 +68,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-07",
     "titulo": "Os quatro limites do AI Engineering",
     "url": "https://latent.space/p/aisys/",
-    "resumo": "É o ensaio da keynote do swyx no AI Engineer Sydney: em vez de 'modelo melhor', ele propõe diagnosticar por que você não consegue usar IA hoje em quatro limites — **inteligência** (o modelo não consegue, com budget nenhum), **eficiência** (consegue, mas caro em tempo ou dinheiro; absorve o antigo 'limite de confiabilidade', porque dá para jogar mais agente e depois medir/post-treinar), **contexto** (falta a informação: RAG, grafo, memória) e **throughput** (falta infra: GPU, rate limit, sandbox) — e aplicar a Teoria das Restrições de Goldratt: identificar, explorar, subordinar, elevar o gargalo e repetir sem deixar a inércia. O ponto que interessa a quem opera plataforma: a maioria das restrições reais é **política** (org chart, batching, ritual, handoff), não física; Little's Law diz que inundar WIP com PRs de agente explode o cycle time em vez de reduzi-lo, e Kingman mostra que o cycle time cresce não linearmente quando a utilização chega perto de 100%, multiplicado pela variância que o LLM traz. Fecha com os 12 pontos de alavancagem de Donella Meadows e a crítica de que mexer em reasoning effort, skill ou harness é ponto de alavancagem baixo comparado a dar ao próprio agente os logs de produção/custo/token e deixá-lo se auto-organizar.",
+    "resumo": "O ponto que interessa a quem opera plataforma: a maioria das restrições reais é **política** (org chart, batching, ritual, handoff), não física; Little's Law diz que inundar WIP com PRs de agente explode o cycle time em vez de reduzi-lo, e Kingman mostra que o cycle time cresce não linearmente quando a utilização chega perto de 100%, multiplicado pela variância que o LLM traz. Fecha com os 12 pontos de alavancagem de Donella Meadows e a crítica de que mexer em reasoning effort, skill ou harness é ponto de alavancagem baixo comparado a dar ao próprio agente os logs de produção/custo/token e deixá-lo se auto-organizar.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -80,7 +80,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-07",
     "titulo": "Confiança como problema de desenho de sistema",
     "url": "https://www.youtube.com/watch?v=_uyN-ie7L9g",
-    "resumo": "CJ Avilla (Anthropic) no AI Engineer propõe um framework de confiança para quando o agente age além do que a pessoa consegue inspecionar: modelo, fronteiras, observação e resposta. Avaliado pelo abstract do feed (vídeo não assistido).",
+    "resumo": "CJ Avilla (Anthropic) no AI Engineer propõe um framework de confiança para quando o agente age além do que a pessoa consegue inspecionar: modelo, fronteiras, observação e resposta.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -92,7 +92,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-07",
     "titulo": "Inference engineering para agente de código começa no gargalo",
     "url": "https://www.youtube.com/watch?v=u-Gy1PQ4dYw",
-    "resumo": "Philip Kiely (Baseten) mostra como eles atacam a inferência do agente de código ponta a ponta, começando pelo roteamento de modelo que equilibra custo e qualidade em vez de otimizar token/s isolado. Avaliado pelo abstract do feed (vídeo não assistido).",
+    "resumo": "Philip Kiely (Baseten) mostra como eles atacam a inferência do agente de código ponta a ponta, começando pelo roteamento de modelo que equilibra custo e qualidade em vez de otimizar token/s isolado.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -104,7 +104,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-07",
     "titulo": "Não treine o modelo, evolua o harness",
     "url": "https://www.youtube.com/watch?v=yZS9o1nhwBw",
-    "resumo": "Hugging Face apresenta a pesquisa de Joel Niklaus sobre um **Meta-Harness** automatizado: em vez de tocar os pesos, um loop evolui o harness em volta do modelo pequeno aberto para competir com modelo de fronteira. Avaliado pelo abstract do feed (vídeo não assistido).",
+    "resumo": "Hugging Face apresenta a pesquisa de Joel Niklaus sobre um **Meta-Harness** automatizado: em vez de tocar os pesos, um loop evolui o harness em volta do modelo pequeno aberto para competir com modelo de fronteira.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -116,7 +116,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-07",
     "titulo": "Workshop Grok Build: janela de agentes reescrita",
     "url": "https://www.youtube.com/watch?v=UkbI8NI83zg",
-    "resumo": "O time do Grok Build percorre a Agents Window reescrita, a UI de terminal unificada e os Projects multiplayer no canal da Cursor. Avaliado pelo abstract do feed (vídeo não assistido).",
+    "resumo": "O time do Grok Build percorre a Agents Window reescrita, a UI de terminal unificada e os Projects multiplayer no canal da Cursor.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -212,7 +212,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-07",
     "titulo": "re:Invent 2026 foi sobre a camada de produção do agente, não sobre modelo",
     "url": "https://www.youtube.com/watch?v=b02P3kNx3ig",
-    "resumo": "Fabricio Veronez resume o re:Invent 2026 em pt-BR: quase nenhum modelo novo e o foco na camada que faltava para pôr agente em produção — identidade, permissão e isolamento. Avaliado pelo abstract do feed (vídeo não assistido).",
+    "resumo": "Fabricio Veronez resume o re:Invent 2026 em pt-BR: quase nenhum modelo novo e o foco na camada que faltava para pôr agente em produção — identidade, permissão e isolamento.",
     "cor": "sem-cor",
     "temas": [
       "AWS"
@@ -260,7 +260,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-07",
     "titulo": "Unlimited SVG: imagem vira SVG editável",
     "url": "https://www.youtube.com/watch?v=Fz2aDazr-B4",
-    "resumo": "Sam Witteveen mostra o Unlimited SVG da Baidu, um modelo de OCR sobre DeepSeek OCR que converte imagem em código SVG editável, testado em desenho CAD, planta baixa e foto. Avaliado pelo abstract do feed (vídeo não assistido).",
+    "resumo": "Sam Witteveen mostra o Unlimited SVG da Baidu, um modelo de OCR sobre DeepSeek OCR que converte imagem em código SVG editável, testado em desenho CAD, planta baixa e foto.",
     "cor": "sem-cor",
     "temas": [
       "AI"

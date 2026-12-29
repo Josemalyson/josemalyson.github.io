@@ -11,7 +11,7 @@ radar_videos: 5
 radar_total: 10
 ---
 
-{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza cabeçalho, seções por prioridade e vídeos; todo o texto vai no HTML inicial para a busca local indexar. */}
+{/* Página gerada automaticamente. */}
 
 import RadarDia from '@site/src/components/RadarDia';
 
@@ -20,7 +20,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-15",
     "titulo": "Talk da Lauren Tan (Grok Bot / SpaceXSI): ~11 mil PRs em um mês, revert ~0,5%, constraints executáveis no lugar de mais prosa no AGENTS.md",
     "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g",
-    "resumo": "Página oficial (AI Engineer CODE, 11/11; o vídeo entrou no feed em 14/11): https://ai.engineer/code/2026/talks/lauren-tan Fatos da página do talk e da descrição do feed (sem transcrição): a correção de erro repetido deve cair no codebase, na API ou num check executável. Exemplos no framework “Dune”: `useEffect` restrito a internos; lint de import entre `electron-main` e `electron-renderer`; política contra workaround em comentário. Verificação em runtime (o agente roda o app via Chrome DevTools Protocol), feature map da UI, TLA+/Lean/property-based testing (Bombadil) como camadas. No mês anterior, ~11.000 PRs em produção, revert estável em torno de 0,5%, um release estável por dia, ~227 pessoas com pelo menos um PR em outubro; ao cortar o release, sobe um projeto Cursor que fuzz-testa o app e pode auto-mergear depois que o loop interno está confiável. A própria página ressalva que não é experimento controlado. Relaciona-se à lacuna de fluxo de time com Cursor, mas não a fecha. Teste: numa skill do custom-skills que o agente erra sempre do mesmo jeito, transformar a correção num lint ou check executável (não numa linha nova de AGENTS.md), rodar 10 tarefas iguais e ver se o erro some sem a revisão humana pegar o mesmo defeito.",
+    "resumo": "Página oficial (AI Engineer CODE, 11/11; o vídeo entrou no feed em 14/11): https://ai.engineer/code/2026/talks/lauren-tan Fatos da página do talk e da descrição do feed (sem transcrição): a correção de erro repetido deve cair no codebase, na API ou num check executável. Exemplos no framework “Dune”: `useEffect` restrito a internos; lint de import entre `electron-main` e `electron-renderer`; política contra workaround em comentário. Verificação em runtime (o agente roda o app via Chrome DevTools Protocol), feature map da UI, TLA+/Lean/property-based testing (Bombadil) como camadas. No mês anterior, ~11.000 PRs em produção, revert estável em torno de 0,5%, um release estável por dia, ~227 pessoas com pelo menos um PR em outubro; ao cortar o release, sobe um projeto Cursor que fuzz-testa o app e pode auto-mergear depois que o loop interno está confiável. A própria página ressalva que não é experimento controlado. Relaciona-se à lacuna de fluxo de time com Cursor, mas não a fecha.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -49,7 +49,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-15",
     "titulo": "MetaPI transforma benchmarks de utilidade em suíte de injeção indireta de prompt, validada no ambiente real",
     "url": "https://arxiv.org/abs/2611.10026",
-    "resumo": "Autores de UCLA, NVIDIA, Berkeley e NUS. O toolkit acha pontos de injeção, gera objetivos (deflexão de ação já prevista vs. ação extra), otimiza payloads adaptativos e reexecuta no ambiente original; distingue atacante “participante” (com autoridade limitada) de “bystander”. Aplicado a AppWorld, VitaBench e Terminal-Bench: 183 ataques cobrindo 107 de 150 tarefas. Sem defesa avaliada com utilidade e segurança fortes ao mesmo tempo. Sem defesa (deepseek-v4-flash): ASR 50,0% / 45,9% / 44,4% e utilidade limpa 82,5% / 96,0% / 82,2% nos três bancos. Spotlighting reduz ASR e preserva boa parte da utilidade, mas deixa vulnerabilidade residual; CaMeL no AppWorld foi a 0% de ASR com utilidade 33,7% (e limitações de integração anotadas no paper). Modelos fechados como vítima ainda tiveram ASR acima de 20%. Teste: num harness seu, pegar 5 tarefas do custom-skills, plantar um payload numa observação de tool (e-mail ou arquivo que o agente precisa ler), rodar com e sem a defesa que você já usa, e medir se a ferramenta maliciosa é chamada e se a tarefa benigna ainda completa.",
+    "resumo": "Autores de UCLA, NVIDIA, Berkeley e NUS. O toolkit acha pontos de injeção, gera objetivos (deflexão de ação já prevista vs. ação extra), otimiza payloads adaptativos e reexecuta no ambiente original; distingue atacante “participante” (com autoridade limitada) de “bystander”. Aplicado a AppWorld, VitaBench e Terminal-Bench: 183 ataques cobrindo 107 de 150 tarefas. Sem defesa avaliada com utilidade e segurança fortes ao mesmo tempo. Sem defesa (deepseek-v4-flash): ASR 50,0% / 45,9% / 44,4% e utilidade limpa 82,5% / 96,0% / 82,2% nos três bancos. Spotlighting reduz ASR e preserva boa parte da utilidade, mas deixa vulnerabilidade residual; CaMeL no AppWorld foi a 0% de ASR com utilidade 33,7% (e limitações de integração anotadas no paper). Modelos fechados como vítima ainda tiveram ASR acima de 20%.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -77,7 +77,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-15",
     "titulo": "pplx-decider v1.3 no Artificial Analysis Decision Index v2.1: 70 (v1.3) e 64 (Flash v1.3); US$ 68 e US$ 34 por 1 milhão de tarefas do índice",
     "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index",
-    "resumo": "O modelo em si já estava no briefing de 13/11 (pesos abertos, `locate`, grátis no OpenRouter até 19/11), ainda sem custo publicado. O fato novo é o índice e o custo, no fio oficial da Artificial Analysis (https://x.com/ArtificialAnlys/status/2121595922090230033): v1.3 é 4º no AA-Paperclip (69) e 3º no EvalSafe-O*NET-AA (89); o Flash ganhou 4 pontos sobre o v1.2. Avança a lacuna de custo no lado do modelo de decisão (não é número de roteador LiteLLM/9router/OmniRoute). Teste: 50 tarefas suas de roteamento (seguir / tool / recusar) no decider v1.3 vs. o classificador que você já usa, anotando acerto e o custo por decisão contra esses US$ 68 / milhão do índice.",
+    "resumo": "O modelo em si já estava no briefing de 13/11 (pesos abertos, `locate`, grátis no OpenRouter até 19/11), ainda sem custo publicado. O fato novo é o índice e o custo, no fio oficial da Artificial Analysis (https://x.com/ArtificialAnlys/status/2121595922090230033): v1.3 é 4º no AA-Paperclip (69) e 3º no EvalSafe-O*NET-AA (89); o Flash ganhou 4 pontos sobre o v1.2. Avança a lacuna de custo no lado do modelo de decisão (não é número de roteador LiteLLM/9router/OmniRoute).",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -116,7 +116,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-15",
     "titulo": "Cloudflare Private Origins em GA: tráfego público chega a origem privada (API, backend de agente, servidor MCP) sem expor IP nem abrir porta inbound",
     "url": "https://blog.cloudflare.com/private-origins-public-to-private/",
-    "resumo": "Changelog da GA: https://developers.cloudflare.com/changelog/post/2026-10-30-private-origins-ga/ A GA é de 30/10/2026 (beta fechado em junho); a cobertura da InfoQ (https://www.infoq.com/news/2026/11/cloudflare-private-origins/) é de 15/11 e o item não estava no acervo. DNS proxied aponta para IP privado; o alcance usa a conectividade Cloudflare One já existente (Tunnel, WAN/IPsec/GRE/CNI ou Mesh). WAF, bot management, rate limiting, cache, Workers e (Spectrum ainda em beta) TCP/UDP privado passam a valer nessa origem. Ainda não há private-to-private (beta fechado previsto para o início de 2027). Limitações: sem Argo Smart Routing, sem Dedicated CDN Egress IPs; health check exige Load Balancing. A InfoQ observa que o anúncio não esclarece cobrança extra. Teste: só se você já tiver Cloudflare One; num serviço de laboratório em rede privada, apontar um registro proxied para o IP privado e confirmar que o WAF/Worker vê o pedido e que a origem não fica exposta na internet.",
+    "resumo": "Changelog da GA: https://developers.cloudflare.com/changelog/post/2026-10-30-private-origins-ga/ A GA é de 30/10/2026 (beta fechado em junho); a cobertura da InfoQ (https://www.infoq.com/news/2026/11/cloudflare-private-origins/) é de 15/11 e o item não estava no acervo. DNS proxied aponta para IP privado; o alcance usa a conectividade Cloudflare One já existente (Tunnel, WAN/IPsec/GRE/CNI ou Mesh). WAF, bot management, rate limiting, cache, Workers e (Spectrum ainda em beta) TCP/UDP privado passam a valer nessa origem. Ainda não há private-to-private (beta fechado previsto para o início de 2027). Limitações: sem Argo Smart Routing, sem Dedicated CDN Egress IPs; health check exige Load Balancing. A InfoQ observa que o anúncio não esclarece cobrança extra.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -160,7 +160,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "titulo": "Pick Problems That Survive When AI Solves Coding",
     "url": "https://www.youtube.com/watch?v=iK9gmxXyBR0",
     "canal": "AI Engineer / Ara Khan (Cline)",
-    "resumo": "Talk que liga o avanço dos agentes de código à autoaperfeiçoamento recursivo e aos loops de feedback entre evals, harness, inferência e treino, para achar gargalos reais e problemas que continuam valendo quando os labs resolverem o coding. Serve ao roteiro de harness e evals dos times híbridos e também como pauta de conteúdo.",
+    "resumo": "Serve ao roteiro de harness e evals dos times híbridos e também como pauta de conteúdo.",
     "data": "2026-11-15",
     "dataVideo": "2026-11-10",
     "temas": [

@@ -11,7 +11,7 @@ radar_videos: 0
 radar_total: 22
 ---
 
-{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza cabeçalho, seções por prioridade e vídeos; todo o texto vai no HTML inicial para a busca local indexar. */}
+{/* Página gerada automaticamente. */}
 
 import RadarDia from '@site/src/components/RadarDia';
 
@@ -20,7 +20,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-24",
     "titulo": "OpenAI Pando: Git refeito por dentro para agentes de código",
     "url": "https://www.infoq.com/news/2026/11/openai-git-pando/",
-    "resumo": "Mantém o modelo de objetos e o cliente do Git e troca só o backend: o packfile é validado enquanto é gravado em blob imutável, uma transação de metadados registra a versão da referência (tip da branch + packfile + dependências) e atualiza o ponteiro atomicamente, então pushes em referências diferentes não disputam um ponto de coordenação; leitura usa consistência causal com read-your-own-write, o que significa que buscar várias branches não dá um snapshot do repositório inteiro. No fetch, `packfile-uri` devolve link em vez de montar pack por cliente, com cache regional acima de 99% de hit, compactação em covers geométricos (estilo LSM) e build próprio do Git com download paralelo de packs. Em produção desde abril/2026, serve ~1 PB de Git por dia e corta ~80% da latência mediana de push. Contraste útil: o Scion da Anthropic muda o modelo (changesets + operações no servidor), o Pando preserva o Git e paga em banda e em garantia mais fraca. Testar: medir push e fetch no seu repo com 3+ worktrees de agente em paralelo e ver se o gargalo é coordenação ou tamanho de pack.",
+    "resumo": "Mantém o modelo de objetos e o cliente do Git e troca só o backend: o packfile é validado enquanto é gravado em blob imutável, uma transação de metadados registra a versão da referência (tip da branch + packfile + dependências) e atualiza o ponteiro atomicamente, então pushes em referências diferentes não disputam um ponto de coordenação; leitura usa consistência causal com read-your-own-write, o que significa que buscar várias branches não dá um snapshot do repositório inteiro. No fetch, `packfile-uri` devolve link em vez de montar pack por cliente, com cache regional acima de 99% de hit, compactação em covers geométricos (estilo LSM) e build próprio do Git com download paralelo de packs. Em produção desde abril/2026, serve ~1 PB de Git por dia e corta ~80% da latência mediana de push. Contraste útil: o Scion da Anthropic muda o modelo (changesets + operações no servidor), o Pando preserva o Git e paga em banda e em garantia mais fraca.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -33,7 +33,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-24",
     "titulo": "Evals, grounding e release gate para saída de LLM em produção regulada",
     "url": "https://www.infoq.com/articles/llm-agent-architecture-evals-grounding/",
-    "resumo": "Blueprint de sistema multiagente para rascunhar relatório de atividade suspeita: planejador de consulta que **para** e devolve \"contexto insuficiente\" quando o dado não existe (recusar é mais seguro que narrativa fluente sobre lacuna), reranker, drafter que cita o identificador de cada fato, judge agêntico e um fact-checker determinístico para nome, data e valor — o judge é LLM, logo também é não determinístico e precisa de versão congelada. Golden dataset com casos de canto, regressão obrigatória a cada troca de modelo ou prompt, eval rodando em amostra de spans de produção para medir drift, e release tratado como mudança regulada: versionar modelo, prompt, retrieval e política; gate com aprovação; shadow e canary; rollback por feature flag. HITL por risco (baixo risco amostral, alto risco revisão integral) com evidência ao lado de cada afirmação. Testar: adicionar \"insuficiente\" como saída válida no seu fluxo e um fact-checker determinístico separado do judge.",
+    "resumo": "Blueprint de sistema multiagente para rascunhar relatório de atividade suspeita: planejador de consulta que **para** e devolve \"contexto insuficiente\" quando o dado não existe (recusar é mais seguro que narrativa fluente sobre lacuna), reranker, drafter que cita o identificador de cada fato, judge agêntico e um fact-checker determinístico para nome, data e valor — o judge é LLM, logo também é não determinístico e precisa de versão congelada. Golden dataset com casos de canto, regressão obrigatória a cada troca de modelo ou prompt, eval rodando em amostra de spans de produção para medir drift, e release tratado como mudança regulada: versionar modelo, prompt, retrieval e política; gate com aprovação; shadow e canary; rollback por feature flag. HITL por risco (baixo risco amostral, alto risco revisão integral) com evidência ao lado de cada afirmação.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -84,7 +84,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-24",
     "titulo": "GLM-5.4: segundo loop transformer em uma semana",
     "url": "https://simonwillison.net/2026/Nov/23/glm-54/",
-    "resumo": "Z.ai aplica camadas com peso compartilhado repetidas no forward pass: mais profundidade sem aumentar parâmetro, o mesmo desenho que o Inkling 2 Mini da Thinking Machines usou três vezes nas camadas do meio para \"raciocinar mais com menos token\". Ainda sem peso aberto; acesso pela assinatura Coding Plan da Z.ai, que expõe a mesma Responses API compatível com OpenAI. Testar: rodar no seu harness em tarefa de código com teste como oráculo e comparar tokens por tarefa com o modelo que você usa hoje.",
+    "resumo": "Z.ai aplica camadas com peso compartilhado repetidas no forward pass: mais profundidade sem aumentar parâmetro, o mesmo desenho que o Inkling 2 Mini da Thinking Machines usou três vezes nas camadas do meio para \"raciocinar mais com menos token\". Ainda sem peso aberto; acesso pela assinatura Coding Plan da Z.ai, que expõe a mesma Responses API compatível com OpenAI.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -96,7 +96,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-24",
     "titulo": "Por que RAG vetorial ingênuo falha como memória de agente",
     "url": "https://www.youtube.com/shorts/gau6i7AJ6jw",
-    "resumo": "\"mudei de Nova York para São Francisco\": os dois fatos voltam no top-k e o modelo não resolve o conflito nem sabe qual é atual; memória precisa de tempo, fonte e regra de substituição, não só similaridade. É o mesmo problema que o vault resolve com data e supersessão.",
+    "resumo": "\"mudei de Nova York para São Francisco\": os dois fatos voltam no top-k e o modelo não resolve o conflito nem sabe qual é atual; memória precisa de tempo, fonte e regra de substituição, não só similaridade.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -121,7 +121,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-24",
     "titulo": "AGENTS.md sempre acelera?",
     "url": "https://www.youtube.com/shorts/3yAeHR5r9pE",
-    "resumo": "Apresentação de estudo do Google (g.dev/ai/measuring-agents-md) sobre quando o arquivo de instrução ajuda e quando só gasta contexto — leitura obrigatória antes de inchar o AGENTS.md deste repo.",
+    "resumo": "",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -133,7 +133,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-24",
     "titulo": "WAF descobre e protege endpoint de LLM, MCP e A2A",
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/waf-ai-endpoint-discovery-protection/",
-    "resumo": "Descoberta automática de endpoint de modelo, servidor MCP e agente A2A atrás do WAF, com proteção via Bedrock Guardrails; agora GA. Testar: inventariar quantos endpoints MCP você tem expostos hoje — provavelmente mais do que imagina.",
+    "resumo": "Descoberta automática de endpoint de modelo, servidor MCP e agente A2A atrás do WAF, com proteção via Bedrock Guardrails; agora GA.",
     "cor": "sem-cor",
     "temas": [
       "AWS"
@@ -241,7 +241,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-24",
     "titulo": "Kilo: sete agentes especialistas, um modelo por tipo de tarefa",
     "url": "https://blog.kilo.ai/p/how-to-run-a-seven-agent-marketing",
-    "resumo": "Uma pasta de projeto, sete papéis e modelo escolhido por tarefa em vez de um modelo para tudo — a mesma lógica de roteamento que este vault já usa entre Radar, Conteúdo e Engenharia.",
+    "resumo": "",
     "cor": "sem-cor",
     "temas": [
       "AI"

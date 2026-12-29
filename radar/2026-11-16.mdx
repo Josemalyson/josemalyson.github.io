@@ -11,7 +11,7 @@ radar_videos: 0
 radar_total: 13
 ---
 
-{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza cabeçalho, seções por prioridade e vídeos; todo o texto vai no HTML inicial para a busca local indexar. */}
+{/* Página gerada automaticamente. */}
 
 import RadarDia from '@site/src/components/RadarDia';
 
@@ -49,7 +49,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-16",
     "titulo": "De apps RAG para engenharia de sistemas RAG: política de busca, contexto, consistência do índice e escala",
     "url": "https://blog.dailydoseofds.com/p/moving-from-rag-apps-to-rag-systems",
-    "resumo": "Avi Chawla, 16/11 (também no Gmail). Quatro partes novas do curso, cada uma com implementação: (16) o modelo escolhe léxico, semântico, inspeção de arquivo ou leitura limitada, reforma a query e para quando a evidência basta — e os modos de falha (busca repetida, hipóteses já rejeitadas, estouro de contexto); (17) o que fica no contexto ativo, o que vai para nota externa e isolamento de subagente; (18) dual write, outbox transacional, version guard, job de reconciliação e filtro de permissão quando o documento muda, some ou perde acesso; (19) PQ, IVF, HNSW, RaBitQ e rescoring exato em torno de 10 milhões de vetores. Teste: num índice seu, editar ou revogar um documento e consultar de imediato; se o chunk velho ainda aparecer, colocar version guard ou reconciliação e repetir até o resultado acompanhar a fonte.",
+    "resumo": "Quatro partes novas do curso, cada uma com implementação: (16) o modelo escolhe léxico, semântico, inspeção de arquivo ou leitura limitada, reforma a query e para quando a evidência basta — e os modos de falha (busca repetida, hipóteses já rejeitadas, estouro de contexto); (17) o que fica no contexto ativo, o que vai para nota externa e isolamento de subagente; (18) dual write, outbox transacional, version guard, job de reconciliação e filtro de permissão quando o documento muda, some ou perde acesso; (19) PQ, IVF, HNSW, RaBitQ e rescoring exato em torno de 10 milhões de vetores.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -105,7 +105,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-16",
     "titulo": "Repos em alta no GitHub Trending de hoje (já existentes, não são lançamento): stitch-skills, SkillEvaluator e Claude-BugHunter",
     "url": "https://github.com/google-labs-code/stitch-skills",
-    "resumo": "Biblioteca de Agent Skills no padrão aberto, feitas para o MCP do Stitch e compatíveis com Claude Code, Cursor, Gemini CLI e Antigravity. 9.527 estrelas no total, 1.192 hoje (totais lidos do HTML público do Trending em 16/11). Também no Trending, sem contagem de estrelas confiável nesta captura: https://github.com/NVIDIA/SkillEvaluator (framework em camadas para avaliar skills de agente: quality gates, overlap semântico, dataset sintético e eval ao vivo de como a skill muda o comportamento) e https://github.com/elementalsouls/Claude-BugHunter (pacote de skills do Claude Code para caça a bugs; a descrição pública cita 82 skills e 15 slash commands). Você já tem: [univer](https://github.com/dream-num/univer), [ag-ui](https://github.com/ag-ui-protocol/ag-ui), plannotator, chrome-devtools-mcp, `alibaba/open-code-review` e LoopForge (estes últimos já no briefing de 15/11). Teste: no custom-skills, rodar o SkillEvaluator (ou o checklist equivalente) numa skill que você já usa e ver se o eval ao vivo mostra mudança de comportamento — não só se o texto da skill “parece bom”.",
+    "resumo": "Biblioteca de Agent Skills no padrão aberto, feitas para o MCP do Stitch e compatíveis com Claude Code, Cursor, Gemini CLI e Antigravity. 9.527 estrelas no total, 1.192 hoje (totais lidos do HTML público do Trending em 16/11). Também no Trending, sem contagem de estrelas confiável nesta captura: https://github.com/NVIDIA/SkillEvaluator (framework em camadas para avaliar skills de agente: quality gates, overlap semântico, dataset sintético e eval ao vivo de como a skill muda o comportamento) e https://github.com/elementalsouls/Claude-BugHunter (pacote de skills do Claude Code para caça a bugs; a descrição pública cita 82 skills e 15 slash commands).",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -119,7 +119,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-16",
     "titulo": "Qwen4-Max saiu de preview: MoE 2,4 T / 71 B ativos, visão nativa, 1 M de contexto, custo por tarefa ~60% menor no Work360",
     "url": "https://www.alibabacloud.com/blog/alibaba-unveils-qwen4-max-new-ai-teammate-for-work-creativity-and-discovery_603783",
-    "resumo": "O preview já estava na W46; o fato novo é o lançamento de 16/11 com números. No Work360 (benchmark proprietário da Alibaba), o modelo supera o Qwen3.8-Max, usa 35% menos tokens no modo High e reduz o custo médio por tarefa em cerca de 60%. Arquitetura MoE esparsa de 2,4 T no total, 71 B ativos por token (25% menos ativos que o Qwen3.8-Max na mesma escala). 6º no Code Arena, segundo o anúncio. Preço de input com implicit cache hit: US$ 0,075 / 1 M tokens; pesos abertos menores da série Qwen4 “em breve” (a Unsloth diz que o Qwen4-27B deve rodar em 16 GB, ainda não disponível: https://x.com/UnslothAI/status/2122156142860386600). No OpenRouter (https://openrouter.ai/qwen/qwen4-max e https://x.com/OpenRouter/status/2122158038631281136): US$ 1,50 / 1 M de input e US$ 4,50 / 1 M de output (antes US$ 2 / US$ 6), cache a US$ 0,075 / 1 M, 1 M de contexto; também no OpenCode Go (https://x.com/opencode/status/2122159680462163993). No Intelligence Index da Artificial Analysis (https://x.com/ArtificialAnlys/status/2122161629592953032): score 43 (+9 sobre o Qwen3.8 Max), US$ 3,27 por tarefa do índice contra US$ 10,02, 39% menos tokens de saída (~105 k vs ~171 k); 3 pontos atrás do Kimi K3.1 Pro, com custo por tarefa cerca de 11% menor. Não é número de roteador. Teste: a mesma tarefa de código do custom-skills no Qwen4-Max (OpenRouter ou OpenCode Go) e no modelo que você usa hoje, anotando acerto, tokens e custo contra esses US$ 1,50 / US$ 4,50 e os US$ 3,27 do índice.",
+    "resumo": "O preview já estava na W46; o fato novo é o lançamento de 16/11 com números. No Work360 (benchmark proprietário da Alibaba), o modelo supera o Qwen3.8-Max, usa 35% menos tokens no modo High e reduz o custo médio por tarefa em cerca de 60%. Arquitetura MoE esparsa de 2,4 T no total, 71 B ativos por token (25% menos ativos que o Qwen3.8-Max na mesma escala). 6º no Code Arena, segundo o anúncio. Preço de input com implicit cache hit: US$ 0,075 / 1 M tokens; pesos abertos menores da série Qwen4 “em breve” (a Unsloth diz que o Qwen4-27B deve rodar em 16 GB, ainda não disponível: https://x.com/UnslothAI/status/2122156142860386600). No OpenRouter (https://openrouter.ai/qwen/qwen4-max e https://x.com/OpenRouter/status/2122158038631281136): US$ 1,50 / 1 M de input e US$ 4,50 / 1 M de output (antes US$ 2 / US$ 6), cache a US$ 0,075 / 1 M, 1 M de contexto; também no OpenCode Go (https://x.com/opencode/status/2122159680462163993). No Intelligence Index da Artificial Analysis (https://x.com/ArtificialAnlys/status/2122161629592953032): score 43 (+9 sobre o Qwen3.8 Max), US$ 3,27 por tarefa do índice contra US$ 10,02, 39% menos tokens de saída (~105 k vs ~171 k); 3 pontos atrás do Kimi K3.1 Pro, com custo por tarefa cerca de 11% menor. Não é número de roteador.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -132,7 +132,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-16",
     "titulo": "Hy4 flash grátis e quase ilimitado por 14 dias no OpenCode Go",
     "url": "https://x.com/opencode/status/2122231173720224224",
-    "resumo": "1 M de contexto, multimodal, ZDR; um post seguinte diz que o uso não conta contra a cota do Go (https://x.com/opencode/status/2122258314809741673). A Artificial Analysis, no fio do Qwen4 Max, cita o Hy4 a US$ 1,03 por tarefa do índice, 8 pontos abaixo. Conferir termos de dados antes de mandar código privado. Teste: no período gratuito, rodar 10 tarefas curtas do custom-skills no Hy4 flash vs. o modelo pago que você já usa, medindo acerto, latência e se o limite “quase ilimitado” se sustenta.",
+    "resumo": "1 M de contexto, multimodal, ZDR; um post seguinte diz que o uso não conta contra a cota do Go (https://x.com/opencode/status/2122258314809741673). A Artificial Analysis, no fio do Qwen4 Max, cita o Hy4 a US$ 1,03 por tarefa do índice, 8 pontos abaixo. Conferir termos de dados antes de mandar código privado. Teste: no período gratuito, rodar 10 tarefas curtas do custom-skills no Hy4 flash vs.",
     "cor": "sem-cor",
     "temas": [
       "AI"

@@ -11,7 +11,7 @@ radar_videos: 0
 radar_total: 64
 ---
 
-{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza cabeçalho, seções por prioridade e vídeos; todo o texto vai no HTML inicial para a busca local indexar. */}
+{/* Página gerada automaticamente. */}
 
 import RadarDia from '@site/src/components/RadarDia';
 
@@ -45,7 +45,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-18",
     "titulo": "Sandboxes externos para agentes de código (Simon Willison)",
     "url": "https://simonwillison.net/2026/Nov/17/external-sandboxes-for-coding-agents/",
-    "resumo": "Experimento com modelos locais executando código em ambiente isolado, para testar sem risco de estragar a máquina. Testar: apontar um modelo local barato para uma tarefa e executar tudo em sandbox, comparando com o fluxo atual.",
+    "resumo": "Experimento com modelos locais executando código em ambiente isolado, para testar sem risco de estragar a máquina.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -70,7 +70,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-18",
     "titulo": "Datadog leva experimentação em produção para a observabilidade de agente",
     "url": "https://www.infoq.com/news/2026/11/datadog-ai-agent-observability/",
-    "resumo": "Online Experiments comparam versões do agente no tráfego real em vez de depender só de dataset offline. Testar: rodar duas versões do seu agente em 10% do tráfego e medir taxa de sucesso por variante.",
+    "resumo": "Online Experiments comparam versões do agente no tráfego real em vez de depender só de dataset offline.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -83,7 +83,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-18",
     "titulo": "Orquestrador que acha perguntas pendentes do agente (+30% de eficiência)",
     "url": "https://towardsdatascience.com/how-to-improve-coding-agent-efficiency-by-30-with-an-orchestrator/",
-    "resumo": "Um agente 'herder' prioriza perguntas paradas entre sessões, mantido por webhook ou polling barato (Haiku), em vez de caçar sessão por sessão. Testar: instrumentar suas sessões paralelas e listar perguntas pendentes sem abrir cada uma.",
+    "resumo": "Um agente 'herder' prioriza perguntas paradas entre sessões, mantido por webhook ou polling barato (Haiku), em vez de caçar sessão por sessão.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -95,7 +95,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-18",
     "titulo": "Governar skills de agente entre repos com plugins versionados",
     "url": "https://towardsdatascience.com/how-to-govern-coding-agent-skills-across-repos-with-plugins/",
-    "resumo": "Empacotar skills, regras, hooks e config de MCP como plugin versionado e distribuir por marketplace, com Claude Code e AWS no exemplo. Testar: publicar o kit de skills do vault como plugin e instalar em dois repositórios.",
+    "resumo": "Empacotar skills, regras, hooks e config de MCP como plugin versionado e distribuir por marketplace, com Claude Code e AWS no exemplo.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -108,7 +108,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-18",
     "titulo": "MCP server que deixa planejamento e autorização no host",
     "url": "https://towardsdatascience.com/how-to-design-mcp-servers-that-leave-orchestration-to-the-host/",
-    "resumo": "Dois tools estreitos, um resource e um prompt no SDK Python v2; workflow, estado e autorização ficam no host. Testar: refatorar um MCP seu para dois tools estreitos e medir tokens por chamada.",
+    "resumo": "Dois tools estreitos, um resource e um prompt no SDK Python v2; workflow, estado e autorização ficam no host.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -146,7 +146,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-18",
     "titulo": "AgentCore Memory: resumo completo por sessão",
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-bedrock-agentcore-memory-full-session-summaries",
-    "resumo": "Um registro único por sessão com chunks que cobrem a conversa inteira, em vez de só trechos. Testar: comparar esse resumo com o seu resumo rolante em cinco conversas longas.",
+    "resumo": "Um registro único por sessão com chunks que cobrem a conversa inteira, em vez de só trechos.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -172,7 +172,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-18",
     "titulo": "Código para regras, modelo para julgamento: cortar custo de IA generativa",
     "url": "https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/",
-    "resumo": "A maior alavanca de custo é decidir se chama modelo; o post mapeia cada passo do fluxo para código determinístico, cache, modelo pequeno ou modelo grande. Testar: classificar cada passo do seu agente como regra ou julgamento e medir a queda de custo.",
+    "resumo": "A maior alavanca de custo é decidir se chama modelo; o post mapeia cada passo do fluxo para código determinístico, cache, modelo pequeno ou modelo grande.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -198,7 +198,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-18",
     "titulo": "OAuth seguro entre AgentCore e Snowflake Cortex AI via MCP",
     "url": "https://aws.amazon.com/blogs/machine-learning/secure-oauth-patterns-for-snowflake-cortex-ai-through-amazon-bedrock-agentcore/",
-    "resumo": "Três padrões testados no AgentCore Identity para agente chamando dado corporativo por MCP. Testar: aplicar o padrão de credencial de cliente num MCP seu e inspecionar o que sobra no token.",
+    "resumo": "Três padrões testados no AgentCore Identity para agente chamando dado corporativo por MCP.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -211,7 +211,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-18",
     "titulo": "Agentes de WhatsApp no AgentCore com SMART (SDK Python + Terraform)",
     "url": "https://aws.amazon.com/blogs/machine-learning/build-whatsapp-ai-agents-with-amazon-bedrock-agentcore/",
-    "resumo": "SMART sobe a camada de canal do WhatsApp na sua conta com um comando e aceita qualquer agente do AgentCore. Testar: subir o stack num sandbox e ligar um agente já existente; medir o que falta para produção.",
+    "resumo": "Testar: subir o stack num sandbox e ligar um agente já existente; medir o que falta para produção.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -224,7 +224,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-18",
     "titulo": "Responsible AI para IA agêntica: roadmap em três fases",
     "url": "https://aws.amazon.com/blogs/machine-learning/responsible-ai-for-agentic-ai-a-phased-roadmap-for-platform-and-application-teams/",
-    "resumo": "Governança, piloto e escala, com gate de política separado do agente — o mesmo padrão de gate determinístico que você já usa nas skills.",
+    "resumo": "",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -274,7 +274,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-18",
     "titulo": "Teste de simulação determinística para sistemas distribuídos (Martin Fowler)",
     "url": "https://martinfowler.com/articles/deterministic-simulation-testing.html",
-    "resumo": "A mesma falha gera traços diferentes entre execuções; simulação determinística reproduz o bug sob falha parcial e tráfego vivo. Testar: pegar um bug intermitente seu e reproduzi-lo num simulador com seed fixa.",
+    "resumo": "A mesma falha gera traços diferentes entre execuções; simulação determinística reproduz o bug sob falha parcial e tráfego vivo.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -300,7 +300,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-18",
     "titulo": "Airbnb: desidentificar texto em escala antes de chegar ao modelo",
     "url": "https://medium.com/airbnb-engineering/de-identifying-text-at-scale-how-airbnb-protects-personal-data-in-ai-training-32f3ff8ff7d0",
-    "resumo": "Detecção e substituição de dado pessoal em mensagens, reviews e atendimento antes do treino. Testar: rodar um detector de PII num corpus seu e medir falso negativo em nome de pessoa e endereço.",
+    "resumo": "Detecção e substituição de dado pessoal em mensagens, reviews e atendimento antes do treino.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -351,7 +351,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-18",
     "titulo": "Transformar o agente Hermes numa software factory (ZazenCodes)",
     "url": "https://www.youtube.com/watch?v=jSfK4VjDMEc",
-    "resumo": "Padrão de fábrica de software em cima do harness que você já usa. Testar: aplicar no seu Hermes e medir quantas tarefas entram no fluxo sem você abrir sessão.",
+    "resumo": "",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -364,7 +364,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-18",
     "titulo": "Revolut: um engenheiro construiu o serviço interno de code review com Codex",
     "url": "https://www.youtube.com/watch?v=R_sl8zEp9ng",
-    "resumo": "Como a tarefa foi quebrada e distribuída entre agentes para virar serviço de review. Testar: decompor um serviço pequeno seu em tarefas de agente e medir taxa de aceite.",
+    "resumo": "Como a tarefa foi quebrada e distribuída entre agentes para virar serviço de review.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -401,7 +401,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-18",
     "titulo": "Rodar modelo grande local e privado (Edge0-145B)",
     "url": "https://www.youtube.com/watch?v=jkiIU2CmYXA",
-    "resumo": "Teste do modelo local do Edge0 na própria máquina, sem custo por uso. Testar: rodar uma tarefa de código real e comparar acerto e tempo com o modelo que você usa na nuvem.",
+    "resumo": "Teste do modelo local do Edge0 na própria máquina, sem custo por uso.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -413,7 +413,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-18",
     "titulo": "RAON-1 Nano: LLM destilado para personagem de jogo",
     "url": "https://www.youtube.com/watch?v=IRZqAdKcNTE",
-    "resumo": "Modelo pequeno destilado de um maior para dar vida a NPC — caso de destilação com restrição de hardware. Testar: destilar um modelo seu para uma tarefa estreita e medir a perda de qualidade.",
+    "resumo": "Modelo pequeno destilado de um maior para dar vida a NPC — caso de destilação com restrição de hardware.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -425,7 +425,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-18",
     "titulo": "Fundamentar agentes com Looker e Knowledge Catalog",
     "url": "https://www.youtube.com/watch?v=QsGQQYj1vEY",
-    "resumo": "Grafo de contexto empresarial com lógica de negócio governada e linhagem de dado para o agente responder com número oficial. Testar: montar a versão mínima desse grafo sobre um dataset seu e comparar respostas com RAG solto.",
+    "resumo": "Grafo de contexto empresarial com lógica de negócio governada e linhagem de dado para o agente responder com número oficial.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -748,7 +748,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-18",
     "titulo": "Seu pipeline de OpenTelemetry está virando gargalo?",
     "url": "https://www.cncf.io/blog/2026/11/17/is-your-opentelemetry-pipeline-becoming-a-performance-bottleneck/",
-    "resumo": "Sobrecarga do coletor é o 'assassino silencioso' de observabilidade: o que medir antes de culpar o backend. Testar: medir CPU e fila do collector sob o seu volume atual e comparar com processador em vez de exporter.",
+    "resumo": "Sobrecarga do coletor é o 'assassino silencioso' de observabilidade: o que medir antes de culpar o backend.",
     "cor": "sem-cor",
     "temas": [
       "ING"

@@ -11,7 +11,7 @@ radar_videos: 0
 radar_total: 28
 ---
 
-{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza cabeçalho, seções por prioridade e vídeos; todo o texto vai no HTML inicial para a busca local indexar. */}
+{/* Página gerada automaticamente. */}
 
 import RadarDia from '@site/src/components/RadarDia';
 
@@ -63,7 +63,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-12",
     "titulo": "GitHub Agentic Workflows em GA, com isolamento e teto de gasto",
     "url": "https://www.infoq.com/news/2026/11/github-agentic-workflows-ga/",
-    "resumo": "Agente começa só com leitura; quem escreve é outro job, com token próprio, firewall e job de detecção de ameaça. Teto padrão 1.000 AIC (US$ 10) por run; `gh aw forecast` estima o mês. No ARC, o sidecar DinD roda privilegiado por padrão. Um lead da freenet baixou o teto para 100 AIC / 15 turns / 10 min e não usaria o mesmo padrão para mudar código. Teste: um workflow de triagem num repo seu, com teto baixo e Environment exigindo aprovação no job de escrita; medir gasto real vs. o forecast.",
+    "resumo": "Agente começa só com leitura; quem escreve é outro job, com token próprio, firewall e job de detecção de ameaça. Teto padrão 1.000 AIC (US$ 10) por run; `gh aw forecast` estima o mês. No ARC, o sidecar DinD roda privilegiado por padrão. Um lead da freenet baixou o teto para 100 AIC / 15 turns / 10 min e não usaria o mesmo padrão para mudar código. o forecast.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -77,7 +77,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-12",
     "titulo": "AI Engineer: Lydia Hallie (Anthropic) repensa as práticas do Claude Code",
     "url": "https://www.youtube.com/watch?v=vlfCjWuv4es",
-    "resumo": "A tese da palestra é que o que foi acumulado no setup no último ano hoje segura o modelo, em vez de ajudar. Teste: listar regras, hooks e skills do seu Claude Code/Grok, desligar as que só repetem o que o modelo já faz e medir passos e desvios numa tarefa conhecida.",
+    "resumo": "A tese da palestra é que o que foi acumulado no setup no último ano hoje segura o modelo, em vez de ajudar.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -104,7 +104,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-12",
     "titulo": "AI Engineer: o código do agente saiu de graça, a manutenção não (Dmitry Buykin, Maersk)",
     "url": "https://www.youtube.com/watch?v=oeknLUsN_GE",
-    "resumo": "O que aparece meses depois, quando a maior parte do código de produção já veio de agente. Teste: numa área do app ou do custom-skills gerada por agente, medir tempo de mudança e falhas de regressão contra um módulo escrito por você.",
+    "resumo": "O que aparece meses depois, quando a maior parte do código de produção já veio de agente.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -117,7 +117,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-12",
     "titulo": "AI Engineer: não envie setting de LLM que só ganha no papel (DigitalOcean)",
     "url": "https://www.youtube.com/watch?v=cWrYEBlWpcY",
-    "resumo": "Ajuste que brilha no paper muitas vezes não é o que o usuário vê no hardware de produção. Teste: repetir um serving local com o setting “vencedor” do README e com o padrão, na sua máquina, e medir latência e qualidade em 20 prompts reais.",
+    "resumo": "Ajuste que brilha no paper muitas vezes não é o que o usuário vê no hardware de produção.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -143,7 +143,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-12",
     "titulo": "UAEF: avaliação em loop fechado, independente de framework",
     "url": "https://aws.amazon.com/blogs/machine-learning/uaef-a-framework-agnostic-system-for-closed-loop-evaluation-of-ai-agents/",
-    "resumo": "Sistema da AWS para avaliar agentes em ciclo fechado, sem amarrar o harness. Teste: descrever 5 tarefas do seu fluxo com critério de aceite e rodar duas voltas (falha → correção) medindo se o loop registra a evidência.",
+    "resumo": "Sistema da AWS para avaliar agentes em ciclo fechado, sem amarrar o harness.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -157,7 +157,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-12",
     "titulo": "Agentes autônomos com Amazon Bedrock e Spring AI",
     "url": "https://aws.amazon.com/blogs/machine-learning/build-autonomous-ai-agents-with-amazon-bedrock-and-spring-ai/",
-    "resumo": "Guia para Java: tool calling, memória de conversa, resiliência e padrão multiagente. Teste: um agente Spring AI mínimo com uma ferramenta sua no Bedrock e medir retry e o que fica na memória entre turnos.",
+    "resumo": "Guia para Java: tool calling, memória de conversa, resiliência e padrão multiagente.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -171,7 +171,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-12",
     "titulo": "OpenAI Codex no Amazon Bedrock",
     "url": "https://aws.amazon.com/blogs/machine-learning/openai-codex-on-amazon-bedrock/",
-    "resumo": "Guia de acesso, governança e custo para quem vai oferecer Codex com Bedrock no backend. Teste: só leitura por enquanto: anotar o que mudaria no seu controle de acesso e de custo se o Codex passasse a sair pelo Bedrock.",
+    "resumo": "Guia de acesso, governança e custo para quem vai oferecer Codex com Bedrock no backend.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -185,7 +185,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-12",
     "titulo": "Arquitetura de agente multimodal (voz, visão, ferramentas e memória)",
     "url": "https://www.youtube.com/watch?v=gg-gXO0tIUY",
-    "resumo": "Google Cloud Tech, fechamento da 1ª temporada: o que separa um agente multimodal de um chatbot com voz e visão grudados. Teste: desenhar no papel o caminho voz→ferramenta→memória do seu agente e marcar onde hoje não há estado persistente.",
+    "resumo": "Google Cloud Tech, fechamento da 1ª temporada: o que separa um agente multimodal de um chatbot com voz e visão grudados.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -198,7 +198,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-12",
     "titulo": "Achar falha de agente em produção antes do usuário (Daily Dose of DS)",
     "url": "https://blog.dailydoseofds.com/p/find-production-agent-failures-before",
-    "resumo": "Walkthrough de como achar falha de agente de produção antes de ela chegar no usuário. Teste: numa semana de logs do seu agente, separar falha real, caso ambíguo e exceção e ver quantas o usuário veria primeiro.",
+    "resumo": "Walkthrough de como achar falha de agente de produção antes de ela chegar no usuário.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -224,7 +224,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-12",
     "titulo": "Treinar um modelo de decisão no estilo Jev do zero",
     "url": "https://towardsdatascience.com/a-jev-of-all-trades-build-and-train-a-jev-style-decision-model-from-scratch/",
-    "resumo": "Encaixa no dia dos decision models (Latent Space: https://latent.space/p/jev-revolution/ e https://latent.space/p/ainews-d-day-decision-models-day/). Teste: seguir o tutorial com um classificador pequeno (por exemplo, “essa tarefa precisa do modelo grande?”) e medir acerto em 50 casos seus.",
+    "resumo": "Encaixa no dia dos decision models (Latent Space: https://latent.space/p/jev-revolution/ e https://latent.space/p/ainews-d-day-decision-models-day/).",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -237,7 +237,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-12",
     "titulo": "“Are You Sure?” inverteu a resposta certa do Qwen2.5-1.5B em 2 de 3 vezes",
     "url": "https://towardsdatascience.com/are-you-sure-flipped-qwen25-15bs-right-answer-2-times-in-3/",
-    "resumo": "Mostra como um empurrão de linguagem quebra um modelo pequeno. Teste: no seu modelo local, repetir 20 perguntas com e sem “are you sure?” e contar quantas respostas certas viram erradas.",
+    "resumo": "Mostra como um empurrão de linguagem quebra um modelo pequeno.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -303,7 +303,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-12",
     "titulo": "Diff semântico de políticas formais com anti-unificação",
     "url": "https://aws.amazon.com/blogs/machine-learning/semantic-diffing-of-formal-policies-with-anti-unification/",
-    "resumo": "Diff textual de política formal marca mudança cosmética e esconde a que muda comportamento; o post mostra um diff simbólico determinístico com ferramenta open source. Teste: comparar duas versões de uma policy IAM sua com diff textual e com o método do post e ver qual pega a mudança de efeito.",
+    "resumo": "Diff textual de política formal marca mudança cosmética e esconde a que muda comportamento; o post mostra um diff simbólico determinístico com ferramenta open source.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -330,7 +330,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-12",
     "titulo": "Cloudflare escolheu QuePaxa, um algoritmo de consenso que ainda não tinha ido para produção",
     "url": "https://blog.cloudflare.com/choosing-quepaxa/",
-    "resumo": "Post explica o algoritmo e por que foi escolhido para um serviço experimental de consenso. Teste: só leitura, anotar em que o QuePaxa foge do Raft/Paxos que você já conhece.",
+    "resumo": "Post explica o algoritmo e por que foi escolhido para um serviço experimental de consenso.",
     "cor": "sem-cor",
     "temas": [
       "ING"
@@ -343,7 +343,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-12",
     "titulo": "Zillow: 100 milhões de notificações por dia com Step Functions Express",
     "url": "https://aws.amazon.com/blogs/architecture/how-zillow-runs-100-million-daily-notifications-on-aws-step-functions/",
-    "resumo": "Cada notificação é um workflow Express de vida curta, no lugar de mais de 10 geradores de campanha. Teste: só leitura, comparar com o jeito que você faria fan-out de evento no EKS.",
+    "resumo": "Cada notificação é um workflow Express de vida curta, no lugar de mais de 10 geradores de campanha.",
     "cor": "sem-cor",
     "temas": [
       "AWS"
@@ -369,7 +369,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-12",
     "titulo": "Detectar e se recuperar de silent data corruption no SageMaker HyperPod",
     "url": "https://aws.amazon.com/blogs/machine-learning/detecting-and-recovering-from-silent-data-corruption-on-amazon-sagemaker-hyperpod/",
-    "resumo": "Falta de GPU que devolve número errado, mas plausível, no treino distribuído; o post acrescenta três checagens a um loop PyTorch DDP. Teste: só leitura, a menos que você esteja treinando em cluster.",
+    "resumo": "Falta de GPU que devolve número errado, mas plausível, no treino distribuído; o post acrescenta três checagens a um loop PyTorch DDP.",
     "cor": "sem-cor",
     "temas": [
       "AWS"
@@ -382,7 +382,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-12",
     "titulo": "Atualizar o AWS Agent Registry com arquitetura baseada em push",
     "url": "https://aws.amazon.com/blogs/machine-learning/automating-aws-agent-registry-updates-with-push-based-architecture/",
-    "resumo": "CloudTrail, EventBridge, Lambda e AgentCore Identity para detectar mudança em servidor MCP e atualizar o registry. Teste: desenhar o mesmo fluxo para o inventário de MCP que você já usa e ver o que hoje só atualiza na mão.",
+    "resumo": "CloudTrail, EventBridge, Lambda e AgentCore Identity para detectar mudança em servidor MCP e atualizar o registry.",
     "cor": "sem-cor",
     "temas": [
       "AI",

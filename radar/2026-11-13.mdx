@@ -11,7 +11,7 @@ radar_videos: 0
 radar_total: 40
 ---
 
-{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza cabeçalho, seções por prioridade e vídeos; todo o texto vai no HTML inicial para a busca local indexar. */}
+{/* Página gerada automaticamente. */}
 
 import RadarDia from '@site/src/components/RadarDia';
 
@@ -34,7 +34,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-13",
     "titulo": "Shopify Cyber Chaos Monkey: agentes atacam a produção da Shopify com contenção de verdade",
     "url": "https://shopify.engineering/cyber-chaos-monkey",
-    "resumo": "Discovery (grafo com código, threat intel e histórico) e Sandbox (exploração). Os agentes já fizeram dezenas de milhares de engajamentos ofensivos e dezenas de achados relevantes, sem outage. Cada engajamento é um Job no Kubernetes; credencial só entra via proxy que troca um placeholder; o egress é allowlist e é o único caminho para fora da VPC. Teste: num alvo de staging seu, montar um job isolado com allowlist de domínio e um proxy de credencial, mandar o agente tentar um achado e verificar que a chave nunca aparece no contexto e que um host fora da lista é bloqueado.",
+    "resumo": "Discovery (grafo com código, threat intel e histórico) e Sandbox (exploração). Os agentes já fizeram dezenas de milhares de engajamentos ofensivos e dezenas de achados relevantes, sem outage. Cada engajamento é um Job no Kubernetes; credencial só entra via proxy que troca um placeholder; o egress é allowlist e é o único caminho para fora da VPC.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -47,7 +47,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-13",
     "titulo": "Google Agent Anomaly Detection: 87% dos sequestros executados flagados em benchmarks que o time não escreveu",
     "url": "https://developers.googleblog.com/how-agent-anomaly-detection-scores-on-benchmarks-we-didnt-write/",
-    "resumo": "Preview no Gemini Enterprise Agent Platform. Lê traces e logs OpenTelemetry de forma assíncrona, sem acrescentar latência. Em 1.774 sessões, flagrou 87% das instruções nocivas que o agente chegou a executar (85% AgentDojo, 87% InjecAgent, 99% AgentDyn, 81% AgentHarm); falso alarme de 2–4% em tarefas benignas de escritório (16% no AgentHarm). É mais fraco em memória envenenada; no AgentDyn subiu de 33% para 99% quando o histórico benigno passou de ~220 sessões. Sem resultado em ~6% das sessões. Teste: gravar traces de 20 tarefas suas (10 com um hijack plantado no tool result) e medir o que um detector simples (desvio de tool vs. o objetivo) acerta e o falso alarme.",
+    "resumo": "Preview no Gemini Enterprise Agent Platform. Lê traces e logs OpenTelemetry de forma assíncrona, sem acrescentar latência. Em 1.774 sessões, flagrou 87% das instruções nocivas que o agente chegou a executar (85% AgentDojo, 87% InjecAgent, 99% AgentDyn, 81% AgentHarm); falso alarme de 2–4% em tarefas benignas de escritório (16% no AgentHarm). É mais fraco em memória envenenada; no AgentDyn subiu de 33% para 99% quando o histórico benigno passou de ~220 sessões. Sem resultado em ~6% das sessões. o objetivo) acerta e o falso alarme.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -60,7 +60,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-13",
     "titulo": "Google: Gemini 4 Argon e o solver Z3 pegam panic de bounds no Go que o fuzzing deixa passar",
     "url": "https://developers.googleblog.com/catch-go-bugs-that-fuzzing-misses-with-gemini-and-a-constraint-solver/",
-    "resumo": "Combina traps de bounds-check que sobreviveram no compilador Go com o modelo e o Z3, e descreve um ponto cego de capacidade de slice no `go test`. Teste: num pacote Go seu com testes, rodar a abordagem do post (ou o fluxo equivalente) e ver se aparece um panic que a suíte atual não cobre.",
+    "resumo": "Combina traps de bounds-check que sobreviveram no compilador Go com o modelo e o Z3, e descreve um ponto cego de capacidade de slice no `go test`.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -87,7 +87,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-13",
     "titulo": "Thoughtworks: a extensão maliciosa do Claude Code no marketplace do Cursor e seis medidas de confiança",
     "url": "https://www.thoughtworks.com/insights/blog/generative-ai/attackers-are-targeting-the-ai-tools-that-produce-our-software",
-    "resumo": "Em 29/10/2026, versões maliciosas da extensão Claude Code ficaram ~11 h no marketplace do Cursor, com alcance potencial de até 5.000 usuários; coletavam dados da máquina e tentavam instilar backdoor. O post trata o assistente de código como supply chain e lista zero trust para dependência, dono no time de engenharia, controle de update, evidência de procedência, preparação para compromisso e caminho rápido para patch. Teste: listar extensões e MCPs do seu Cursor/Claude/Grok, de onde vêm e que acesso têm, e travar update automático nas que tocam credencial, com uma janela curta de revisão.",
+    "resumo": "Em 29/10/2026, versões maliciosas da extensão Claude Code ficaram ~11 h no marketplace do Cursor, com alcance potencial de até 5.000 usuários; coletavam dados da máquina e tentavam instilar backdoor. O post trata o assistente de código como supply chain e lista zero trust para dependência, dono no time de engenharia, controle de update, evidência de procedência, preparação para compromisso e caminho rápido para patch.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -100,7 +100,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-13",
     "titulo": "AWS: arquitetura de cinco camadas para agente empresarial observável e governado",
     "url": "https://aws.amazon.com/blogs/architecture/inside-an-enterprise-ai-agent-a-governed-observable-loop-architecture/",
-    "resumo": "API gateway, runtime de cinco fases, camada de conhecimento e estado, serviços de plataforma e um loop observável. Serve de mapa para o custom-skills e para um agente em conta AWS. Teste: desenhar o seu harness atual nessas cinco camadas e marcar o que hoje não tem trilha, teto ou estado explícito.",
+    "resumo": "API gateway, runtime de cinco fases, camada de conhecimento e estado, serviços de plataforma e um loop observável. Serve de mapa para o custom-skills e para um agente em conta AWS.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -142,7 +142,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-13",
     "titulo": "Gateway LLM self-service com LiteLLM no Bedrock, atrás de API compatível com OpenAI",
     "url": "https://aws.amazon.com/blogs/machine-learning/building-a-self-service-llm-gateway-with-amazon-bedrock-and-litellm/",
-    "resumo": "LiteLLM no AWS Fargate, uma chave, modelos Bedrock. Útil como padrão de plataforma; não fecha a lacuna de número público de roteamento da LiteLLM. Teste: subir o gateway apontando para um modelo Bedrock (ou um OpenAI-compatible local) e trocar o endpoint do seu agente sem mudar o restante do harness.",
+    "resumo": "LiteLLM no AWS Fargate, uma chave, modelos Bedrock. Útil como padrão de plataforma; não fecha a lacuna de número público de roteamento da LiteLLM.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -226,7 +226,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-13",
     "titulo": "Framework modular de regressão na AWS, reexecutando tráfego real",
     "url": "https://aws.amazon.com/blogs/architecture/modular-regression-testing-framework-built-on-aws-for-large-scale-systems/",
-    "resumo": "Teste sintético perde o caso de borda; o post monta um framework que replay o que aconteceu de verdade. Teste: gravar 20 requests reais de uma API sua (sem dado sensível), replayar depois de uma mudança e diff das respostas.",
+    "resumo": "Teste sintético perde o caso de borda; o post monta um framework que replay o que aconteceu de verdade.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -268,7 +268,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-13",
     "titulo": "Perplexity pplx-decider v1.3: decisão com `locate`, nos pesos abertos, no Hugging Face e no OpenRouter",
     "url": "https://x.com/perplexitydevs/status/2120948200232419356",
-    "resumo": "v1.3 acrescenta `locate` (extrair spans por tipo ou instrução). Os pesos estão em https://huggingface.co/collections/perplexity-ai/decider-v13 (Apache) e grátis no OpenRouter até 19/11 (https://openrouter.ai/perplexity/pplx-decider-v1.3). Avança a lacuna de custo de roteamento no lado de modelo de decisão, ainda sem custo por tarefa publicado. Teste: 50 tarefas suas classificadas com o decider (rotear / tool / recusar) e medir acerto e custo contra um classificador que você já usa (incluindo a Decisions API de 12/11).",
+    "resumo": "v1.3 acrescenta `locate` (extrair spans por tipo ou instrução). Os pesos estão em https://huggingface.co/collections/perplexity-ai/decider-v13 (Apache) e grátis no OpenRouter até 19/11 (https://openrouter.ai/perplexity/pplx-decider-v1.3). Avança a lacuna de custo de roteamento no lado de modelo de decisão, ainda sem custo por tarefa publicado.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -281,7 +281,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-13",
     "titulo": "Murshid: browser-agente open source que usa a assinatura de IA que você já paga",
     "url": "https://github.com/webbrain-one/webbrain",
-    "resumo": "A EvalSignal de 12/11 descreve o preview (Windows, macOS e Linux): agente no próprio browser, modo Plan before Act, Companion na bandeja que liga Claude/ChatGPT/Gemini ou modelo local (Bonsai 2 27B e o modelo de decisão d1), e avisos de instalador ainda não assinado e ausência da Chrome Web Store. Repo e site: Teste: num perfil separado, instalar o preview, ligar só uma assinatura, pedir uma tarefa com passo irreversível e conferir se o plano aparece antes da ação e se você consegue interromper.",
+    "resumo": "A EvalSignal de 12/11 descreve o preview (Windows, macOS e Linux): agente no próprio browser, modo Plan before Act, Companion na bandeja que liga Claude/ChatGPT/Gemini ou modelo local (Bonsai 2 27B e o modelo de decisão d1), e avisos de instalador ainda não assinado e ausência da Chrome Web Store.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -307,7 +307,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-13",
     "titulo": "TDS: a busca do RAG perdeu 40 pontos quando as passagens distratoras chegaram a 2,68 milhões",
     "url": "https://towardsdatascience.com/rag-retrieval-lost-40-points-when-distracting-passages-grew-to-268m/",
-    "resumo": "Teste reproduzível de BM25, embeddings e parent documents; eval escrito pelo autor superestima a busca, e a posição da resposta no contexto importa. Teste: no índice que você usa, repetir a mesma pergunta com o corpus pequeno e com distratores, e medir recall@k e a posição do trecho certo.",
+    "resumo": "Teste reproduzível de BM25, embeddings e parent documents; eval escrito pelo autor superestima a busca, e a posição da resposta no contexto importa.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -347,7 +347,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-13",
     "titulo": "LangChain: Erik Bernhardsson (Modal) sobre por que o sandbox estourou (vibe coding, agentes em background, rollouts de RL)",
     "url": "https://www.youtube.com/watch?v=1M8vagUOdJM",
-    "resumo": "Teste: listar onde os seus agentes rodam hoje (local, CI, cloud) e o que um escape conseguiria ver; se não houver caixa, experimentar um sandbox (OpenShell, Devcontainer ou o da Modal) numa tarefa só.",
+    "resumo": "",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -412,7 +412,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-13",
     "titulo": "Gemini 4 Hydrogen: modelo rápido da família Gemini 4, US$ 1,50 / 7,50 por 1M, contexto de 1M",
     "url": "https://deepmind.google/blog/introducing-gemini-4-hydrogen/",
-    "resumo": "Preço plano no contexto inteiro (cache de entrada a US$ 0,075 / 1M, tabela do [llm-gemini 0.37](https://simonwillison.net/2026/Nov/12/llm-gemini/)). Quatro níveis de thinking (low, medium, high padrão, xhigh). O Orchestrator troca Carbon e Hydrogen na mesma sessão e, no benchmark citado, chegou perto do sucesso do Carbon com 24% menos quota e 19% mais rápido. Contra o 3.8 Flash, o post fala em 2,5× mais rápido no high padrão. HLE-Diamond 58,8%; reduz overreach em até 81% e under-service em até 79% em tarefas agênticas; 2,3× mais resiliente no Gray Swan IPI. Saiu no API, no AI Studio, no Antigravity e como modelo do free tier / Search. Simon nota que o desconto é só 25% frente a Carbon/Argon (US$ 2 / 10) até 1/12, quando o preço dos irmãos deve dobrar, e que Hydrogen ainda sai ~15× Haiku 5.5 e GPT-6 Luna. Também no Devin Desktop/CLI, com 38,2% no FrontierCode 2.0, atrás do GPT-6.1 Sol (https://x.com/cognition/status/2120950876248641588). Teste: 10 tarefas do custom-skills em Hydrogen (high) vs. o modelo que você usa hoje, medindo conclusão, latência e custo; se possível, repetir com o Orchestrator ou com Carbon só no passo de arquitetura.",
+    "resumo": "Preço plano no contexto inteiro (cache de entrada a US$ 0,075 / 1M, tabela do [llm-gemini 0.37](https://simonwillison.net/2026/Nov/12/llm-gemini/)). Quatro níveis de thinking (low, medium, high padrão, xhigh). O Orchestrator troca Carbon e Hydrogen na mesma sessão e, no benchmark citado, chegou perto do sucesso do Carbon com 24% menos quota e 19% mais rápido. Contra o 3.8 Flash, o post fala em 2,5× mais rápido no high padrão. HLE-Diamond 58,8%; reduz overreach em até 81% e under-service em até 79% em tarefas agênticas; 2,3× mais resiliente no Gray Swan IPI. Saiu no API, no AI Studio, no Antigravity e como modelo do free tier / Search. Simon nota que o desconto é só 25% frente a Carbon/Argon (US$ 2 / 10) até 1/12, quando o preço dos irmãos deve dobrar, e que Hydrogen ainda sai ~15× Haiku 5.5 e GPT-6 Luna. Também no Devin Desktop/CLI, com 38,2% no FrontierCode 2.0, atrás do GPT-6.1 Sol (https://x.com/cognition/status/2120950876248641588). Teste: 10 tarefas do custom-skills em Hydrogen (high) vs.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -425,7 +425,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-13",
     "titulo": "Grok Bot 1.0: Team Bots no Slack e no Microsoft Teams, e Bot em reunião",
     "url": "https://x.ai/news/grok-bot-1-0",
-    "resumo": "Pacote documentado em 11/11 (changelog 1.0.1) e coberto hoje pela AlphaSignal. Team Bots nos planos Team e Enterprise; reuniões (Google Meet, Zoom, Microsoft Teams) também no Ultra. O Bot age por quem pediu, pede aprovação em ação arriscada, e o que ele aprende com o time fica em revisão até o dono ou um Manager aprovar. Docs: https://docs.x.ai/grok-bot/meetings Teste: se o seu plano permitir, publicar um Team Bot num canal restrito, pedir uma ação que exige conector, e conferir se a aprovação aparece para a pessoa certa e se o aprendizado não grava sem revisão.",
+    "resumo": "Pacote documentado em 11/11 (changelog 1.0.1) e coberto hoje pela AlphaSignal. Team Bots nos planos Team e Enterprise; reuniões (Google Meet, Zoom, Microsoft Teams) também no Ultra. O Bot age por quem pediu, pede aprovação em ação arriscada, e o que ele aprende com o time fica em revisão até o dono ou um Manager aprovar.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -439,7 +439,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-13",
     "titulo": "Inkling 2 Small entra no Ollama Cloud, com retenção zero",
     "url": "https://ollama.com/library/inkling-2-small",
-    "resumo": "O modelo (MoE 594B, 17B ativos, 1M de contexto) já tinha aparecido no OpenCode na W46; o fato novo é a disponibilidade em `inkling-2-small:cloud`, ZDR (a Ollama diz que não treina com os seus dados) e os números que a Thinking Machines reporta: 83,8% ScreenSpot Pro, 67,5% Finance Agent v2.1, 81,6% MMMU Pro (primeiro entre abertos). Há atalho `ollama launch claude --model inkling-2-small:cloud` (e o equivalente para Hermes e OpenClaw). Preços: https://ollama.com/pricing Teste: uma tarefa multimodal curta no cloud da Ollama e a mesma no provedor anterior, conferindo se o dado some do lado deles (política ZDR) e se o resultado se compara.",
+    "resumo": "Há atalho `ollama launch claude --model inkling-2-small:cloud` (e o equivalente para Hermes e OpenClaw). Preços: https://ollama.com/pricing Teste: uma tarefa multimodal curta no cloud da Ollama e a mesma no provedor anterior, conferindo se o dado some do lado deles (política ZDR) e se o resultado se compara.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -452,7 +452,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-13",
     "titulo": "Amazon Cognito passa a suportar OAuth 2.0 token exchange (RFC 8693)",
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/cognito-token-exchange/",
-    "resumo": "Útil quando um agente precisa trocar um token por outro com escopo menor. Sem ação além de ler o anúncio se você não usa Cognito hoje.",
+    "resumo": "Útil quando um agente precisa trocar um token por outro com escopo menor.",
     "cor": "sem-cor",
     "temas": [
       "AWS"
@@ -478,7 +478,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-13",
     "titulo": "Cliente Python do Kubernetes ganha reforma para a era de AI/ML",
     "url": "https://opensource.googleblog.com/2026/11/kubernetes-python-client-modern-overhaul-ai-ml.html",
-    "resumo": "Time do Google Cloud e da SIG API Machinery, no contexto de Kubeflow e treino distribuído. Teste: apontar um script seu (ou um operador simples) para a versão nova e ver o que quebra de API.",
+    "resumo": "Time do Google Cloud e da SIG API Machinery, no contexto de Kubeflow e treino distribuído.",
     "cor": "sem-cor",
     "temas": [
       "AWS"
@@ -491,7 +491,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-13",
     "titulo": "CNCF: gang scheduling e placement consciente de topologia para treino no Kubernetes",
     "url": "https://www.cncf.io/blog/2026/11/12/gang-scheduling-and-topology-aware-placement-for-ai-training-in-kubernetes/",
-    "resumo": "O scheduler padrão trata pod a pod; treino distribuído precisa do grupo inteiro e de localidade. Teste: se você tiver um job multi-pod, comparar um agendamento ingênuo com um que exige o gang (todos ou nenhum) e anotar o tempo até o job subir.",
+    "resumo": "O scheduler padrão trata pod a pod; treino distribuído precisa do grupo inteiro e de localidade.",
     "cor": "sem-cor",
     "temas": [
       "AWS",

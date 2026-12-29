@@ -11,7 +11,7 @@ radar_videos: 0
 radar_total: 28
 ---
 
-{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza cabeçalho, seções por prioridade e vídeos; todo o texto vai no HTML inicial para a busca local indexar. */}
+{/* Página gerada automaticamente. */}
 
 import RadarDia from '@site/src/components/RadarDia';
 
@@ -20,7 +20,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-23",
     "titulo": "(",
     "url": "https://www.infoq.com/news/2026/11/harness-new-operating-system/",
-    "resumo": ") — Manju Rajashekhar (Mad Labs): modelo + harness = agente; o harness é \"tudo que não é o modelo\" — tarefas, contexto, tools, estado, permissões, feedback e definição de pronto. Contexto funciona como memória virtual (\"dê um ponteiro, não o todo\"); execução como processos e permissões (\"instruções guiam, fronteiras enforçam\"). Testar: listar as sete responsabilidades do harness no seu AGENTS.md e marcar onde cada uma é implementada ou falta.",
+    "resumo": ") — Manju Rajashekhar (Mad Labs): modelo + harness = agente; o harness é \"tudo que não é o modelo\" — tarefas, contexto, tools, estado, permissões, feedback e definição de pronto. Contexto funciona como memória virtual (\"dê um ponteiro, não o todo\"); execução como processos e permissões (\"instruções guiam, fronteiras enforçam\").",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -71,7 +71,6 @@ import RadarDia from '@site/src/components/RadarDia';
     ],
     "tipo": "leitura",
     "destaque": false,
-    "linkRemovido": "rastreio-newsletter"
   },
   {
     "data": "2026-11-23",
@@ -131,7 +130,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-23",
     "titulo": "(",
     "url": "https://www.youtube.com/watch?v=JNexz3Tbiu8",
-    "resumo": ") — AI Engineer: o agente Pi tem as mesmas tools de um ano atrás, mas faz muito mais porque os modelos melhoraram; dados de sessão mostram menos correções. Testar: medir correções por sessão no seu harness antes de adicionar tools.",
+    "resumo": ") — AI Engineer: o agente Pi tem as mesmas tools de um ano atrás, mas faz muito mais porque os modelos melhoraram; dados de sessão mostram menos correções.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -188,7 +187,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-23",
     "titulo": "Harness adapters: adaptar o modelo ao seu harness com RL",
     "url": "https://huggingface.co/blog/harness-adapters-at-scale",
-    "resumo": "A Hugging Face treinou um LoRA por harness (Pi, Hermes Agent, OpenCode) com GRPO rodando dentro do próprio harness, sobre Qwen3.8-27B: no OpenCode o SWE-bench Pro difícil vai de 35,3% para 51,0% e o Terminal-Bench 2.1 de 47,6% para 52,4%, com 53–72% menos tool calls; há um super-adapter mesclado (peso ½) que melhora nos três harnesses e GGUF publicado. Testar: rodar o adaptador do OpenCode em GGUF no seu harness e medir tool calls e tokens por tarefa contra o modelo base.",
+    "resumo": "A Hugging Face treinou um LoRA por harness (Pi, Hermes Agent, OpenCode) com GRPO rodando dentro do próprio harness, sobre Qwen3.8-27B: no OpenCode o SWE-bench Pro difícil vai de 35,3% para 51,0% e o Terminal-Bench 2.1 de 47,6% para 52,4%, com 53–72% menos tool calls; há um super-adapter mesclado (peso ½) que melhora nos três harnesses e GGUF publicado.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -213,7 +212,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-23",
     "titulo": "HF: como construir e manter uma avaliação agêntica",
     "url": "https://huggingface.co/blog/agentic-evals",
-    "resumo": "Oito passos do claim ao score publicado, com oracle, agente no-op e atalho como testes do próprio eval — o atalho deles acertou a razão esperada nas oito tarefas sem ajustar nenhuma curva, o que obrigou a checar o ajuste e não só o resultado. Auditoria do Terminal-Bench mostra que trocar só o harness move a acurácia em até 29,9 pontos; pass@k e pass^k medem coisas diferentes e o erro padrão deve ser agrupado por tarefa. Testar: rodar oracle, no-op e um atalho no seu eval antes de comparar modelos.",
+    "resumo": "Oito passos do claim ao score publicado, com oracle, agente no-op e atalho como testes do próprio eval — o atalho deles acertou a razão esperada nas oito tarefas sem ajustar nenhuma curva, o que obrigou a checar o ajuste e não só o resultado. Auditoria do Terminal-Bench mostra que trocar só o harness move a acurácia em até 29,9 pontos; pass@k e pass^k medem coisas diferentes e o erro padrão deve ser agrupado por tarefa.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -226,7 +225,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-23",
     "titulo": "Google: por que a demo de agente quebra em produção",
     "url": "https://www.youtube.com/watch?v=BKVDdL1InsA",
-    "resumo": "Cinco engenheiros do Google desmontam o blueprint de quatro camadas — Learn, Guard, Review e Score: mapas de contexto e memória persistente em markdown, skills com disclosure progressivo em três estágios (descoberta, ativação, execução), guardrails determinísticos com git hooks, secret scanner e limite de retry para o agente não trapacear o teste verde, review multimodal e quatro padrões de avaliação (tool use, trajetória não determinística, memória multi-turno, handoff multiagente). Testar: marcar as quatro camadas no seu harness e atacar a que estiver vazia.",
+    "resumo": "Cinco engenheiros do Google desmontam o blueprint de quatro camadas — Learn, Guard, Review e Score: mapas de contexto e memória persistente em markdown, skills com disclosure progressivo em três estágios (descoberta, ativação, execução), guardrails determinísticos com git hooks, secret scanner e limite de retry para o agente não trapacear o teste verde, review multimodal e quatro padrões de avaliação (tool use, trajetória não determinística, memória multi-turno, handoff multiagente).",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -239,7 +238,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-23",
     "titulo": "Cole Medin: ataques que entram pelo agente de código",
     "url": "https://www.youtube.com/watch?v=0q0UbO4oqgQ",
-    "resumo": "Levantamento de ataques reais das últimas semanas que passam pela configuração do agente de código, mais uma skill gratuita que audita o setup inteiro (permissões, hooks, segredos). Testar: rodar a auditoria no seu ambiente e corrigir os achados antes do próximo commit.",
+    "resumo": "Levantamento de ataques reais das últimas semanas que passam pela configuração do agente de código, mais uma skill gratuita que audita o setup inteiro (permissões, hooks, segredos).",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -251,7 +250,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-23",
     "titulo": "LangChain abriu o Content Studio",
     "url": "https://www.youtube.com/watch?v=emId9_O2sU8",
-    "resumo": "Agente de design que roda no Slack e já produziu 3.000+ peças internas, agora open source sobre o Deep Agents: cada gráfico é uma página HTML e cada vídeo é uma timeline de animação, então o material continua editável e na marca; o vídeo mostra o deploy em três passos e um filme de 30s saindo do storyboard. Testar: subir no seu Slack com o brand book e pedir um card de lançamento em três tamanhos.",
+    "resumo": "Agente de design que roda no Slack e já produziu 3.000+ peças internas, agora open source sobre o Deep Agents: cada gráfico é uma página HTML e cada vídeo é uma timeline de animação, então o material continua editável e na marca; o vídeo mostra o deploy em três passos e um filme de 30s saindo do storyboard.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -264,7 +263,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-23",
     "titulo": "Thoughtworks: o ciclo de vida do contexto",
     "url": "https://www.thoughtworks.com/insights/blog/generative-ai/understanding-context-development-lifecycle",
-    "resumo": "Contexto tratado como ciclo de desenvolvimento — capturar, curar, entregar e medir — em vez de prompt avulso; é o vocabulário que falta para justificar a manutenção do vault e do AGENTS.md como infraestrutura.",
+    "resumo": "",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -290,7 +289,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-23",
     "titulo": "Kilo: quanto custa uma mudança de código aceita",
     "url": "https://blog.kilo.ai/p/what-does-an-accepted-ai-code-change",
-    "resumo": "Conta todas as tentativas até sair uma mudança que você aceitaria, em vez de medir só o primeiro diff — a mesma unidade de decisão que o custo por tarefa do Bedrock usa, aplicada a comparar Auto Efficient com modelo fixo.",
+    "resumo": "",
     "cor": "sem-cor",
     "temas": [
       "AI"

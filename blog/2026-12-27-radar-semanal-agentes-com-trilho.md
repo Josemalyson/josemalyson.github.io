@@ -7,11 +7,10 @@ tags: [radar-semanal, agentes-de-ia, seguranca, observabilidade]
 date: 2026-12-27
 ---
 
-Toda semana eu leio um volume grande de fontes de engenharia de software, IA
-aplicada e plataforma, e separo o que merece estudo do que é só ruído. A
-partir de agora, essa curadoria vira um post semanal aqui no site: poucos
-itens, cada um com o link para a fonte original e uma explicação curta do
-conceito por trás — para você decidir em minutos o que vale abrir e estudar.
+A curadoria semanal reúne fontes de engenharia de software, IA aplicada e
+plataforma e separa o que merece estudo do que é apenas ruído. Cada edição
+traz poucos itens, com link para a fonte original e explicação curta do
+conceito por trás, para leitura e seleção em minutos.
 
 O fio condutor desta primeira edição é um só: **agente de IA sem trilho
 apronta, e o trabalho de engenharia é construir o trilho** — guardrails,
@@ -72,18 +71,18 @@ documento original.
 
 Este guia reúne quatro técnicas usadas em sistemas reais para que a
 recuperação respeite as permissões de acesso — filtrar antes de recuperar,
-não depois de gerar. Se você está colocando RAG sobre base documental de
-empresa, este é o item da semana para estudar com calma.
+não depois de gerar. Para sistemas de RAG sobre base documental de
+empresa, é o item da semana para estudo detalhado.
 
 Fonte: [How to build permission-aware RAG — Daily Dose of Data Science](https://blog.dailydoseofds.com/p/how-to-build-permission-aware-rag)
 
-## Avaliação boa começa com 50 casos julgados por você
+## Avaliação boa começa com 50 casos julgados por especialistas
 
-Como saber se um modelo ou agente está bom na sua tarefa, e não no benchmark
-dos outros? O método descrito pela Kilo é simples e replicável: pegue 50
-casos que você, especialista, já julgou; deixe o modelo julgar os mesmos
-casos sem ver suas respostas; as divergências voltam para você e é nelas que
-o critério fica explícito.
+A questão central é saber se um modelo ou agente está bom na tarefa em
+questão, e não apenas no benchmark de terceiros. O método descrito pela
+Kilo é simples e replicável: especialistas julgam 50 casos; o modelo julga
+os mesmos casos sem ver essas respostas; as divergências retornam para
+análise, e é nelas que o critério fica explícito.
 
 O relato citado é forte: a Bridgewater chegou a 84,7% contra 78,2% de um
 modelo de fronteira depois de treinar no julgamento interno. E os 50 casos
@@ -100,17 +99,16 @@ sem nenhum erro em log. A observabilidade quebra em silêncio justamente na
 fronteira assíncrona.
 
 O artigo do blog da CNCF explica como a propagação de contexto do
-OpenTelemetry funciona em mensageria e onde ela se perde. Se o seu sistema
-tem fila ou tópico no meio do caminho, vale conferir se os seus traces
+OpenTelemetry funciona em mensageria e onde ela se perde. Em sistemas com
+fila ou tópico no meio do caminho, a conferência relevante é se os traces
 atravessam essa fronteira ou morrem nela.
 
 Fonte: [When OpenTelemetry context survives a message broker and when it doesn't — CNCF](https://www.cncf.io/blog/2026/12/25/when-opentelemetry-context-survives-a-message-broker-and-when-it-doesnt/)
 
 ## Para assistir
 
-Dois vídeos da seleção da semana. Registro honesto: foram escolhidos por
-título e descrição, ainda não assisti nem transcrevi — o comentário abaixo é
-sobre a tese anunciada, não uma resenha.
+Dois vídeos da seleção da semana, escolhidos por título e descrição. O
+comentário abaixo trata da tese anunciada, não constitui resenha.
 
 - **[Linear CEO on Why Software Factories Miss the Point](https://www.youtube.com/watch?v=i2dEwBIu6-E)**
   (Peter Yang, entrevista com Karri Saarinen) — o contraponto necessário à
@@ -125,8 +123,8 @@ sobre a tese anunciada, não uma resenha.
 
 ## Fechando
 
-Se eu tivesse que resumir a semana numa frase: o modelo é a parte fácil; o
-difícil — e o que diferencia sistema sério de demonstração — é tudo o que
-cerca o modelo. Permissão mínima, segredo fora de alcance, diff antes de
-gravar, avaliação com régua própria e trace que atravessa a fila. É isso que
-eu vou continuar estudando e trazendo para cá, toda semana.
+O resumo da semana cabe numa frase: o modelo é a parte fácil; o difícil —
+e o que diferencia sistema sério de demonstração — é tudo o que cerca o
+modelo. Permissão mínima, segredo fora de alcance, diff antes de gravar,
+avaliação com régua própria e trace que atravessa a fila são os temas que
+seguem em estudo nas próximas edições.

@@ -11,7 +11,7 @@ radar_videos: 0
 radar_total: 43
 ---
 
-{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza cabeçalho, seções por prioridade e vídeos; todo o texto vai no HTML inicial para a busca local indexar. */}
+{/* Página gerada automaticamente. */}
 
 import RadarDia from '@site/src/components/RadarDia';
 
@@ -32,7 +32,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-20",
     "titulo": "AgentCore harness adota o Strands: defaults de tarefa, caching e lifecycle hooks",
     "url": "https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-harness-adds-strands-harness-defaults-built-in-tools-and-lifecycle-hooks/",
-    "resumo": "O harness do AgentCore passa a rodar no Strands, com modelo recomendado, defaults orientados a tarefa, prompt caching automático, gestão proativa de contexto e tools embutidas. Testar: rodar a mesma tarefa no harness e no seu laço caseiro e comparar tokens de contexto e número de turnos.",
+    "resumo": "O harness do AgentCore passa a rodar no Strands, com modelo recomendado, defaults orientados a tarefa, prompt caching automático, gestão proativa de contexto e tools embutidas.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -58,7 +58,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-20",
     "titulo": "Spotify: quando dá para shippar só com evals offline",
     "url": "https://engineering.atspotify.com/2026/11/when-can-you-ship-on-offline-evals-alone/",
-    "resumo": "Critério para trocar A/B lento por eval offline: o post separa quando o eval prediz produção e quando ele só mede o que você já sabe medir. Testar: rodar seu eval offline nas últimas 20 decisões de produção e contar quantas ele teria acertado.",
+    "resumo": "",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -82,7 +82,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-20",
     "titulo": "Object enrichments no GCS: virar dado não estruturado em contexto de agente",
     "url": "https://cloud.google.com/blog/products/storage-data-transfer/cost-effective-ai-context-extraction-from-unstructured-gcs-data/",
-    "resumo": "Extração de contexto de PDF, imagem, vídeo e áudio direto no bucket, com custo por objeto — a etapa que falta entre o data lake e o índice do agente. Testar: enriquecer 100 PDFs seus e comparar o que o agente responde com o texto bruto versus com o enriquecido.",
+    "resumo": "Extração de contexto de PDF, imagem, vídeo e áudio direto no bucket, com custo por objeto — a etapa que falta entre o data lake e o índice do agente.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -95,7 +95,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-20",
     "titulo": "AgentCore runtime com virtualização aninhada (KVM)",
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-nested-virtualization/",
-    "resumo": "A sessão do agente pode rodar a própria VM ou emulador por dentro com KVM — o que destrava agente que testa app mobile, sistema operacional ou firmware. Testar: subir um emulador Android dentro de uma sessão e medir tempo de boot contra a sua máquina.",
+    "resumo": "A sessão do agente pode rodar a própria VM ou emulador por dentro com KVM — o que destrava agente que testa app mobile, sistema operacional ou firmware.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -171,7 +171,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-20",
     "titulo": "Claude Code e outros agentes rodando na nuvem 24/7",
     "url": "https://towardsdatascience.com/how-to-run-claude-code-and-other-coding-agents-in-the-cloud-247/",
-    "resumo": "Dois caminhos: o ambiente de nuvem do próprio Claude Code ou servidor alugado com controle total. Testar: mover uma tarefa recorrente sua para um servidor e medir o que quebra quando ninguém está olhando.",
+    "resumo": "Dois caminhos: o ambiente de nuvem do próprio Claude Code ou servidor alugado com controle total.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -183,7 +183,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-20",
     "titulo": "Token fraud: quando o gasto do seu produto de IA é roubado",
     "url": "https://simonwillison.net/2026/Nov/20/token-fraud-is-here-and-its-bad/",
-    "resumo": "Caso da ChatPRD: conta e créditos de token virando alvo de fraude, com o padrão de abuso que só aparece na fatura. Testar: olhar a série de consumo por usuário do seu app e procurar o padrão de rajada que não bate com uso humano.",
+    "resumo": "Caso da ChatPRD: conta e créditos de token virando alvo de fraude, com o padrão de abuso que só aparece na fatura.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -195,7 +195,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-20",
     "titulo": "Claude Code com AWS MCP Server e skills sem vazar segredo no chat",
     "url": "https://www.youtube.com/watch?v=doWO-WBk0A4",
-    "resumo": "Monta o MCP Server da AWS mais o Agent Toolkit e mostra uma skill mantendo o segredo fora da conversa do agente — mesmo padrão de guardrail que você usa no vault. Testar: instalar o aws-core e pedir uma leitura de credencial para ver onde o valor aparece.",
+    "resumo": "Testar: instalar o aws-core e pedir uma leitura de credencial para ver onde o valor aparece.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -523,7 +523,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-20",
     "titulo": "RL agêntico multi-turno com Tunix e Gemma 4 em TPUs",
     "url": "https://developers.googleblog.com/multi-turn-agentic-reinforcement-learning-with-tunix-and-gemma-4-on-google-tpus/",
-    "resumo": "Receita de RL em várias rodadas sobre modelo aberto, rodando em TPU — o caminho para treinar o agente na própria trajetória, não só no resultado final. Testar: treinar um turno de uma tarefa sua com recompensa por passo e comparar com o modelo só com prompt.",
+    "resumo": "Receita de RL em várias rodadas sobre modelo aberto, rodando em TPU — o caminho para treinar o agente na própria trajetória, não só no resultado final.",
     "cor": "sem-cor",
     "temas": [
       "AI"

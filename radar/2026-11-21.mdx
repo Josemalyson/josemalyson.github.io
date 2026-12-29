@@ -11,7 +11,7 @@ radar_videos: 0
 radar_total: 62
 ---
 
-{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza cabeçalho, seções por prioridade e vídeos; todo o texto vai no HTML inicial para a busca local indexar. */}
+{/* Página gerada automaticamente. */}
 
 import RadarDia from '@site/src/components/RadarDia';
 
@@ -45,7 +45,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "Clairic: 98% de acerto em 72,8% das perguntas com corte de confiança",
     "url": "https://towardsdatascience.com/clairic-hit-98-accuracy-on-728-of-questions-via-confidence-scores/",
-    "resumo": "Modelo pequeno (System One, da Cloudflare) resolve o caso fácil e roteia o resto para um LLM maior com cutoff de 0,9 — cascata com número publicado. Testar: aplicar o mesmo cutoff no seu roteador e medir quanto do tráfego fica no modelo barato sem perder acerto.",
+    "resumo": "Modelo pequeno (System One, da Cloudflare) resolve o caso fácil e roteia o resto para um LLM maior com cutoff de 0,9 — cascata com número publicado.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -57,7 +57,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "Cinco guardrails que limitam o dano de um agente, com pytest",
     "url": "https://towardsdatascience.com/five-guardrails-that-limit-the-damage-an-ai-agent-can-do/",
-    "resumo": "Argumentos Pydantic estritos, allowlist de tools, SQLite read-only, teto de passos e escrita confirmada, cada um verificado por teste — cinco testes em 0,68s. Testar: portar os cinco para o seu harness e medir quantas ações destrutivas o teste pega antes do agente rodar.",
+    "resumo": "Argumentos Pydantic estritos, allowlist de tools, SQLite read-only, teto de passos e escrita confirmada, cada um verificado por teste — cinco testes em 0,68s.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -69,7 +69,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "Wind tunnel para data agents: testar contra dados simulados",
     "url": "https://cloud.google.com/blog/products/data-analytics/a-data-simulator-to-test-agents/",
-    "resumo": "Simulador de dados de armazém para desenvolver e avaliar agente de dados sem tocar em produção — a camada de teste que falta entre o prompt e o dashboard. Testar: gerar um simulador do seu esquema e rodar as 20 perguntas mais comuns contra ele antes de liberar o agente no dado real.",
+    "resumo": "Simulador de dados de armazém para desenvolver e avaliar agente de dados sem tocar em produção — a camada de teste que falta entre o prompt e o dashboard.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -94,7 +94,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "Chaves de API vazando de protótipo para agente de código",
     "url": "https://cloud.google.com/blog/topics/developers-practitioners/how-to-fix-your-teams-api-keys/",
-    "resumo": "O caminho comum (colar a chave do AI Studio dentro do agente para prototipar) é a origem do vazamento; o post trata a higiene de chave como problema de equipe, não de disciplina individual. Testar: varrer seus repos e histórico de agente por chave em texto claro e trocar por variável de ambiente com escopo mínimo.",
+    "resumo": "O caminho comum (colar a chave do AI Studio dentro do agente para prototipar) é a origem do vazamento; o post trata a higiene de chave como problema de equipe, não de disciplina individual.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -119,7 +119,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "Cole Medin: fábrica de software de IA entregando ideia ao vivo",
     "url": "https://www.youtube.com/watch?v=IsWEWB-Ownk",
-    "resumo": "Mostra o fluxo inteiro de uma fábrica de software com agente: pedido bruto, planejamento, quebra em partes, construção e verificação de cada uma, com o humano entrando só em pontos definidos. Testar: replicar a quebra em partes no seu fluxo e medir quantas etapas voltam para revisão humana.",
+    "resumo": "Mostra o fluxo inteiro de uma fábrica de software com agente: pedido bruto, planejamento, quebra em partes, construção e verificação de cada uma, com o humano entrando só em pontos definidos.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -132,7 +132,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "ZazenCodes: cinco ferramentas de economia de token para agente de código",
     "url": "https://www.youtube.com/watch?v=Z4R8KfzaC5s",
-    "resumo": "Setup completo de RTK, Ponytail, Headroom e outras duas ferramentas que comprimem saída e contexto do agente — exatamente a camada 5 da sua lista de alavancas de custo. Testar: instalar uma por vez no harness e medir tokens totais e número de novas tentativas, não só o custo.",
+    "resumo": "Testar: instalar uma por vez no harness e medir tokens totais e número de novas tentativas, não só o custo.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -144,7 +144,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "Web AI na borda: busca vetorial local, Gemma 4 e roteamento híbrido",
     "url": "https://www.youtube.com/watch?v=ugmCis5nuF8",
-    "resumo": "Como rodar modelo e índice vetorial no navegador e decidir na hora o que fica local e o que vai para a nuvem — o mesmo problema de roteamento que você resolve no vault, um nível abaixo. Testar: subir um índice vetorial local com Gemma e medir latência e custo contra a chamada remota nas mesmas perguntas.",
+    "resumo": "Testar: subir um índice vetorial local com Gemma e medir latência e custo contra a chamada remota nas mesmas perguntas.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -156,7 +156,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "Agente que revisa arquitetura de nuvem no lugar do whiteboard",
     "url": "https://www.youtube.com/watch?v=t2Rn435gLbU",
-    "resumo": "AWS Developers mostra agente fazendo revisão Well-Architected: levanta decisões não documentadas, aponta achados e devolve diagrama — antes era sessão de horas com cliente. Testar: apontar o agente para um dos seus projetos e comparar os achados com a sua própria lista de riscos.",
+    "resumo": "AWS Developers mostra agente fazendo revisão Well-Architected: levanta decisões não documentadas, aponta achados e devolve diagrama — antes era sessão de horas com cliente.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -181,7 +181,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "IA local em produção: qual hardware, engine e quantização escolher",
     "url": "https://www.youtube.com/watch?v=GKSQYbELDzw",
-    "resumo": "Palestra do CODE Summit 2026 sobre escolher a pilha de modelo local para carga real: hardware, motor de inferência e quantização, com o que muda em latência e qualidade. Testar: rodar a mesma tarefa no seu modelo local em duas quantizações e comparar qualidade da resposta com o custo por token.",
+    "resumo": "Palestra do CODE Summit 2026 sobre escolher a pilha de modelo local para carga real: hardware, motor de inferência e quantização, com o que muda em latência e qualidade.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -193,7 +193,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "LangSmith: quatro atualizações para gerir agentes em produção",
     "url": "https://www.youtube.com/watch?v=G-4VnMltDlc",
-    "resumo": "Times que tinham um ou dois agentes agora têm dezenas, feitos por equipes e frameworks diferentes — o vídeo percorre as quatro camadas que a LangChain colocou para gerir isso. Útil como checklist de inventário do que você já tem espalhado.",
+    "resumo": "Times que tinham um ou dois agentes agora têm dezenas, feitos por equipes e frameworks diferentes — o vídeo percorre as quatro camadas que a LangChain colocou para gerir isso.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -205,7 +205,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "Ramp: agente que escreve e entrega ~75% do código",
     "url": "https://www.youtube.com/watch?v=MDI81OaZAD4",
-    "resumo": "Zach Bruggeman conta a cultura de engenharia por trás da adoção: tooling compartilhado, sessões internas abertas e o que a empresa padronizou antes de deixar o agente escrever a maior parte do código. Referência direta para o seu AGENTS.md e gates.",
+    "resumo": "Zach Bruggeman conta a cultura de engenharia por trás da adoção: tooling compartilhado, sessões internas abertas e o que a empresa padronizou antes de deixar o agente escrever a maior parte do código.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -217,7 +217,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "Warp: engenheirar agentes de código como qualquer outro sistema",
     "url": "https://www.youtube.com/watch?v=0LeT996Hz3E",
-    "resumo": "Rodar agente local e prompt a um por vez limita throughput e torna custo, segurança e governança difíceis de gerir — argumento de quem transformou isso em infraestrutura. Bom contraponto ao seu uso local.",
+    "resumo": "Rodar agente local e prompt a um por vez limita throughput e torna custo, segurança e governança difíceis de gerir — argumento de quem transformou isso em infraestrutura.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -265,7 +265,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "NetworkChuck com Matt Pocock: como realmente programar com IA",
     "url": "https://www.youtube.com/watch?v=mU8WKII1gpk",
-    "resumo": "Pocock em formato de entrevista prática sobre o workflow de código com agente — vale cruzar com o guia Matt Pocock Skills que você mantém no vault. Conteúdo patrocinado, mas com método.",
+    "resumo": "Conteúdo patrocinado, mas com método.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -327,7 +327,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "CloudWatch Container Insights monitora Karpenter, KEDA, vLLM, KServe, SGLang, Ray e Knative",
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/cloudwatch-eks-kubernetes-tools/",
-    "resumo": "Dashboards prontos para as ferramentas open source que rodam no seu EKS — inclusive as de serving de modelo, que antes exigiam painel próprio. Testar: ligar no cluster e conferir se o dashboard de KEDA mostra a métrica que você hoje busca na mão.",
+    "resumo": "",
     "cor": "sem-cor",
     "temas": [
       "AWS"
@@ -339,7 +339,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "Add-on de observabilidade do EKS aceita sua própria telemetria OTel/Prometheus",
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/cloudwatch-eks-addon-custom-telemetry/",
-    "resumo": "O agente do CloudWatch que você já roda passa a aceitar métricas, traces e logs da sua aplicação — acaba a necessidade de um segundo coletor. Testar: apontar o add-on para o exporter que você já usa e comparar o custo de ingestão antes e depois.",
+    "resumo": "",
     "cor": "sem-cor",
     "temas": [
       "AWS"
@@ -351,7 +351,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "Filtro de telemetria no add-on do EKS: parar de pagar pelo que não usa",
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/cloudwatch-eks-otel-addon-filtering/",
-    "resumo": "Include e exclude por cluster para cortar métrica e log que ninguém consulta. Testar: listar o que você ingere hoje, aplicar filtro e medir a queda na fatura sem perder o painel que importa.",
+    "resumo": "Include e exclude por cluster para cortar métrica e log que ninguém consulta.",
     "cor": "sem-cor",
     "temas": [
       "AWS"
@@ -363,7 +363,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "S3 Vectors: metadado filtrável sobe de 2 KB para 40 KB por vetor",
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-vectors-raises-filterable-metadata-40kb-per-vector/",
-    "resumo": "Permite carregar categoria, permissão, timestamp e descrição no próprio vetor e filtrar por eles — muda o desenho de índice RAG que precisava de banco auxiliar para metadado. Testar: mover os filtros de permissão do seu índice para o metadado do vetor e medir recall e latência.",
+    "resumo": "Permite carregar categoria, permissão, timestamp e descrição no próprio vetor e filtrar por eles — muda o desenho de índice RAG que precisava de banco auxiliar para metadado.",
     "cor": "sem-cor",
     "temas": [
       "AWS"
@@ -387,7 +387,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "Lambda SQS FIFO: lote de até 10.000 mensagens",
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-10K-batch-size-SQSFIFO/",
-    "resumo": "Era 10, agora são 10.000 mensagens por invocação em modo provisionado — muda a conta de custo por mensagem e o desenho de consumidor FIFO. Testar: subir o batch no seu consumidor e medir custo por mensagem contra o tempo de processamento do lote.",
+    "resumo": "Era 10, agora são 10.000 mensagens por invocação em modo provisionado — muda a conta de custo por mensagem e o desenho de consumidor FIFO.",
     "cor": "sem-cor",
     "temas": [
       "AWS"
@@ -411,7 +411,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "MSK com Kafka 4.2 traz Queues for Kafka prontas para produção",
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-msk-standard-version-42/",
-    "resumo": "A fila com semântica de queue dentro do Kafka sai de preview — permite usar o cluster que você já tem como fila de trabalho de agente, sem broker extra. Testar: migrar um consumidor de fila simples e comparar a semântica de reentrega com a do SQS.",
+    "resumo": "Testar: migrar um consumidor de fila simples e comparar a semântica de reentrega com a do SQS.",
     "cor": "sem-cor",
     "temas": [
       "AWS"
@@ -423,7 +423,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "Textract Insights: campos descritos em linguagem natural, com verificação",
     "url": "https://aws.amazon.com/blogs/machine-learning/announcing-amazon-textract-insights-verifiable-generative-ai-for-documents/",
-    "resumo": "Descreva os campos que precisa e mande o documento ou pacote misto; a saída é GenAI verificável, não extração por template. Testar: extrair três campos de um lote de PDFs seus e conferir quantos vêm com referência ao trecho de origem.",
+    "resumo": "Descreva os campos que precisa e mande o documento ou pacote misto; a saída é GenAI verificável, não extração por template.",
     "cor": "sem-cor",
     "temas": [
       "AWS"
@@ -447,7 +447,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "HyperPod com observabilidade de treino em GPU: diagnóstico e profiling",
     "url": "https://aws.amazon.com/blogs/machine-learning/introducing-enhanced-observability-in-amazon-sagemaker-hyperpod-to-diagnose-gpu-training-issues/",
-    "resumo": "Traz diagnóstico e profiling para treino em Ampere e mais, para achar a causa de GPU ociosa e passo lento sem instrumentar na mão. Testar: rodar um treino curto e ver se o profiling aponta o mesmo gargalo que você mediu por conta própria.",
+    "resumo": "Traz diagnóstico e profiling para treino em Ampere e mais, para achar a causa de GPU ociosa e passo lento sem instrumentar na mão.",
     "cor": "sem-cor",
     "temas": [
       "AWS"
@@ -459,7 +459,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "HyperPod Slurm com extensões gerenciadas de observabilidade e usuário",
     "url": "https://aws.amazon.com/blogs/machine-learning/introducing-managed-cluster-extensions-for-observability-and-user-management-in-amazon-sagemaker-hyperpod-slurm/",
-    "resumo": "Configuração declarativa, por API e console, do software que roda no cluster Slurm — antes era instalar e manter à mão. Testar: recriar um cluster de teste com a extensão e medir o tempo de provisionamento contra o seu procedimento atual.",
+    "resumo": "Configuração declarativa, por API e console, do software que roda no cluster Slurm — antes era instalar e manter à mão.",
     "cor": "sem-cor",
     "temas": [
       "AWS"
@@ -495,7 +495,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "Prometheus gerenciado aceita 2 bilhões de séries e 300 mil regras por workspace",
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amp-supports-2b-metrics-300k-rules/",
-    "resumo": "Teto de séries ativas e de regras por workspace sobe muito, com possibilidade de múltiplos workspaces — muda a decisão de sharding de métrica. Testar: calcular seu número atual de séries e ver se o limite antigo era o que forçava dividir cluster.",
+    "resumo": "Teto de séries ativas e de regras por workspace sobe muito, com possibilidade de múltiplos workspaces — muda a decisão de sharding de métrica.",
     "cor": "sem-cor",
     "temas": [
       "AWS"
@@ -507,7 +507,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "S3 dobra a taxa de leitura para 11.000 GET/s por prefixo",
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-increases-read-request-rate/",
-    "resumo": "De 5.500 para 11.000 GET/HEAD por segundo em bucket de uso geral — afeta a conta de carga de leitura intensiva e o desenho de prefixo. Testar: medir o throughput de leitura do seu bucket e ver se o gargalo era a taxa de requisição.",
+    "resumo": "De 5.500 para 11.000 GET/HEAD por segundo em bucket de uso geral — afeta a conta de carga de leitura intensiva e o desenho de prefixo.",
     "cor": "sem-cor",
     "temas": [
       "AWS"
@@ -543,7 +543,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "CloudFormation StackSets com role de execução própria e stack aninhada",
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/stacksets-custom-execution-roles/",
-    "resumo": "Permite limitar a permissão que o StackSets usa em cada conta alvo — menos credencial ampla em deploy multi-conta. Testar: trocar a role padrão por uma com escopo mínimo no seu StackSet e ver o que quebra no primeiro deploy.",
+    "resumo": "Permite limitar a permissão que o StackSets usa em cada conta alvo — menos credencial ampla em deploy multi-conta.",
     "cor": "sem-cor",
     "temas": [
       "AWS"
@@ -579,7 +579,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "Standard Bank automatiza a evidência do gate de risco de IA generativa",
     "url": "https://aws.amazon.com/blogs/machine-learning/how-standard-bank-group-automates-ai-risk-assessment-for-generative-ai/",
-    "resumo": "O banco construiu, na própria conta, um assessment que pontua cada caso de uso antes da aprovação — a evidência do gate deixa de ser planilha. Modelo direto para o seu gate AI-First.",
+    "resumo": "O banco construiu, na própria conta, um assessment que pontua cada caso de uso antes da aprovação — a evidência do gate deixa de ser planilha.",
     "cor": "sem-cor",
     "temas": [
       "AWS",
@@ -629,7 +629,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "Ambient networking no GKE: service mesh sem sidecar em GA",
     "url": "https://cloud.google.com/blog/products/networking/ambient-networking-for-gke-sidecarless-service-mesh/",
-    "resumo": "Mesh sem sidecar por pod, com o proxy saindo do caminho de dados — corta o consumo e o overhead de gestão que o sidecar impõe. Referência direta para a decisão Istio/Ambient no seu cluster.",
+    "resumo": "Mesh sem sidecar por pod, com o proxy saindo do caminho de dados — corta o consumo e o overhead de gestão que o sidecar impõe.",
     "cor": "sem-cor",
     "temas": [
       "AWS",
@@ -642,7 +642,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "Unified Access Policies: IAM para milhares de agentes e microserviços",
     "url": "https://cloud.google.com/blog/products/identity-security/how-to-simplify-cloud-access-with-unified-access-policies/",
-    "resumo": "Preview que ataca o gargalo de IAM quando cada agente e serviço vira uma identidade própria — o problema de credencial por agente que você já sente. Vale como comparação com role por tarefa na AWS.",
+    "resumo": "Vale como comparação com role por tarefa na AWS.",
     "cor": "sem-cor",
     "temas": [
       "AWS",
@@ -691,7 +691,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "Argo CD self-heal pulou o hook de migração quando a janela de sync fechou",
     "url": "https://www.cncf.io/blog/2026/11/20/when-a-sync-window-closes-how-argo-cd-self-heal-skipped-the-migration-hook/",
-    "resumo": "O sync reportou sucesso e a migração não rodou: o self-heal agiu na janela errada e o hook ficou de fora. Pegadinha direta do seu ArgoCD — vale conferir como você encadeia migração e hook.",
+    "resumo": "O sync reportou sucesso e a migração não rodou: o self-heal agiu na janela errada e o hook ficou de fora.",
     "cor": "sem-cor",
     "temas": [
       "ING"
@@ -740,7 +740,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-21",
     "titulo": "Ferramentas automatizadas inundam repositórios open source de bug report e PR",
     "url": "https://opensource.googleblog.com/2026/11/this-week-in-open-source-nov-20.html",
-    "resumo": "Relato de que agente automatizado gera relatório e patch mais rápido do que mantenedor humano consegue triar — o efeito colateral de fábrica de software aberta. Contexto útil para calibrar volume e gate do seu próprio fluxo.",
+    "resumo": "Relato de que agente automatizado gera relatório e patch mais rápido do que mantenedor humano consegue triar — o efeito colateral de fábrica de software aberta.",
     "cor": "sem-cor",
     "temas": [
       "ING"

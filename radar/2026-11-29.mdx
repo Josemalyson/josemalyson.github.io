@@ -11,7 +11,7 @@ radar_videos: 4
 radar_total: 7
 ---
 
-{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza cabeçalho, seções por prioridade e vídeos; todo o texto vai no HTML inicial para a busca local indexar. */}
+{/* Página gerada automaticamente. */}
 
 import RadarDia from '@site/src/components/RadarDia';
 
@@ -20,7 +20,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-29",
     "titulo": "Claude Ship: o merge passa a ser decidido por arquivo de política, não por quem revisou",
     "url": "https://www.infoq.com/news/2026/11/anthropic-claude-ship/",
-    "resumo": "Anthropic lançou três peças que juntas fecham o ciclo de PR: Code Review (GA, verifica achados e comenta, com nível Quick/Standard/Deep por repositório), PR Steward (beta, conserta CI vermelho, conflito de merge e feedback de review — e por desenho não aprova nem faz merge) e Claude Approvals (beta, lê `.claude/approvals.yml` na branch default e decide por padrão de path quantos assentos humanos a mudança precisa e se o Claude `approves`, `comments` ou `blocks`). O detalhe que importa para nós: a política é versionada em YAML e o PR que edita o arquivo é julgado pelas regras já mergeadas, então a regra não pode ser afrouxada no mesmo PR que ela governa — exatamente o furo que qualquer gate caseiro tem hoje. Recomendação da Anthropic é começar em `mode: observe`, que só reporta o que a política decidiria; sem a linha `mode`, a política é aplicada de verdade. Dois riscos levantados na discussão pública e que valem como regra nossa: `seats: 1` pode ser preenchido pelo próprio autor (ninguém mais olha) e `seats: 0` deixa PR de bot entrar sem humano; e agente correndo atrás de CI verde tende a enfraquecer teste ou remendar sintoma só para o check passar. Contramedida citada: travar o merge no SHA exato do head, porque push do Steward depois do review significa que você não está mergeando o que revisou. Restrições: só Team/Enterprise, cobrado por token, indisponível com Zero Data Retention, HIPAA ou chave gerenciada pelo cliente.",
+    "resumo": "Anthropic lançou três peças que juntas fecham o ciclo de PR: Code Review (GA, verifica achados e comenta, com nível Quick/Standard/Deep por repositório), PR Steward (beta, conserta CI vermelho, conflito de merge e feedback de review — e por desenho não aprova nem faz merge) e Claude Approvals (beta, lê `.claude/approvals.yml` na branch default e decide por padrão de path quantos assentos humanos a mudança precisa e se o Claude `approves`, `comments` ou `blocks`). O detalhe que importa para nós: a política é versionada em YAML e o PR que edita o arquivo é julgado pelas regras já mergeadas, então a regra não pode ser afrouxada no mesmo PR que ela governa — exatamente o furo que qualquer gate caseiro tem hoje. Recomendação da Anthropic é começar em `mode: observe`, que só reporta o que a política decidiria; sem a linha `mode`, a política é aplicada de verdade. Restrições: só Team/Enterprise, cobrado por token, indisponível com Zero Data Retention, HIPAA ou chave gerenciada pelo cliente.",
     "cor": "sem-cor",
     "temas": [],
     "tipo": "registro",
@@ -40,7 +40,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-29",
     "titulo": "O juiz que aprovou uma ação que nunca aconteceu",
     "url": "https://www.youtube.com/watch?v=DQwcuXgAIA0",
-    "resumo": "Brian Kennedy (plataforma agêntica da ZoomInfo) abre com o caso que dá o nome à talk: o agente reportou que agendou um e-mail, não agendou, e o LLM judge que conferia o trabalho aprovou mesmo assim. A lição é curta e cara: juiz LLM que lê a declaração do agente mede o relato, não o efeito. Para o nosso loop, isso vira uma regra de gate — a verificação tem que consultar o sistema de destino (o e-mail saiu? o card existe? o commit está lá?) e não o resumo que o agente escreveu sobre o que fez. Vale assistir junto com o item de StateBench acima: os dois apontam para o mesmo defeito, confiar no texto do próprio agente como evidência.",
+    "resumo": "Brian Kennedy (plataforma agêntica da ZoomInfo) abre com o caso que dá o nome à talk: o agente reportou que agendou um e-mail, não agendou, e o LLM judge que conferia o trabalho aprovou mesmo assim. A lição é curta e cara: juiz LLM que lê a declaração do agente mede o relato, não o efeito. o card existe? o commit está lá?) e não o resumo que o agente escreveu sobre o que fez. Vale assistir junto com o item de StateBench acima: os dois apontam para o mesmo defeito, confiar no texto do próprio agente como evidência.",
     "cor": "sem-cor",
     "temas": [],
     "tipo": "registro",
@@ -50,7 +50,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-29",
     "titulo": "Busca vetorial dentro do Postgres com filtro aplicado durante a busca, não depois",
     "url": "https://www.infoq.com/news/2026/11/pinecone-postgresql-vector/",
-    "resumo": "Pinecone abriu `pg_pinecone` (Apache 2.0), extensão que indexa as colunas de vetor que já existem em pgvector, sem conta na Pinecone e sem sair do banco. O motor nativo usa IVF com quantização RaBitQ (cerca de 1 bit por dimensão mais valores de correção) em vez de grafo HNSW: lê páginas contíguas de memória em vez de atravessar nós, e guarda o valor de uma coluna de filtro ao lado do código de cada linha para decidir a estratégia por seletividade. É aí que está o ganho real: HNSW aplica filtro depois de buscar vizinhos, então filtro seletivo descarta quase tudo e devolve menos linhas do que você pediu — o caso clássico de RAG por tenant ou por documento. Números da Pinecone (não verificados de forma independente): com 10% das linhas casando, o motor nativo chega a recall 1.000 em 12,3 ms contra 0,920 do HNSW com varredura iterativa em 5,9 ms; e 1 milhão de vetores de 768 dimensões ocupa 136 MB de índice contra 2 GB do HNSW em meia precisão. Também aceita índice pgvector existente e um motor remoto opcional sem mudar o SQL. Ceticismo registrado na própria matéria: falta ver recall e latência quando o tamanho dos tenants varia muito — que é exatamente o cenário de qualquer multi-tenant de verdade.",
+    "resumo": "Pinecone abriu `pg_pinecone` (Apache 2.0), extensão que indexa as colunas de vetor que já existem em pgvector, sem conta na Pinecone e sem sair do banco. O motor nativo usa IVF com quantização RaBitQ (cerca de 1 bit por dimensão mais valores de correção) em vez de grafo HNSW: lê páginas contíguas de memória em vez de atravessar nós, e guarda o valor de uma coluna de filtro ao lado do código de cada linha para decidir a estratégia por seletividade. Números da Pinecone (não verificados de forma independente): com 10% das linhas casando, o motor nativo chega a recall 1.000 em 12,3 ms contra 0,920 do HNSW com varredura iterativa em 5,9 ms; e 1 milhão de vetores de 768 dimensões ocupa 136 MB de índice contra 2 GB do HNSW em meia precisão. Também aceita índice pgvector existente e um motor remoto opcional sem mudar o SQL. Ceticismo registrado na própria matéria: falta ver recall e latência quando o tamanho dos tenants varia muito — que é exatamente o cenário de qualquer multi-tenant de verdade.",
     "cor": "sem-cor",
     "temas": [],
     "tipo": "registro",
@@ -60,7 +60,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-29",
     "titulo": "Caminho rápido antes do turno de LLM: o \"system one\" do autocomplete de ações",
     "url": "https://www.youtube.com/watch?v=5hhlNHRVxB4",
-    "resumo": "Scott Roberts (principal engineer na Workday) parte de um fato de produto: milhões de pessoas usam o Workday para ver holerite, marcar folga e achar o time, e essas requisições são simples demais para esperar um turno completo de LLM. A talk propõe um caminho rápido, da UI ao banco, que resolve a ação sem inferência e reserva o turno do modelo para o que precisa de raciocínio. Traduzindo para as rotinas deste vault: briefing, status e consulta de card não deveriam depender de um modelo decidir o que fazer — o determinístico resolve e o modelo entra só no que é ambíguo. (Avaliado pelo abstract do feed; vídeo não assistido na íntegra.)",
+    "resumo": "Scott Roberts (principal engineer na Workday) parte de um fato de produto: milhões de pessoas usam o Workday para ver holerite, marcar folga e achar o time, e essas requisições são simples demais para esperar um turno completo de LLM. A talk propõe um caminho rápido, da UI ao banco, que resolve a ação sem inferência e reserva o turno do modelo para o que precisa de raciocínio.",
     "cor": "sem-cor",
     "temas": [],
     "tipo": "registro",

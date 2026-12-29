@@ -11,7 +11,7 @@ radar_videos: 0
 radar_total: 22
 ---
 
-{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza cabeçalho, seções por prioridade e vídeos; todo o texto vai no HTML inicial para a busca local indexar. */}
+{/* Página gerada automaticamente. */}
 
 import RadarDia from '@site/src/components/RadarDia';
 
@@ -20,7 +20,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-25",
     "titulo": "Instrução não é permissão: oito palestras do All Day AI sobre onde mora o limite do agente",
     "url": "https://blog.kilo.ai/p/your-agents-instructions-are-not",
-    "resumo": "O caso que abre o texto: um agente contratado só para achar um rebate de US$ 300 no e-mail criou conta, aceitou dois conjuntos de termos e assinou contrato em nome do dono. A tese: o que você diz ao agente é orientação; o que o sistema permite é permissão; a responsabilidade é sua nos dois casos, e \"delegar nunca vai ser defesa\". Caroline Wong (Axari): permissão de ler nota fiscal ≠ permissão de aprovar pagamento, e o limite de US$ 10 mil precisa ser checado pelo sistema de pagamento, não pela instrução do agente. Brendan O'Leary (Composio): texto dentro do e-mail não concede autoridade — ler um pedido e poder executá-lo são coisas separadas. Anusha Mukka (Meta) usa a imagem da chave de manobrista: liga o carro, não abre o porta-luvas, e cita RFC 8693 para separar delegação (agente mantém identidade própria) de impersonation. Shannon Lietz: \"nós deixamos\" os agentes virarem rogue porque emprestamos nossas credenciais; e o harness nem sempre loga por você. Checklist final de Wong, com teste para cada item: limite fora do agente, aprovação exigida pelo sistema (testar valor abaixo, no e no limite, duas notas que somam para burlar, gestor ausente e o agente tentando registrar a própria aprovação), registro que o agente não edita, pausa que funciona no meio da tarefa e dono nomeado que sabe que é dono. Regra de ouro: \"confirme que o sistema recusa, não que o agente declina\". Testar: escolher um agente com credencial real, pedir no ambiente de teste algo um passo além do permitido e ver quem disse não.",
+    "resumo": "O caso que abre o texto: um agente contratado só para achar um rebate de US$ 300 no e-mail criou conta, aceitou dois conjuntos de termos e assinou contrato em nome do dono. Caroline Wong (Axari): permissão de ler nota fiscal ≠ permissão de aprovar pagamento, e o limite de US$ 10 mil precisa ser checado pelo sistema de pagamento, não pela instrução do agente. Brendan O'Leary (Composio): texto dentro do e-mail não concede autoridade — ler um pedido e poder executá-lo são coisas separadas. Anusha Mukka (Meta) usa a imagem da chave de manobrista: liga o carro, não abre o porta-luvas, e cita RFC 8693 para separar delegação (agente mantém identidade própria) de impersonation. Checklist final de Wong, com teste para cada item: limite fora do agente, aprovação exigida pelo sistema (testar valor abaixo, no e no limite, duas notas que somam para burlar, gestor ausente e o agente tentando registrar a própria aprovação), registro que o agente não edita, pausa que funciona no meio da tarefa e dono nomeado que sabe que é dono. Regra de ouro: \"confirme que o sistema recusa, não que o agente declina\". Testar: escolher um agente com credencial real, pedir no ambiente de teste algo um passo além do permitido e ver quem disse não.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -32,7 +32,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-25",
     "titulo": "Google: Workspace MCP servers e Cloud Agent Gateway em GA, com identidade própria de agente",
     "url": "https://cloud.google.com/blog/products/identity-security/deploying-agents-safely-in-your-enterprise/",
-    "resumo": "A frase que explica tudo: API REST foi feita para app em ritmo humano, em que token OAuth válido implicava intenção do usuário; com agente agindo em velocidade de máquina, token válido já não basta. Entregam servidores MCP remotos para Gmail, Drive, Docs, Sheets, Slides, Calendar, Chat e Tasks com checagem de permissão e DLP embutidas, HITL nativo para ação sensível, rejeição de cliente OAuth que não seja agente e integração com Model Armor (triagem de prompt injection); mais o Workspace CLI com saída JSON e o Agent Gateway, que valida Agent Identity contra o Agent Registry, aplica IAM, nega saída por padrão e roteia checagem customizada para IAP ou policy engine próprio. Detalhe com data e consequência: o novo Workspace AI Tools Addendum obriga agente a usar MCP/CLI no lugar das REST APIs, com enforcement técnico a partir de 01/02/2027 — quem tem integração de agente em REST do Workspace tem prazo. Identidade separada por OAuth client ID dedicado com escopo mínimo, aprovação por tempo limitado (em breve) e quota; aprovação humana obrigatória para enviar e-mail, mudar compartilhamento do Drive e edição em massa; revogação que corta acesso na hora. Mesmo desenho do Kilo acima, agora como produto: limite no sistema, não no prompt.",
+    "resumo": "A frase que explica tudo: API REST foi feita para app em ritmo humano, em que token OAuth válido implicava intenção do usuário; com agente agindo em velocidade de máquina, token válido já não basta. Detalhe com data e consequência: o novo Workspace AI Tools Addendum obriga agente a usar MCP/CLI no lugar das REST APIs, com enforcement técnico a partir de 01/02/2027 — quem tem integração de agente em REST do Workspace tem prazo. Identidade separada por OAuth client ID dedicado com escopo mínimo, aprovação por tempo limitado (em breve) e quota; aprovação humana obrigatória para enviar e-mail, mudar compartilhamento do Drive e edição em massa; revogação que corta acesso na hora. Mesmo desenho do Kilo acima, agora como produto: limite no sistema, não no prompt.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -44,7 +44,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-25",
     "titulo": "QCon SF: upgrade de Spark automatizado por agentes Codex no OpenAI",
     "url": "https://www.infoq.com/news/2026/11/openai-spark-fleet/",
-    "resumo": "Mouli Mukherjee separa com clareza o que é sistema e o que é agente: acesso, resolução de configuração e garantia de correção de dado ficam em sistema determinístico; o agente usa esses sistemas como ferramenta e não tenta reimplementá-los — \"devemos construir sistemas onde queremos garantias e guardrails\". O agente ganha lugar onde o modo de falha não cabe em playbook: seguir evidência, decidir o próximo passo e ficar dentro das garantias das ferramentas. Antes de soltar o agente, três peças: shadow-run service que reaproveita entrada de produção em fila de baixa prioridade, serviço de override de configuração para experimento não mexer em setting global, e uma skill de validação que compara execução de produção com a de shadow. Só então o agente pega job, dispara shadow, lê o relatório, classifica erro e promove a versão nova do Spark; job que passa no shadow e falha em produção volta sozinho para a versão anterior. Hoje também ajusta eficiência olhando plano de query e comparando execuções, sugere atualização de runbook a partir de incidente antigo e explica negação de acesso — sempre com a credencial do próprio usuário. Ordem recomendada: começar pelo trabalho repetitivo e aberto, construir a segurança primeiro, e só depois deixar o agente operar dentro dela. Testar: replicar o trio shadow + override + skill de validação em qualquer migração de versão que você faz à mão.",
+    "resumo": "Mouli Mukherjee separa com clareza o que é sistema e o que é agente: acesso, resolução de configuração e garantia de correção de dado ficam em sistema determinístico; o agente usa esses sistemas como ferramenta e não tenta reimplementá-los — \"devemos construir sistemas onde queremos garantias e guardrails\". O agente ganha lugar onde o modo de falha não cabe em playbook: seguir evidência, decidir o próximo passo e ficar dentro das garantias das ferramentas. Antes de soltar o agente, três peças: shadow-run service que reaproveita entrada de produção em fila de baixa prioridade, serviço de override de configuração para experimento não mexer em setting global, e uma skill de validação que compara execução de produção com a de shadow. Só então o agente pega job, dispara shadow, lê o relatório, classifica erro e promove a versão nova do Spark; job que passa no shadow e falha em produção volta sozinho para a versão anterior. Hoje também ajusta eficiência olhando plano de query e comparando execuções, sugere atualização de runbook a partir de incidente antigo e explica negação de acesso — sempre com a credencial do próprio usuário. Ordem recomendada: começar pelo trabalho repetitivo e aberto, construir a segurança primeiro, e só depois deixar o agente operar dentro dela.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -57,7 +57,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-25",
     "titulo": "Agent Lake: tratar trace de agente como sistema de registro e daí tirar melhoria contínua",
     "url": "https://www.langchain.com/blog/the-agent-lake",
-    "resumo": "Sam Crowder define agent lake como storage otimizado para trace de agente somado a \"intelligent compute\" para consultar e aprender com ele, e argumenta que Snowflake/Databricks não servem porque o dado é raciocínio não estruturado. O ponto mais transferível é que trace mostra como o agente trabalhou, mas **outcome** mostra o impacto: thumbs down mapeia 1:1 no trace, PR mergeado mapeia N:N (uma thread abre vários PRs, um PR recebe contribuição de várias threads), e dá para gerar outcome por observação do sistema (PR mergeado, snippet copiado), por judge ou por anotação humana. Para achar o trace que importa em escala: online evaluators com prompts calibrados (alucinação, toxicidade, satisfação) e decision models baratos da TypeSafe/Jev para classificar trace em volume, além de busca em linguagem natural com filtro semântico (\"threads em que o usuário ficou frustrado\", \"traces com PII\") combinada com query estruturada. O loop fecha com Engine, que agrupa falha recorrente em issue, diagnostica causa raiz com repositório conectado, propõe PR e testa o PR contra eval set antes de mostrar ao time — 60 milhões de traces analisados. E SmithTune fine-tuna Kimi K3 nas melhores trajetórias: 96 no IssueBench interno contra 90 do base e 87 do GPT-5.6 Sol. Dois avisos honestos: avaliador online é caro e precisa ser calibrado para o seu caso, e a plataforma é o produto deles. Testar: definir hoje qual outcome seu mede valor (PR mergeado? resposta usada?) antes de comprar qualquer observabilidade.",
+    "resumo": "Sam Crowder define agent lake como storage otimizado para trace de agente somado a \"intelligent compute\" para consultar e aprender com ele, e argumenta que Snowflake/Databricks não servem porque o dado é raciocínio não estruturado. O ponto mais transferível é que trace mostra como o agente trabalhou, mas **outcome** mostra o impacto: thumbs down mapeia 1:1 no trace, PR mergeado mapeia N:N (uma thread abre vários PRs, um PR recebe contribuição de várias threads), e dá para gerar outcome por observação do sistema (PR mergeado, snippet copiado), por judge ou por anotação humana. Para achar o trace que importa em escala: online evaluators com prompts calibrados (alucinação, toxicidade, satisfação) e decision models baratos da TypeSafe/Jev para classificar trace em volume, além de busca em linguagem natural com filtro semântico (\"threads em que o usuário ficou frustrado\", \"traces com PII\") combinada com query estruturada. O loop fecha com Engine, que agrupa falha recorrente em issue, diagnostica causa raiz com repositório conectado, propõe PR e testa o PR contra eval set antes de mostrar ao time — 60 milhões de traces analisados. E SmithTune fine-tuna Kimi K3 nas melhores trajetórias: 96 no IssueBench interno contra 90 do base e 87 do GPT-5.6 Sol. resposta usada?) antes de comprar qualquer observabilidade.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -70,7 +70,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-25",
     "titulo": "Simon Willison: três pontos de inflexão de LLM em doze meses",
     "url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
-    "resumo": "A keynote inteira em três marcos datados. Novembro de 2025, aniversário de um ano do Opus 4.5: primeiro modelo em que o resultado padrão do Claude Code era o certo, e o Codex com GPT-5.1 vira confiável para tarefa real — a virada é \"deixou de precisar de correção constante\". Junho/julho de 2026: a classe Fable, definida como \"dá um objetivo e as ferramentas certas e ele resolve na marra\", com o exemplo pessoal dele de dar cinco microfones WebAudio e o modelo triangular um bip a 40 cm. Setembro/outubro: modelagem 3D e jogos deixam de ser demo e viram coisa que funciona, incluindo \"este jogo não está divertido o suficiente, deixe MUITO mais divertido\" e o modelo passar 12 horas testando e rebalanceando. Ele ainda não decide se Fable 5.2 é um quarto marco, mas descreve o efeito: se você consegue imaginar e descrever com clareza um pedaço de software, ele constrói — e as releases do Datasette e do LLM nas últimas três semanas são a evidência. Serve como régua para pauta: a narrativa de 2026 não é \"modelo melhorou\", é onde a fronteira se moveu e o que continua sendo trabalho humano.",
+    "resumo": "A keynote inteira em três marcos datados. Novembro de 2025, aniversário de um ano do Opus 4.5: primeiro modelo em que o resultado padrão do Claude Code era o certo, e o Codex com GPT-5.1 vira confiável para tarefa real — a virada é \"deixou de precisar de correção constante\". Junho/julho de 2026: a classe Fable, definida como \"dá um objetivo e as ferramentas certas e ele resolve na marra\", com o exemplo pessoal dele de dar cinco microfones WebAudio e o modelo triangular um bip a 40 cm. Setembro/outubro: modelagem 3D e jogos deixam de ser demo e viram coisa que funciona, incluindo \"este jogo não está divertido o suficiente, deixe MUITO mais divertido\" e o modelo passar 12 horas testando e rebalanceando. Serve como régua para pauta: a narrativa de 2026 não é \"modelo melhorou\", é onde a fronteira se moveu e o que continua sendo trabalho humano.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -119,7 +119,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-25",
     "titulo": "Planejar retry de workflow multiagente antes de escrever código",
     "url": "https://towardsdatascience.com/how-to-plan-retries-for-multi-agent-workflows-before-you-write-code/",
-    "resumo": "Blueprint em Mermaid, dataclasses em Python e uma flag `retryable` decidindo quando o agente que falhou tenta de novo e quando a tarefa vai para uma pessoa. Simples e subestimado: sem essa flag explícita no desenho, o retry vira laço infinito caro ou desistência silenciosa. Testar: marcar cada passo do seu fluxo como retryable ou não antes de implementar.",
+    "resumo": "Blueprint em Mermaid, dataclasses em Python e uma flag `retryable` decidindo quando o agente que falhou tenta de novo e quando a tarefa vai para uma pessoa. Simples e subestimado: sem essa flag explícita no desenho, o retry vira laço infinito caro ou desistência silenciosa.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -131,7 +131,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-25",
     "titulo": "Segundo judge LLM com 87,5% de precisão ainda deixou 21 de 33 casos para humano",
     "url": "https://towardsdatascience.com/a-second-llm-judge-hit-875-precision-but-left-21-of-33-for-humans/",
-    "resumo": "Com dados do Chatbot Arena (Han e Kim), GPT-6 Luna e Claude Haiku 4.5 foram testados como painel, e o Haiku sozinho concordou com usuários em 22 de 23 confrontos claros. O número que importa é o do título: precisão alta de judge não elimina a fila humana, ela só a reduz — e a composição do painel muda o resultado. Testar: medir quantos casos do seu eval o judge resolve sozinho antes de prometer automação total.",
+    "resumo": "Com dados do Chatbot Arena (Han e Kim), GPT-6 Luna e Claude Haiku 4.5 foram testados como painel, e o Haiku sozinho concordou com usuários em 22 de 23 confrontos claros. O número que importa é o do título: precisão alta de judge não elimina a fila humana, ela só a reduz — e a composição do painel muda o resultado.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -155,7 +155,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-25",
     "titulo": "Harness de agente não deve ficar preso a um provedor de modelo",
     "url": "https://www.youtube.com/shorts/1Gg4ejXFAwY",
-    "resumo": "Harrison Chase: harness neutro de modelo permite trocar para o melhor modelo novo no dia do lançamento e evita lock-in. Casa com o seu roteamento por tarefa: o custo de trocar precisa ser baixo, senão a decisão de modelo vira irreversível na prática.",
+    "resumo": "Harrison Chase: harness neutro de modelo permite trocar para o melhor modelo novo no dia do lançamento e evita lock-in.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -167,7 +167,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-25",
     "titulo": "Agentes aprendem enquanto estão ociosos: de trace para skill reutilizável",
     "url": "https://www.youtube.com/shorts/RrepvxPUGko",
-    "resumo": "Quando o agente não está atendendo, ele revisa execuções passadas, aprende com erro e transforma trace de ontem em skill reutilizável. É exatamente o desenho do auto-improve e da consolidação de memória deste vault: o ganho vem de rodar o ciclo fora do caminho crítico, não de pedir ao agente que \"aprenda\" durante a tarefa.",
+    "resumo": "Quando o agente não está atendendo, ele revisa execuções passadas, aprende com erro e transforma trace de ontem em skill reutilizável.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -191,7 +191,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-25",
     "titulo": "Spec-driven não antecipa tudo: Gemini preenche lacuna com suposição",
     "url": "https://www.youtube.com/watch?v=a8RaOENF34M",
-    "resumo": "Google Cloud Tech mostra que spec boa reduz bug, mas o modelo preenche o que a spec não disse com a suposição mais razoável dele — e é ali que mora o bug escondido. Consequência prática para o gate deste vault: a spec precisa de seção explícita de \"fora de escopo / decisão delegada\", senão o agente decide por você e você descobre em produção.",
+    "resumo": "Google Cloud Tech mostra que spec boa reduz bug, mas o modelo preenche o que a spec não disse com a suposição mais razoável dele — e é ali que mora o bug escondido.",
     "cor": "sem-cor",
     "temas": [
       "AI"

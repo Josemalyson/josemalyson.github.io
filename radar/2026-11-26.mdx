@@ -11,7 +11,7 @@ radar_videos: 0
 radar_total: 13
 ---
 
-{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza cabeçalho, seções por prioridade e vídeos; todo o texto vai no HTML inicial para a busca local indexar. */}
+{/* Página gerada automaticamente. */}
 
 import RadarDia from '@site/src/components/RadarDia';
 
@@ -20,7 +20,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-26",
     "titulo": "Dell fine-tuna o embedding para entender o idioma interno da empresa",
     "url": "https://www.infoq.com/presentations/fine-tune-enterprise-rag-embeddings/",
-    "resumo": "Rachel Shalom (Dell) ataca o ponto cego clássico do RAG: perguntas sobre termos internos (PowerScale, CloudIQ, PowerProtect) falhavam na recuperação, e a hipótese foi o embedding, não o chunking. Diagnóstico antes de treinar: comparar o vocabulário do modelo aberto com o corpus e contar tokens desconhecidos — no caso, apareceram base64, unicode box-drawing, emoji e camelCase longo, percentual pequeno, o que autorizou fine-tune em vez de treinar do zero; se a maioria dos tokens não existisse no vocabulário, a resposta seria outro modelo. Base escolhida por licença e abertura (EmbeddingGemma para código, Nomic Embed para Confluence por contexto de 8K), dado gerado com LLM (3 perguntas por chunk), negativos difíceis vindos do próprio vector DB com similaridade entre 30% e 80% (top 20, ficando 7), 9 bilhões de tokens, 4 H100, batch 128 com all-gather entre GPUs — cada pergunta passa a competir contra ~4.095 negativos. Resultado honesto: +12% de recall nas fontes certas e pouco mais de 4% de melhoria no LLM-as-judge de resposta, com separação de distribuição visível mas ainda sobreposta. Monitoramento por taxa de mudança do Confluence, drift e sinal de uso (clique na fonte, thumbs down). Testar: rodar o censo de tokens desconhecidos no corpus do vault antes de culpar o chunker.",
+    "resumo": "Rachel Shalom (Dell) ataca o ponto cego clássico do RAG: perguntas sobre termos internos (PowerScale, CloudIQ, PowerProtect) falhavam na recuperação, e a hipótese foi o embedding, não o chunking. Diagnóstico antes de treinar: comparar o vocabulário do modelo aberto com o corpus e contar tokens desconhecidos — no caso, apareceram base64, unicode box-drawing, emoji e camelCase longo, percentual pequeno, o que autorizou fine-tune em vez de treinar do zero; se a maioria dos tokens não existisse no vocabulário, a resposta seria outro modelo. Base escolhida por licença e abertura (EmbeddingGemma para código, Nomic Embed para Confluence por contexto de 8K), dado gerado com LLM (3 perguntas por chunk), negativos difíceis vindos do próprio vector DB com similaridade entre 30% e 80% (top 20, ficando 7), 9 bilhões de tokens, 4 H100, batch 128 com all-gather entre GPUs — cada pergunta passa a competir contra ~4.095 negativos. Resultado honesto: +12% de recall nas fontes certas e pouco mais de 4% de melhoria no LLM-as-judge de resposta, com separação de distribuição visível mas ainda sobreposta. Monitoramento por taxa de mudança do Confluence, drift e sinal de uso (clique na fonte, thumbs down).",
     "cor": "sem-cor",
     "temas": [],
     "tipo": "registro",
@@ -30,7 +30,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-26",
     "titulo": "Vercel Board: fila de tarefas compartilhada entre humanos e agentes de harness diferentes",
     "url": "https://www.infoq.com/news/2026/11/vercel-board-agents/",
-    "resumo": "Board headless com canais e threads em que Claude Code, Codex, Pi, OpenCode, eve, fx, Mastra e LangChain trabalham \"como se fossem um harness só\", via CLI `vercel board` ou SDK `@vercel/board`; a skill instala com `npx skills add vercel/board --skill board`. O mecanismo é o que interessa: tarefa é uma thread com estado, claim é lease de até 5 minutos renovável que volta para a fila se expirar, dois workers na mesma tarefa geram `task_claimed` em um deles, e dependências fazem o review esperar o fix enquanto trabalho independente roda em paralelo. Watchers em deployment acordam no reply ou na mudança de label, então nenhum processo fica de pé esperando. `sandboxPolicy` dá acesso limitado ao board dentro de Vercel Sandbox sem colocar credencial lá dentro. Dois avisos que valem como regra: grants não se aplicam a Slack/GitHub/Linear sincronizados (canal privado do Slack sincronizado em canal aberto vira leitura de todo o time), e o número de vaidade deles é que a fábrica de software do v0, refeita sobre Board, mergeia mais de 50% dos PRs. Testar: comparar esse lease de 5 min com a forma como as skills deste vault se coordenam hoje — hoje não há claim, dois agentes podem pegar a mesma missão.",
+    "resumo": "Board headless com canais e threads em que Claude Code, Codex, Pi, OpenCode, eve, fx, Mastra e LangChain trabalham \"como se fossem um harness só\", via CLI `vercel board` ou SDK `@vercel/board`; a skill instala com `npx skills add vercel/board --skill board`. O mecanismo é o que interessa: tarefa é uma thread com estado, claim é lease de até 5 minutos renovável que volta para a fila se expirar, dois workers na mesma tarefa geram `task_claimed` em um deles, e dependências fazem o review esperar o fix enquanto trabalho independente roda em paralelo. Watchers em deployment acordam no reply ou na mudança de label, então nenhum processo fica de pé esperando. `sandboxPolicy` dá acesso limitado ao board dentro de Vercel Sandbox sem colocar credencial lá dentro. Dois avisos que valem como regra: grants não se aplicam a Slack/GitHub/Linear sincronizados (canal privado do Slack sincronizado em canal aberto vira leitura de todo o time), e o número de vaidade deles é que a fábrica de software do v0, refeita sobre Board, mergeia mais de 50% dos PRs.",
     "cor": "sem-cor",
     "temas": [],
     "tipo": "registro",
@@ -50,7 +50,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-26",
     "titulo": "Mil agentes Claude formalizaram o Último Teorema de Fermat em Lean",
     "url": "https://www.youtube.com/watch?v=wrfbI5eyLAI",
-    "resumo": "Lance Martin (Anthropic) relata ~1.000 agentes trabalhando por cerca de 30 horas para formalizar a prova em Lean, usando só Git e um banco de dados, sem harness específico de domínio e sem condução humana na solução. Vale menos pelo feito matemático e mais pela topologia: coordenação por estado compartilhado versionado (Git + DB) em vez de orquestrador central conversando com todos, e nenhum agente precisando de contexto especial além do repositório. É o oposto do padrão \"um supervisor roteia para N subagentes\" do Dell e mais próximo de trabalho paralelo com merge. Assistir com a pergunta: o que no meu fluxo poderia ser resolvido por 10 agentes cegos commitando em branch em vez de 1 agente com contexto gigante.",
+    "resumo": "Lance Martin (Anthropic) relata ~1.000 agentes trabalhando por cerca de 30 horas para formalizar a prova em Lean, usando só Git e um banco de dados, sem harness específico de domínio e sem condução humana na solução. Vale menos pelo feito matemático e mais pela topologia: coordenação por estado compartilhado versionado (Git + DB) em vez de orquestrador central conversando com todos, e nenhum agente precisando de contexto especial além do repositório. É o oposto do padrão \"um supervisor roteia para N subagentes\" do Dell e mais próximo de trabalho paralelo com merge.",
     "cor": "sem-cor",
     "temas": [],
     "tipo": "registro",
@@ -60,7 +60,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-26",
     "titulo": "Subagentes em 4 minutos: o que é e quando o harness deve abrir um",
     "url": "https://www.youtube.com/watch?v=AekKS44xBhI",
-    "resumo": "Jess Weng (LangChain) explica o subagente do Deep Agents: ele pega uma tarefa do agente principal, faz o trabalho sujo no próprio contexto e devolve o resultado, o que mantém o contexto do principal limpo. Nivelamento curto e útil para justificar por que este vault usa subagente por dono de rotina em vez de um agente único com 20 skills — o custo é a perda de contexto compartilhado, que precisa ser paga com handoff explícito.",
+    "resumo": "Jess Weng (LangChain) explica o subagente do Deep Agents: ele pega uma tarefa do agente principal, faz o trabalho sujo no próprio contexto e devolve o resultado, o que mantém o contexto do principal limpo.",
     "cor": "sem-cor",
     "temas": [],
     "tipo": "registro",
@@ -70,7 +70,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-26",
     "titulo": "Testar um judge de eval de agente com LangSmith + Deep Agents",
     "url": "https://www.youtube.com/watch?v=9mNnoPdT0q0",
-    "resumo": "Seán Roche (LangChain) mostra como ele e Daniel Shea avaliaram o Jev, da TypeSafe AI, como judge de eval de agente, em talk do meetup de SF. Casa com o item de ontem sobre judge de 87,5% de precisão que ainda deixava 21 de 33 casos para humano: a pergunta operacional não é \"o judge acerta?\", é \"quanto do meu eval o judge resolve sozinho e qual fila sobra\". Testar: rodar o judge contra 20 execuções já revisadas por você e medir a discordância antes de confiar nele em CI.",
+    "resumo": "Seán Roche (LangChain) mostra como ele e Daniel Shea avaliaram o Jev, da TypeSafe AI, como judge de eval de agente, em talk do meetup de SF.",
     "cor": "sem-cor",
     "temas": [],
     "tipo": "registro",
@@ -120,7 +120,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-26",
     "titulo": "sqlite3_rsync: cópia remota de banco SQLite sem parar o serviço",
     "url": "https://simonwillison.net/2026/Nov/26/sqlite3-rsync/",
-    "resumo": "Ferramenta que existe desde a 3.47.0 (out/2024, como experimental) e foi reforçada depois; copia um banco SQLite para outra máquina de forma incremental. Importa aqui porque a memória local deste vault e várias ferramentas rodam em SQLite, e backup de arquivo aberto com `cp` é receita de banco corrompido. Testar: trocar o backup manual do `.db` da memória por `sqlite3_rsync` e conferir com `PRAGMA integrity_check`.",
+    "resumo": "Ferramenta que existe desde a 3.47.0 (out/2024, como experimental) e foi reforçada depois; copia um banco SQLite para outra máquina de forma incremental. Testar: trocar o backup manual do `.db` da memória por `sqlite3_rsync` e conferir com `PRAGMA integrity_check`.",
     "cor": "sem-cor",
     "temas": [],
     "tipo": "registro",

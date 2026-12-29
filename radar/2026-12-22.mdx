@@ -11,7 +11,7 @@ radar_videos: 0
 radar_total: 60
 ---
 
-{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza cabeçalho, seções por prioridade e vídeos; todo o texto vai no HTML inicial para a busca local indexar. */}
+{/* Página gerada automaticamente. */}
 
 import RadarDia from '@site/src/components/RadarDia';
 
@@ -32,7 +32,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-22",
     "titulo": "~9.100 skills maliciosas no skills.sh: supply chain de skills de agentes (THE DECODER/JFrog)",
     "url": "https://the-decoder.com/around-9100-malicious-skills-trick-ai-agents-into-installing-malware/",
-    "resumo": "THE DECODER citando JFrog: campanha em larga escala plantou ~9.100 skills maliciosas num diretório de skills, com install counts falsos para induzir agentes a instalar malware. Direto para o seu catálogo de skills: origem pinada, revisão de conteúdo e nunca instalar skill por popularidade.",
+    "resumo": "THE DECODER citando JFrog: campanha em larga escala plantou ~9.100 skills maliciosas num diretório de skills, com install counts falsos para induzir agentes a instalar malware.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -42,7 +42,7 @@ import RadarDia from '@site/src/components/RadarDia';
   },
   {
     "data": "2026-12-22",
-    "titulo": "NOCA (NVIDIA): controles externos ao modelo para computer-use agent (AlphaSignal, via Gmail)",
+    "titulo": "NOCA (NVIDIA): controles externos ao modelo para computer-use agent",
     "url": null,
     "resumo": "AlphaSignal: NVIDIA abriu o NOCA (Apache 2.0) com 5 controles fora do modelo — credencial escondida até a tarefa precisar, ação cancelada se a tela mudou, repetição acidental bloqueada, aprovação humana travada na ação exata revisada e fechamento só com evidência verificável; 0/14 cliques em botão com prompt injection nos testes relatados.",
     "cor": "sem-cor",
@@ -51,11 +51,10 @@ import RadarDia from '@site/src/components/RadarDia';
     ],
     "tipo": "experimento",
     "destaque": false,
-    "linkRemovido": "url-sem-destino-canonico"
   },
   {
     "data": "2026-12-22",
-    "titulo": "SpannerCG: grafo do repo via MCP corta até 50% dos tokens de agentes de código (Filipe Deschamps, via Gmail)",
+    "titulo": "SpannerCG: grafo do repo via MCP corta até 50% dos tokens de agentes de código",
     "url": "https://filipedeschamps.com.br/newsletter",
     "resumo": "Newsletter: ferramenta open-source do Google (cloudspannerecosystem/spannercg) cria grafos dos repositórios no Spanner e expõe via MCP para Claude Code/Codex navegarem código com precisão em vez de varrer arquivos; testes internos relatam até 50% menos tokens e 65% menos chamadas de ferramenta em repos open-source.",
     "cor": "sem-cor",
@@ -81,7 +80,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-22",
     "titulo": "SDLC vira loop: política humana, agentes operacionais e verificação determinística (Towards Data Science)",
     "url": "https://towardsdatascience.com/turn-the-sdlc-into-a-loop-for-agents-that-build-and-become-software/",
-    "resumo": "TDS: engenheiros definem política, agentes operacionais triam e propõem correções, e só checks determinísticos, lineage e resultado real contam como verificação. Mesmo desenho das suas rotinas: autonomia dentro de trilho verificável.",
+    "resumo": "TDS: engenheiros definem política, agentes operacionais triam e propõem correções, e só checks determinísticos, lineage e resultado real contam como verificação.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -93,7 +92,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-22",
     "titulo": "Agent Experience: eval por resposta não captura frustração acumulada (Cole Medin, vídeo)",
     "url": "https://www.youtube.com/watch?v=LUknbl8bMIQ",
-    "resumo": "Vídeo (abstract do feed): agentes passam em evals e ainda frustram porque a eval julga uma resposta por vez, enquanto o usuário repete contexto, corrige o agente ou desiste. Métrica de trajetória/conversa, não só de turno.",
+    "resumo": "Métrica de trajetória/conversa, não só de turno.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -117,7 +116,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-22",
     "titulo": "Claude 5.6: mesmo preço, safeguards que redirecionam pedidos (Simon Willison + Anthropic oficial)",
     "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
-    "resumo": "Simon Willison e anúncio oficial da Anthropic (https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6): Opus/Sonnet 5.6 no mesmo preço dos antecessores, com safeguards fortes em biologia, cibersegurança, criptografia e uma fatia estreita de pesquisa de pré-treinamento — nesses casos o pedido é redirecionado a modelo anterior. Para o seu uso: custo/tarefa cai se a qualidade subir no mesmo preço, mas tarefa legítima de segurança pode cair no redirect.",
+    "resumo": "Simon Willison e anúncio oficial da Anthropic (https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6): Opus/Sonnet 5.6 no mesmo preço dos antecessores, com safeguards fortes em biologia, cibersegurança, criptografia e uma fatia estreita de pesquisa de pré-treinamento — nesses casos o pedido é redirecionado a modelo anterior.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -129,7 +128,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-22",
     "titulo": "Agent Substrate no Kubernetes: além de um Pod por agente (CNCF Blog)",
     "url": "https://www.cncf.io/blog/2026/12/21/beyond-one-pod-per-agent-inside-agent-substrate-on-kubernetes/",
-    "resumo": "CNCF: agentes autônomos não se comportam como microsserviço stateless nem como banco stateful; o post detalha o Agent Substrate como camada de plataforma para rodar agentes em Kubernetes sem o modelo ingênuo de um Pod por agente. Direto para sua pauta de plataforma/EKS.",
+    "resumo": "CNCF: agentes autônomos não se comportam como microsserviço stateless nem como banco stateful; o post detalha o Agent Substrate como camada de plataforma para rodar agentes em Kubernetes sem o modelo ingênuo de um Pod por agente.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -139,7 +138,7 @@ import RadarDia from '@site/src/components/RadarDia';
   },
   {
     "data": "2026-12-22",
-    "titulo": "vHarness: verificação formal de harness de agente via microkernel (HF Daily Papers, via Gmail)",
+    "titulo": "vHarness: verificação formal de harness de agente via microkernel",
     "url": "https://huggingface.co/papers",
     "resumo": "Paper no digest do Hugging Face (21/12): verificação formal de harnesses de agentes de IA com arquitetura de microkernel — separar núcleo verificável do resto do harness. Título/abstract do digest; paper completo não lido nesta rodada.",
     "cor": "sem-cor",
@@ -151,7 +150,7 @@ import RadarDia from '@site/src/components/RadarDia';
   },
   {
     "data": "2026-12-22",
-    "titulo": "RepoScout: agente que segue evidência faltante antes de comparar repos (AI Engineering, via Gmail)",
+    "titulo": "RepoScout: agente que segue evidência faltante antes de comparar repos",
     "url": null,
     "resumo": "Hands-on: agente de pesquisa que busca repos, lê README/docs/licença, segue links quando a evidência não responde ao critério e só então compara com veredito por requisito (Matches/Does not match/Needs review) e citações validadas contra as fontes. Padrão reutilizável para o Radar: snippet não estabelece requisito.",
     "cor": "sem-cor",
@@ -160,7 +159,6 @@ import RadarDia from '@site/src/components/RadarDia';
     ],
     "tipo": "experimento",
     "destaque": false,
-    "linkRemovido": "url-sem-destino-canonico"
   },
   {
     "data": "2026-12-22",
@@ -178,7 +176,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-22",
     "titulo": "Azure Functions Hosted Skills: roteamento LLM + lógica determinística orientada a evento (Microsoft)",
     "url": "https://devblogs.microsoft.com/blog/azure-functions-hosted-skills/",
-    "resumo": "Microsoft: skills hospedadas em Azure Functions combinando roteamento de intenção por LLM com lógica de negócio determinística e orientada a eventos. Mesmo princípio das suas skills: modelo decide intenção, código executa regra.",
+    "resumo": "Microsoft: skills hospedadas em Azure Functions combinando roteamento de intenção por LLM com lógica de negócio determinística e orientada a eventos.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -322,7 +320,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-22",
     "titulo": "Seu app é tão bom quanto suas evals (AI Hero)",
     "url": "https://www.aihero.dev/what-are-evals",
-    "resumo": "AI Hero: como saber se o app de IA está alucinando e entregando o esperado — evals como resposta prática. Base para suas rotinas com verificação.",
+    "resumo": "AI Hero: como saber se o app de IA está alucinando e entregando o esperado — evals como resposta prática.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -394,7 +392,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-22",
     "titulo": "Nunca rode Claude /init: CLAUDE.md gerado prejudica agente (AI Hero)",
     "url": "https://www.aihero.dev/never-run-claude-init",
-    "resumo": "AI Hero: arquivos de contexto gerados automaticamente pioram desempenho e custam mais; o que usar no lugar. Direto para seu AGENTS.md enxuto com lazy load.",
+    "resumo": "AI Hero: arquivos de contexto gerados automaticamente pioram desempenho e custam mais; o que usar no lugar.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -406,7 +404,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-22",
     "titulo": "AGENTS.md para planos que você realmente lê (AI Hero)",
     "url": "https://www.aihero.dev/my-agents-md-file-for-building-plans-you-actually-read",
-    "resumo": "AI Hero: regras de AGENTS.md que tornam o plan mode eficaz e legível.",
+    "resumo": "",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -548,7 +546,7 @@ import RadarDia from '@site/src/components/RadarDia';
   },
   {
     "data": "2026-12-22",
-    "titulo": "Gemini Helium: 40% menos tokens de saída, subagente paralelo no Antigravity (AlphaSignal, via Gmail)",
+    "titulo": "Gemini Helium: 40% menos tokens de saída, subagente paralelo no Antigravity",
     "url": null,
     "resumo": "AlphaSignal: Helium com 40% menos tokens de saída que o Hydrogen no mesmo nível, edições direcionadas (40% menos edições canceladas/revertidas), menos da metade de ações não solicitadas, US$ 1,50/US$ 7,50 por 1M tokens e 52% no AutomationBench vs. 44%. Custo por tarefa e contenção de ação como métricas.",
     "cor": "sem-cor",
@@ -557,11 +555,10 @@ import RadarDia from '@site/src/components/RadarDia';
     ],
     "tipo": "experimento",
     "destaque": false,
-    "linkRemovido": "url-sem-destino-canonico"
   },
   {
     "data": "2026-12-22",
-    "titulo": "Muse Glimmer 1.5 local com 18 GB via GGUF (AI Engineering, via Gmail)",
+    "titulo": "Muse Glimmer 1.5 local com 18 GB via GGUF",
     "url": null,
     "resumo": "Newsletter: modelo 30B Apache 2.0 com GGUF 4-bit de 15,7 GB rodando em ~18 GB de RAM/VRAM, contexto acima de 1M (que não cabe inteiro nessa configuração) e ganho relatado com ressalva de esforço de raciocínio diferente na comparação.",
     "cor": "sem-cor",
@@ -570,11 +567,10 @@ import RadarDia from '@site/src/components/RadarDia';
     ],
     "tipo": "experimento",
     "destaque": false,
-    "linkRemovido": "url-sem-destino-canonico"
   },
   {
     "data": "2026-12-22",
-    "titulo": "Kent Beck: buscar beleza no código com Antigravity, B+ tree em Rust (via Gmail)",
+    "titulo": "Kent Beck: buscar beleza no código com Antigravity, B+ tree em Rust",
     "url": null,
     "resumo": "Tidy First: sessão explorando beleza/feiura em código gerado — quarentena de unsafe num módulo, nós que cabem em cache line, cursor com tipos de permissão; e o custo humano de discutir com o gênio. Qualidade de design além de passar teste.",
     "cor": "sem-cor",
@@ -583,26 +579,24 @@ import RadarDia from '@site/src/components/RadarDia';
     ],
     "tipo": "leitura",
     "destaque": false,
-    "linkRemovido": "url-sem-destino-canonico"
   },
   {
     "data": "2026-12-22",
-    "titulo": "Ethan Mollick: máquinas construídas dormindo com Opus 5.6 e o papel do julgamento (via Gmail)",
+    "titulo": "Ethan Mollick: máquinas construídas dormindo com Opus 5.6 e o papel do julgamento",
     "url": null,
-    "resumo": "One Useful Thing: projetos autônomos longos (modelo de linguagem de latão, filme, jogo, paper com 245 GB de dados) mostrando quanto julgamento o modelo já exerce sozinho — e onde gosto/expertise humana ainda decide. Remetente novo acrescentado a feeds.csv como via Gmail.",
+    "resumo": "One Useful Thing: projetos autônomos longos (modelo de linguagem de latão, filme, jogo, paper com 245 GB de dados) mostrando quanto julgamento o modelo já exerce sozinho — e onde gosto/expertise humana ainda decide.",
     "cor": "sem-cor",
     "temas": [
       "AI"
     ],
     "tipo": "leitura",
     "destaque": false,
-    "linkRemovido": "url-sem-destino-canonico"
   },
   {
     "data": "2026-12-22",
     "titulo": "Infraestrutura e orquestração de IA no Google Cloud em dezembro (Google Cloud Blog)",
     "url": "https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month/",
-    "resumo": "Google Cloud: resumo do mês em infra/orquestração de IA, incluindo sandboxes de reinforcement learning em escala. Comparativo de plataforma para sua pauta multicloud.",
+    "resumo": "Google Cloud: resumo do mês em infra/orquestração de IA, incluindo sandboxes de reinforcement learning em escala.",
     "cor": "sem-cor",
     "temas": [
       "AWS"
@@ -734,7 +728,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-12-22",
     "titulo": "GPT-Ada (OpenAI): modelo frontier de pesquisa, primeiro do programa Voyager (OpenAI)",
     "url": "https://openai.com/index/voyager",
-    "resumo": "OpenAI apresentou o GPT-Ada como primeiro modelo do Voyager, programa de acesso restrito a parceiros selecionados a modelos ainda em desenvolvimento. Resultados oficiais relatados: core RISC-V 64-bit out-of-order projetado do zero a partir de especificação escrita (90% dos designs aprovados nos três critérios, throughput estimado médio 5,0x o core de referência, contra 2,1x do GPT-6.3 Astra), GDPx chip design 37,1 em modo persistente (mais que o dobro do Claude Fable 5.2, 15,6), otimização de kernels de GPU por time de agentes (+30% de throughput do GPT-6.3 Astra no Codex a latência comparável) e software complexo multiagente de longa duração. Acesso gated: private preview no GitHub Copilot e gated preview no Amazon Bedrock são o mesmo fato em plataforma terceira (duplicados agrupados). Card amarelo na coluna 7 · Modelos, Custo e Inferência: https://trello.com/c/ai3amb7C",
+    "resumo": "OpenAI apresentou o GPT-Ada como primeiro modelo do Voyager, programa de acesso restrito a parceiros selecionados a modelos ainda em desenvolvimento. Resultados oficiais relatados: core RISC-V 64-bit out-of-order projetado do zero a partir de especificação escrita (90% dos designs aprovados nos três critérios, throughput estimado médio 5,0x o core de referência, contra 2,1x do GPT-6.3 Astra), GDPx chip design 37,1 em modo persistente (mais que o dobro do Claude Fable 5.2, 15,6), otimização de kernels de GPU por time de agentes (+30% de throughput do GPT-6.3 Astra no Codex a latência comparável) e software complexo multiagente de longa duração. Acesso gated: private preview no GitHub Copilot e gated preview no Amazon Bedrock são o mesmo fato em plataforma terceira (duplicados agrupados).",
     "cor": "sem-cor",
     "temas": [
       "AI"

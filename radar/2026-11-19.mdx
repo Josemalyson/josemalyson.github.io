@@ -11,7 +11,7 @@ radar_videos: 0
 radar_total: 65
 ---
 
-{/* Gerado por gerar_pagina_radar.py — não editar à mão. RadarDia renderiza cabeçalho, seções por prioridade e vídeos; todo o texto vai no HTML inicial para a busca local indexar. */}
+{/* Página gerada automaticamente. */}
 
 import RadarDia from '@site/src/components/RadarDia';
 
@@ -32,7 +32,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-19",
     "titulo": "GitHub CLI passa a esperar evento de PR em vez de polling",
     "url": "https://github.blog/changelog/2026-11-18-wait-for-pull-request-events-with-github-cli",
-    "resumo": "gh v2.105 com Event Streams: um comando espera o PR mudar, o que remove o sleep/poll dos seus laços de agente. Testar: trocar o polling do seu script por `gh pr ... --wait` e medir chamadas ao GitHub e tempo de reação.",
+    "resumo": "--wait` e medir chamadas ao GitHub e tempo de reação.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -44,7 +44,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-19",
     "titulo": "Sashiko: como o Google construiu revisão de código agêntica para o Linux",
     "url": "https://cloud.google.com/blog/products/application-development/lessons-from-building-sashiko-an-agentic-code-review-system/",
-    "resumo": "O gargalo de projeto grande é review, não geração; o post detalha o que um revisor agêntico precisa ter para escalar review de kernel. Testar: rodar seu diff recente por um revisor agêntico com e sem contexto do histórico do arquivo e comparar comentários úteis.",
+    "resumo": "O gargalo de projeto grande é review, não geração; o post detalha o que um revisor agêntico precisa ter para escalar review de kernel.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -69,7 +69,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-19",
     "titulo": "Teste de resiliência de agente: injetar falha na tool, não no modelo",
     "url": "https://aws.amazon.com/blogs/architecture/resilience-testing-your-agents-on-amazon-bedrock-agentcore/",
-    "resumo": "O post injeta falhas no nível da tool (chamada cancelada, resposta corrompida, campo removido) para ver se o agente falha seguro ou inventa. Testar: rodar o seu agente com uma tool devolvendo lixo e medir quantas vezes ele fabrica resposta.",
+    "resumo": "O post injeta falhas no nível da tool (chamada cancelada, resposta corrompida, campo removido) para ver se o agente falha seguro ou inventa.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -82,7 +82,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-19",
     "titulo": "Airbnb opera agentes de código por custo por tarefa no Bedrock",
     "url": "https://aws.amazon.com/blogs/machine-learning/how-airbnb-uses-cost-per-task-to-operate-coding-agents-on-amazon-bedrock/",
-    "resumo": "Evals em tarefas reais de engenharia e observabilidade do Bedrock para escolher modelo e controlar custo de produção — número de produção que faltava no lado do custo por tarefa. Testar: rodar as suas 20 tarefas mais comuns em dois modelos e medir custo por tarefa concluída, não por token.",
+    "resumo": "Evals em tarefas reais de engenharia e observabilidade do Bedrock para escolher modelo e controlar custo de produção — número de produção que faltava no lado do custo por tarefa.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -95,7 +95,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-19",
     "titulo": "LangSmith amarra o gasto do agente de código ao PR que ele produziu",
     "url": "https://www.langchain.com/blog/langsmith-coding-agents-roi",
-    "resumo": "Relatório específico de agente de código que liga custo a PR — é o custo por PR aceito que faltava nas suas lacunas. Testar: instrumentar uma semana de sessões e cruzar custo com PRs mergeados.",
+    "resumo": "Testar: instrumentar uma semana de sessões e cruzar custo com PRs mergeados.",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -119,7 +119,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-19",
     "titulo": "OKF v0.3: markdown e YAML como camada de conhecimento do agente, agora com skills",
     "url": "https://cloud.google.com/blog/products/data-analytics/introducing-okf-v0-3/",
-    "resumo": "A v0.3 do Open Knowledge Format traz casos de uso e skills — encaixa direto no export OKF do seu vault. Testar: exportar o vault em OKF v0.3 e medir o que o agente responde melhor com o bundle do que com busca livre.",
+    "resumo": "",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -132,7 +132,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-19",
     "titulo": "OpenSearch Memory em GA: memória persistente para agente, serverless",
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-opensearch-memory-generally-available/",
-    "resumo": "Memória gerenciada para agente dentro do OpenSearch Service, sem montar vector store e index próprio. Testar: guardar as decisões de uma sessão e recuperar em outra, comparando com o seu MEMORIA atual.",
+    "resumo": "Memória gerenciada para agente dentro do OpenSearch Service, sem montar vector store e index próprio.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -145,7 +145,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-19",
     "titulo": "Elephant-Goldfish Model: revisor de olhos frescos para spec e código",
     "url": "https://www.youtube.com/watch?v=6P1polyfAqM",
-    "resumo": "Projeto aberto do Google que separa o trabalho em dois contextos — o que lembra tudo e o que olha de fora — para o agente não herdar o seu ponto cego. Testar: revisar uma spec sua com um agente de contexto zerado e comparar com a revisão do agente que escreveu.",
+    "resumo": "",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -291,7 +291,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-19",
     "titulo": "Software factories e review de código: 5 mil PRs por mês e US$ 250 mil de IA",
     "url": "https://newsletter.pragmaticengineer.com/p/software-factories-and-code-reviews",
-    "resumo": "O CEO da CodeRabbit defende que review humano acabou e mostra o custo real do arranjo — número concreto para discutir review no seu fluxo.",
+    "resumo": "",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -327,7 +327,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-19",
     "titulo": "Por que seu fine-tuning demora mais que os FLOPs dizem",
     "url": "https://huggingface.co/blog/Dharma-AI/predicting-fine-tuning-time",
-    "resumo": "O gargalo está fora do compute: dado, I/O e checkpoint. Testar: medir tempo de GPU ociosa num job seu e comparar com o tempo total.",
+    "resumo": "O gargalo está fora do compute: dado, I/O e checkpoint.",
     "cor": "sem-cor",
     "temas": [
       "AI",
@@ -486,7 +486,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-19",
     "titulo": "Copilot com plugins compartilhados por time",
     "url": "https://github.blog/changelog/2026-11-18-customize-github-copilot-for-your-team",
-    "resumo": "Customizações de time em GA: publicar plugin uma vez em vez de cada pessoa repetir setup — mesmo problema que você resolve com skills versionadas.",
+    "resumo": "",
     "cor": "sem-cor",
     "temas": [
       "AI"
@@ -645,7 +645,7 @@ import RadarDia from '@site/src/components/RadarDia';
     "data": "2026-11-19",
     "titulo": "Meta: um ecossistema de ML dirigido por template",
     "url": "https://engineering.fb.com/2026/11/18/ml-applications/design-once-deploy-at-scale-template-driven-ml-ecosystem/",
-    "resumo": "Com muitos modelos em produção, o gargalo deixa de ser inventar técnica e passa a ser entregar de forma confiável — mesmo problema de plataforma que você vive.",
+    "resumo": "",
     "cor": "sem-cor",
     "temas": [
       "AI"
