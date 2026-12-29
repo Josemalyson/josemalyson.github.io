@@ -9,6 +9,7 @@ const sidebars: SidebarsConfig = {
       label: 'Dias',
       collapsed: false,
       items: [
+        '2026-12-29',
         '2026-12-28',
         '2026-12-27',
         '2026-12-26',
