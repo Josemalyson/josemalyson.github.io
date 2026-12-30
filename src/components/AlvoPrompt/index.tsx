@@ -2,6 +2,9 @@ import React, {useCallback, useEffect, useRef, useState, type ReactNode} from 'r
 import {createPortal} from 'react-dom';
 import {Icon} from '@site/src/components/identidade/icons';
 import styles from './styles.module.css';
+import {promptImplementacao, indiceProximoFoco} from './logica.mjs';
+
+export {promptImplementacao};
 
 /**
  * AlvoPrompt — "escolheu o alvo no radar", em tela cheia.
@@ -13,28 +16,6 @@ import styles from './styles.module.css';
  * Acessível: foco preso no modal, Esc fecha, foco retorna ao botão.
  * prefers-reduced-motion: sem animação, resultado imediato.
  */
-
-export function promptImplementacao(url: string, en = false): string {
-  return en
-    ? [
-        `Implement what this article describes: ${url}`,
-        '',
-        '1. Read the article in full and extract the technique, the prerequisites and the expected outcome.',
-        '2. Inspect this repository first: stack, conventions and existing tests. Adapt the technique to the project — do not copy it blindly.',
-        '3. Implement in small, verifiable steps. Run the existing tests/build after each step.',
-        '4. Add a regression test that proves the new behavior.',
-        '5. Report what changed, how it was verified, and anything from the article that does not apply here — with the reason.',
-      ].join('\n')
-    : [
-        `Implemente o que este artigo descreve: ${url}`,
-        '',
-        '1. Leia o artigo inteiro e extraia a técnica, os pré-requisitos e o resultado esperado.',
-        '2. Inspecione este repositório antes: stack, convenções e testes existentes. Adapte a técnica ao projeto — não copie cegamente.',
-        '3. Implemente em passos pequenos e verificáveis. Rode os testes/build existentes após cada passo.',
-        '4. Adicione um teste de regressão que prove o comportamento novo.',
-        '5. Reporte o que mudou, como foi verificado e o que do artigo não se aplica aqui — com o motivo.',
-      ].join('\n');
-}
 
 type Fase = 'mirando' | 'acerto';
 
@@ -50,9 +31,11 @@ export default function AlvoPrompt({
   const [aberto, setAberto] = useState(false);
   const [fase, setFase] = useState<Fase>('mirando');
   const [copiado, setCopiado] = useState(false);
+  const [erroCopia, setErroCopia] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   const botaoRef = useRef<HTMLButtonElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
+  const promptRef = useRef<HTMLPreElement>(null);
   const prompt = promptImplementacao(url, en);
 
   const fechar = useCallback(() => {
@@ -63,6 +46,7 @@ export default function AlvoPrompt({
 
   const mirar = () => {
     setCopiado(false);
+    setErroCopia(false);
     const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     setFase(reduzido ? 'acerto' : 'mirando');
     setAberto(true);
@@ -87,15 +71,13 @@ export default function AlvoPrompt({
       const focaveis = modalRef.current.querySelectorAll<HTMLElement>(
         'button:not([disabled]), [href], pre[tabindex]',
       );
-      if (focaveis.length === 0) return;
-      const primeiro = focaveis[0];
-      const ultimo = focaveis[focaveis.length - 1];
-      if (e.shiftKey && document.activeElement === primeiro) {
+      const atual = Array.from(focaveis).indexOf(
+        document.activeElement as HTMLElement,
+      );
+      const proximo = indiceProximoFoco(atual, focaveis.length, e.shiftKey);
+      if (proximo >= 0) {
         e.preventDefault();
-        ultimo.focus();
-      } else if (!e.shiftKey && document.activeElement === ultimo) {
-        e.preventDefault();
-        primeiro.focus();
+        focaveis[proximo].focus();
       }
     };
     document.addEventListener('keydown', aoTeclar);
@@ -111,8 +93,22 @@ export default function AlvoPrompt({
     try {
       await navigator.clipboard.writeText(prompt);
       setCopiado(true);
+      setErroCopia(false);
     } catch {
+      // Sem permissão de clipboard (ou contexto inseguro): seleciona
+      // o texto do prompt para o Ctrl+C manual e avisa — antes a
+      // falha era silenciosa e parecia que nada tinha acontecido.
       setCopiado(false);
+      setErroCopia(true);
+      const pre = promptRef.current;
+      if (pre) {
+        const selecao = window.getSelection();
+        const faixa = document.createRange();
+        faixa.selectNodeContents(pre);
+        selecao?.removeAllRanges();
+        selecao?.addRange(faixa);
+        pre.focus();
+      }
     }
   };
 
@@ -179,7 +175,7 @@ export default function AlvoPrompt({
 
                 {fase === 'acerto' ? (
                   <div className={styles.resultado}>
-                    <pre className={styles.prompt} tabIndex={0}>{prompt}</pre>
+                    <pre ref={promptRef} className={styles.prompt} tabIndex={0}>{prompt}</pre>
                     <div className={styles.acoes}>
                       <button type="button" className={styles.copiar} onClick={copiar}>
                         {copiado ? (en ? 'Copied' : 'Copiado') : en ? 'Copy prompt' : 'Copiar prompt'}
@@ -189,8 +185,21 @@ export default function AlvoPrompt({
                       </button>
                     </div>
                     <span className={styles.srOnly} role="status" aria-live="polite">
-                      {copiado ? (en ? 'Prompt copied.' : 'Prompt copiado.') : ''}
+                      {copiado
+                        ? en ? 'Prompt copied.' : 'Prompt copiado.'
+                        : erroCopia
+                          ? en
+                            ? 'Copy failed; the prompt text is selected — press Ctrl+C.'
+                            : 'A cópia falhou; o texto do prompt está selecionado — aperte Ctrl+C.'
+                          : ''}
                     </span>
+                    {erroCopia ? (
+                      <p className={styles.estado} role="alert">
+                        {en
+                          ? 'Copy failed — text selected, press Ctrl+C.'
+                          : 'A cópia falhou — texto selecionado, aperte Ctrl+C.'}
+                      </p>
+                    ) : null}
                   </div>
                 ) : null}
               </div>

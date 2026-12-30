@@ -12,7 +12,8 @@
     "typecheck": "tsc",
     "write-translations": "docusaurus write-translations",
     "check:rotas": "python3 scripts/check_rotas.py",
-    "test:ultimo-radar": "node --test scripts/ultimo-radar.test.mjs"
+    "test:ultimo-radar": "node --test scripts/ultimo-radar.test.mjs",
+    "test:alvo-prompt": "node --test scripts/alvo-prompt.test.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",

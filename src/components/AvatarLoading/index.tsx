@@ -13,6 +13,9 @@ import styles from './styles.module.css';
  * - Sem JS: a animação CSS esconde o overlay (forwards) — a
  *   página nunca fica atrás de um splash preso.
  * - Se a imagem falhar, cai para o monograma JO discreto.
+ * - GIF decorativo de 717 KB: prioridade baixa e decode assíncrono
+ *   para não competir com o conteúdo da página (orçamento ~250 KB;
+ *   recomprimir a mesma arte não reduziu — medido 2026-12-30).
  */
 
 const SESSION_KEY = 'jm-avatar-splash-seen';
@@ -88,6 +91,8 @@ export default function AvatarLoading(): ReactNode {
             alt="Josemalyson em pixel art trabalhando no laptop"
             width={480}
             height={480}
+            fetchPriority="low"
+            decoding="async"
             onError={() => setImgError(true)}
           />
         )}
