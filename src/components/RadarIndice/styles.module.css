@@ -27,7 +27,7 @@
   color: var(--accent);
 }
 .heroTexto {
-  margin: 0; max-width: 34rem;
+  margin: 0.9rem 0 0; max-width: 34rem;
   font-size: 1.15rem; line-height: 1.5; color: var(--ink);
 }
 .totais {

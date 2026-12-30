@@ -1,5 +1,6 @@
 .main { max-width: 640px; }
-.badgeRow { margin: 1.25rem 0 0; }
+.badgeRow { margin: 1.25rem 0 0.9rem; }
+.main h1 { margin: 0 0 0.75rem; }
 .form { margin-top: 1.5rem; }
 .label { display: block; margin-bottom: 0.45rem; font-weight: 600; color: var(--ink); }
 .row { display: flex; flex-wrap: wrap; gap: 0.65rem; }

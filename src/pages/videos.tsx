@@ -234,7 +234,7 @@ export default function VideosPage(): ReactNode {
               ? 'First, what the Radar selected day by day. Below, the full catalog of talks and videos I use as a study reference. The content belongs to the channels and the speakers. Summaries stay in Portuguese.'
               : 'Primeiro, o que o Radar selecionou dia a dia. Abaixo, o catálogo completo de talks e vídeos que uso como referência de estudo. O conteúdo é dos canais e de quem fala.'}
           </p>
-          <div style={{marginTop: '1.25rem'}}>
+          <div>
             <SectionBanner
               src="/img/videos-banner.jpg"
               alt={en ? 'Josemalyson in dark pixel art at his laptop with coffee' : 'Josemalyson em pixel art escura no laptop, com café'}

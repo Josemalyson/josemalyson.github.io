@@ -53,7 +53,7 @@ export default function TrailsPage(): ReactNode {
               ? `${trailCount} self-contained labs, in the study order of the ten themes. Progress stays in this browser. The lab files are in Portuguese.`
               : `${trailCount} labs autocontidos, na ordem de estudo dos dez temas. O progresso fica neste navegador.`}
           </p>
-          <div style={{marginTop: '1.25rem'}}>
+          <div>
             <SectionBanner
               src="/img/trilhas-banner.jpg"
               alt={en ? 'Dark pixel art lab trail up a mountain' : 'Trilha de labs em pixel art escura subindo a montanha'}
