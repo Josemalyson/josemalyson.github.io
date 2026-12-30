@@ -34,30 +34,43 @@ const DIAS_SEMANA = [
   'domingo', 'segunda-feira', 'terça-feira', 'quarta-feira',
   'quinta-feira', 'sexta-feira', 'sábado',
 ];
+const MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+const MONTHS_SHORT = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+];
+const WEEKDAYS = [
+  'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday',
+];
 
 function partes(iso: string): {ano: number; mes: number; dia: number} {
   const [ano, mes, dia] = iso.split('-').map(Number);
   return {ano, mes, dia};
 }
 
-export function dataCurta(iso: string): string {
+export function dataCurta(iso: string, en = false): string {
   const {mes, dia} = partes(iso);
-  return `${dia} de ${MESES_CURTOS[mes - 1]}`;
+  return en ? `${MONTHS_SHORT[mes - 1]} ${dia}` : `${dia} de ${MESES_CURTOS[mes - 1]}`;
 }
 
-export function dataExtenso(iso: string): string {
+export function dataExtenso(iso: string, en = false): string {
   const {ano, mes, dia} = partes(iso);
-  const semana = DIAS_SEMANA[new Date(Date.UTC(ano, mes - 1, dia)).getUTCDay()];
-  return `${semana}, ${dia} de ${MESES[mes - 1]} de ${ano}`;
+  const dow = new Date(Date.UTC(ano, mes - 1, dia)).getUTCDay();
+  return en
+    ? `${WEEKDAYS[dow]}, ${MONTHS[mes - 1]} ${dia}, ${ano}`
+    : `${DIAS_SEMANA[dow]}, ${dia} de ${MESES[mes - 1]} de ${ano}`;
 }
 
-function Barra({dia}: {dia: RadarDiaResumo}): ReactNode {
+function Barra({dia, en = false}: {dia: RadarDiaResumo; en?: boolean}): ReactNode {
   const total = Math.max(dia.total, 1);
   const fatias = [
-    {classe: 'alta', valor: dia.vermelhos, rotulo: 'aplicar agora'},
-    {classe: 'media', valor: dia.amarelos, rotulo: 'estudar em seguida'},
-    {classe: 'baixa', valor: dia.verdes, rotulo: 'contexto'},
-    {classe: 'nenhuma', valor: dia.semCor, rotulo: 'sem classificação'},
+    {classe: 'alta', valor: dia.vermelhos, rotulo: en ? 'apply now' : 'aplicar agora'},
+    {classe: 'media', valor: dia.amarelos, rotulo: en ? 'study next' : 'estudar em seguida'},
+    {classe: 'baixa', valor: dia.verdes, rotulo: en ? 'context' : 'contexto'},
+    {classe: 'nenhuma', valor: dia.semCor, rotulo: en ? 'unclassified' : 'sem classificação'},
   ].filter((f) => f.valor > 0);
   const descricao = fatias.map((f) => `${f.valor} ${f.rotulo}`).join(', ');
   return (
@@ -73,7 +86,7 @@ function Barra({dia}: {dia: RadarDiaResumo}): ReactNode {
   );
 }
 
-function Contagens({dia}: {dia: RadarDiaResumo}): ReactNode {
+function Contagens({dia, en = false}: {dia: RadarDiaResumo; en?: boolean}): ReactNode {
   const partes: ReactNode[] = [];
   if (dia.vermelhos > 0) {
     partes.push(
@@ -106,7 +119,7 @@ function Contagens({dia}: {dia: RadarDiaResumo}): ReactNode {
     );
   }
   if (dia.semCor > 0 && partes.length === 0) {
-    partes.push(<span key="s">{dia.semCor} sem classificação</span>);
+    partes.push(<span key="s">{dia.semCor} {en ? 'unclassified' : 'sem classificação'}</span>);
   }
   return (
     <span className={styles.contagens}>
@@ -149,11 +162,11 @@ export default function RadarIndice({
       const {ano, mes} = partes(d.data);
       const chave = `${ano}-${String(mes).padStart(2, '0')}`;
       if (!vistos.has(chave)) {
-        vistos.set(chave, `${MESES[mes - 1]} de ${ano}`);
+        vistos.set(chave, en ? `${MONTHS[mes - 1]} ${ano}` : `${MESES[mes - 1]} de ${ano}`);
       }
     }
     return [...vistos.entries()].map(([chave, rotulo]) => ({chave, rotulo}));
-  }, [ordenados]);
+  }, [ordenados, en]);
 
   const visiveis =
     mesFiltro === 'todos'
@@ -164,7 +177,7 @@ export default function RadarIndice({
     const mapa = new Map<string, RadarDiaResumo[]>();
     for (const d of visiveis) {
       const {ano, mes} = partes(d.data);
-      const rotulo = `${MESES[mes - 1]} de ${ano}`;
+      const rotulo = en ? `${MONTHS[mes - 1]} ${ano}` : `${MESES[mes - 1]} de ${ano}`;
       if (!mapa.has(rotulo)) mapa.set(rotulo, []);
       mapa.get(rotulo)!.push(d);
     }
@@ -201,7 +214,7 @@ export default function RadarIndice({
           </div>
           <div>
             <dt>{en ? 'curated items' : 'itens curados'}</dt>
-            <dd>{totais.itens.toLocaleString('pt-BR')}</dd>
+            <dd>{totais.itens.toLocaleString(en ? 'en-US' : 'pt-BR')}</dd>
           </div>
           <div>
             <dt className={styles.totalRotulo}>
@@ -220,18 +233,18 @@ export default function RadarIndice({
         <SignalLegend en={en} compact />
       </header>
 
-      <ChamadaRadar origem="radar-indice" />
+      <ChamadaRadar origem="radar-indice" en={en} />
 
       {recente ? (
         <Link className={styles.destaque} to={`/radar/${recente.data}/`}>
           <span className={styles.destaqueRotulo}>{en ? 'Latest edition' : 'Edição mais recente'}</span>
-          <span className={styles.destaqueData}>{dataExtenso(recente.data)}</span>
-          <Barra dia={recente} />
+          <span className={styles.destaqueData}>{dataExtenso(recente.data, en)}</span>
+          <Barra dia={recente} en={en} />
           <span className={styles.destaqueMeta}>
-            <Contagens dia={recente} />
+            <Contagens dia={recente} en={en} />
             <span>
-              {recente.total} itens
-              {recente.videos > 0 ? ` · ${recente.videos} vídeos` : ''}
+              {recente.total} {en ? 'items' : 'itens'}
+              {recente.videos > 0 ? ` · ${recente.videos} ${en ? 'videos' : 'vídeos'}` : ''}
             </span>
             <span className={styles.cta}>{en ? 'Read edition →' : 'Ler edição →'}</span>
           </span>
@@ -268,9 +281,9 @@ export default function RadarIndice({
               <li key={dia.data}>
                 <Link className={styles.card} to={`/radar/${dia.data}/`}>
                   <span className={styles.cardTopo}>
-                    <span className={styles.cardData}>{dataCurta(dia.data)}</span>
+                    <span className={styles.cardData}>{dataCurta(dia.data, en)}</span>
                     <span className={styles.cardTotal}>
-                      {dia.total} {dia.total === 1 ? 'item' : 'itens'}
+                      {dia.total} {en ? (dia.total === 1 ? 'item' : 'items') : dia.total === 1 ? 'item' : 'itens'}
                       {dia.videos > 0 ? (
                         <>
                           {' · '}
@@ -279,8 +292,8 @@ export default function RadarIndice({
                       ) : null}
                     </span>
                   </span>
-                  <Barra dia={dia} />
-                  <Contagens dia={dia} />
+                  <Barra dia={dia} en={en} />
+                  <Contagens dia={dia} en={en} />
                 </Link>
               </li>
             ))}

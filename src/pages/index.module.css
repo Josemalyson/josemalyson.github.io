@@ -30,7 +30,8 @@
   }
 }
 
-.heroText { min-width: 0; }
+.heroText { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+.heroText h1, .heroText .lead, .heroText .support { margin: 0; }
 
 .eyebrow {
   margin: 0 0 0.75rem;
@@ -115,8 +116,8 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
+  gap: 0.65rem;
+  margin-top: var(--space-2);
 }
 
 .primary,
@@ -366,11 +367,13 @@
   .frentes > :first-child { grid-column: 1 / -1; }
 }
 .textAction {
-  display: inline-flex; align-items: center; min-height: 48px; padding: 0.65rem 0.4rem;
-  color: var(--muted); font-size: 0.9375rem; font-weight: 600;
-  text-decoration: underline; text-underline-offset: 0.22em;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0.65rem 1.25rem; line-height: 1.3;
+  border: 1px solid var(--hairline-strong); border-radius: 8px;
+  color: var(--ink); font-size: 0.9375rem; font-weight: 600;
+  text-decoration: none;
 }
-.textAction:hover { color: var(--accent); }
+.textAction:hover { color: var(--accent); border-color: var(--accent-solid); text-decoration: none; }
 .primary, .secondary { transition: background-color 0.15s ease-out, color 0.15s ease-out, border-color 0.15s ease-out, transform 0.1s ease-out; }
 .primary:active, .secondary:active { transform: scale(0.98); }
 .card { transition: border-color 0.18s ease-out; }
@@ -380,5 +383,5 @@
 .textAction { transition: color 0.15s ease-out; }
 
 /* título de seção com ícone próprio (2026-12-27) */
-.tituloIcone { display: flex; align-items: center; gap: 0.6rem; }
+.tituloIcone { display: flex; align-items: center; gap: 0.6rem; line-height: 1.2; }
 .tituloIcone svg { color: var(--signal-red); flex: none; }

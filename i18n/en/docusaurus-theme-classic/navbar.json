@@ -1,54 +1,58 @@
 {
   "title": {
-    "message": "Josemalyson Oliveira",
-    "description": "The title in the navbar"
+    "message": "Radar de IA · Josemalyson",
+    "description": "title"
   },
   "logo.alt": {
-    "message": "Josemalyson Oliveira",
-    "description": "The alt text of navbar logo"
+    "message": "Josemalyson pixel-art avatar",
+    "description": "logo.alt"
   },
-  "item.label.Trilhas": {
-    "message": "Learning trails",
-    "description": "Navbar item with label Trilhas"
+  "item.label.Radar": {
+    "message": "Radar",
+    "description": "item.label.Radar"
   },
   "item.label.Vídeos": {
     "message": "Videos",
-    "description": "Navbar item with label Vídeos"
-  },
-  "item.label.Playbook": {
-    "message": "Playbook",
-    "description": "Navbar item with label Playbook"
-  },
-  "item.label.Tutoriais": {
-    "message": "Tutorials",
-    "description": "Navbar item with label Tutoriais"
-  },
-  "item.label.Open source": {
-    "message": "Open source",
-    "description": "Navbar item with label Open source"
-  },
-  "item.label.Acompanhe": {
-    "message": "Follow",
-    "description": "Navbar item with label Acompanhe"
-  },
-  "item.label.GitHub": {
-    "message": "GitHub",
-    "description": "Navbar item with label GitHub"
-  },
-  "item.label.Guias de bolso": {
-    "message": "Pocket guides",
-    "description": "Navbar item with label Guias de bolso"
-  },
-  "item.label.Matt Pocock": {
-    "message": "Matt Pocock",
-    "description": "Navbar item with label Matt Pocock"
-  },
-  "item.label.BMAD": {
-    "message": "BMAD",
-    "description": "Navbar item with label BMAD"
+    "description": "item.label.Vídeos"
   },
   "item.label.Blog": {
     "message": "Blog",
-    "description": "Navbar item with label Blog"
+    "description": "item.label.Blog"
+  },
+  "item.label.Trilhas": {
+    "message": "Learning trails",
+    "description": "item.label.Trilhas"
+  },
+  "item.label.Guias": {
+    "message": "Guides",
+    "description": "item.label.Guias"
+  },
+  "item.label.Playbook AI-First": {
+    "message": "AI-First Playbook",
+    "description": "item.label.Playbook AI-First"
+  },
+  "item.label.Matt Pocock": {
+    "message": "Matt Pocock",
+    "description": "item.label.Matt Pocock"
+  },
+  "item.label.BMAD": {
+    "message": "BMAD",
+    "description": "item.label.BMAD"
+  },
+  "item.label.Newsletter": {
+    "message": "Newsletter",
+    "description": "item.label.Newsletter"
+  },
+  "item.label.Apoiar": {
+    "message": "Support",
+    "description": "item.label.Apoiar"
+  },
+  "item.label.YouTube": {
+    "message": "YouTube",
+    "description": "item.label.YouTube"
+  },
+  "item.label.GitHub": {
+    "message": "GitHub",
+    "description": "item.label.GitHub"
   }
 }

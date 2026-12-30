@@ -16,3 +16,9 @@
 }
 .copiar:hover { background: var(--accent-solid); border-color: var(--accent-solid); color: var(--on-accent); }
 .copiar:active { transform: scale(0.98); }
+
+.badgeRow { margin: 0 0 var(--space-3); }
+.main h2 { margin: var(--space-5) 0 var(--space-2); line-height: 1.25; }
+.main p { margin: 0 0 var(--space-3); line-height: 1.65; }
+.copiar { margin: 0 0 var(--space-2); }
+.chaveLabel { margin-bottom: var(--space-1) !important; font-weight: 600; color: var(--ink); }

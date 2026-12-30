@@ -16,6 +16,7 @@ type Video = {
   channel: string;
   category: string;
   summary_pt: string;
+  summary_en?: string;
   collected_at: string | null;
   source: string;
 };
@@ -39,6 +40,7 @@ type Selecionado = {
   url: string;
   canal: string;
   resumo: string;
+  resumoEn: string;
   dataSelecao: string; // AAAA-MM-DD ou ''
   diaOrigem: string; // AAAA-MM-DD do Radar de origem, ou ''
   temas: string[];
@@ -96,6 +98,7 @@ function normalizeSelecionados(raw: unknown): Selecionado[] {
         url,
         canal: pick(r, ['canal', 'channel']),
         resumo: pick(r, ['resumo', 'summary_pt', 'summary']),
+        resumoEn: pick(r, ['resumo_en', 'summary_en']),
         dataSelecao,
         diaOrigem: /^\d{4}-\d{2}-\d{2}/.test(origemBruta)
           ? origemBruta.slice(0, 10)
@@ -231,7 +234,7 @@ export default function VideosPage(): ReactNode {
           <h1 className="titulo-pagina"><Icon name="videos" size={30} /> {en ? 'Videos' : 'Vídeos'}</h1>
           <p className={home.support}>
             {en
-              ? 'First, what the Radar selected day by day. Below, the full catalog of talks and videos I use as a study reference. The content belongs to the channels and the speakers. Summaries stay in Portuguese.'
+              ? 'First, what the Radar selected day by day. Below, the full catalog of talks and videos I use as a study reference. The content belongs to the channels and the speakers. Video summaries are published in Portuguese on the pt-BR page; titles and channels below are the originals.'
               : 'Primeiro, o que o Radar selecionou dia a dia. Abaixo, o catálogo completo de talks e vídeos que uso como referência de estudo. O conteúdo é dos canais e de quem fala.'}
           </p>
           <div>
@@ -370,7 +373,7 @@ export default function VideosPage(): ReactNode {
                             ) : null}
                           </p>
                         ) : null}
-                        {video.resumo ? <p className={styles.summary}>{video.resumo}</p> : null}
+                        {en ? (video.resumoEn ? <p className={styles.summary}>{video.resumoEn}</p> : null) : video.resumo ? <p className={styles.summary}>{video.resumo}</p> : null}
                       </div>
                     </li>
                   ))}
@@ -483,7 +486,7 @@ export default function VideosPage(): ReactNode {
                             </time>
                           ) : null}
                         </p>
-                        <p className={styles.summary}>{video.summary_pt}</p>
+                        {en ? (video.summary_en ? <p className={styles.summary}>{video.summary_en}</p> : null) : <p className={styles.summary}>{video.summary_pt}</p>}
                       </div>
                     </li>
                   ))}
