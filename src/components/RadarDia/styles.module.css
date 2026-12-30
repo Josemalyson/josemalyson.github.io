@@ -98,9 +98,9 @@
   transition: border-color 0.18s ease-out;
 }
 .card:hover { border-color: var(--hairline-strong); }
-.card_alta { background: var(--priority-alta-bg); }
-.card_media { background: var(--priority-media-bg); }
-.card_baixa { background: var(--priority-baixa-bg); }
+.card.card_alta { background: var(--priority-alta-bg); }
+.card.card_media { background: var(--priority-media-bg); }
+.card.card_baixa { background: var(--priority-baixa-bg); }
 .titulo {
   margin: 0 0 0.45rem; font-size: 1.05rem;
   letter-spacing: -0.015em; line-height: 1.35; overflow-wrap: anywhere;
@@ -191,11 +191,13 @@
   .dataExtenso { font-size: 1.2rem; }
 }
 
-/* cor da faixa no card e nas tags (2026-12-29), sem neon */
+/* cor da faixa no card e nas tags (2026-12-29), sem neon.
+   Especificidade .card.card_* : a ordem dos chunks no bundle nao pode
+   deixar o fundo/borda base do .card sobrescrever a cor da faixa. */
 .card { border-left-width: 3px; }
-.card_alta { border-left-color: var(--signal-red); }
-.card_media { border-left-color: var(--signal-yellow); }
-.card_baixa { border-left-color: var(--radar-green); }
+.card.card_alta { border-left-color: var(--signal-red); }
+.card.card_media { border-left-color: var(--signal-yellow); }
+.card.card_baixa { border-left-color: var(--radar-green); }
 .card_alta .tema, .card_alta .tipo { border-color: rgb(220 38 38 / 0.45); }
 .card_media .tema, .card_media .tipo { border-color: rgb(234 179 8 / 0.45); }
 .card_baixa .tema, .card_baixa .tipo { border-color: rgb(34 197 94 / 0.45); }
