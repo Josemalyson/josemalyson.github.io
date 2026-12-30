@@ -164,7 +164,7 @@
       "AI",
       "PRJ"
     ],
-    "resumo": "Assistentes pessoais já funcionam fora da empresa, mas dentro do trabalho o bloqueio é governança: acesso a ferramentas e memória compartilhada, que os Managed Agents do LangSmith tentam resolver para montar um \"colega de IA\" conectado aos apps da empresa. Serve à missão [AI] [PRJ]: é o desenho de governança do time híbrido humano+agente que ele vai ter de assumir como responsável técnico, não só a escolha do modelo.",
+    "resumo": "Assistentes pessoais já funcionam fora da empresa, mas dentro do trabalho o bloqueio é governança: acesso a ferramentas e memória compartilhada, que os Managed Agents do LangSmith tentam resolver para montar um \"colega de IA\" conectado aos apps da empresa.",
     "url": "https://www.youtube.com/watch?v=j4viXafrtXQ",
     "diaOrigem": "2026-12-27"
   },
@@ -177,7 +177,7 @@
       "AI",
       "ING"
     ],
-    "resumo": "Rattle, nova linguagem da Anthropic para verificação de saídas de código, na linha do Lean; quase ninguém vai usá-la diretamente, mas ela traz lições fortes para construir loops de agente. Serve à missão [AI] [ING]: verificação determinística da saída do agente é a fronteira entre loop confiável e loop que só parece funcionar.",
+    "resumo": "Rattle, nova linguagem da Anthropic para verificação de saídas de código, na linha do Lean; quase ninguém vai usá-la diretamente, mas ela traz lições fortes para construir loops de agente.",
     "url": "https://www.youtube.com/watch?v=kh-JRyFcs60",
     "diaOrigem": "2026-12-27"
   },
@@ -190,7 +190,7 @@
       "AI",
       "ING"
     ],
-    "resumo": "Comparação dos padrões de orquestração multiagente do Antigravity e de quando usar cada um: leve demais numa migração grande degrada o contexto, pesado demais numa tarefa rápida queima tokens em coordenação sem ganho de qualidade. Serve à missão [AI] [ING]: é o critério de delegação com custo/qualidade para desenhar subagentes no sistema dele.",
+    "resumo": "Comparação dos padrões de orquestração multiagente do Antigravity e de quando usar cada um: leve demais numa migração grande degrada o contexto, pesado demais numa tarefa rápida queima tokens em coordenação sem ganho de qualidade.",
     "url": "https://www.youtube.com/watch?v=BB97hQ1RvMQ",
     "diaOrigem": "2026-12-27"
   },
@@ -203,7 +203,7 @@
       "AI",
       "PRJ"
     ],
-    "resumo": "Conversa com James Shore sobre a economia do desenvolvimento de software na era agêntica e por que tirar valor de IA (e de software em geral) foi um dos temas mais importantes de 2026. Serve à missão [AI] [PRJ]: é o argumento econômico para decidir onde agente entra no processo e onde ele só adiciona custo de coordenação.",
+    "resumo": "Conversa com James Shore sobre a economia do desenvolvimento de software na era agêntica e por que tirar valor de IA (e de software em geral) foi um dos temas mais importantes de 2026.",
     "url": "https://www.youtube.com/watch?v=yvAhTlU_Y_s",
     "diaOrigem": "2026-12-27"
   },
@@ -216,7 +216,7 @@
       "AI",
       "ING"
     ],
-    "resumo": "Agentes passam em evals e ainda frustram porque a eval julga uma resposta por vez, enquanto o usuário repete contexto, corrige o agente ou desiste no meio da conversa. Serve à missão [AI] [ING]: avaliação de agente tem de medir a trajetória/conversa inteira, não só o turno — critério direto para o harness de verificação dele.",
+    "resumo": "Agentes passam em evals e ainda frustram porque a eval julga uma resposta por vez, enquanto o usuário repete contexto, corrige o agente ou desiste no meio da conversa.",
     "url": "https://www.youtube.com/watch?v=LUknbl8bMIQ",
     "diaOrigem": "2026-12-27"
   },
@@ -229,7 +229,7 @@
       "AI",
       "ING"
     ],
-    "resumo": "Um agente de QA (Quinn, montado com Managed Agents) que testa o link de preview de cada pull request a partir do Slack. Serve à missão [AI] [ING]: verificação de agente dentro do fluxo de PR, como gate prático do harness — não como revisão manual depois do merge.",
+    "resumo": "Um agente de QA (Quinn, montado com Managed Agents) que testa o link de preview de cada pull request a partir do Slack.",
     "url": "https://www.youtube.com/watch?v=jqRJYfaDUGs",
     "diaOrigem": "2026-12-20"
   },
@@ -242,7 +242,7 @@
       "AI",
       "PRJ"
     ],
-    "resumo": "Toda organização que adota IA descobre o mesmo: a tecnologia muda mais rápido que os times que a usam, e papéis, habilidades e modelos operacionais de seis meses atrás já ficaram para trás. Serve à missão [AI] [PRJ]: é o modelo operacional e de liderança do time híbrido humano+agente que ele vai ter de assumir como responsável técnico.",
+    "resumo": "Toda organização que adota IA descobre o mesmo: a tecnologia muda mais rápido que os times que a usam, e papéis, habilidades e modelos operacionais de seis meses atrás já ficaram para trás.",
     "url": "https://www.youtube.com/watch?v=B6IEKSHP0BU",
     "diaOrigem": "2026-12-20"
   },
@@ -255,7 +255,7 @@
       "AI",
       "PRJ"
     ],
-    "resumo": "O contraponto à tese da software factory: para o CEO da Linear, o gargalo do desenvolvimento de produto já não é código. Serve à missão [AI] [PRJ]: é a crítica que obriga o desenho do time híbrido a mirar o gargalo real, não só acelerar a geração de código.",
+    "resumo": "O contraponto à tese da software factory: para o CEO da Linear, o gargalo do desenvolvimento de produto já não é código.",
     "url": "https://www.youtube.com/watch?v=i2dEwBIu6-E",
     "diaOrigem": "2026-12-20"
   },
@@ -268,7 +268,7 @@
       "AI",
       "ING"
     ],
-    "resumo": "A janela entre uma vulnerabilidade existir e ser explorada colapsou de anos para minutos, e práticas padrão como SLA de patch e revisão shift-left já não acompanham esse ritmo. Serve à missão [AI] [ING]: segurança e governança de agentes precisam de loop contínuo e determinístico, não de revisão pontual.",
+    "resumo": "A janela entre uma vulnerabilidade existir e ser explorada colapsou de anos para minutos, e práticas padrão como SLA de patch e revisão shift-left já não acompanham esse ritmo.",
     "url": "https://www.youtube.com/watch?v=KHksobk_M2w",
     "diaOrigem": "2026-12-20"
   },
@@ -281,7 +281,7 @@
       "AI",
       "PRJ"
     ],
-    "resumo": "Por que programas de IA falham mesmo com os dashboards verdes, na conversa entre Esteban Kolsky (Constellation Research) e John Elliott (Thoughtworks). Serve à missão [AI] [PRJ]: é o critério de governança para distinguir adoção de IA que entrega resultado de métrica que só parece boa.",
+    "resumo": "Por que programas de IA falham mesmo com os dashboards verdes, na conversa entre Esteban Kolsky (Constellation Research) e John Elliott (Thoughtworks).",
     "url": "https://www.youtube.com/watch?v=JpSzswNeeQA",
     "diaOrigem": "2026-12-20"
   },
@@ -294,7 +294,7 @@
       "AI",
       "ING"
     ],
-    "resumo": "Revisão automática de PR só vale se o achado vira correção testada; o time da Databricks monta esse loop combinando agentes de código, GitHub Actions e testes. Serve à missão [AI] [ING]: é o gate de revisão que fecha o ciclo achado → fix → teste no time híbrido.",
+    "resumo": "Revisão automática de PR só vale se o achado vira correção testada; o time da Databricks monta esse loop combinando agentes de código, GitHub Actions e testes.",
     "url": "https://www.youtube.com/watch?v=TqWEJhxcWzk",
     "diaOrigem": "2026-12-16"
   },
@@ -307,7 +307,7 @@
       "AI",
       "ING"
     ],
-    "resumo": "Gerar mais código desloca o gargalo para a confiança; a Sonar mostra a software factory segura em quatro loops conectados — checagem de PR, verificação pós-deploy e o que vem depois. Serve à missão [AI] [ING]: segurança e verificação viram loop de processo, não pedido no prompt.",
+    "resumo": "Gerar mais código desloca o gargalo para a confiança; a Sonar mostra a software factory segura em quatro loops conectados — checagem de PR, verificação pós-deploy e o que vem depois.",
     "url": "https://www.youtube.com/watch?v=c3Zw3I_aowU",
     "diaOrigem": "2026-12-16"
   },
@@ -320,7 +320,7 @@
       "AI",
       "PRJ"
     ],
-    "resumo": "Um agente de código que roda o tempo todo precisa conquistar confiança; a Factory conta como saiu de Missions para Workstreams, com metas persistentes, times de agentes, memória compartilhada e sandbox. Serve à missão [AI] [PRJ]: é o modelo de delegação e verificação para o harness dele, onde agente só ganha autonomia depois de provar resultado.",
+    "resumo": "Um agente de código que roda o tempo todo precisa conquistar confiança; a Factory conta como saiu de Missions para Workstreams, com metas persistentes, times de agentes, memória compartilhada e sandbox.",
     "url": "https://www.youtube.com/watch?v=PEkRWqhBbl4",
     "diaOrigem": "2026-12-16"
   },
@@ -333,7 +333,7 @@
       "AI",
       "PRJ"
     ],
-    "resumo": "Manter o harness de código não obriga a entregar a inferência ao provedor; o talk mostra a vLLM Agentic API ligando ferramentas conhecidas a modelos abertos, com estado de conversa e ferramentas. Serve à missão [AI] [PRJ]: é a aposta de arquitetura para o harness dele ficar neutro de provedor e controlar a inferência.",
+    "resumo": "Manter o harness de código não obriga a entregar a inferência ao provedor; o talk mostra a vLLM Agentic API ligando ferramentas conhecidas a modelos abertos, com estado de conversa e ferramentas.",
     "url": "https://www.youtube.com/watch?v=8qaJcrhTraA",
     "diaOrigem": "2026-12-16"
   },
@@ -346,7 +346,7 @@
       "AI",
       "PRJ"
     ],
-    "resumo": "Quando todo mundo do time roda agentes de código, um tronco único e um backlog compartilhado viram problema de coordenação; o talk mapeia a passagem do coding solo para a software factory multiplayer. Serve à missão [AI] [PRJ]: é o desenho de processo de time híbrido humano+agente que ele vai ter de assumir como responsável técnico.",
+    "resumo": "Quando todo mundo do time roda agentes de código, um tronco único e um backlog compartilhado viram problema de coordenação; o talk mapeia a passagem do coding solo para a software factory multiplayer.",
     "url": "https://www.youtube.com/watch?v=jff02Et8VvA",
     "diaOrigem": "2026-12-16"
   },
@@ -359,7 +359,7 @@
       "AI",
       "PRJ"
     ],
-    "resumo": "A arquiteta-chefe da Delta conta que tratou agentic AI como trata cada voo: preflight checklist antes; o que a empresa exige checar antes de um agente agir em produção. Serve à missão [AI] [PRJ]: é o padrão de processo para o time híbrido — o que vira checklist obrigatório antes de liberar agente com permissão de agir.",
+    "resumo": "A arquiteta-chefe da Delta conta que tratou agentic AI como trata cada voo: preflight checklist antes; o que a empresa exige checar antes de um agente agir em produção.",
     "url": "https://www.youtube.com/watch?v=ig5Wg_Z71h0",
     "diaOrigem": "2026-12-06"
   },
@@ -372,7 +372,7 @@
       "AI",
       "ING"
     ],
-    "resumo": "Agente de código acelera a entrega, mas também multiplica superfície de falha; o vídeo monta o loop de segurança automatizado (scan, verificação e correção) em cima de um harness afinado para segurança. Serve à missão [AI] [ING]: segurança e governança de agente entram como gate determinístico, não como pedido no prompt.",
+    "resumo": "Agente de código acelera a entrega, mas também multiplica superfície de falha; o vídeo monta o loop de segurança automatizado (scan, verificação e correção) em cima de um harness afinado para segurança.",
     "url": "https://www.youtube.com/watch?v=yWZFXxyJ8NI",
     "diaOrigem": "2026-12-06"
   },
@@ -385,7 +385,7 @@
       "AI",
       "ING"
     ],
-    "resumo": "Você declara o resultado esperado do agente e o Engine usa esse objetivo para decidir quais traces investigar e o que melhorar no agente. Serve à missão [AI] [ING]: avaliação de agente por resultado, não por sensação — critério de pronto para os cards de agente.",
+    "resumo": "Você declara o resultado esperado do agente e o Engine usa esse objetivo para decidir quais traces investigar e o que melhorar no agente.",
     "url": "https://www.youtube.com/watch?v=jQdwBmKmsqo",
     "diaOrigem": "2026-12-06"
   },
@@ -398,7 +398,7 @@
       "AI",
       "PRJ"
     ],
-    "resumo": "O material que a Anthropic publicou sobre como ela usou o Claude Code e a própria \"AI software factory\" para migrar um codebase grande, com o que copiar do processo. Serve à missão [AI] [PRJ]: é o caso real de harness + processo de time híbrido que ele vai ter de desenhar como responsável técnico.",
+    "resumo": "O material que a Anthropic publicou sobre como ela usou o Claude Code e a própria \"AI software factory\" para migrar um codebase grande, com o que copiar do processo.",
     "url": "https://www.youtube.com/watch?v=I2uKGtp57r8",
     "diaOrigem": "2026-12-06"
   },
@@ -412,7 +412,7 @@
       "PRJ",
       "ING"
     ],
-    "resumo": "Como melhorar o harness do agente partindo dos traces: olhar as execuções, achar o problema e mudar o harness, com o humano revisando a mudança. Serve à missão [AI] [PRJ]: é exatamente o loop de verificação que falta no harness dele hoje — hoje a regra muda por intuição, não por evidência de trace.",
+    "resumo": "Como melhorar o harness do agente partindo dos traces: olhar as execuções, achar o problema e mudar o harness, com o humano revisando a mudança.",
     "url": "https://www.youtube.com/shorts/EoBi4486d24",
     "diaOrigem": "2026-12-06"
   },
@@ -425,7 +425,7 @@
       "AI",
       "PRJ"
     ],
-    "resumo": "Por que o harness do agente tem de ser neutro de modelo, para trocar assim que aparecer um modelo melhor e não ficar preso a um provedor. Serve à missão [AI] [PRJ]: regra de arquitetura para o harness dele, hoje amarrado a um provedor por conveniência.",
+    "resumo": "Por que o harness do agente tem de ser neutro de modelo, para trocar assim que aparecer um modelo melhor e não ficar preso a um provedor.",
     "url": "https://www.youtube.com/shorts/1Gg4ejXFAYw",
     "diaOrigem": "2026-11-29"
   },
@@ -438,7 +438,7 @@
       "AI",
       "PRJ"
     ],
-    "resumo": "A Amp saiu da Sourcegraph com 21 pessoas e passou um ano sem contratar: sem task tracker, sem PM, uma reunião só, com agentes absorvendo a coordenação. Serve à missão [PRJ]: é caso real de processo de time híbrido humano+agente, o desenho que ele vai ter de assumir como responsável técnico.",
+    "resumo": "A Amp saiu da Sourcegraph com 21 pessoas e passou um ano sem contratar: sem task tracker, sem PM, uma reunião só, com agentes absorvendo a coordenação.",
     "url": "https://www.youtube.com/watch?v=Xyb1Bn_L2U4",
     "diaOrigem": "2026-11-29"
   },
@@ -451,7 +451,7 @@
       "AI",
       "ING"
     ],
-    "resumo": "Atacar o próprio agente antes que outro ataque: red team do agente e do ambiente onde ele roda. Serve à missão [AI] [ING]: segurança e governança de agentes, que precisa entrar no gate antes de dar tool e credencial a um agente.",
+    "resumo": "Atacar o próprio agente antes que outro ataque: red team do agente e do ambiente onde ele roda.",
     "url": "https://www.youtube.com/watch?v=f1gAilgILeI",
     "diaOrigem": "2026-11-29"
   },
@@ -464,7 +464,7 @@
       "AWS",
       "AI"
     ],
-    "resumo": "A aposta de que os modelos ficariam menores e a latência mandaria virou servir modelos de trilhões de parâmetros; ela conta como a empresa reorganizou plataforma e decisões \"System 1\" em torno de inferência. Serve à missão [AWS]: plataforma e infra para IA em escala, leitura direta para desenhar inferência no app.",
+    "resumo": "A aposta de que os modelos ficariam menores e a latência mandaria virou servir modelos de trilhões de parâmetros; ela conta como a empresa reorganizou plataforma e decisões \"System 1\" em torno de inferência.",
     "url": "https://www.youtube.com/watch?v=cYcYfM9Mvwo",
     "diaOrigem": "2026-11-29"
   },
@@ -476,7 +476,7 @@
     "temas": [
       "ING"
     ],
-    "resumo": "Como ler traces com centenas de chamadas de tool sem afogar em ruído. Serve à missão [AI] [PRJ]: observabilidade dos seus agentes com many-tool calls.",
+    "resumo": "Como ler traces com centenas de chamadas de tool sem afogar em ruído.",
     "url": "https://www.youtube.com/shorts/tPszikxVpgE",
     "diaOrigem": "2026-11-22"
   },
@@ -488,7 +488,7 @@
     "temas": [
       "ING"
     ],
-    "resumo": "Gateway de tools com uso governado e seguro para agentes. Serve à missão [AI] [ING]: o gate de permissões por tool que você já discute no board.",
+    "resumo": "Gateway de tools com uso governado e seguro para agentes.",
     "url": "https://www.youtube.com/watch?v=achbbrgQnRA",
     "diaOrigem": "2026-11-22"
   },
@@ -500,7 +500,7 @@
     "temas": [
       "ING"
     ],
-    "resumo": "Eval offline e online como contratação de colega: o que medir antes e depois de liberar o agente. Serve à missão [AI] [PRJ]: critério de pronto dos cards e gates do app.",
+    "resumo": "Eval offline e online como contratação de colega: o que medir antes e depois de liberar o agente.",
     "url": "https://www.youtube.com/shorts/FWk1txbbdiY",
     "diaOrigem": "2026-11-22"
   },
@@ -512,7 +512,7 @@
     "temas": [
       "CON"
     ],
-    "resumo": "Thoughtworks, 21/11 (XConf Americas 2026). Design system passa a ser consumido por agente, não só humano — muda contrato, tokens e documentação. Serve à missão [PRJ]: seu harness e as skills precisam expor comportamento legível por agente.",
+    "resumo": "Thoughtworks, 21/11 (XConf Americas 2026). Design system passa a ser consumido por agente, não só humano — muda contrato, tokens e documentação.",
     "url": "https://www.youtube.com/watch?v=tJN_d5fS6os",
     "diaOrigem": "2026-11-22"
   },
