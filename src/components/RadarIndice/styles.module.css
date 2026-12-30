@@ -89,12 +89,12 @@
 .barra {
   display: flex; gap: 2px; height: 10px;
   padding: 2px; border: 1px solid var(--hairline);
-  border-radius: 3px; background: var(--scope-bg);
+  border-radius: 3px; background: #0a0f0a;
 }
 .fatia { height: 100%; min-width: 3px; border-radius: 1px; }
 .fatia_alta { background: var(--signal-red); box-shadow: 0 0 6px rgb(220 38 38 / 0.55); }
 .fatia_media { background: var(--signal-yellow); box-shadow: 0 0 6px rgb(234 179 8 / 0.45); }
-.fatia_baixa { background: var(--radar-green); box-shadow: 0 0 6px rgb(61 220 132 / 0.45); }
+.fatia_baixa { background: var(--radar-green); box-shadow: 0 0 6px rgb(34 197 94 / 0.45); }
 .fatia_nenhuma { background: #4b5563; }
 .contagens {
   font-family: var(--ifm-font-family-monospace);
@@ -157,7 +157,7 @@
 
 .hero {
   background:
-    radial-gradient(circle at 94% 12%, transparent 0 48px, rgb(61 220 132 / 0.10) 49px 50px, transparent 51px 96px, rgb(61 220 132 / 0.06) 97px 98px, transparent 99px),
+    radial-gradient(circle at 94% 12%, transparent 0 48px, rgb(34 197 94 / 0.10) 49px 50px, transparent 51px 96px, rgb(34 197 94 / 0.06) 97px 98px, transparent 99px),
     var(--surface);
 }
 .totais { border-top: 1px solid var(--hairline); padding-top: 1rem; }
@@ -180,17 +180,17 @@
 .heroMain { min-width: 0; }
 .scope {
   position: relative; margin: 0 auto; width: min(320px, 100%);
-  padding: var(--space-3); border: 1px solid var(--scope-line); border-radius: var(--radius-lg);
+  padding: var(--space-3); border: 1px solid #1f3d24; border-radius: var(--radius-lg);
   background: radial-gradient(circle at 50% 50%, #0d1f12 0%, #070d08 70%);
   overflow: hidden;
 }
 .scopeSvg { display: block; width: 100%; height: auto; }
-.anel { fill: none; stroke: rgb(61 220 132 / 0.45); stroke-width: 0.8; }
-.grade { stroke: rgb(61 220 132 / 0.22); stroke-width: 0.6; }
-.centro { fill: var(--sinal-baixa); }
-.blip_alta { fill: var(--sinal-alta); filter: drop-shadow(0 0 3px rgb(220 38 38 / 0.9)); }
-.blip_media { fill: var(--sinal-media); filter: drop-shadow(0 0 3px rgb(234 179 8 / 0.8)); }
-.blip_baixa { fill: var(--sinal-baixa); filter: drop-shadow(0 0 3px rgb(61 220 132 / 0.8)); }
+.anel { fill: none; stroke: rgb(34 197 94 / 0.45); stroke-width: 0.8; }
+.grade { stroke: rgb(34 197 94 / 0.22); stroke-width: 0.6; }
+.centro { fill: #4ade80; }
+.blip_alta { fill: #f87171; filter: drop-shadow(0 0 3px rgb(220 38 38 / 0.9)); }
+.blip_media { fill: #facc15; filter: drop-shadow(0 0 3px rgb(234 179 8 / 0.8)); }
+.blip_baixa { fill: #4ade80; filter: drop-shadow(0 0 3px rgb(34 197 94 / 0.8)); }
 .sweep {
   position: absolute; inset: var(--space-3) var(--space-3) auto;
   aspect-ratio: 1; border-radius: 999px; pointer-events: none;
@@ -201,14 +201,14 @@
 .scopeLegenda {
   display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3);
   margin-top: var(--space-2); padding-top: var(--space-2);
-  border-top: 1px solid var(--scope-line);
+  border-top: 1px solid #1f3d24;
   font-family: var(--ifm-font-family-monospace);
   font-size: 0.75rem; color: #a7c4ae; font-variant-numeric: tabular-nums;
 }
 .scopeLegenda span { display: inline-flex; align-items: center; gap: 0.35rem; }
-.scopeLegenda span:nth-child(1) svg { color: var(--sinal-alta); }
-.scopeLegenda span:nth-child(2) svg { color: var(--sinal-media); }
-.scopeLegenda span:nth-child(3) svg { color: var(--sinal-baixa); }
+.scopeLegenda span:nth-child(1) svg { color: #f87171; }
+.scopeLegenda span:nth-child(2) svg { color: #facc15; }
+.scopeLegenda span:nth-child(3) svg { color: #4ade80; }
 .destaqueData::first-letter { text-transform: uppercase; }
 @media (prefers-reduced-motion: reduce) {
   .sweep { animation: none; }

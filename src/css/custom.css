@@ -29,7 +29,7 @@ html[data-theme='dark'] {
   /* identidade Radar de IA (2026-12-27): sinal e varredura */
   --signal-red: #dc2626;
   --signal-yellow: #eab308;
-  --radar-green: var(--accent);
+  --radar-green: #22c55e;
   --scope-bg: #06110b;
   --scope-line: #2f6b47;
   --sinal-alta: #ff6b61;
@@ -129,7 +129,7 @@ html[data-theme='light'] {
   --code-bg: #111214;
   --signal-red: #b42318;
   --signal-yellow: #8a5a12;
-  --radar-green: var(--accent);
+  --radar-green: #177245;
   --badge-bg: #111214;
   --badge-ink: #f4f4f5;
   --shadow-card: 0 12px 32px rgb(17 18 20 / 0.12);
