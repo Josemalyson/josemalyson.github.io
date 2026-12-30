@@ -9,7 +9,7 @@ import styles from '../index.module.css';
 
 function TrailCard({trail, locale, en}: {trail: Trail; locale: string; en: boolean}): ReactNode {
   return (
-    <article className={styles.card}>
+    <article className={`${styles.card} ${styles.trailCard}`}>
       <div className={styles.meta}>
         {trail.version ? (
           <span>

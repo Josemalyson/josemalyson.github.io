@@ -12,11 +12,15 @@ const MONTHS: Record<string, string> = {
 };
 
 function translateTitle(title: string): string {
-  return title.replace(
-    /^(Radar · )(\d{1,2}) de (jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)$/,
-    (_m, prefix: string, day: string, month: string) =>
-      `${prefix}${MONTHS[month]} ${day}`,
-  );
+  // Titles reach pagination in several shapes: "Radar · 29 de dez",
+  // bare "29 de dez" (sidebar label) and full month names.
+  return title
+    .replace(
+      /(\d{1,2}) de (janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\b/gi,
+      (_m, day: string, month: string) =>
+        `${MONTHS[month.toLowerCase().slice(0, 3)]} ${day}`,
+    )
+    .replace(/^Radar diário$/, 'Daily Radar');
 }
 
 export default function DocPaginatorWrapper(props: Props): ReactNode {

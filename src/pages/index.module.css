@@ -223,6 +223,15 @@
   background: var(--ifm-background-color);
 }
 
+/* trilhas: card escuro no tema Radar, filete de sinal como blog/guias */
+.trailCard {
+  background: var(--surface);
+  border-left: 3px solid var(--signal-red);
+}
+.trailCard .meta { text-transform: uppercase; letter-spacing: 0.06em; }
+.trailCard .links a { color: var(--ink); text-decoration: none; }
+.trailCard .links a:hover { color: var(--accent); }
+
 .card h2,
 .card h3 {
   margin: 0.35rem 0 0.6rem;
