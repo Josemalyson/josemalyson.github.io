@@ -246,6 +246,10 @@ body {
 
 /* footer */
 .footer { border-top: 1px solid var(--hairline); margin-top: var(--space-5); padding-top: var(--space-5); }
+/* respiro para o botão voltar-ao-topo não cobrir o último card/rodapé */
+@media (max-width: 640px) {
+  .footer { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); }
+}
 .footer__links { row-gap: var(--space-4); }
 .footer__col { margin-bottom: var(--space-4); }
 .footer__title { margin-bottom: var(--space-2); }

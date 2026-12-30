@@ -213,3 +213,25 @@
 @media (prefers-reduced-motion: reduce) {
   .sweep { animation: none; }
 }
+
+/* mobile (print 2026-12-30): legenda sem quebra feia, totais sem
+   órfão e espaçamentos proporcionais à tela estreita */
+@media (max-width: 640px) {
+  .hero { padding: 1rem; gap: var(--space-3); }
+  .heroTexto { font-size: 1rem; }
+  .totais { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+  .totais dd { font-size: 1.1rem; }
+  .legenda, .scopeLegenda {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem 0.5rem; font-size: 0.72rem;
+  }
+  .legenda span, .scopeLegenda span {
+    justify-content: center; white-space: nowrap; min-width: 0;
+  }
+  .destaque { padding: 1rem; }
+  .destaqueData { font-size: 1.25rem; }
+  .destaqueMeta { gap: 0.35rem 0.75rem; }
+  .cta { margin-left: 0; }
+  .card { padding: 0.9rem 1rem; }
+  .scope { width: min(300px, 100%); }
+}

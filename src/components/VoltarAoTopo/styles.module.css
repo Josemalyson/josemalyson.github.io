@@ -2,9 +2,13 @@
    Posição fixa com safe-area; nunca cortado pela borda. */
 .botao {
   position: fixed;
-  right: calc(1rem + env(safe-area-inset-right, 0px));
-  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
-  z-index: 300;
+  /* max() garante respiro mesmo com safe-area zerada; nunca encosta
+     nem é cortado pela borda (print mobile 2026-12-30). */
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  margin: 0;
+  box-sizing: border-box;
+  z-index: 400;
   width: 48px;
   height: 48px;
   min-width: 48px;
