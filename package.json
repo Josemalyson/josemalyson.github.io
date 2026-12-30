@@ -5,7 +5,7 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
-    "build": "python3 scripts/check_videos_publicos.py && docusaurus build",
+    "build": "python3 scripts/check_videos_publicos.py && python3 scripts/check_contagens_radar.py && docusaurus build",
     "serve": "docusaurus serve",
     "swizzle": "docusaurus swizzle",
     "clear": "docusaurus clear",
@@ -18,7 +18,9 @@
     "test:videos-publicos": "python3 -m unittest scripts/test_check_videos_publicos.py",
     "test:busca-radar": "node --test scripts/busca-radar.test.mjs",
     "prebuild": "node scripts/gerar_imagens_otimizadas.mjs",
-    "prestart": "node scripts/gerar_imagens_otimizadas.mjs"
+    "prestart": "node scripts/gerar_imagens_otimizadas.mjs",
+    "check:contagens-radar": "python3 scripts/check_contagens_radar.py",
+    "test:contagens-radar": "python3 -m unittest scripts/test_check_contagens_radar.py"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
