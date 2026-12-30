@@ -588,3 +588,49 @@ details summary { min-height: 44px; color: var(--ink); font-weight: 600; }
 }
 .button--primary { background: var(--accent-solid); border-color: var(--accent-solid); color: var(--on-accent); min-height: 44px; }
 .button--secondary { background: var(--surface); border: 1px solid var(--hairline-strong); color: var(--ink); min-height: 44px; }
+
+/* Voltar ao topo (2026-12-30): console radar, sem o cinza genérico.
+   Comportamento e rótulo acessível são os nativos do Docusaurus;
+   aqui só o visual — quadrado de console, filete de sinal e
+   chevron pixel próprio no lugar do ícone padrão. */
+.theme-back-to-top-button {
+  width: 48px; height: 48px; min-width: 48px; min-height: 48px;
+  right: calc(1rem + env(safe-area-inset-right, 0px));
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  border-left: 3px solid var(--signal-red);
+  box-shadow: var(--shadow-card);
+  color: var(--accent);
+  opacity: 1;
+  transition: border-color 0.15s ease-out, background-color 0.15s ease-out, transform 0.15s ease-out;
+}
+.theme-back-to-top-button svg { display: none; }
+.theme-back-to-top-button::before {
+  content: '';
+  position: absolute; inset: 0; margin: auto;
+  width: 20px; height: 14px;
+  background: var(--accent);
+  /* chevron em degraus: pixel art, sem curva */
+  clip-path: polygon(0 62%, 18% 62%, 18% 38%, 38% 38%, 38% 14%, 62% 14%, 62% 38%, 82% 38%, 82% 62%, 100% 62%, 100% 100%, 82% 100%, 82% 76%, 62% 76%, 62% 52%, 38% 52%, 38% 76%, 18% 76%, 18% 100%, 0 100%);
+}
+.theme-back-to-top-button::after {
+  content: '';
+  position: absolute; right: 5px; top: 5px;
+  width: 5px; height: 5px;
+  background: var(--signal-red);
+}
+.theme-back-to-top-button:hover {
+  background: var(--surface-2);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.theme-back-to-top-button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-back-to-top-button { transition: none; }
+  .theme-back-to-top-button:hover { transform: none; }
+}
