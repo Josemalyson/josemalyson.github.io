@@ -124,7 +124,7 @@ export default function Home(): ReactNode {
         </section>
 
 
-        <section className={styles.section} aria-labelledby="frentes-title" id="frentes">
+        <section className={clsx(styles.section, 'reveal-on-scroll')} aria-labelledby="frentes-title" id="frentes">
           <h2 id="frentes-title" className={styles.tituloIcone}><Icon name="sinal" size={24} /> {en ? 'Mission fronts' : 'Frentes da missão'}</h2>
           <div className={styles.frentes}>
             <SectionCard
@@ -167,7 +167,7 @@ export default function Home(): ReactNode {
           </div>
         </section>
 
-        <section className={styles.section} aria-labelledby="radar-title" id="radar">
+        <section className={clsx(styles.section, 'reveal-on-scroll')} aria-labelledby="radar-title" id="radar">
           <div className={styles.sectionHead}>
             <h2 id="radar-title" className={styles.tituloIcone}><Icon name="radar" size={24} /> Radar</h2>
             <Link to="/radar/">{en ? 'Radar index' : 'Índice do Radar'}</Link>
@@ -186,7 +186,7 @@ export default function Home(): ReactNode {
           </p>
         </section>
 
-        <section className={styles.section} aria-labelledby="areas-title" id="estudo">
+        <section className={clsx(styles.section, 'reveal-on-scroll')} aria-labelledby="areas-title" id="estudo">
           <h2 id="areas-title" className={styles.tituloIcone}><Icon name="reconhecimento" size={24} /> {en ? 'What I study and use' : 'O que eu estudo e uso'}</h2>
           <div className={styles.grid3}>
             {areas.map((area) => (
@@ -198,7 +198,7 @@ export default function Home(): ReactNode {
           </div>
         </section>
 
-        <section className={styles.section} aria-labelledby="tutorials-title" id="tutoriais">
+        <section className={clsx(styles.section, 'reveal-on-scroll')} aria-labelledby="tutorials-title" id="tutoriais">
           <h2 id="tutorials-title" className={styles.tituloIcone}>
             <Icon name="blog" size={24} />{' '}
             {en ? 'Playbook, pocket guides, and articles' : 'Playbook, guias de bolso e artigos'}

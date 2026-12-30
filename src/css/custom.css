@@ -632,3 +632,30 @@ html, body { max-width: 100%; overflow-x: clip; }
 }
 .alvo-contexto h2 { margin: 0 0 var(--space-2); font-size: 1.25rem; }
 .alvo-contexto p { margin: 0 0 var(--space-3); color: var(--muted); }
+
+/* Skills MengTo/Skills (2026-12-30): beautiful-shadows +
+   animation-on-scroll + optimize-web-animations + no-ai-design-slop.
+   Adaptado ao console: sombra neutra em camadas (sem glow colorido),
+   reveal sutil que explica hierarquia e pausa fora da tela. */
+:root, html[data-theme='dark'] {
+  --shadow-sm: 0 2px 3px -1px rgb(0 0 0 / 0.35), 0 1px 0 0 rgb(0 0 0 / 0.25), 0 0 0 1px rgb(0 0 0 / 0.35);
+  --shadow-card: 0 0 0 1px rgb(0 0 0 / 0.35), 0 1px 1px -0.5px rgb(0 0 0 / 0.35), 0 3px 3px -1.5px rgb(0 0 0 / 0.35), 0 6px 6px -3px rgb(0 0 0 / 0.35), 0 12px 12px -6px rgb(0 0 0 / 0.35), 0 24px 24px -12px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 2.8px 2.2px rgb(0 0 0 / 0.2), 0 6.7px 5.3px rgb(0 0 0 / 0.28), 0 12.5px 10px rgb(0 0 0 / 0.35), 0 22.3px 17.9px rgb(0 0 0 / 0.42), 0 41.8px 33.4px rgb(0 0 0 / 0.5), 0 100px 80px rgb(0 0 0 / 0.6);
+}
+html[data-theme='light'] {
+  --shadow-sm: 0 2px 3px -1px rgb(0 0 0 / 0.1), 0 1px 0 0 rgb(25 28 33 / 0.02), 0 0 0 1px rgb(25 28 33 / 0.08);
+  --shadow-card: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 1px -0.5px rgb(0 0 0 / 0.06), 0 3px 3px -1.5px rgb(0 0 0 / 0.06), 0 6px 6px -3px rgb(0 0 0 / 0.06), 0 12px 12px -6px rgb(0 0 0 / 0.06), 0 24px 24px -12px rgb(0 0 0 / 0.06);
+  --shadow-lg: 0 2.8px 2.2px rgb(0 0 0 / 0.034), 0 6.7px 5.3px rgb(0 0 0 / 0.048), 0 12.5px 10px rgb(0 0 0 / 0.06), 0 22.3px 17.9px rgb(0 0 0 / 0.072), 0 41.8px 33.4px rgb(0 0 0 / 0.086), 0 100px 80px rgb(0 0 0 / 0.12);
+}
+/* reveal em scroll: uma vez, curto, sem blur (custo de GPU no mobile) */
+.reveal-on-scroll { opacity: 0; transform: translateY(12px); transition: opacity 0.45s ease-out, transform 0.45s ease-out; }
+.reveal-on-scroll.is-visible { opacity: 1; transform: none; }
+/* sem JS ou movimento reduzido: conteudo nunca fica escondido */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll { opacity: 1; transform: none; transition: none; }
+}
+/* optimize-web-animations: fora da tela ou aba oculta, nao gasta CPU */
+.is-offscreen, .is-offscreen::before, .is-offscreen::after,
+html.animacoes-pausadas *, html.animacoes-pausadas *::before, html.animacoes-pausadas *::after {
+  animation-play-state: paused !important;
+}

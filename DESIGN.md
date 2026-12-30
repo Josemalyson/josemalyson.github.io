@@ -122,3 +122,22 @@ Depois de adicionar um lab, rode `python3 scripts/tema_trilhas.py`.
 
 - Os labs trocam cores declaradas em variáveis hex; cores fixas dentro deles
   permanecem.
+
+## Skills externas aplicadas (2026-12-30)
+
+Fonte: [MengTo/Skills](https://github.com/MengTo/Skills) (pedido do
+Josemalyson). Aplicadas em modo avançado, adaptadas ao console — não
+copiar identidade, layout nem assets de lá:
+
+- `no-ai-design-slop` / `audit-ai-design-slop`: gate de qualidade;
+  preservar a direção escolhida, um ponto focal por tela, movimento só
+  quando explica estado/hierarquia.
+- `beautiful-shadows`: elevação neutra em camadas (`--shadow-sm`,
+  `--shadow-card`, `--shadow-lg`), sem glow colorido e sem misturar
+  escalas de sombra no mesmo componente.
+- `animation-on-scroll`: reveal uma vez via IntersectionObserver
+  (`.reveal-on-scroll`), curto e sem blur; movimento reduzido e sem JS
+  nunca escondem conteúdo.
+- `optimize-web-animations`: animação infinita fora da tela pausa
+  (`.is-offscreen`) e aba oculta pausa tudo; cleanup de observers e
+  listeners no Root.
