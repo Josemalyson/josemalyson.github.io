@@ -138,6 +138,13 @@ copiar identidade, layout nem assets de lá:
 - `animation-on-scroll`: reveal uma vez via IntersectionObserver
   (`.reveal-on-scroll`), curto e sem blur; movimento reduzido e sem JS
   nunca escondem conteúdo.
+- **Regra (Josemalyson, 2026-12-30): melhoria sempre em todas as
+  páginas.** Nada de aplicar só na home. O reveal é marcado
+  automaticamente pelo Root em seções, artigos e cards de qualquer
+  rota — radar, página do dia, funcionalidades, trending, blog,
+  guias, vídeos, newsletter, apoiar, trilhas, busca, 404, PT e EN —
+  e de páginas futuras, só abaixo da dobra. Toda melhoria nova de
+  design/movimento segue o mesmo critério: global ou declarada.
 - `optimize-web-animations`: animação infinita fora da tela pausa
   (`.is-offscreen`) e aba oculta pausa tudo; cleanup de observers e
   listeners no Root.

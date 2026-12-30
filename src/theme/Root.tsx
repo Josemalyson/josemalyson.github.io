@@ -8,9 +8,20 @@ import VoltarAoTopo from '@site/src/components/VoltarAoTopo';
  * - animation-on-scroll: secoes .reveal-on-scroll aparecem uma vez;
  * - optimize-web-animations: animacao infinita fora da tela pausa,
  *   e aba oculta pausa tudo. Cleanup completo no unmount.
+ *
+ * Regra do Josemalyson (2026-12-30): melhoria vale para TODAS as
+ * paginas. Por isso o reveal nao depende de cada pagina marcar suas
+ * secoes: o Root marca automaticamente secoes, artigos e cards de
+ * qualquer rota (radar, dia, funcionalidades, trending, blog, guias,
+ * videos, newsletter, apoiar, trilhas, busca, 404, PT e EN) e de
+ * paginas futuras. So marca o que esta abaixo da dobra, para nunca
+ * piscar conteudo ja visivel; movimento reduzido nao marca nada.
  */
 const ANIMADOS =
   '[class*="varredura"],[class*="sweep"],[class*="vapor"],[class*="blip"],[class*="badge"]';
+const REVELAVEIS =
+  'main section, main article, main [class*="card_"], main [class*="Card"], ' +
+  'main .theme-doc-markdown > h2, main .markdown > h2';
 
 export default function Root({children}: {children: ReactNode}): ReactNode {
   useEffect(() => {
@@ -36,7 +47,22 @@ export default function Root({children}: {children: ReactNode}): ReactNode {
       },
       {threshold: 0.01},
     );
+    const marcar = () => {
+      if (reduzido) return;
+      const dobra = window.innerHeight * 0.92;
+      document.querySelectorAll(REVELAVEIS).forEach((el) => {
+        const alvo = el as HTMLElement;
+        if (alvo.dataset.revealMarcado) return;
+        if (alvo.closest('[role="dialog"], header, footer, nav')) return;
+        if (alvo.parentElement?.closest('.reveal-on-scroll')) return;
+        const caixa = alvo.getBoundingClientRect();
+        if (caixa.height < 40 || caixa.top < dobra) return;
+        alvo.dataset.revealMarcado = '1';
+        alvo.classList.add('reveal-on-scroll');
+      });
+    };
     const observar = () => {
+      marcar();
       document.querySelectorAll('.reveal-on-scroll:not(.is-visible)').forEach((el) => {
         if (reduzido) el.classList.add('is-visible');
         else revelar.observe(el);
