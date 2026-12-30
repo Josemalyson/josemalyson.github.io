@@ -5,8 +5,8 @@
 <meta name="description" content="Trilha completa do zero ao deploy para construir um agente no estilo Hermes da Nous Research.">
 <title>Trilha completa — Construindo um Hermes-like</title>
 <style>
-:root{--bg:#07111f;--surface:#0d1a2b;--surface2:#122238;--text:#e8eef8;--muted:#9fb0c7;--border:#263a54;--brand:#818cf8;--brand2:#38bdf8;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185;--shadow:0 18px 60px rgba(0,0,0,.28);--sidebar:330px}
-html[data-theme="light"]{--bg:#f5f7fb;--surface:#fff;--surface2:#f0f4fa;--text:#172033;--muted:#5c6b80;--border:#d9e1ec;--brand:#4f46e5;--brand2:#0284c7;--ok:#059669;--warn:#d97706;--bad:#e11d48;--shadow:0 16px 45px rgba(30,41,59,.10)}
+:root{--bg:#0c120f;--surface:#131b16;--surface2:#19241e;--text:#e8efeb;--muted:#9fb0c7;--border:#2a3d32;--brand:#818cf8;--brand2:#38bdf8;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185;--shadow:0 18px 60px rgba(0,0,0,.28);--sidebar:330px}
+html[data-theme="light"]{--bg:#f4f8f6;--surface:#fff;--surface2:#f0f5f2;--text:#18231c;--muted:#5c6b80;--border:#d7e3dc;--brand:#4f46e5;--brand2:#0284c7;--ok:#059669;--warn:#d97706;--bad:#e11d48;--shadow:0 16px 45px rgba(30,41,59,.10)}
 *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.58}
 a{color:inherit} button,input{font:inherit} code,pre{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace}
 .layout{display:grid;grid-template-columns:var(--sidebar) 1fr;min-height:100vh} .sidebar{position:sticky;top:0;height:100vh;background:color-mix(in srgb,var(--surface) 94%,transparent);border-right:1px solid var(--border);padding:22px;overflow:auto;z-index:30}
@@ -32,7 +32,7 @@ footer{margin-top:60px;padding-top:30px;border-top:1px solid var(--border);color
 @media(max-width:780px){.layout{display:block}.sidebar{position:fixed;left:-100%;width:min(88vw,340px);transition:.25s;box-shadow:var(--shadow)}.sidebar.open{left:0}.mobile-menu{display:inline-flex;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:9px;padding:7px 10px}.content{padding:28px 16px 80px}.topbar{padding:10px 16px}.hero{padding:26px 20px}.hero-stats{grid-template-columns:1fr 1fr}.plan-grid{grid-template-columns:1fr}.station{padding:18px}.station-head{grid-template-columns:auto 1fr}.complete-control{grid-column:2}.boss ol{grid-template-columns:1fr}}
 @media print{.sidebar,.topbar,.complete-control,.filters,.search{display:none!important}.layout{display:block}.content{max-width:none;padding:0}.station{break-inside:avoid;box-shadow:none}body{background:#fff;color:#111}}
 </style>
-</head>
+<style id="radar-tema">@font-face{font-family:'Chakra Petch';font-weight:700;font-display:swap;src:url(../_fontes/chakra-petch-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Chakra Petch';font-weight:700;font-display:swap;src:url(../_fontes/chakra-petch-latin-ext-700-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans';font-weight:400;font-display:swap;src:url(../_fontes/ibm-plex-sans-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans';font-weight:400;font-display:swap;src:url(../_fontes/ibm-plex-sans-latin-ext-400-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans';font-weight:600;font-display:swap;src:url(../_fontes/ibm-plex-sans-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans';font-weight:600;font-display:swap;src:url(../_fontes/ibm-plex-sans-latin-ext-600-normal.woff2) format('woff2')}body{font-family:'IBM Plex Sans',system-ui,sans-serif!important}h1,h2,h3{font-family:'Chakra Petch',sans-serif!important}</style></head>
 <body>
 <div class="layout">
 <aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-mark">H</div><div><strong>Hermes-like Engineering</strong><small>Trilha do zero ao deploy</small></div></div>
