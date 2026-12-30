@@ -167,7 +167,9 @@ export default function RadarDia({
         <p className={styles.resumoDia}>
           {coresPresentes.map(({cor: c, total}) => (
             <span key={c} className={styles.resumoItem}>
-              <i className={`${styles.ponto} ${styles[`ponto_${SECAO[c].classe}`]}`} />
+              <span className={`${styles.resumoIcone} ${styles[`resumoIcone_${SECAO[c].classe}`]}`} aria-hidden="true">
+                <Icon name={SECAO[c].icone} size={16} />
+              </span>
               {total} {en ? SECAO[c].en.toLowerCase() : SECAO[c].pt.toLowerCase()}
             </span>
           ))}
@@ -180,7 +182,7 @@ export default function RadarDia({
             {itens.length} {en ? 'items' : 'itens'} · ~{minutosLeitura} min
           </span>
         </p>
-        <p className={styles.resumoDia}>
+        <p className={styles.voltar}>
           <Link to="/radar/">{en ? '← All editions' : '← Todas as edições'}</Link>
         </p>
       </header>
@@ -197,7 +199,6 @@ export default function RadarDia({
               className={`${styles.chip} ${styles[`chip_${SECAO[c].classe}`]}`}
               aria-pressed={cor === c}
               onClick={() => setCor(cor === c ? 'todas' : c)}>
-              <span className={styles.ponto} aria-hidden="true" />
               <Icon name={SECAO[c].icone} size={16} /> {en ? SECAO[c].en : SECAO[c].pt}{' '}
               <span className={styles.contagem}>{total}</span>
             </button>
