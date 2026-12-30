@@ -31,13 +31,19 @@ export default function ArticleByline(): ReactNode {
     <header className={styles.byline}>
       <h1>{metadata.title}</h1>
       <div className={styles.author}>
-        <img
-          className={styles.avatar}
-          src="/img/avatar.png"
-          alt=""
-          width={48}
-          height={48}
-        />
+        <picture>
+          <source type="image/avif" srcSet="/img/otimizado/avatar-96.avif 96w, /img/otimizado/avatar-192.avif 192w" sizes="48px" />
+          <source type="image/webp" srcSet="/img/otimizado/avatar-96.webp 96w, /img/otimizado/avatar-192.webp 192w" sizes="48px" />
+          <img
+            className={styles.avatar}
+            src="/img/avatar.png"
+            alt=""
+            width={48}
+            height={48}
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
         <div>
           <Link className={styles.name} to="/">
             Josemalyson Oliveira

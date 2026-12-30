@@ -18,6 +18,17 @@ export function MissionBadge({children}: {children: ReactNode}): ReactNode {
   return <span className={styles.badge}>{children}</span>;
 }
 
+
+/** Variantes WebP/AVIF geradas no build (scripts/gerar_imagens_otimizadas.mjs). */
+export function fontesOtimizadas(src: string): {avif: string; webp: string} | null {
+  const nome = src.split('/').pop()?.replace(/\.(jpg|jpeg|png|svg)$/, '');
+  if (!nome || !/banner$/.test(nome)) return null;
+  const larguras = [480, 800, 1200, 1600];
+  const montar = (ext: string) =>
+    larguras.map((l) => `/img/otimizado/${nome}-${l}.${ext} ${l}w`).join(', ');
+  return {avif: montar('avif'), webp: montar('webp')};
+}
+
 export function SectionBanner({
   src,
   alt,
@@ -27,18 +38,23 @@ export function SectionBanner({
   alt: string;
   eager?: boolean;
 }): ReactNode {
+  const fontes = fontesOtimizadas(src);
   return (
-    <img
-      className={styles.banner}
-      src={src}
-      alt={alt}
-      width={1600}
-      height={640}
-      loading={eager ? 'eager' : 'lazy'}
-      fetchPriority={eager ? 'high' : 'auto'}
-      sizes="(max-width: 996px) 100vw, 76rem"
-      decoding="async"
-    />
+    <picture>
+      {fontes ? <source type="image/avif" srcSet={fontes.avif} sizes="(max-width: 996px) 100vw, 76rem" /> : null}
+      {fontes ? <source type="image/webp" srcSet={fontes.webp} sizes="(max-width: 996px) 100vw, 76rem" /> : null}
+      <img
+        className={styles.banner}
+        src={src}
+        alt={alt}
+        width={1600}
+        height={640}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchPriority={eager ? 'high' : 'auto'}
+        sizes="(max-width: 996px) 100vw, 76rem"
+        decoding="async"
+      />
+    </picture>
   );
 }
 
@@ -131,7 +147,13 @@ export function SectionCard({
   return (
     <article className={`${styles.sectionCard} ${featured ? styles.sectionCardFeatured : ''}`}>
       <Link to={to} className={styles.sectionCardImg} aria-hidden="true" tabIndex={-1}>
-        <img src={img} alt={alt} width={1600} height={640} loading="lazy" decoding="async" />
+        {(() => { const f = fontesOtimizadas(img); return (
+          <picture>
+            {f ? <source type="image/avif" srcSet={f.avif} sizes="(max-width: 996px) 100vw, 26rem" /> : null}
+            {f ? <source type="image/webp" srcSet={f.webp} sizes="(max-width: 996px) 100vw, 26rem" /> : null}
+            <img src={img} alt={alt} width={1600} height={640} loading="lazy" decoding="async" sizes="(max-width: 996px) 100vw, 26rem" />
+          </picture>
+        ); })()}
       </Link>
       <div className={styles.sectionCardBody}>
         <h3 className={styles.sectionCardTitulo}>

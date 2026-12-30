@@ -101,6 +101,19 @@ navbar.
 A posição do radar vivo (`.tela`) é medida sobre `radar-banner.jpg`. Se a
 arte mudar, meça de novo `left`, `top`, `width` e `height`.
 
+## Performance de imagem
+
+Variantes responsivas WebP/AVIF dos banners, do avatar e do splash são
+geradas no build por `scripts/gerar_imagens_otimizadas.mjs` (dependência
+`sharp`, devDependency — justificativa: binários otimizados não vivem no
+repo; nascem dos originais versionados a cada build) em
+`static/img/otimizado/` (gitignored). Componentes usam `<picture>` com
+`srcset`/`sizes`, fallback no arquivo original, dimensões declaradas,
+`loading="lazy"` fora da dobra e `fetchPriority="high"` só no LCP
+(hero do radar vivo e banner eager). Medido em 2026-12-30: banner mobile
+~110 KB → ~6 KB; splash 733 KB (GIF) → ~160 KB (WebP animado); avatar
+186 KB → ~2 KB no tamanho exibido.
+
 ## Trilhas
 
 Depois de adicionar um lab, rode `python3 scripts/tema_trilhas.py`.

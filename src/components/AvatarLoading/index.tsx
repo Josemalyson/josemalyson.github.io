@@ -13,9 +13,9 @@ import styles from './styles.module.css';
  * - Sem JS: a animação CSS esconde o overlay (forwards) — a
  *   página nunca fica atrás de um splash preso.
  * - Se a imagem falhar, cai para o monograma JO discreto.
- * - GIF decorativo de 717 KB: prioridade baixa e decode assíncrono
- *   para não competir com o conteúdo da página (orçamento ~250 KB;
- *   recomprimir a mesma arte não reduziu — medido 2026-12-30).
+ * - WebP animado gerado no build (~160 KB vs 733 KB do GIF,
+ *   fallback GIF no <picture>): prioridade baixa e decode assíncrono
+ *   para não competir com o conteúdo da página.
  */
 
 const SESSION_KEY = 'jm-avatar-splash-seen';
@@ -85,16 +85,19 @@ export default function AvatarLoading(): ReactNode {
             JO
           </div>
         ) : (
-          <img
-            className={styles.avatar}
-            src="/img/avatar-loading.gif"
-            alt="Josemalyson em pixel art trabalhando no laptop"
-            width={480}
-            height={480}
-            fetchPriority="low"
-            decoding="async"
-            onError={() => setImgError(true)}
-          />
+          <picture>
+            <source type="image/webp" srcSet="/img/otimizado/avatar-loading-240.webp" />
+            <img
+              className={styles.avatar}
+              src="/img/avatar-loading.gif"
+              alt="Josemalyson em pixel art trabalhando no laptop"
+              width={240}
+              height={240}
+              fetchPriority="low"
+              decoding="async"
+              onError={() => setImgError(true)}
+            />
+          </picture>
         )}
         <p className={styles.caption}>Josemalyson Oliveira</p>
       </div>

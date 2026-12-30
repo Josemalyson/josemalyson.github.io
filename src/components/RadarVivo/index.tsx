@@ -3,6 +3,7 @@ import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import {usePluginData} from '@docusaurus/useGlobalData';
 import s from './styles.module.css';
+import {fontesOtimizadas} from '@site/src/components/identidade';
 
 type Cor = 'vermelho' | 'amarelo' | 'verde';
 type Item = {titulo: string; url: string; cor: Cor};
@@ -34,12 +35,20 @@ export default function RadarVivo({en}: {en: boolean}): ReactNode {
   return (
     <div className={s.vivo}>
       <div className={s.cena}>
-      <img
-        src={arte}
-        width={1600}
-        height={640}
-        alt={en ? 'Josemalyson in dark pixel art at the radar screen, coffee in hand' : 'Josemalyson em pixel art escura diante da tela do radar, café na mão'}
-      />
+      <picture>
+        <source type="image/avif" srcSet={fontesOtimizadas(arte)?.avif} sizes="(max-width: 996px) 100vw, 76rem" />
+        <source type="image/webp" srcSet={fontesOtimizadas(arte)?.webp} sizes="(max-width: 996px) 100vw, 76rem" />
+        <img
+          src={arte}
+          width={1600}
+          height={640}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          sizes="(max-width: 996px) 100vw, 76rem"
+          alt={en ? 'Josemalyson in dark pixel art at the radar screen, coffee in hand' : 'Josemalyson em pixel art escura diante da tela do radar, café na mão'}
+        />
+      </picture>
       <span className={s.vapor} aria-hidden="true" />
       <div className={s.tela}>
         <div className={s.varredura} aria-hidden="true" />
