@@ -8,14 +8,14 @@
 <title>Pi Agent Harness — Trilha do zero ao deploy</title>
 <style>
 :root {
-  --bg:#071018; --bg2:#0b1621; --surface:#101d2a; --surface2:#152536; --line:#26394b;
-  --text:#edf5fc; --muted:#9db0c2; --brand:#7dd3fc; --brand2:#a78bfa; --good:#6ee7b7;
+  --bg:#0b100d; --bg2:#101713; --surface:#151e19; --surface2:#1b2620; --line:#26394b;
+  --text:#f1f5f2; --muted:#9db0c2; --brand:#7dd3fc; --brand2:#a78bfa; --good:#6ee7b7;
   --warn:#fbbf24; --danger:#fda4af; --shadow:0 18px 55px rgba(0,0,0,.28);
   --radius:18px; --sidebar:320px;
 }
 html[data-theme="light"] {
-  --bg:#f4f7fa; --bg2:#eaf0f5; --surface:#ffffff; --surface2:#f7fafc; --line:#d7e0e8;
-  --text:#14202b; --muted:#5a6b79; --brand:#0369a1; --brand2:#6d28d9; --good:#047857;
+  --bg:#f4f7f5; --bg2:#eaf1ed; --surface:#ffffff; --surface2:#f8faf9; --line:#d7e0e8;
+  --text:#17211b; --muted:#5a6b79; --brand:#0369a1; --brand2:#6d28d9; --good:#047857;
   --warn:#a16207; --danger:#be123c; --shadow:0 18px 45px rgba(33,48,61,.10);
 }
 *{box-sizing:border-box}
@@ -105,7 +105,7 @@ button,input{font:inherit}
   .sidebar,.topbar,.station-toggle,.footer-actions{display:none!important} .layout{display:block} .content{max-width:none;padding:0} .hero,.station,.section-block,.boss{box-shadow:none;break-inside:avoid} .station-body.collapsed{display:block} a{color:#111;text-decoration:underline} body{background:#fff}
 }
 </style>
-</head>
+<style id="radar-tema">@font-face{font-family:'Chakra Petch';font-weight:700;font-display:swap;src:url(../_fontes/chakra-petch-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Chakra Petch';font-weight:700;font-display:swap;src:url(../_fontes/chakra-petch-latin-ext-700-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans';font-weight:400;font-display:swap;src:url(../_fontes/ibm-plex-sans-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans';font-weight:400;font-display:swap;src:url(../_fontes/ibm-plex-sans-latin-ext-400-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans';font-weight:600;font-display:swap;src:url(../_fontes/ibm-plex-sans-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans';font-weight:600;font-display:swap;src:url(../_fontes/ibm-plex-sans-latin-ext-600-normal.woff2) format('woff2')}body{font-family:'IBM Plex Sans',system-ui,sans-serif!important}h1,h2,h3{font-family:'Chakra Petch',sans-serif!important}</style></head>
 <body>
 <a class="skip" href="#main">Ir para o conteúdo</a>
 <div class="layout">
