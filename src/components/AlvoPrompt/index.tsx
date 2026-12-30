@@ -1,13 +1,16 @@
-import React, {useEffect, useRef, useState, type ReactNode} from 'react';
+import React, {useCallback, useEffect, useRef, useState, type ReactNode} from 'react';
+import {createPortal} from 'react-dom';
 import {Icon} from '@site/src/components/identidade/icons';
 import styles from './styles.module.css';
 
 /**
- * AlvoPrompt — "escolheu o alvo no radar".
+ * AlvoPrompt — "escolheu o alvo no radar", em tela cheia.
  *
- * O usuário mira num artigo; a mira trava (varredura + cantos convergindo),
- * acerta e gera o prompt de implementação pronto para colar num agente de
- * código. Template único: só a URL do artigo selecionado muda.
+ * O usuário mira num artigo; abre um modal fullscreen com o fundo
+ * desfocado, a varredura gira, a mira trava no alvo, acerta e revela o
+ * prompt de implementação pronto para colar num agente de código.
+ * Template único: só a URL do artigo selecionado muda.
+ * Acessível: foco preso no modal, Esc fecha, foco retorna ao botão.
  * prefers-reduced-motion: sem animação, resultado imediato.
  */
 
@@ -33,7 +36,7 @@ export function promptImplementacao(url: string, en = false): string {
       ].join('\n');
 }
 
-type Fase = 'idle' | 'mirando' | 'acerto';
+type Fase = 'mirando' | 'acerto';
 
 export default function AlvoPrompt({
   url,
@@ -44,24 +47,65 @@ export default function AlvoPrompt({
   titulo?: string;
   en?: boolean;
 }): ReactNode {
-  const [fase, setFase] = useState<Fase>('idle');
+  const [aberto, setAberto] = useState(false);
+  const [fase, setFase] = useState<Fase>('mirando');
   const [copiado, setCopiado] = useState(false);
   const timer = useRef<number | undefined>(undefined);
+  const botaoRef = useRef<HTMLButtonElement>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
   const prompt = promptImplementacao(url, en);
 
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const fechar = useCallback(() => {
+    window.clearTimeout(timer.current);
+    setAberto(false);
+    botaoRef.current?.focus();
+  }, []);
 
   const mirar = () => {
-    if (fase === 'mirando') return;
     setCopiado(false);
     const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduzido) {
-      setFase('acerto');
-      return;
+    setFase(reduzido ? 'acerto' : 'mirando');
+    setAberto(true);
+    if (!reduzido) {
+      timer.current = window.setTimeout(() => setFase('acerto'), 1600);
     }
-    setFase('mirando');
-    timer.current = window.setTimeout(() => setFase('acerto'), 950);
   };
+
+  // Foco inicial, trava de rolagem, Esc e foco preso enquanto aberto.
+  useEffect(() => {
+    if (!aberto) return undefined;
+    const anterior = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    modalRef.current?.focus();
+
+    const aoTeclar = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        fechar();
+        return;
+      }
+      if (e.key !== 'Tab' || !modalRef.current) return;
+      const focaveis = modalRef.current.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), [href], pre[tabindex]',
+      );
+      if (focaveis.length === 0) return;
+      const primeiro = focaveis[0];
+      const ultimo = focaveis[focaveis.length - 1];
+      if (e.shiftKey && document.activeElement === primeiro) {
+        e.preventDefault();
+        ultimo.focus();
+      } else if (!e.shiftKey && document.activeElement === ultimo) {
+        e.preventDefault();
+        primeiro.focus();
+      }
+    };
+    document.addEventListener('keydown', aoTeclar);
+    return () => {
+      document.body.style.overflow = anterior;
+      document.removeEventListener('keydown', aoTeclar);
+    };
+  }, [aberto, fechar]);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const copiar = async () => {
     try {
@@ -72,47 +116,88 @@ export default function AlvoPrompt({
     }
   };
 
+  const rotulo = en
+    ? `Target this article and generate the implementation prompt${titulo ? `: ${titulo}` : ''}`
+    : `Mirar neste artigo e gerar o prompt de implementação${titulo ? `: ${titulo}` : ''}`;
+
   return (
     <div className={styles.alvo}>
       <button
+        ref={botaoRef}
         type="button"
-        className={`${styles.mirar} ${fase === 'mirando' ? styles.mirando : ''} ${fase === 'acerto' ? styles.acertou : ''}`}
+        className={styles.mirar}
         onClick={mirar}
-        aria-expanded={fase === 'acerto'}
-        aria-label={
-          en
-            ? `Target this article and generate the implementation prompt${titulo ? `: ${titulo}` : ''}`
-            : `Mirar neste artigo e gerar o prompt de implementação${titulo ? `: ${titulo}` : ''}`
-        }>
+        aria-haspopup="dialog"
+        aria-label={rotulo}>
         <span className={styles.mira} aria-hidden="true">
           <Icon name="alvo" size={18} />
         </span>
-        {fase === 'mirando'
-          ? en ? 'Locking target…' : 'Travando no alvo…'
-          : fase === 'acerto'
-            ? en ? 'Target hit — prompt ready' : 'Alvo acertado — prompt pronto'
-            : en ? 'Target & generate prompt' : 'Mirar alvo e gerar prompt'}
+        {en ? 'Target & generate prompt' : 'Mirar alvo e gerar prompt'}
       </button>
 
-      <p className={styles.srOnly} role="status" aria-live="polite">
-        {fase === 'mirando'
-          ? en ? 'Locking onto the target.' : 'Travando a mira no alvo.'
-          : fase === 'acerto'
-            ? en ? 'Target hit. Implementation prompt generated below.' : 'Alvo acertado. Prompt de implementação gerado abaixo.'
-            : ''}
-      </p>
+      {aberto
+        ? createPortal(
+            <div className={styles.fundo} onClick={fechar}>
+              <div
+                ref={modalRef}
+                className={styles.modal}
+                role="dialog"
+                aria-modal="true"
+                aria-label={rotulo}
+                tabIndex={-1}
+                onClick={(e) => e.stopPropagation()}>
+                <button
+                  type="button"
+                  className={styles.fechar}
+                  onClick={fechar}
+                  aria-label={en ? 'Close' : 'Fechar'}>
+                  ×
+                </button>
 
-      {fase === 'acerto' ? (
-        <div className={styles.resultado}>
-          <pre className={styles.prompt} tabIndex={0}>{prompt}</pre>
-          <button type="button" className={styles.copiar} onClick={copiar}>
-            {copiado ? (en ? 'Copied' : 'Copiado') : en ? 'Copy prompt' : 'Copiar prompt'}
-          </button>
-          <span className={styles.srOnly} role="status" aria-live="polite">
-            {copiado ? (en ? 'Prompt copied.' : 'Prompt copiado.') : ''}
-          </span>
-        </div>
-      ) : null}
+                <div
+                  className={`${styles.radar} ${fase === 'acerto' ? styles.acertou : ''}`}
+                  aria-hidden="true">
+                  <span className={styles.anel} />
+                  <span className={`${styles.anel} ${styles.anelMeio}`} />
+                  <span className={`${styles.anel} ${styles.anelDentro}`} />
+                  <span className={styles.varredura} />
+                  <span className={styles.cruzH} />
+                  <span className={styles.cruzV} />
+                  <span className={`${styles.canto} ${styles.cantoTL}`} />
+                  <span className={`${styles.canto} ${styles.cantoTR}`} />
+                  <span className={`${styles.canto} ${styles.cantoBL}`} />
+                  <span className={`${styles.canto} ${styles.cantoBR}`} />
+                  <span className={styles.blip} />
+                </div>
+
+                <p className={styles.estado} role="status" aria-live="polite">
+                  {fase === 'mirando'
+                    ? en ? 'Locking onto the target…' : 'Travando a mira no alvo…'
+                    : en ? 'Target hit — prompt ready' : 'Alvo acertado — prompt pronto'}
+                </p>
+                {titulo ? <p className={styles.titulo}>{titulo}</p> : null}
+
+                {fase === 'acerto' ? (
+                  <div className={styles.resultado}>
+                    <pre className={styles.prompt} tabIndex={0}>{prompt}</pre>
+                    <div className={styles.acoes}>
+                      <button type="button" className={styles.copiar} onClick={copiar}>
+                        {copiado ? (en ? 'Copied' : 'Copiado') : en ? 'Copy prompt' : 'Copiar prompt'}
+                      </button>
+                      <button type="button" className={styles.voltar} onClick={fechar}>
+                        {en ? 'Back to the article' : 'Voltar ao artigo'}
+                      </button>
+                    </div>
+                    <span className={styles.srOnly} role="status" aria-live="polite">
+                      {copiado ? (en ? 'Prompt copied.' : 'Prompt copiado.') : ''}
+                    </span>
+                  </div>
+                ) : null}
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
     </div>
   );
 }
