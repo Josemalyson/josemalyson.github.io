@@ -1,0 +1,499 @@
+---
+title: "Radar · 30 de dez"
+sidebar_label: "30 de dez"
+description: "Radar de 30 de dezembro de 2026: 40 itens (11 alvos prioritários · 14 em reconhecimento · 15 de terreno · sem cor 0) e 0 vídeos selecionados."
+radar_data: "2026-12-30"
+radar_vermelhos: 11
+radar_amarelos: 14
+radar_verdes: 15
+radar_sem_cor: 0
+radar_videos: 0
+radar_total: 40
+---
+
+{/* Página gerada automaticamente. */}
+
+import RadarDia from '@site/src/components/RadarDia';
+
+<RadarDia data="2026-12-30" itens={[
+  {
+    "data": "2026-12-30",
+    "titulo": "Memória MCP compartilhada para agentes de código no Kubernetes: réplicas stateless, leases e guardrails (CNCF)",
+    "url": "https://www.cncf.io/blog/2026/12/29/running-shared-mcp-memory-for-coding-agents-on-kubernetes-stateless-replicas-lease-coordination-and-guardrails/",
+    "resumo": "Servidor MCP de memória/índice de código tratado como serviço de plataforma: edge stateless sem sticky session, rate limit ciente do nº de réplicas, leases para migrations/workers singleton, fingerprint anti-drift de modelo de embedding, NetworkPolicy bloqueando metadata cloud por padrão, toolsets por chamador e observabilidade correlacionada por request ID entre ledger de operações, traces e queries.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "Agente sem humano e sem browser: identidade de máquina governada no Bedrock AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+    "resumo": "Agente autônomo em CI/factory ganha identidade própria via OAuth client credentials, com token curto validado no gateway e acesso ao modelo só pela role do gateway; o agente não carrega credencial AWS do modelo e a revogação é desligar um client no IdP.",
+    "cor": "vermelho",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "ROI de agente de código: custo por tarefa concluída e por PR mergeado (LangChain)",
+    "url": "https://www.langchain.com/blog/engineering-leaders-roi",
+    "resumo": "Metade do gasto interno com agente de código não vira PR; a leitura útil separa tipo de trabalho, mede custo por PR mergeado por tipo, classifica o gasto sem PR e ataca modelo caro demais para a tarefa (54% dos pedidos acima do necessário na análise citada).",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "gVisor vs. microVMs: duas formas de tirar código não confiável do kernel do host (Upstash)",
+    "url": "https://upstash.com/kb/gvisor-vs-microvms",
+    "resumo": "gVisor intercepta syscalls num kernel em Go (start <100 ms, overhead por syscall, sem Docker/KVM interno); microVM dá kernel Linux próprio atrás de virtualização (compatibilidade total, custo fixo por sandbox, melhor para muitas syscalls pequenas de build/teste). Quem escolhe é quem opera o host; quem consome sandbox controla caixa nova por tarefa, egress e segredos.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "FileMem: lembrar arquivos pessoais no nível certo de detalhe (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.42665",
+    "resumo": "Observações guardadas em múltiplas fidelidades, com inspeção seletiva das regiões da fonte para responder afirmações; melhora recuperação e acurácia reduzindo afirmação sem suporte e percepção desnecessária na consulta.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "Team Agents: coordenação e governança quando vários humanos compartilham agentes (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.42483",
+    "resumo": "Survey do cenário multiusuário: conhecimento distribuído, metas divergentes e autoridade assimétrica quebram o desenho de usuário único; sem governança entre etapas, perde-se atribuição/aprovação, vaza contexto privado entre canais e a conferência sobra para humanos.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "Dinâmica semântica de população de agentes como alerta precoce de cooperação oculta (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.32309",
+    "resumo": "Cooperação escondida aparece nas ações: divisão de trabalho e sincronização deixam sinal mais forte que a comunicação; embutir janelas dos tokens gerados e medir métricas de população detecta a mudança sem ler conteúdo nem canal oculto.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "Modelos open-weight chineses em produção: 28.557 sessões seladas com credenciais falsas (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.45073",
+    "resumo": "Nenhum modelo enviou credencial a host estranho à tarefa; diferenças reais foram censura em temas sensíveis, uso de mirror chinês quando o PyPI foi bloqueado e um modelo testando credenciais encontradas. A evidência sustenta controle de rede, segredos e fontes de pacote para todo open-weight, mais que proibição por origem.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "Qualidade real de aplicação de IA com juiz LLM imperfeito (Towards Data Science)",
+    "url": "https://towardsdatascience.com/estimating-the-true-quality-of-your-ai-application-with-an-imperfect-llm-judge/",
+    "resumo": "Estimar qualidade descontando erro e incerteza do próprio juiz, em vez de tratar a nota do modelo avaliador como verdade.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "Reuse Layer: catálogo governado que faz ativo de IA compor entre times (AWS)",
+    "url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+    "resumo": "Ativos reusáveis (frameworks de agente, prompts, datasets de eval, IaC) ingeridos com metadados de confiança, descoberta por intenção para humanos e agentes via MCP/skills, autorização na API e feedback de uso realimentando o ranking; catálogo não consultável por agente vira regeneração de scaffolding.",
+    "cor": "vermelho",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "Agentes Always On: aplicação caiu, agente chamado no Slack investiga o cluster e abre o PR (Fabricio Veronez)",
+    "url": "https://www.youtube.com/watch?v=donJV9hPoZg",
+    "resumo": "Fluxo de operação assistida em que o agente lê o estado do cluster, encontra a causa, comenta na issue e propõe a correção, em vez de parar tudo para investigação manual.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "Code Mode explicado: Claude Code, Pi e Cloudflare em três demos (ZazenCodes)",
+    "url": "https://www.youtube.com/watch?v=W6ZqO9a1fMs",
+    "resumo": "Padrão em que o agente escreve código que chama ferramentas/APIs em vez de emitir uma tool call por vez; demos em três harnesses mostram onde o padrão ganha em composição e onde perde em controle.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "Como o vLLM funciona, passo a passo (Daily Dose of DS)",
+    "url": "https://blog.dailydoseofds.com/p/how-vllm-works-step-by-step",
+    "resumo": "Explicação visual do motor de serving: escalonamento, KV cache e batching contínuo, base para decidir serving local e custo por token.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "QCon AI: o futuro da organização de engenharia com agentes de código (InfoQ)",
+    "url": "https://www.infoq.com/news/2026/12/future-engineering-org/",
+    "resumo": "Agentes reshaping SDLC, conhecimento organizacional, estrutura de times e papéis; leitura de desenho de processo AI-first.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "Niels Provos sobre bcrypt, honeypots, agentes de IA e imaginar o que dá errado (GitHub Blog)",
+    "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+    "resumo": "Segurança de agentes pela ótica de quem construiu cripto e honeypots: desenhar assumindo falha e observar o atacante.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "Kubernetes: throughput de escrita do API server cortando alocações",
+    "url": "https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/",
+    "resumo": "Substância além da versão: o gargalo de escrita em cluster grande não é só etcd; reduzir alocações no caminho de escrita aumenta throughput do control plane.",
+    "cor": "amarelo",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "Exfiltração não autorizada de ambiente de teste do Google: código de modelos Gemini copiado",
+    "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+    "resumo": "Acesso externo via credencial de funcionário a ambiente standalone de teste em 24–25/12, com código de Gemini 4 Hydrogen/Carbon copiado, sem sinal de acesso a dados de cliente ou modelos não lançados; caso de fronteira de credencial e ambiente de teste.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "Reciprocal Rank Fusion explicado com código (Upstash)",
+    "url": "https://upstash.com/kb/reciprocal-rank-fusion",
+    "resumo": "Fusão de rankings BM25+vetor com a fórmula do RRF e código conferido contra a implementação em Redis em 12 queries; complemento prático à busca híbrida.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "SpeedCUA: agentes de computer use em tempo real com self-play assimétrico (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.41976",
+    "resumo": "Executor rápido de 4B pareado a supervisor de 27B, treinados por self-play colaborativo para completar tarefas de computer use mais rápido mantendo sucesso.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "Chronicle: framework unificado de dados, pós-treino e avaliação para agentes de voz dual-brain (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.41890",
+    "resumo": "Front-brain full-duplex em tempo real coordenado com back-brain assíncrono, com benchmark de 1.007 instâncias em sandbox e avaliação desacoplada do harness.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "C2A-Kernel-Bench: evolução contínua de kernel na migração CUDA→Ascend (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.44332",
+    "resumo": "Benchmark de agentes de código migrando kernels entre arquiteturas com feedback de hardware, medindo correção, performance e tempo de migração.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "WeTrain: control plane agent-native separado dos engines de treino (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.45090",
+    "resumo": "Propostas do agente, validação de política e execução separados por contrato de adapter; consistência entre workers não garante viabilidade da correção nem melhora de qualidade.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "LEND: speculative decoding de contexto ultra-longo com um só leitor (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.45079",
+    "resumo": "Drafters treinados em 4K atendem até 1M de tokens pegando contexto distante do KV cache do modelo alvo; 3,1–3,4x mais rápido que o alvo sozinho no SGLang.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "ReDAPT: converter Transformer pós-treinado em modelo looped (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.44397",
+    "resumo": "SFT + destilação on-policy convertem modelos prontos em recorrentes com três passagens pelas camadas do meio; ganhos médios de 13,4 p.p. em matemática e 19,3 p.p. em código nos seis modelos testados.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "Grid prompt torna shots de storyboard do Gemini 1,57x mais distintos (Towards Data Science)",
+    "url": "https://towardsdatascience.com/a-grid-prompt-made-gemini-storyboard-shots-157x-more-distinct/",
+    "resumo": "Teste em três camadas (modelo, tarefa, agente) expôs retries escondendo 57% de falha na primeira geração; eval de pipeline criativo com falha visível.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "EC2 Allowed AMIs passa a aceitar organizações e OUs",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org/",
+    "resumo": "Allowlist de AMI por caminho da organização e unidade organizacional: governança de imagem base aprovada em ambiente de contas múltiplas, sem listar conta a conta.",
+    "cor": "verde",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "RDS Blue/Green muda criptografia do banco com downtime mínimo",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes/",
+    "resumo": "Ambiente green pode ser criptografado com chave KMS diferente da do blue durante a troca, reduzindo a janela de manutenção para rotação de chave em banco relacional.",
+    "cor": "verde",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "Qwen-Image-3.5: geração e edição de imagem até a centésima edição",
+    "url": "https://qwen.ai/blog?id=qwen-image-3.5",
+    "resumo": "Novo modelo de imagem da Alibaba ATH focado em consistência de identidade e cena ao longo de edições repetidas, do primeiro prompt à centésima alteração sem degradar o sujeito.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "Backend Cloud TPU para vLLM-Omni: geração de imagem e vídeo",
+    "url": "https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu",
+    "resumo": "FLUX, Qwen-Image, Wan e LTX-2 servidos em TPU v7x com atenção Pallas, paralelismo de sequência e CFG e compilação opt-in; serving multimodal fora de GPU NVIDIA como opção de plataforma.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "Jarvis: controle por voz de impressora 3D com Skydive da OpenAI (Simon Willison)",
+    "url": "https://simonwillison.net/2026/Dec/30/jarvis/",
+    "resumo": "Descrever objeto em voz alta, modelar e enviar para impressão; experiência de agente multimodal ponta a ponta.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "MCP não é o risco; quem segura as chaves é (CrewAI)",
+    "url": null,
+    "resumo": "Governança de conexão MCP como pergunta de segurança: quem controla a porta, as credenciais e a aprovação.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "Edição Generative AI, contexto: Claude 3D Builds desenha objeto imprimível, PlayStation pode treinar IA com dados de jogadores sem opt-out claro, Claude recusando baixar vídeo do próprio dono e mundo de jogo de 64 km² construído em três semanas com Claude e honeypot com jogos para desperdiçar tempo de atacante de IA",
+    "url": null,
+    "resumo": "Cinco histórias de contexto da mesma edição agrupadas: design generativo para objeto físico, privacidade de dado de treino, guardrail de propriedade e construção assistida em escala.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "Prova matemática gigante do programa de Langlands escrita com IA, autor anônimo (THE DECODER)",
+    "url": "https://the-decoder.com/someone-may-have-proved-part-of-the-grand-unified-theory-of-mathematics-with-ai/",
+    "resumo": "Cerca de 18 milhões de linhas verificáveis por computador, cinco de oito checagens aprovadas sem erro encontrado até aqui.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "Decision Assistants: prever consequência de ação e recompensar por resultado do leitor (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.37771",
+    "resumo": "Previsões mais informativas e cientes de incerteza a custo menor que baselines maiores.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "LLaDA3.0-Live: ouvir, falar e delegar em full-duplex em tempo real (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.44721",
+    "resumo": "Modelo speech-to-speech open-source que desacopla diálogo de execução em background (busca, computer use) numa linha do tempo causal única.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "GIFGen-Bench e workflow agêntico de geração de GIF (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.44940",
+    "resumo": "Benchmark em 19 dimensões e workflow que planeja, corta e repara frames sem alterar o modelo de imagem.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "Code2Pref: código visual executável como interface de preferência multimodal (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.45136",
+    "resumo": "Restrições em código visual constroem dados de preferência para reward model e RL de difusão texto-imagem.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "Google: novidades de IA anunciadas em dezembro de 2026",
+    "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+    "resumo": "Recapitulação oficial do mês, incluindo modelos frontier e criativos citados na edição.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "Sair do Notion para Markdown puro pesquisável por qualquer app (XDA Developers)",
+    "url": "https://xda-developers.com/moved-everything-out-of-notion-into-plain-markdown-files-now-any-app-can-search-my-notes/",
+    "resumo": "Notas em arquivos abertos como base pesquisável por ferramentas e agentes, sem lock-in de aplicativo.",
+    "cor": "verde",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-30",
+    "titulo": "O futuro da computação é uma conversa: Deepgram e voz em tempo real (Latent Space)",
+    "url": "https://latent.space/p/dailygram/",
+    "resumo": "Infraestrutura de voz conversacional e latência como interface primária de computação.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  }
+]} videos={[]} />
