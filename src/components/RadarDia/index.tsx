@@ -2,6 +2,7 @@ import React, {useMemo, useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import ChamadaRadar from '@site/src/components/ChamadaRadar';
+import AlvoPrompt from '@site/src/components/AlvoPrompt';
 import {Icon, type IconName} from '@site/src/components/identidade/icons';
 import styles from './styles.module.css';
 
@@ -295,6 +296,9 @@ export default function RadarDia({
                             </button>
                           ))}
                         </div>
+                        {item.url ? (
+                          <AlvoPrompt url={item.url} titulo={item.titulo} en={en} />
+                        ) : null}
                       </article>
                     </li>
                   );

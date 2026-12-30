@@ -1,0 +1,67 @@
+.alvo { margin-top: var(--space-3); }
+.srOnly {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.mirar {
+  position: relative; display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: 44px; padding: 0.5rem 0.9rem;
+  border: 1px solid var(--hairline-strong); border-radius: 8px;
+  background: var(--surface); color: var(--ink);
+  font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+.mirar:hover { border-color: var(--signal-red); }
+.mirar:focus-visible { outline: 2px solid var(--accent-solid); outline-offset: 2px; }
+.mira { display: inline-flex; color: var(--signal-red); flex: none; }
+
+/* varredura: feixe atravessa o botão enquanto a mira trava */
+.mirando::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(220 38 38 / 0.28) 50%, transparent 70%);
+  animation: varredura 0.95s ease-in-out;
+}
+.mirando .mira { animation: travar 0.95s ease-in-out; }
+.acertou { border-color: var(--radar-green); }
+.acertou .mira { color: var(--radar-green); animation: acerto 0.45s ease-out; }
+
+@keyframes varredura {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+@keyframes travar {
+  0% { transform: scale(1.9) rotate(-35deg); opacity: 0.35; }
+  55% { transform: scale(0.82) rotate(8deg); opacity: 1; }
+  75% { transform: scale(1.12) rotate(-3deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes acerto {
+  0% { transform: scale(1.45); }
+  100% { transform: scale(1); }
+}
+
+.resultado { margin-top: var(--space-2); animation: revelar 0.3s ease-out; }
+@keyframes revelar {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.prompt {
+  margin: 0 0 var(--space-2); padding: var(--space-3);
+  border: 1px solid var(--hairline); border-left: 3px solid var(--radar-green);
+  border-radius: 8px; background: var(--surface);
+  font-family: var(--ifm-font-family-monospace); font-size: 0.8rem; line-height: 1.55;
+  white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink);
+}
+.copiar {
+  min-height: 44px; padding: 0.5rem 0.9rem;
+  border: 1px solid var(--hairline-strong); border-radius: 8px;
+  background: var(--ink); color: var(--ifm-background-color);
+  font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer;
+  touch-action: manipulation;
+}
+.copiar:focus-visible { outline: 2px solid var(--accent-solid); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mirando::after, .mirando .mira, .acertou .mira, .resultado { animation: none; }
+}
