@@ -1,13 +1,13 @@
 ---
 title: "Radar · 30 de dez"
 sidebar_label: "30 de dez"
-description: "Radar de 30 de dezembro de 2026: 40 itens (11 alvos prioritários · 14 em reconhecimento · 15 de terreno · sem cor 0) e 0 vídeos selecionados."
+description: "Radar de 30 de dezembro de 2026: 40 itens (11 alvos prioritários · 14 em reconhecimento · 15 de terreno · sem cor 0) e 2 vídeos selecionados."
 radar_data: "2026-12-30"
 radar_vermelhos: 11
 radar_amarelos: 14
 radar_verdes: 15
 radar_sem_cor: 0
-radar_videos: 0
+radar_videos: 2
 radar_total: 40
 ---
 
@@ -496,4 +496,29 @@ import RadarDia from '@site/src/components/RadarDia';
     "tipo": "leitura",
     "destaque": false
   }
-]} videos={[]} />
+]} videos={[
+  {
+    "titulo": "Agentes Always On: aplicação caiu, agente chamado no Slack investiga o cluster e abre o PR",
+    "url": "https://www.youtube.com/watch?v=donJV9hPoZg",
+    "canal": "Fabricio Veronez",
+    "resumo": "Fluxo de operação assistida em que o agente lê o estado do cluster, encontra a causa, comenta na issue e propõe a correção, em vez de parar tudo para investigação manual.",
+    "data": "2026-12-30",
+    "dataVideo": null,
+    "temas": [
+      "AI"
+    ],
+    "diaOrigem": "2026-12-30"
+  },
+  {
+    "titulo": "Code Mode explicado: Claude Code, Pi e Cloudflare em três demos",
+    "url": "https://www.youtube.com/watch?v=W6ZqO9a1fMs",
+    "canal": "ZazenCodes",
+    "resumo": "Padrão em que o agente escreve código que chama ferramentas/APIs em vez de emitir uma tool call por vez; demos em três harnesses mostram onde o padrão ganha em composição e onde perde em controle.",
+    "data": "2026-12-30",
+    "dataVideo": null,
+    "temas": [
+      "AI"
+    ],
+    "diaOrigem": "2026-12-30"
+  }
+]} />

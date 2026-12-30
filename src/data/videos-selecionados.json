@@ -1,5 +1,161 @@
 [
   {
+    "dataSelecao": "2026-12-30",
+    "titulo": "Agentes Always On: aplicação caiu, agente chamado no Slack investiga o cluster e abre o PR",
+    "canal": "Fabricio Veronez",
+    "dataVideo": null,
+    "temas": [
+      "AI"
+    ],
+    "resumo": "Fluxo de operação assistida em que o agente lê o estado do cluster, encontra a causa, comenta na issue e propõe a correção, em vez de parar tudo para investigação manual.",
+    "url": "https://www.youtube.com/watch?v=donJV9hPoZg",
+    "diaOrigem": "2026-12-30"
+  },
+  {
+    "dataSelecao": "2026-12-30",
+    "titulo": "Code Mode explicado: Claude Code, Pi e Cloudflare em três demos",
+    "canal": "ZazenCodes",
+    "dataVideo": null,
+    "temas": [
+      "AI"
+    ],
+    "resumo": "Padrão em que o agente escreve código que chama ferramentas/APIs em vez de emitir uma tool call por vez; demos em três harnesses mostram onde o padrão ganha em composição e onde perde em controle.",
+    "url": "https://www.youtube.com/watch?v=W6ZqO9a1fMs",
+    "diaOrigem": "2026-12-30"
+  },
+  {
+    "dataSelecao": "2026-12-29",
+    "titulo": "Agent Swarms com Workstreams da Factory: harness local multiagente cloud+local",
+    "canal": null,
+    "dataVideo": null,
+    "temas": [
+      "AI"
+    ],
+    "resumo": "Harness local para montar enxames escolhendo modelo por agente, misturando modelos cloud e locais; referência prática de orquestração e custo por papel.",
+    "url": "https://www.youtube.com/watch?v=E1m-lg9q7Jo",
+    "diaOrigem": "2026-12-29"
+  },
+  {
+    "dataSelecao": "2026-12-29",
+    "titulo": "AI Engineer Rewind 2026: 24h das melhores talks de AI engineering do ano (31/12)",
+    "canal": null,
+    "dataVideo": null,
+    "temas": [
+      "CON"
+    ],
+    "resumo": "Maratona de curadoria das talks de 2026 no dia 31; fonte de conteúdo/estudo concentrada para fechar o ano.",
+    "url": "https://www.youtube.com/watch?v=86bbfbOkC_Y",
+    "diaOrigem": "2026-12-29"
+  },
+  {
+    "dataSelecao": "2026-12-29",
+    "titulo": "Ferramentas oficiais do Gemini plugadas no Claude Code, Cursor, Codex e Antigravity",
+    "canal": null,
+    "dataVideo": null,
+    "temas": [
+      "AI"
+    ],
+    "resumo": "Quatro ferramentas (incl. Gemini DemoLab v1.3.0, Apache-2.0) testadas ao vivo dentro de agentes de código rivais; interoperabilidade de harness na prática.",
+    "url": "https://www.youtube.com/watch?v=vZeMdEHI4W8",
+    "diaOrigem": "2026-12-29"
+  },
+  {
+    "dataSelecao": "2026-12-29",
+    "titulo": "Governar Gemini em escala: controles admin, segurança e auditoria de agentes",
+    "canal": "Google Cloud",
+    "dataVideo": null,
+    "temas": [
+      "AI"
+    ],
+    "resumo": "Seis demos enterprise de governança/auditoria de agentes no Gemini Enterprise; contexto de controles que plataformas de agente estão adotando.",
+    "url": "https://www.youtube.com/watch?v=T0K1a-Cr0_8",
+    "diaOrigem": "2026-12-29"
+  },
+  {
+    "dataSelecao": "2026-12-29",
+    "titulo": "Transformers.js 4.4: parsing de resposta e saída estruturada para tool calls",
+    "canal": null,
+    "dataVideo": null,
+    "temas": [
+      "AI"
+    ],
+    "resumo": "Modelos diferentes escrevem a mesma tool call de três jeitos; o pipeline de chat passa a normalizar e extrair saída estruturada no JS, relevante para agente local no browser/Node.",
+    "url": "https://www.youtube.com/watch?v=9P0eQm-Jxcc",
+    "diaOrigem": "2026-12-29"
+  },
+  {
+    "dataSelecao": "2026-12-28",
+    "titulo": "2026 em IA: de nota de voz a equipes de cem agentes",
+    "canal": "Hugging Face",
+    "dataVideo": null,
+    "temas": [
+      "AI"
+    ],
+    "resumo": "Retrospectiva de menos de cinco minutos do ano em IA, do OpenClaw aos modelos abertos de código. Contexto de fim de ano.",
+    "url": "https://www.youtube.com/watch?v=2_AWrXSZmZY",
+    "diaOrigem": "2026-12-28"
+  },
+  {
+    "dataSelecao": "2026-12-28",
+    "titulo": "Agentes pessoais explicados para 2027: Grok Bot, Muse, Dots, Duet, Instinct",
+    "canal": "Peter Yang",
+    "dataVideo": null,
+    "temas": [
+      "AI"
+    ],
+    "resumo": "Josh Elman, sócio da a16z, mapeia a geração de agentes pessoais always-on e o que cada um faz.",
+    "url": "https://www.youtube.com/watch?v=2hVMu9GBxDA",
+    "diaOrigem": "2026-12-28"
+  },
+  {
+    "dataSelecao": "2026-12-28",
+    "titulo": "Entendendo o DFlash2 e como avaliar para o seu caso",
+    "canal": "Sam Witteveen",
+    "dataVideo": null,
+    "temas": [
+      "AI"
+    ],
+    "resumo": "Explicação do método DFlash2 com paper e blog de referência, e como avaliar a adoção. Contexto de inferência e especulação para custo de serving.",
+    "url": "https://www.youtube.com/watch?v=a40aNSnpexI",
+    "diaOrigem": "2026-12-28"
+  },
+  {
+    "dataSelecao": "2026-12-28",
+    "titulo": "Oito skills do Claude que realmente funcionam",
+    "canal": "Simon Scrapes",
+    "dataVideo": null,
+    "temas": [
+      "AI"
+    ],
+    "resumo": "Vídeo instala oito skills do Claude e mostra o uso prático de cada uma. Material de construção para comparar com o catálogo próprio de skills.",
+    "url": "https://www.youtube.com/watch?v=eNxW99ua70Y",
+    "diaOrigem": "2026-12-28"
+  },
+  {
+    "dataSelecao": "2026-12-28",
+    "titulo": "Ollama ganha agente de terminal local no estilo Claude Code",
+    "canal": "Mervin Praison",
+    "dataVideo": null,
+    "temas": [
+      "AI"
+    ],
+    "resumo": "Vídeo monta o agente de código embutido no Ollama, rodando local sem chave de API nem assinatura. Teste prático da camada local da stack de agentes.",
+    "url": "https://www.youtube.com/watch?v=95xwX-Laq7Q",
+    "diaOrigem": "2026-12-28"
+  },
+  {
+    "dataSelecao": "2026-12-28",
+    "titulo": "Seis repos gratuitos do GitHub para agentes",
+    "canal": "AI Jason",
+    "dataVideo": null,
+    "temas": [
+      "AI"
+    ],
+    "resumo": "Vídeo apresenta seis repositórios gratuitos ligáveis a agentes, com workshop passo a passo. Contexto de descoberta de ferramentas, com ceticismo ao enquadramento de ganho fácil.",
+    "url": "https://www.youtube.com/watch?v=s5Y-9NBg8Ac",
+    "diaOrigem": "2026-12-28"
+  },
+  {
     "dataSelecao": "2026-12-27",
     "titulo": "Building an AI Teammate with LangSmith Managed Agents",
     "canal": "LangChain",
