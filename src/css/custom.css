@@ -232,7 +232,10 @@ body {
 }
 
 /* footer */
-.footer { border-top: 1px solid var(--hairline); }
+.footer { border-top: 1px solid var(--hairline); margin-top: var(--space-5); padding-top: var(--space-5); }
+.footer__links { row-gap: var(--space-4); }
+.footer__col { margin-bottom: var(--space-4); }
+.footer__title { margin-bottom: var(--space-2); }
 .footer__title { color: var(--ink); font-size: 0.875rem; }
 .footer__link-item {
   display: inline-flex; align-items: center; min-height: 44px; color: var(--muted);
@@ -352,8 +355,8 @@ input[type='email'], input[type='search'], input[type='text'] { font-size: 1rem;
 .meta, time { font-variant-numeric: tabular-nums; }
 
 /* Título de página com ícone próprio (2026-12-27, sem emoji) */
-.titulo-pagina { display: flex; align-items: center; gap: 0.65rem; line-height: 1.2; margin: 0 0 var(--space-3); }
-.titulo-pagina svg { color: var(--signal-red); flex: none; }
+.titulo-pagina { display: flex; align-items: flex-start; gap: 0.65rem; line-height: 1.2; margin: 0 0 var(--space-3); }
+.titulo-pagina svg { color: var(--signal-red); flex: none; margin-top: 0.18em; }
 
 /* Ícones de menu e rodapé no tema Radar/missão: SVG próprio via CSS,
    sem swizzle da navbar e sem emoji. Cor fixa clara porque navbar e

@@ -161,7 +161,7 @@
 
 /* seções e grids: 1 col mobile, 2 tablet, 3 desktop */
 .section { padding: 3.5rem 0 0.5rem; }
-.section:last-child { padding-bottom: 3.5rem; }
+.section:last-child { padding-bottom: var(--space-5); }
 
 .sectionLead {
   max-width: 44rem;
@@ -251,7 +251,7 @@
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 0.85rem;
+  gap: var(--space-1) var(--space-3);
   align-items: center;
 }
 
@@ -262,7 +262,7 @@
 }
 
 .links {
-  margin-top: 0.9rem;
+  margin-top: var(--space-3);
   font-size: 0.9375rem;
   font-weight: 600;
 }
@@ -271,6 +271,9 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  padding: 0.35rem 0.15rem;
+  line-height: 1.35;
+  text-underline-offset: 0.22em;
 }
 
 /* legenda do Radar */
@@ -383,5 +386,14 @@
 .textAction { transition: color 0.15s ease-out; }
 
 /* título de seção com ícone próprio (2026-12-27) */
-.tituloIcone { display: flex; align-items: center; gap: 0.6rem; line-height: 1.2; }
-.tituloIcone svg { color: var(--signal-red); flex: none; }
+.tituloIcone { display: flex; align-items: flex-start; gap: 0.6rem; line-height: 1.2; }
+.tituloIcone svg { color: var(--signal-red); flex: none; margin-top: 0.16em; }
+
+@media (max-width: 640px) {
+  .section { padding-top: var(--space-5); }
+  .section h2 { margin-bottom: var(--space-3); }
+  .card { padding: var(--space-3); }
+  .card p + .links { margin-top: var(--space-2); }
+  .hero { margin-top: var(--space-3); gap: var(--space-4); }
+  .actions { gap: var(--space-2); }
+}

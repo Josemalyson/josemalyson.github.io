@@ -98,17 +98,17 @@
 
 /* CTAs */
 .cta {
-  margin-top: 2.5rem;
-  padding: 1.5rem;
+  margin-top: var(--space-5);
+  padding: var(--space-4);
   position: relative;
   border: 1px solid var(--hairline-strong);
   border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--shadow-card);
 }
-.cta h2 { margin: var(--space-3) 0 var(--space-1); color: var(--ink); font-size: 1.35rem; letter-spacing: -0.02em; }
+.cta h2 { margin: var(--space-3) 0 var(--space-2); color: var(--ink); font-size: 1.35rem; letter-spacing: -0.02em; }
 .cta p { margin: 0; color: var(--muted); line-height: 1.65; max-width: 42rem; }
-.ctaAcoes { margin-top: 1.1rem !important; }
+.ctaAcoes { margin-top: var(--space-3) !important; }
 .botaoPrimario,
 .botaoSecundario {
   display: inline-flex;
@@ -128,10 +128,10 @@
 
 /* filete de sinal: curto e interno, não barra de card genérica */
 .cta::before {
-  content: ''; position: absolute; top: 1.5rem; left: 1.5rem;
+  content: ''; position: absolute; top: var(--space-4); left: var(--space-4);
   width: 3rem; height: 3px; border-radius: 999px; background: var(--signal-red);
 }
-.cta { padding-top: 2.4rem; }
+.cta { padding-top: calc(var(--space-4) + var(--space-2)); }
 .badge { gap: 0.45rem; }
 .badge::before {
   content: ''; width: 0.5rem; height: 0.5rem; border-radius: 999px;
@@ -164,8 +164,17 @@
 }
 
 /* ícones por seção (2026-12-27, sem emoji) */
-.sinalTitulo { display: flex; align-items: center; gap: 0.5rem; }
-.sectionCardTitulo { display: flex; align-items: center; gap: 0.55rem; }
-.sectionCardIcone { color: var(--signal-red); flex: none; }
-.ctaTitulo { display: flex; align-items: center; gap: 0.6rem; line-height: 1.25; }
-.ctaTitulo svg { color: var(--signal-red); flex: none; display: block; }
+.sinalTitulo { display: flex; align-items: flex-start; gap: 0.5rem; line-height: 1.25; }
+.sinalTitulo svg { flex: none; margin-top: 0.12em; }
+.sectionCardTitulo { display: flex; align-items: flex-start; gap: 0.55rem; line-height: 1.25; }
+.sectionCardIcone { color: var(--signal-red); flex: none; margin-top: 0.12em; }
+.ctaTitulo { display: flex; align-items: flex-start; gap: 0.6rem; line-height: 1.25; }
+.ctaTitulo svg { color: var(--signal-red); flex: none; display: block; margin-top: 0.14em; }
+
+@media (max-width: 640px) {
+  .cta { padding: var(--space-4) var(--space-3) var(--space-3); }
+  .cta::before { left: var(--space-3); }
+  .cta .botaoPrimario, .cta .botaoSecundario { width: 100%; }
+  .sectionCardBody { padding: var(--space-3); }
+  .sinal { padding: var(--space-3); }
+}
