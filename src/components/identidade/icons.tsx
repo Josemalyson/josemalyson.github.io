@@ -29,7 +29,8 @@ export type IconName =
   | 'instagram'
   | 'github'
   | 'x'
-  | 'linkedin';
+  | 'linkedin'
+  | 'topo';
 
 const PATHS: Record<IconName, ReactNode> = {
   // Varredura: anéis concêntricos, feixe e contato detectado.
@@ -133,6 +134,13 @@ const PATHS: Record<IconName, ReactNode> = {
       <circle cx="12" cy="12" r="9" />
       <path d="m15.5 8.5-2 5-5 2 2-5Z" />
       <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
+    </>
+  ),
+  // Voltar ao topo: chevron em degraus sobre a linha de base.
+  topo: (
+    <>
+      <path d="M4 16h3v-3h3v-3h4v3h3v3h3" />
+      <path d="M4 20h16" />
     </>
   ),
   // Marcas simplificadas no mesmo traço (redes sincronizadas 2026-12-27).
