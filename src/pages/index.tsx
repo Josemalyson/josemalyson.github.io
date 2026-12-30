@@ -100,9 +100,6 @@ export default function Home(): ReactNode {
               }
               eager
             />
-            <figcaption className={styles.heroCaption}>
-              {en ? 'The Radar finds the targets' : 'O Radar encontra os alvos'}
-            </figcaption>
           </figure>
         </section>
 
@@ -114,7 +111,7 @@ export default function Home(): ReactNode {
               icon="radar"
               featured
               to="/radar/"
-              img="/img/radar-banner.jpg"
+              img="/img/radar-card-banner.svg"
               alt={en ? 'Dark pixel art radar sweep with signal dots' : 'Varredura de radar em pixel art escura com sinais'}
               title="Radar"
               description={en ? 'The day edition: priority targets, recon and terrain, with source links.' : 'A edição do dia: alvos prioritários, reconhecimento e terreno, com link para a fonte.'}
