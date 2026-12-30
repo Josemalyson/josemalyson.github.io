@@ -71,6 +71,11 @@ const FEATURES: Feature[] = [
     en: {name: 'Guides, blog, and trails', what: 'Content to go deeper: step-by-step guides, blog articles, and learning trails with labs.', steps: ['Pick trails, blog, or a guide in the menu.', 'Follow the steps in order.', 'Use “Aim at target” to implement with your agent.'], cta: 'Explore the trails'},
   },
   {
+    icon: 'radar', href: '/trending/',
+    pt: {name: 'GitHub Trending', what: 'Os repositórios novos mais estrelados do GitHub no dia, na semana ou no mês, com filtro por linguagem.', steps: ['Abra o GitHub Trending.', 'Escolha a janela: diário, semanal ou mensal.', 'Filtre por linguagem e abra o repositório.'], cta: 'Ver os mais estrelados'},
+    en: {name: 'GitHub Trending', what: 'The most-starred new GitHub repositories of the day, week, or month, filterable by language.', steps: ['Open GitHub Trending.', 'Pick the window: daily, weekly, or monthly.', 'Filter by language and open the repository.'], cta: 'See the most starred'},
+  },
+  {
     icon: 'sinal', href: '/en/',
     pt: {name: 'Português e inglês', what: 'O site inteiro nos dois idiomas: troque pelo seletor no topo, sem perder a página em que você está.', steps: ['Toque no seletor de idioma no topo.', 'Escolha Português ou English.', 'Continue de onde estava.'], cta: 'Ver a versão em inglês'},
     en: {name: 'Portuguese and English', what: 'The whole site in both languages: switch from the selector at the top without losing your page.', steps: ['Tap the language selector at the top.', 'Choose Português or English.', 'Continue where you were.'], cta: 'See the Portuguese version'},
