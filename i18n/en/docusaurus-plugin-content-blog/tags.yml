@@ -14,3 +14,7 @@ observabilidade:
   label: Observability
   permalink: /observabilidade
   description: Traces, logs, metrics and operations
+performance:
+  label: Performance
+  permalink: /performance
+  description: Measured performance, optimization and Core Web Vitals
