@@ -124,10 +124,7 @@ function Contagens({dia, en = false}: {dia: RadarDiaResumo; en?: boolean}): Reac
   return (
     <span className={styles.contagens}>
       {partes.map((parte, i) => (
-        <span key={i}>
-          {i > 0 ? ' · ' : ''}
-          {parte}
-        </span>
+        <span key={i}>{parte}</span>
       ))}
     </span>
   );

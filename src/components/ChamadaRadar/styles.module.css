@@ -1,5 +1,7 @@
 .chamada {
-  margin-top: 2.5rem;
+  /* sem margin propria: quem empilha (RadarIndice/RadarDia) aplica
+     gap var(--space-stack) entre os cards */
+  margin-top: 0;
   padding: 1.1rem 1.2rem;
   position: relative;
   border: 1px solid var(--hairline);

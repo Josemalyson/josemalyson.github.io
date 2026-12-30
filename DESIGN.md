@@ -56,6 +56,10 @@ A cor sempre vem acompanhada de rótulo ou ícone.
 ## Espaço e forma
 
 - Escala: `--space-1` a `--space-5` = 0,5 / 0,75 / 1 / 1,5 / 2,5 rem.
+- Cards/seções empilhados: `--space-stack` (= `--space-4`, 1,5 rem) aplicado
+  como `gap` pelo pai; filho não declara `margin-top` próprio (evita respiro
+  desigual/colado entre cards vizinhos). Contagens/legendas quebram por item
+  inteiro (`flex-wrap` + `gap`), nunca em colunas fixas com `nowrap`.
 - Raios: `--radius-md` 8px (controles), `--radius-lg` 12px (cards).
 - Círculo é reservado ao radar, a pontos de sinal e a pílulas.
 

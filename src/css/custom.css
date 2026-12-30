@@ -44,6 +44,9 @@ html[data-theme='dark'] {
   --space-3: 1rem;
   --space-4: 1.5rem;
   --space-5: 2.5rem;
+  /* respiro unico entre cards/secoes empilhados: o pai (stack) e dono
+     do espacamento, filhos nao declaram margin-top proprio */
+  --space-stack: var(--space-4);
   --radius-lg: 12px;
   --shadow-card: 0 12px 32px rgb(0 0 0 / 0.35);
 

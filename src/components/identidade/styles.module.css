@@ -29,7 +29,7 @@
 /* legenda de sinais */
 .legenda {
   display: grid;
-  gap: 1rem;
+  gap: var(--space-3);
   grid-template-columns: 1fr;
 }
 @media (min-width: 997px) {
@@ -97,7 +97,7 @@
 
 /* CTAs */
 .cta {
-  margin-top: var(--space-5);
+  margin-top: var(--space-stack);
   padding: var(--space-4);
   position: relative;
   border: 1px solid var(--hairline-strong);

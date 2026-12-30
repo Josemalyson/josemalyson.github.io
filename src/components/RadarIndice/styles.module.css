@@ -10,7 +10,13 @@
   background: var(--brand-black);
 }
 
-.indice { min-width: 0; }
+/* stack da pagina: um unico respiro entre hero/escopo, briefing,
+   destaque, filtro e meses (antes: margin-top 1/1,5/2,5rem por filho) */
+.indice {
+  min-width: 0; display: flex; flex-direction: column;
+  gap: var(--space-stack);
+}
+.indice > p { margin: 0; }
 
 /* hero */
 .hero {
@@ -62,7 +68,7 @@
 /* edição mais recente */
 .destaque {
   display: grid; gap: 0.7rem;
-  margin-top: 1rem; padding: 1.25rem;
+  margin-top: 0; padding: 1.25rem;
   border: 1px solid var(--hairline-strong);
   border-radius: 12px;
   background: var(--ifm-background-color);
@@ -97,14 +103,17 @@
 .fatia_baixa { background: var(--radar-green); box-shadow: 0 0 6px rgb(34 197 94 / 0.45); }
 .fatia_nenhuma { background: #4b5563; }
 .contagens {
+  display: inline-flex; flex-wrap: wrap; align-items: center;
+  gap: var(--space-1) var(--space-2);
   font-family: var(--ifm-font-family-monospace);
   font-size: 0.8125rem; color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
+.contagens > span { display: inline-flex; min-width: 0; }
 
 /* filtro por mês */
 .filtroMes {
-  display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4);
+  display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: 0;
 }
 .chip {
   display: inline-flex; align-items: center;
@@ -121,14 +130,14 @@
 }
 
 /* grade de dias */
-.mes { margin-top: var(--space-5); }
+.mes { margin-top: 0; }
 .mesTitulo {
   margin: 0 0 0.9rem; font-size: 1.15rem;
   letter-spacing: -0.01em;
 }
 .grade {
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: 1fr; gap: 0.75rem;
+  display: grid; grid-template-columns: 1fr; gap: var(--space-2);
 }
 @media (min-width: 640px) {
   .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -199,13 +208,14 @@
 }
 @keyframes radarSweep { to { transform: rotate(360deg); } }
 .scopeLegenda {
-  display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3);
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: var(--space-1) var(--space-2);
   margin-top: var(--space-2); padding-top: var(--space-2);
   border-top: 1px solid #1f3d24;
   font-family: var(--ifm-font-family-monospace);
   font-size: 0.75rem; color: #a7c4ae; font-variant-numeric: tabular-nums;
 }
-.scopeLegenda span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.scopeLegenda span { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; min-width: 0; }
 .scopeLegenda span:nth-child(1) svg { color: #f87171; }
 .scopeLegenda span:nth-child(2) svg { color: #facc15; }
 .scopeLegenda span:nth-child(3) svg { color: #4ade80; }
@@ -221,11 +231,18 @@
   .heroTexto { font-size: 1rem; }
   .totais { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
   .totais dd { font-size: 1.1rem; }
-  .legenda, .scopeLegenda {
+  /* legenda do escopo: item inteiro quebra para a linha seguinte com
+     gap; grade fixa de 3 colunas + nowrap sobrepunha os rotulos
+     ("11 alvos14 reconhecimento15 terreno") em 390px */
+  .scopeLegenda {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: var(--space-1) var(--space-2); font-size: 0.72rem;
+  }
+  .legenda {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.35rem 0.5rem; font-size: 0.72rem;
   }
-  .legenda span, .scopeLegenda span {
+  .legenda span {
     justify-content: center; white-space: nowrap; min-width: 0;
   }
   .destaque { padding: 1rem; }
