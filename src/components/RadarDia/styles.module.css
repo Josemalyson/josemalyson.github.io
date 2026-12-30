@@ -191,3 +191,26 @@
 .card.card_alta { border-left-color: var(--signal-red); }
 .card.card_media { border-left-color: var(--signal-yellow); }
 .card.card_baixa { border-left-color: var(--radar-green); }
+
+/* busca instantânea + compartilhar edição (2026-12-30) */
+.busca { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.buscaRotulo { font-weight: 650; color: var(--ink); }
+.buscaInput {
+  flex: 1 1 220px; min-height: 48px; padding: 0.6rem 0.9rem;
+  border: 1px solid var(--hairline-strong); border-radius: 999px;
+  background: var(--ifm-background-color); color: var(--ink);
+  font: inherit; font-size: 1rem;
+}
+.buscaInput:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.compartilhar {
+  display: inline-flex; align-items: center; min-height: 44px;
+  margin-left: var(--space-3); padding: 0.5rem 0.95rem;
+  border: 1px solid var(--hairline-strong); border-radius: 999px;
+  background: var(--ink); color: var(--ifm-background-color);
+  font: inherit; font-size: 0.875rem; font-weight: 650; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.compartilhar:active { transform: scale(0.97); }
+@media (prefers-reduced-motion: reduce) {
+  .compartilhar:active { transform: none; }
+}

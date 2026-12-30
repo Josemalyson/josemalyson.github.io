@@ -1,10 +1,12 @@
 import React, {useMemo, useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
+import Head from '@docusaurus/Head';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import ChamadaRadar from '@site/src/components/ChamadaRadar';
 import AlvoPrompt from '@site/src/components/AlvoPrompt';
 import {Icon, type IconName} from '@site/src/components/identidade/icons';
 import styles from './styles.module.css';
+import {itemCasaBusca} from './busca.mjs';
 
 /**
  * RadarDia — edição de um dia do Radar.
@@ -108,6 +110,8 @@ export default function RadarDia({
   const en = (locale ?? i18n.currentLocale) === 'en';
   const [cor, setCor] = useState<RadarCor | 'todas'>('todas');
   const [tema, setTema] = useState<string>('todos');
+  const [busca, setBusca] = useState('');
+  const [compartilhado, setCompartilhado] = useState(false);
 
   const coresPresentes = useMemo(
     () =>
@@ -133,9 +137,10 @@ export default function RadarDia({
       itens.filter(
         (i) =>
           (cor === 'todas' || i.cor === cor) &&
-          (tema === 'todos' || (i.temas ?? []).includes(tema)),
+          (tema === 'todos' || (i.temas ?? []).includes(tema)) &&
+          itemCasaBusca(i, busca),
       ),
-    [itens, cor, tema],
+    [itens, cor, tema, busca],
   );
 
   const minutosLeitura = Math.max(
@@ -148,14 +153,56 @@ export default function RadarDia({
     ),
   );
 
-  const filtrando = cor !== 'todas' || tema !== 'todos';
+  const filtrando = cor !== 'todas' || tema !== 'todos' || busca.trim() !== '';
   const limpar = () => {
     setCor('todas');
     setTema('todos');
+    setBusca('');
   };
+
+  const compartilhar = async () => {
+    const url = window.location.href;
+    const titulo = en ? 'AI Radar edition' : 'Edição do Radar de IA';
+    try {
+      if (navigator.share) {
+        await navigator.share({title: titulo, url});
+        return;
+      }
+      throw new Error('sem web share');
+    } catch (e) {
+      if (e instanceof DOMException && e.name === 'AbortError') return;
+      try {
+        await navigator.clipboard.writeText(url);
+        setCompartilhado(true);
+        window.setTimeout(() => setCompartilhado(false), 2500);
+      } catch {
+        window.prompt(en ? 'Copy this edition link:' : 'Copie o link desta edição:', url);
+      }
+    }
+  };
+
+  const jsonLd = data
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: en ? `AI Radar · ${data}` : `Radar de IA · ${dataExtenso(data, false)}`,
+        datePublished: data,
+        inLanguage: en ? 'en' : 'pt-BR',
+        author: {'@type': 'Person', name: 'Josemalyson Oliveira', url: 'https://josemalyson.github.io/'},
+        publisher: {'@type': 'Person', name: 'Josemalyson Oliveira'},
+        mainEntityOfPage: `https://josemalyson.github.io${en ? '/en' : ''}/radar/${data}/`,
+      }
+    : null;
 
   return (
     <section className={styles.radar} aria-label={en ? 'Radar edition' : 'Edição do Radar'}>
+      {jsonLd ? (
+        <Head>
+          <meta property="og:type" content="article" />
+          <meta property="article:published_time" content={data} />
+          <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+        </Head>
+      ) : null}
       {en ? (
         <p lang="en" role="note">
           This edition is published in Portuguese (pt-BR): titles and summaries
@@ -185,10 +232,34 @@ export default function RadarDia({
         </p>
         <p className={styles.voltar}>
           <Link to="/radar/">{en ? '← All editions' : '← Todas as edições'}</Link>
+          <button type="button" className={styles.compartilhar} onClick={compartilhar}>
+            {compartilhado
+              ? en ? 'Link copied' : 'Link copiado'
+              : en ? 'Share this edition' : 'Compartilhar edição'}
+          </button>
         </p>
       </header>
 
       <div className={styles.filtros}>
+        <div className={styles.busca}>
+          <label className={styles.buscaRotulo} htmlFor="radar-busca-dia">
+            {en ? 'Search this edition' : 'Buscar nesta edição'}
+          </label>
+          <input
+            id="radar-busca-dia"
+            className={styles.buscaInput}
+            type="search"
+            value={busca}
+            onChange={(e) => setBusca(e.target.value)}
+            placeholder={en ? 'Title, source, theme… e.g. langchain' : 'Título, fonte, tema… ex.: langchain'}
+            autoComplete="off"
+          />
+          {busca ? (
+            <button type="button" className={styles.limpar} onClick={() => setBusca('')}>
+              {en ? 'Clear search' : 'Limpar busca'}
+            </button>
+          ) : null}
+        </div>
         <div className={styles.grupo} role="group" aria-label={en ? 'Filter by priority' : 'Filtrar por prioridade'}>
           <button type="button" className={styles.chip} aria-pressed={cor === 'todas'} onClick={() => setCor('todas')}>
             {en ? 'All' : 'Todas'} <span className={styles.contagem}>{itens.length}</span>

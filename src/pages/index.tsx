@@ -3,6 +3,7 @@ import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
+import Head from '@docusaurus/Head';
 import {
   areas,
   formatDate,
@@ -56,6 +57,34 @@ export default function Home(): ReactNode {
           ? 'Josemalyson Oliveira, Staff Engineer. Daily Radar of what I read and select, versioned tutorials, runnable trails, and study videos.'
           : 'Josemalyson Oliveira, Staff Engineer. Radar diário do que leio e seleciono, tutoriais com versão, trilhas executáveis e vídeos de estudo.'
       }>
+      <Head>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': 'WebSite',
+                name: 'Radar de IA · Josemalyson',
+                url: 'https://josemalyson.github.io/',
+                inLanguage: 'pt-BR',
+                author: {'@type': 'Person', name: 'Josemalyson Oliveira'},
+              },
+              {
+                '@type': 'Person',
+                name: 'Josemalyson Oliveira',
+                jobTitle: 'Staff Engineer',
+                url: 'https://josemalyson.github.io/',
+                sameAs: [
+                  'https://github.com/Josemalyson',
+                  'https://x.com/josemalyson',
+                  'https://www.youtube.com/@JosemalysonOliveira',
+                  'https://br.linkedin.com/in/josemalysonoliveira',
+                ],
+              },
+            ],
+          })}
+        </script>
+      </Head>
       <main>
         <section className={styles.hero} aria-labelledby="hero-title">
           <RadarVivo en={en} />
