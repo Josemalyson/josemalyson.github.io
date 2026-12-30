@@ -17,6 +17,8 @@ Configure uma vez, depois se oriente.
 
 Agrupadas nos 6 grupos do próprio Matt em [aihero.dev/skills](https://www.aihero.dev/skills). Cada card traz o que eu li na fonte indicada.
 
+### Skills deste grupo
+
 ### `/setup-matt-pocock-skills` · você digita {#setup-matt-pocock-skills}
 
 Lê o git remote, o CLAUDE.md e o GLOSSARY.md, propõe o que encontrou e espera sua confirmação antes de escrever.
@@ -50,7 +52,7 @@ Recebe sua situação e devolve a skill ou sequência, com os pontos onde as dec
 fonte: página da skill [fonte original](https://www.aihero.dev/skills-ask-matt)
 
 
-### Comandos no playbook AI-First
+### Comando — playbook AI-First
 
 O equivalente de configurar o repositório uma vez, no playbook, é a sequência de setup: instalar o BMAD, gravar o `AGENTS.md` e instalar o quality gate.
 
@@ -61,6 +63,11 @@ npx bmad-method@6.12.4 install
 ```
 
 [Passos 00-10](/playbook/ai-first/tutoriais/passo-00/) · [guia BMAD](/guias/bmad/passo-00/).
+
+### Checklist
+
+- [ ] Em cada skill, conferi quando ela entra, o próximo passo e o que ela entrega.
+- [ ] `/setup-matt-pocock-skills` só escreve depois da sua confirmação; `/ask-matt` devolve a rota sem gravar nada.
 
 [← Pré-requisito](/guias/matt-pocock/workflows/pre-requisito/)
 

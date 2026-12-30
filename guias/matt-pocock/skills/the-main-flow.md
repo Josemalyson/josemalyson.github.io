@@ -17,6 +17,8 @@ A espinha ideia → entrega, em ordem.
 
 Agrupadas nos 6 grupos do próprio Matt em [aihero.dev/skills](https://www.aihero.dev/skills). Cada card traz o que eu li na fonte indicada.
 
+### Skills deste grupo
+
 ### `/grill-with-docs` · você digita {#grill-with-docs}
 
 Entrevista sobre a mudança e registra vocabulário e decisões à medida que avança. Uma sessão só.
@@ -114,7 +116,7 @@ Olha para a sessão e propõe mudanças no ambiente do agente, não no código: 
 fonte: página da skill [fonte original](https://www.aihero.dev/skills-retro)
 
 
-### Comandos no playbook AI-First
+### Comando — playbook AI-First
 
 A espinha ideia → entrega no playbook usa os skills BMAD, não os do Matt. A correspondência aproximada:
 
@@ -132,6 +134,11 @@ A espinha ideia → entrega no playbook usa os skills BMAD, não os do Matt. A c
 </div>
 
 Trilha completa: [guia BMAD](/guias/bmad/) · [playbook](/playbook/ai-first/tutoriais/indice/).
+
+### Checklist
+
+- [ ] Ordem da espinha conferida: grill-with-docs → to-spec → to-tickets → implement → code-review → retro.
+- [ ] Tickets do to-tickets não passam por triage; implement é um ticket por chamada.
 
 [← 01 · Getting Started](/guias/matt-pocock/skills/getting-started/)
 

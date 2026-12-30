@@ -13,7 +13,9 @@ pagination_next: "arvore"
 
 # Gates do playbook × sign-offs do BMAD
 
-O BMAD define momentos de sign-off que produzem um documento revisável ([Plan Inside an Organization](https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/docs/plan/plan-inside-an-organization.md)). O playbook coloca os seus gates nesses pontos em vez de criar gates novos.
+Os gates do playbook não criam pontos de controle novos: eles ocupam os momentos de sign-off que o BMAD já define. O BMAD define momentos de sign-off que produzem um documento revisável ([Plan Inside an Organization](https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/docs/plan/plan-inside-an-organization.md)). O playbook coloca os seus gates nesses pontos em vez de criar gates novos.
+
+## 1. Mapa de fases, gates e artefatos
 
 <div class="table-wrap">
 
@@ -30,8 +32,13 @@ O BMAD define momentos de sign-off que produzem um documento revisável ([Plan I
 
 </div>
 
+## 2. Leitura complementar
+
 A discussão mais ampla dos ciclos está em [Fundamentos · Ciclos e gates](/playbook/ai-first/fundamentos/ciclos-e-gates/).
 
-[← Caso de exemplo](/guias/bmad/caso-de-exemplo/)
+## Checklist final
 
-[Árvore do repositório →](/guias/bmad/arvore/)
+- [ ] Cada gate posicionado sobre um sign-off existente do BMAD
+- [ ] Artefato revisável produzido em cada fase, do brief à retro
+- [ ] Entrega fora do BMAD: push, PR web, CI e merge humano
+- [ ] Navegação: [← Caso de exemplo](/guias/bmad/caso-de-exemplo/) · [Árvore do repositório →](/guias/bmad/arvore/)

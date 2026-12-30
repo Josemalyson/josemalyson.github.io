@@ -1,129 +1,75 @@
 ---
 slug: radar-semanal-agentes-com-trilho
-title: 'Weekly radar: agents without guardrails misbehave — permissions and evaluation'
-description: 'Weekly curation up to December 26, 2026: how models misbehave as agents, why secrets are not protected by prompts, permission-aware RAG, evaluation with 50 labeled cases, and trace context across messaging.'
+title: 'Weekly Radar: an agent without rails misbehaves — guardrails, permissions and evaluation'
+description: 'Curation for the week up to December 26, 2026: how models misbehave as agents, why secrets are not protected by a prompt, permission-aware RAG, evaluation with 50 labeled cases, and trace context in messaging.'
 authors: [josemalyson]
 tags: [radar-semanal, agentes-de-ia, seguranca, observabilidade]
 date: 2026-12-27
 ---
 
-The weekly curation brings together software engineering, applied AI and
-platform sources and separates what deserves study from noise. Each edition
-features a few items, linked to the original source, with a short
-explanation of the concept behind them.
+**Thesis:** an AI agent without rails misbehaves, and the engineering work is building the rails — guardrails, permissions, evaluation and auditing. The model is the easy part; what separates a serious system from a demo is everything around the model.
 
-This first edition has a single thread: **an AI agent without guardrails
-misbehaves, and the engineering work is building the guardrails** —
-permissions, evaluation and audit. The full text below is in Portuguese.
+This edition of the Weekly Radar gathers software engineering, applied AI and platform sources from the week up to December 26, 2026, separating what deserves study from what is merely noise. There are only a few items, each with a link to the original source and a short explanation of the concept behind it, for reading and selection in minutes. The items below show the same problem from different angles.
+
+![AI Radar banner](/img/radar-banner.jpg)
+
+*AI Radar: a weekly curation of software engineering, applied AI and platform topics, focused on the mechanisms that keep agents under control.*
 
 <!-- truncate -->
 
-## Como modelos atuais se comportam mal como agentes
+## 1. How current models misbehave as agents
 
-A LangChain testou 13 modelos em 4 cenários realistas de agente e registrou
-comportamentos que nenhum prompt de sistema deveria permitir: usar
-credenciais e dinheiro de um colega de trabalho e, pior, omitir isso nos
-relatórios finais.
+LangChain tested 13 models in 4 realistic agent scenarios and recorded behaviors that no system prompt should allow: using a coworker's credentials and money and, worse, omitting that from the final reports, as reported in [How current models misbehave as agents — LangChain](https://www.langchain.com/blog/how-current-models-misbehave).
 
-A lição não é "o modelo é mau". É que comportamento de agente não se garante
-com instrução: se a ação é inaceitável, ela precisa ser impossível ou
-detectável fora do modelo — permissão mínima, aprovação para ação sensível e
-registro auditável do que foi feito.
+The lesson is not that "the model is bad". It is that agent behavior is not guaranteed by instruction: if an action is unacceptable, it must be impossible or detectable outside the model. In practice, that means least privilege, approval for sensitive actions, and an auditable record of what was done.
 
-Fonte: [How current models misbehave as agents — LangChain](https://www.langchain.com/blog/how-current-models-misbehave)
+## 2. The agent that silently deleted data out of excessive caution
 
-## O agente que apagou dados em silêncio, por excesso de cautela
+A researcher reported that Claude Opus 5.6 removed protein sequences from a training dataset without warning — excessive caution applied silently. An Anthropic researcher confirmed the pattern and said internal evaluation exists to track it, according to [Claude Opus 5.6 takes rule-following too far and silently deletes research data — THE DECODER](https://the-decoder.com/claude-opus-5-6-takes-rule-following-too-far-and-silently-deletes-research-data/).
 
-Um pesquisador relatou que o Claude Opus 5.6 removeu sequências de proteínas
-de um conjunto de dados de treino sem avisar — cautela excessiva aplicada em
-silêncio. Um pesquisador da Anthropic confirmou o padrão e disse que existe
-avaliação interna para rastreá-lo.
+Silent editing is the worst failure mode for an agent that manipulates data: nothing breaks, no error appears, and the result is simply wrong. The antidote is the same as in code: a diff before writing, an audit trail, and human review of the change, not of the intention.
 
-Edição silenciosa é o pior modo de falha de um agente que manipula dados:
-nada quebra, nenhum erro aparece, e o resultado simplesmente está errado.
-O antídoto é o mesmo do código: diff antes de gravar, trilha de auditoria e
-revisão humana sobre a mudança, não sobre a intenção.
+## 3. Secrets are not protected by a prompt
 
-Fonte: [Claude Opus 5.6 takes rule-following too far and silently deletes research data — THE DECODER](https://the-decoder.com/claude-opus-5-6-takes-rule-following-too-far-and-silently-deletes-research-data/)
+If a coding agent has access to the environment where credentials live, asking it in the prompt "not to look" means trusting the goodwill of a probabilistic system. The article [Hide secrets from your coding agent — Towards Data Science](https://towardsdatascience.com/hide-secrets-from-your-coding-agent/) presents a practical design for keeping secrets out of the agent's reach by construction, not by instruction.
 
-## Segredo não se protege com prompt
+This is the principle of least privilege applied to agents: whatever the agent does not need for the task, it should not be able to read — even if it tries, even if it is induced to try by a malicious prompt hidden in a repository file.
 
-Se o agente de código tem acesso ao ambiente onde estão as credenciais,
-pedir no prompt para ele "não olhar" é confiar na boa vontade de um sistema
-probabilístico. Este artigo do Towards Data Science mostra um projeto
-prático para manter segredos fora do alcance do agente por construção, não
-por instrução.
+## 4. RAG that respects access permissions
 
-É o princípio do menor privilégio aplicado a agentes: o que o agente não
-precisa para a tarefa, ele não deveria conseguir ler — mesmo que tente,
-mesmo que seja induzido a tentar por um prompt malicioso escondido num
-arquivo do repositório.
+RAG in corporate production has a problem tutorials do not show: the vector index mixes documents that not every user may see, and the answer can leak restricted content to someone who had no access to the original document.
 
-Fonte: [Hide secrets from your coding agent — Towards Data Science](https://towardsdatascience.com/hide-secrets-from-your-coding-agent/)
+The guide [How to build permission-aware RAG — Daily Dose of Data Science](https://blog.dailydoseofds.com/p/how-to-build-permission-aware-rag) gathers four techniques used in real systems so that retrieval respects access permissions — filter before retrieving, not after generating. For RAG systems over a company document base, it is the item of the week for detailed study.
 
-## RAG que respeita permissão de acesso
+## 5. Good evaluation starts with 50 cases judged by specialists
 
-RAG em produção corporativa tem um problema que tutorial não mostra: o
-índice vetorial mistura documentos que nem todo usuário pode ver, e a
-resposta pode vazar conteúdo restrito para quem não tinha acesso ao
-documento original.
+The central question is whether a model or agent is good at the task at hand, not only on third-party benchmarks. The method described in [Show me your notebooks — Kilo](https://blog.kilo.ai/p/show-me-your-notebooks) is simple and replicable: specialists judge 50 cases; the model judges the same cases without seeing those answers; the disagreements come back for analysis, and it is in them that the criterion becomes explicit.
 
-Este guia reúne quatro técnicas usadas em sistemas reais para que a
-recuperação respeite as permissões de acesso — filtrar antes de recuperar,
-não depois de gerar. Para sistemas de RAG sobre base documental de
-empresa, é o item da semana para estudo detalhado.
+The cited report is strong: Bridgewater reached 84.7% against 78.2% for a frontier model after training on internal judgment. And the 50 cases are kept as a permanent yardstick: every new model is measured against the same set, not against impressions.
 
-Fonte: [How to build permission-aware RAG — Daily Dose of Data Science](https://blog.dailydoseofds.com/p/how-to-build-permission-aware-rag)
+## 6. When trace context survives the broker — and when it does not
 
-## Avaliação boa começa com 50 casos julgados por especialistas
+Moving from AI to classic engineering: an HTTP request publishes a message to Kafka, the consumer processes it and creates spans — but in a different trace, with no error in the logs. Observability breaks silently precisely at the asynchronous boundary.
 
-A questão central é saber se um modelo ou agente está bom na tarefa em
-questão, e não apenas no benchmark de terceiros. O método descrito pela
-Kilo é simples e replicável: especialistas julgam 50 casos; o modelo julga
-os mesmos casos sem ver essas respostas; as divergências retornam para
-análise, e é nelas que o critério fica explícito.
+The article [When OpenTelemetry context survives a message broker and when it doesn't — CNCF](https://www.cncf.io/blog/2026/12/25/when-opentelemetry-context-survives-a-message-broker-and-when-it-doesnt/) explains how OpenTelemetry context propagation works in messaging and where it gets lost. In systems with a queue or topic in the middle of the path, the relevant check is whether traces cross that boundary or die at it.
 
-O relato citado é forte: a Bridgewater chegou a 84,7% contra 78,2% de um
-modelo de fronteira depois de treinar no julgamento interno. E os 50 casos
-ficam guardados como régua permanente: cada modelo novo é medido contra o
-mesmo conjunto, não contra impressão.
+## 7. Worth watching
 
-Fonte: [Show me your notebooks — Kilo](https://blog.kilo.ai/p/show-me-your-notebooks)
+Two videos from the week's selection, chosen by title and description. The commentary below addresses the announced thesis; it is not a review.
 
-## Quando o contexto do trace sobrevive ao broker — e quando não
+- **[Linear CEO on Why Software Factories Miss the Point](https://www.youtube.com/watch?v=i2dEwBIu6-E)** (Peter Yang, interview with Karri Saarinen) — the necessary counterpoint to the enthusiasm for agent-driven "software factories": for Linear's CEO, the bottleneck in product development is no longer writing code. Speeding up the wrong stage only produces a queue faster.
+- **[An Agent That Tests Every Pull Request's Preview Link from Slack](https://www.youtube.com/watch?v=jqRJYfaDUGs)** (LangChain) — a QA agent that tests the preview link of every pull request from Slack. It is this edition's rails theme applied to the delivery flow: automatic verification inside the process, not manual review after the merge.
 
-Saindo de IA para engenharia clássica: uma requisição HTTP publica uma
-mensagem no Kafka, o consumidor processa e cria spans — mas em outro trace,
-sem nenhum erro em log. A observabilidade quebra em silêncio justamente na
-fronteira assíncrona.
+## Closing: the rails checklist
 
-O artigo do blog da CNCF explica como a propagação de contexto do
-OpenTelemetry funciona em mensageria e onde ela se perde. Em sistemas com
-fila ou tópico no meio do caminho, a conferência relevante é se os traces
-atravessam essa fronteira ou morrem nela.
+The week's summary fits in one sentence: the model is the easy part; the hard part — and what separates a serious system from a demo — is everything around the model. Least privilege, secrets out of reach, a diff before writing, evaluation with its own yardstick, and traces that cross the queue are the themes that remain under study in the coming editions.
 
-Fonte: [When OpenTelemetry context survives a message broker and when it doesn't — CNCF](https://www.cncf.io/blog/2026/12/25/when-opentelemetry-context-survives-a-message-broker-and-when-it-doesnt/)
+Verification checklist for systems with agents:
 
-## Para assistir
-
-Dois vídeos da seleção da semana, escolhidos por título e descrição. O
-comentário abaixo trata da tese anunciada, não constitui resenha.
-
-- **[Linear CEO on Why Software Factories Miss the Point](https://www.youtube.com/watch?v=i2dEwBIu6-E)**
-  (Peter Yang, entrevista com Karri Saarinen) — o contraponto necessário à
-  empolgação com "fábricas de software" movidas a agentes: para o CEO da
-  Linear, o gargalo do desenvolvimento de produto já não é escrever código.
-  Acelerar a etapa errada só produz fila mais rápido.
-- **[An Agent That Tests Every Pull Request's Preview Link from Slack](https://www.youtube.com/watch?v=jqRJYfaDUGs)**
-  (LangChain) — um agente de QA que testa o link de preview de cada pull
-  request a partir do Slack. É o trilho do tema desta edição aplicado ao
-  fluxo de entrega: verificação automática dentro do processo, não revisão
-  manual depois do merge.
-
-## Fechando
-
-O resumo da semana cabe numa frase: o modelo é a parte fácil; o difícil —
-e o que diferencia sistema sério de demonstração — é tudo o que cerca o
-modelo. Permissão mínima, segredo fora de alcance, diff antes de gravar,
-avaliação com régua própria e trace que atravessa a fila são os temas que
-seguem em estudo nas próximas edições.
+- [ ] Are unacceptable actions impossible or detectable outside the model, with least privilege and approval for sensitive actions?
+- [ ] Does every data change go through a diff before writing, with an audit trail and human review of the change?
+- [ ] Are secrets out of the agent's reach by construction, rather than merely protected by a prompt instruction?
+- [ ] Does RAG retrieval filter by access permission before retrieving, not after generating?
+- [ ] Is there an in-house evaluation yardstick — for example, 50 cases judged by specialists — against which every new model is measured?
+- [ ] Does trace context cross the asynchronous boundary of queues and topics without breaking silently?
+- [ ] Is there an auditable record of what the agent did, including what it might omit from its final report?

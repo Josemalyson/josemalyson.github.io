@@ -9,7 +9,13 @@ pagination_prev: "passo-28"
 pagination_next: "bmad-loop"
 ---
 
-### Tutorial B — Evolução de feature existente
+*Outros fluxos*
+
+# Outros fluxos
+
+Além da rota principal, dois fluxos cobrem o trabalho recorrente: evoluir uma feature existente e corrigir um bug. Nos dois casos, a spec é atualizada antes do código e a verificação fecha o ciclo.
+
+## 1. Tutorial B — Evolução de feature existente
 
 1. Recuperar PRD, spine (AD-n) e specs e confirmar se ainda representam o comportamento real.
 2. Mapear consumidores, contratos, eventos, dados e dependências; não assumir que o agente conhece o sistema.
@@ -20,7 +26,7 @@ pagination_next: "bmad-loop"
 
 **No BMAD:** `bmad-prd` em modo update com o sinal de mudança; `bmad-correct-course` quando a mudança não cabe em uma story; `bmad-architecture` lê o código existente e registra as convenções; depois `bmad-build` por story ([Break Work into Stories and Track It](https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/docs/plan/break-work-into-stories-and-track-it.md), [Start in an Existing Codebase](https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/docs/existing-codebases/start-in-an-existing-codebase.md)).
 
-### Tutorial C — Bug
+## 2. Tutorial C — Bug
 
 1. Registrar sintoma, impacto, severidade, janela temporal e evidências redigidas.
 2. Reproduzir em ambiente não produtivo; criar teste que falha antes da correção. Para integrações de nuvem, um emulador local pode evitar credencial real: o AWS Emulator (CC0) usa as mesmas chamadas de SDK/CLI, devolve 501 para operação não coberta e publica relatório de fidelidade por serviço ( [AWS](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-emulator-now-available/) ). É candidato a intake, não ferramenta aprovada.
@@ -32,8 +38,7 @@ pagination_next: "bmad-loop"
 
 **No BMAD:** `/bmad-build Fix <link da issue>`, em chat novo e branch `fix/S-xxx`; o skill investiga, planeja, corrige, revisa e commita localmente ([Build a Change](https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/docs/build/build-a-change.md)).
 
-### Prompt de tarefa padrão
-
+## 3. Prompt de tarefa padrão
 
 ```text
 Story: S-123
@@ -47,8 +52,7 @@ Saída: resumo, arquivos alterados, testes, riscos, custo/sessão e evidências.
 Pare e peça decisão humana se houver ambiguidade, mudança de escopo ou falha de controle.
 ```
 
-
-### Checklist de review
+## 4. Checklist de review
 
 - Diff corresponde à story e não contém alterações incidentais?
 - Critérios de aceite foram mapeados para testes?
@@ -60,7 +64,7 @@ Pare e peça decisão humana se houver ambiguidade, mudança de escopo ou falha 
 - Rollback e compatibilidade são claros?
 - O revisor consegue explicar o comportamento entregue (evitar comprehension debt)?
 
-Documentação oficial
+## 5. Documentação oficial
 
 - [BMAD: Install (v6.12)](https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/docs/start/install-bmad.md)
 - [BMAD: Getting Started (v6.12)](https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/docs/start/build-your-first-change.md)
@@ -75,10 +79,15 @@ Documentação oficial
 
 Links verificados em 14/11/2026. BMAD: documentação da v6.12 (branch V6.12).
 
+## 6. Equivalências e versão completa
+
 No guia de bolso do Matt Pocock, o fluxo de bug está em [Bug difícil](/guias/matt-pocock/workflows/bug-dificil/) e o de feature existente se aproxima de [Mudança pequena](/guias/matt-pocock/workflows/mudanca-pequena-sem-spec/) ou do [fluxo principal](/guias/matt-pocock/workflows/fluxo-principal-idea-ate-entrega/).
 
 Versão completa no playbook: [Outros fluxos](/playbook/ai-first/tutoriais/outros-fluxos/).
 
-[← 28 · Retrospectiva do épico](/guias/bmad/passo-28/)
+## Checklist final
 
-[Fora do passo a passo: bmad-loop →](/guias/bmad/bmad-loop/)
+- [ ] Spec atualizada antes do código, nos dois fluxos
+- [ ] Teste que falha criado antes da correção de bug
+- [ ] Checklist de review aplicado ao diff, sem alterações incidentais
+- [ ] Navegação: [← 28 · Retrospectiva do épico](/guias/bmad/passo-28/) · [Fora do passo a passo: bmad-loop →](/guias/bmad/bmad-loop/)

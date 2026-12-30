@@ -11,15 +11,13 @@ pagination_next: "passo-09"
 
 *Setup*
 
-### Objetivo
-
 Pôr guardrails determinísticos na fronteira do commit antes do primeiro código do agente. A skill pre-commit-quality-gate identifica a stack e gera um pipeline fail-fast de 14 categorias, do barato ao caro, mais a validação de Conventional Commits.
 
-### Entrada
+### O que fazer
 
 Branch da story, com o AGENTS.md do passo 07. A skill vem do repositório público custom-skills e fica versionada nos mesmos diretórios dos skills do BMAD. Depois de copiar, abra um chat novo no agente.
 
-### Comando exato
+### Comando
 
 ```text
 git clone --depth 1 https://github.com/Josemalyson/custom-skills.git /tmp/custom-skills
@@ -39,13 +37,11 @@ cp -r /tmp/custom-skills/pre-commit-quality-gate .agents/skills/
 4. Lista as ferramentas que faltam, com o comando de instalação de cada uma.
 ```
 
-### Artefatos
+### Gate / próximo passo
 
-.githooks/pre-commit, .githooks/commit-msg, .claude/skills/pre-commit-quality-gate/ e .agents/skills/pre-commit-quality-gate/
+**Artefatos:** .githooks/pre-commit, .githooks/commit-msg, .claude/skills/pre-commit-quality-gate/ e .agents/skills/pre-commit-quality-gate/
 
-### Checkpoint
-
-grep -c "&#123;&#123;" .githooks/pre-commit retorna 0. O Tech Lead lê o cabeçalho do hook, onde ficam as decisões desta geração (padrão de branch do AGENTS.md, limiares com awk, [SKIP] sem pacote Go). Ferramentas do ensaio: go install golang.org/x/vuln/cmd/govulncheck@v1.9.0 golang.org/x/tools/cmd/deadcode@v0.52.0 golang.org/x/tools/go/analysis/passes/modernize/cmd/modernize@v0.52.0 github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0.
+**Checkpoint:** grep -c "&#123;&#123;" .githooks/pre-commit retorna 0. O Tech Lead lê o cabeçalho do hook, onde ficam as decisões desta geração (padrão de branch do AGENTS.md, limiares com awk, [SKIP] sem pacote Go). Ferramentas do ensaio: go install golang.org/x/vuln/cmd/govulncheck@v1.9.0 golang.org/x/tools/cmd/deadcode@v0.52.0 golang.org/x/tools/go/analysis/passes/modernize/cmd/modernize@v0.52.0 github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0.
 
 ### Doc oficial
 
@@ -62,6 +58,11 @@ grep -c "&#123;&#123;" .githooks/pre-commit retorna 0. O Tech Lead lê o cabeça
 ·
 
 [govulncheck](https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck)
+
+### Checklist
+
+- [ ] `.githooks/pre-commit` e `.githooks/commit-msg` gerados, sem nenhum placeholder.
+- [ ] Cabeçalho do hook lido pelo Tech Lead; ferramentas que faltam listadas com o comando de instalação.
 
 Versão completa no playbook: [passo 08](/playbook/ai-first/tutoriais/passo-08/).
 

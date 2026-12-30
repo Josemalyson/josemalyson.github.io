@@ -17,6 +17,8 @@ A camada reutilizável que outras skills chamam. Raramente se usa sozinha.
 
 Agrupadas nos 6 grupos do próprio Matt em [aihero.dev/skills](https://www.aihero.dev/skills). Cada card traz o que eu li na fonte indicada.
 
+### Skills deste grupo
+
 ### `grilling` · primitiva {#grilling}
 
 A entrevista em rodadas por trás de grill-me, grill-with-docs, triage, wayfinder e improve-codebase-architecture.
@@ -98,9 +100,14 @@ Material de referência para vermelho, verde, uma fatia vertical de cada vez. N�
 fonte: página da skill [fonte original](https://www.aihero.dev/skills-tdd)
 
 
-### Comandos no playbook AI-First
+### Comando — playbook AI-First
 
 O playbook não invoca uma skill de referência isolada: o `bmad-build` já descreve o plano, e o review humano cobre o diff. O contrato do repositório está no [AGENTS.md (passo 07)](/playbook/ai-first/tutoriais/passo-07/) e o checklist de review em [Outros fluxos](/playbook/ai-first/tutoriais/outros-fluxos/).
+
+### Checklist
+
+- [ ] Em cada skill, conferi quando ela entra, o próximo passo e o que ela entrega.
+- [ ] `grilling` é chamada por outra skill; ADR do `domain-modeling` só quando passa nos 3 testes.
 
 [← 05 · Productivity Skills](/guias/matt-pocock/skills/productivity/)
 

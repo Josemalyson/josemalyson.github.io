@@ -11,15 +11,13 @@ pagination_next: "passo-12"
 
 *1. Discovery*
 
-### Objetivo
-
 Registrar problema, usuário, valor e restrições.
 
-### Entrada
+### O que fazer
 
 Chat novo.
 
-### Comando exato
+### Comando
 
 ```text
 /bmad-product-brief create. Fast path. Problema: canais internos precisam consultar saldo e limite disponível de uma conta. Usuário: aplicativo interno de atendimento. Valor: resposta única e consistente. Restrições: dados sintéticos, sem PII, sem acesso a produção. Métrica: 100% dos critérios de aceite automatizados.
@@ -31,17 +29,20 @@ Chat novo.
 1 ou 2 perguntas consolidadas; depois o brief completo com tags [ASSUMPTION].
 ```
 
-### Artefatos
+### Gate / próximo passo
 
-_bmad-output/planning-artifacts/briefs/brief-&lt;projeto>-&lt;data>/brief.md e addendum.md
+**Artefatos:** _bmad-output/planning-artifacts/briefs/brief-&lt;projeto>-&lt;data>/brief.md e addendum.md
 
-### Checkpoint
-
-Ler o brief e corrigir cada [ASSUMPTION].
+**Checkpoint:** Ler o brief e corrigir cada [ASSUMPTION].
 
 ### Doc oficial
 
 [Define Requirements and a Specification](https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/docs/plan/define-requirements-and-a-specification.md)
+
+### Checklist
+
+- [ ] `brief.md` e `addendum.md` gerados.
+- [ ] Brief lido e cada [ASSUMPTION] corrigida.
 
 Versão completa no playbook: [passo 11](/playbook/ai-first/tutoriais/passo-11/).
 

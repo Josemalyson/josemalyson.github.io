@@ -11,15 +11,13 @@ pagination_next: "passo-11"
 
 *Setup*
 
-### Objetivo
-
 Dizer ao agente o que fazer quando o hook bloquear: ler o log, corrigir só a categoria que falhou e repetir o commit, com no máximo 3 tentativas. Na 3ª falha, ele para e entrega a um humano.
 
-### Entrada
+### O que fazer
 
 Raiz do repositório. O bloco vai no fim do AGENTS.md, fora do bloco bmad:context (que pertence ao bmad-project-context). Pode ser colado à mão ou pelo heredoc abaixo.
 
-### Comando exato
+### Comando
 
 ```text
 cat >> AGENTS.md <<'EOF'
@@ -54,13 +52,11 @@ git commit -m "chore(S-001): AGENTS.md e quality gate de pre-commit" \
 (… create mode dos 21 arquivos: skill nos dois diretórios (9 + 9), .githooks/ (2) e AGENTS.md …)
 ```
 
-### Artefatos
+### Gate / próximo passo
 
-Commit no branch da story com AGENTS.md, .githooks/ e a skill nos dois diretórios.
+**Artefatos:** Commit no branch da story com AGENTS.md, .githooks/ e a skill nos dois diretórios.
 
-### Checkpoint
-
-git status limpo, como o bmad-build exige. Daqui em diante todo commit passa pelos hooks, inclusive o do bmad-build e o amend dos trailers.
+**Checkpoint:** git status limpo, como o bmad-build exige. Daqui em diante todo commit passa pelos hooks, inclusive o do bmad-build e o amend dos trailers.
 
 ### Doc oficial
 
@@ -75,6 +71,11 @@ git status limpo, como o bmad-build exige. Daqui em diante todo commit passa pel
 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
 
 *Loop de autocorreção: git commit, pre-commit com 14 categorias; se der FAIL e houver tentativa, o agente lê o log, corrige só a categoria e repete o commit; na 3ª falha, para e entrega ao humano*
+
+### Checklist
+
+- [ ] Bloco do loop no fim do `AGENTS.md`, fora do bloco bmad:context.
+- [ ] Commit passou pelos hooks e `git status` está limpo.
 
 Versão completa no playbook: [passo 10](/playbook/ai-first/tutoriais/passo-10/).
 

@@ -17,6 +17,8 @@ Skills da pasta `in-progress/` do repositório. Não estão na lista promovida d
 
 Estas skills ainda não fazem parte do conjunto promovido. Leia o `SKILL.md` no repositório antes de usá-las.
 
+### Skills deste grupo
+
 ### `chief-of-staff` · em progresso · só manual {#chief-of-staff}
 
 Persegue um objetivo longo numa única sessão, coordenando subagentes em segundo plano. Mantém memória numa wiki de markdown que sobrevive à sessão, com um index.md e páginas que citam commits.
@@ -52,6 +54,11 @@ fonte: SKILL.md + EXAMPLE-TASKS (commits d18183f e 5863806, PR #1416); README de
 
 
 Fonte: [skills/in-progress](https://github.com/mattpocock/skills/blob/main/skills/in-progress/README.md).
+
+### Checklist
+
+- [ ] Skills não promovidas: podem mudar ou sair sem aviso; instale só com nome explícito.
+- [ ] `SKILL.md` lido no repositório antes de usar cada uma.
 
 [← 06 · Reference Skills](/guias/matt-pocock/skills/reference/)
 

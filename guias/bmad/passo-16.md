@@ -11,15 +11,13 @@ pagination_next: "passo-17"
 
 *3. Decomposição*
 
-### Objetivo
-
 Verificar se um dev implementaria sem inventar decisões.
 
-### Entrada
+### O que fazer
 
 Chat novo.
 
-### Comando exato
+### Comando
 
 ```text
 /bmad-sprint-planning check implementation readiness
@@ -31,17 +29,20 @@ Chat novo.
 Veredito PASS, CONCERNS ou FAIL. FAIL lista achados por severidade, cada um com o skill que corrige.
 ```
 
-### Artefatos
+### Gate / próximo passo
 
-_bmad-output/planning-artifacts/implementation-readiness.md
+**Artefatos:** _bmad-output/planning-artifacts/implementation-readiness.md
 
-### Checkpoint
-
-PASS, ou CONCERNS aceitas por escrito.
+**Checkpoint:** PASS, ou CONCERNS aceitas por escrito.
 
 ### Doc oficial
 
 [Break Work into Stories and Track It](https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/docs/plan/break-work-into-stories-and-track-it.md)
+
+### Checklist
+
+- [ ] `implementation-readiness.md` gerado.
+- [ ] Veredito PASS, ou CONCERNS aceitas por escrito.
 
 Versão completa no playbook: [passo 16](/playbook/ai-first/tutoriais/passo-16/).
 

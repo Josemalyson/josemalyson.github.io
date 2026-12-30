@@ -11,15 +11,13 @@ pagination_next: "passo-01"
 
 *Setup*
 
-### Objetivo
-
 Provar que a máquina atende ao README da v6.12 (Node 20.12+, Python 3.10+, uv, Git) e ao exemplo (Go).
 
-### Entrada
+### O que fazer
 
 Terminal na máquina da demo.
 
-### Comando exato
+### Comando
 
 ```text
 node -v && python3 --version && uv --version && git --version && go version
@@ -35,13 +33,11 @@ git version 2.47.3
 go version go1.27.3 linux/amd64
 ```
 
-### Artefatos
+### Gate / próximo passo
 
-Nenhum.
+**Artefatos:** Nenhum.
 
-### Checkpoint
-
-Node ≥ 20.12, Python ≥ 3.10, uv presente. Sem uv o instalador só avisa, mas bmad-build não roda.
+**Checkpoint:** Node ≥ 20.12, Python ≥ 3.10, uv presente. Sem uv o instalador só avisa, mas bmad-build não roda.
 
 ### Doc oficial
 
@@ -54,6 +50,10 @@ Node ≥ 20.12, Python ≥ 3.10, uv presente. Sem uv o instalador só avisa, mas
 ·
 
 [Go: instalação](https://go.dev/doc/install)
+
+### Checklist
+
+- [ ] Node ≥ 20.12, Python ≥ 3.10 e uv presente conferidos no terminal.
 
 Versão completa no playbook: [passo 00](/playbook/ai-first/tutoriais/passo-00/).
 

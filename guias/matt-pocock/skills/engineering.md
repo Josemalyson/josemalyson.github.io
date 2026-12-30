@@ -17,6 +17,8 @@ Mantém o código e o backlog saudáveis. Gera trabalho para o fluxo.
 
 Agrupadas nos 6 grupos do próprio Matt em [aihero.dev/skills](https://www.aihero.dev/skills). Cada card traz o que eu li na fonte indicada.
 
+### Skills deste grupo
+
 ### `/improve-codebase-architecture` · você digita {#improve-codebase-architecture}
 
 Varre o código atrás de módulos rasos (interface quase tão complexa quanto o que esconde) e apresenta candidatos num relatório HTML.
@@ -98,7 +100,7 @@ Constrói a spec inteira em paralelo. Cada ticket vai para um subagente em workt
 fonte: SKILL.md + página [fonte original](https://www.aihero.dev/skills-implement-spec)
 
 
-### Comandos no playbook AI-First
+### Comando — playbook AI-First
 
 Manutenção, bug e revisão de arquitetura no playbook:
 
@@ -109,6 +111,11 @@ Manutenção, bug e revisão de arquitetura no playbook:
 ```
 
 [Outros fluxos](/playbook/ai-first/tutoriais/outros-fluxos/) · [guia BMAD](/guias/bmad/outros-fluxos/).
+
+### Checklist
+
+- [ ] Em cada skill, conferi quando ela entra, o próximo passo e o que ela entrega.
+- [ ] `/triage` não é para tickets do to-tickets; `/improve-codebase-architecture` não implementa nada.
 
 [← 03 · Shaping](/guias/matt-pocock/skills/shaping/)
 

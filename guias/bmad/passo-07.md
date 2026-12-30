@@ -11,15 +11,13 @@ pagination_next: "passo-08"
 
 *Setup*
 
-### Objetivo
-
 Registrar as regras do playbook para todo agente que abrir o repositório.
 
-### Entrada
+### O que fazer
 
 Chat novo.
 
-### Comando exato
+### Comando
 
 ```text
 /bmad-project-context set up AGENTS.md. Regras: sem acesso a produção, sem PII, dados sintéticos, branch no formato <tipo>/S-NNN-<slug>, todo commit com o trailer Story: S-001, testes com go vet ./... e go test ./...
@@ -31,17 +29,20 @@ Chat novo.
 Bloco proposto para aprovação, gravado entre <!-- bmad:context --> e <!-- /bmad:context --> no AGENTS.md. O skill nunca faz commit.
 ```
 
-### Artefatos
+### Gate / próximo passo
 
-AGENTS.md (e, para Claude Code, proposta de @AGENTS.md no CLAUDE.md).
+**Artefatos:** AGENTS.md (e, para Claude Code, proposta de @AGENTS.md no CLAUDE.md).
 
-### Checkpoint
-
-git diff AGENTS.md revisado por humano.
+**Checkpoint:** git diff AGENTS.md revisado por humano.
 
 ### Doc oficial
 
 [Set and Maintain Project Context](https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/docs/existing-codebases/set-and-maintain-project-context.md)
+
+### Checklist
+
+- [ ] Bloco gravado entre `<!-- bmad:context -->` e `<!-- /bmad:context -->` no `AGENTS.md`.
+- [ ] `git diff AGENTS.md` revisado por humano.
 
 Versão completa no playbook: [passo 07](/playbook/ai-first/tutoriais/passo-07/).
 

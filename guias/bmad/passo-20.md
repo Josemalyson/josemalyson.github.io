@@ -11,15 +11,13 @@ pagination_next: "passo-21"
 
 *4. Implementação*
 
-### Objetivo
-
 Ver o loop do AGENTS.md funcionando: o hook bloqueia, o agente corrige a causa e o mesmo commit passa, sem --no-verify.
 
-### Entrada
+### O que fazer
 
 Dentro da sessão do bmad-build, no commit local (etapa 5 do passo anterior). No ensaio, o saldo.go entrou com uma linha indentada com espaços, uma falha de formatação introduzida de propósito para reproduzir o loop.
 
-### Comando exato
+### Comando
 
 ```text
 # Tentativa 1: o commit do bmad-build
@@ -94,13 +92,11 @@ ok  	demo-saldo	1.037s
  4 files changed, 170 insertions(+)
 ```
 
-### Artefatos
+### Gate / próximo passo
 
-Commit local feat(saldo) criado na 2ª tentativa.
+**Artefatos:** Commit local feat(saldo) criado na 2ª tentativa.
 
-### Checkpoint
-
-No máximo 3 tentativas e nenhum --no-verify na sessão. Se a 3ª falhar, o agente para e entrega log, step e o que já tentou, e a decisão passa a ser humana. Os [WARN] vão para a descrição do PR. A cobertura do pacote inteiro deu 95,5% com o limiar padrão de 90%, porque main() é fino e a lógica do servidor fica em run(), testada em main_test.go. Os logs são reais; a escolha da correção (gofmt -w no arquivo que o log apontou) depende do modelo.
+**Checkpoint:** No máximo 3 tentativas e nenhum --no-verify na sessão. Se a 3ª falhar, o agente para e entrega log, step e o que já tentou, e a decisão passa a ser humana. Os [WARN] vão para a descrição do PR. A cobertura do pacote inteiro deu 95,5% com o limiar padrão de 90%, porque main() é fino e a lógica do servidor fica em run(), testada em main_test.go. Os logs são reais; a escolha da correção (gofmt -w no arquivo que o log apontou) depende do modelo.
 
 ### Doc oficial
 
@@ -113,6 +109,11 @@ No máximo 3 tentativas e nenhum --no-verify na sessão. Se a 3ª falhar, o agen
 ·
 
 [govulncheck](https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck)
+
+### Checklist
+
+- [ ] Commit criado na 2ª tentativa, sem `--no-verify` e dentro do limite de 3 tentativas.
+- [ ] Os [WARN] vão para a descrição do PR.
 
 Versão completa no playbook: [passo 20](/playbook/ai-first/tutoriais/passo-20/).
 

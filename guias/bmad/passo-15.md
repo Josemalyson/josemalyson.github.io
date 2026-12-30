@@ -11,15 +11,13 @@ pagination_next: "passo-16"
 
 *3. Decomposição*
 
-### Objetivo
-
 Quebrar PRD e spine em stories com critérios Given/When/Then.
 
-### Entrada
+### O que fazer
 
 Chat novo.
 
-### Comando exato
+### Comando
 
 ```text
 /bmad-create-epics-and-stories create the epics and stories list
@@ -31,17 +29,20 @@ Chat novo.
 O skill pede aprovação explícita da lista de épicos antes de detalhar as stories (As a / I want / So that + Given/When/Then).
 ```
 
-### Artefatos
+### Gate / próximo passo
 
-_bmad-output/planning-artifacts/epics.md (inventário de FR/NFR e FR Coverage Map)
+**Artefatos:** _bmad-output/planning-artifacts/epics.md (inventário de FR/NFR e FR Coverage Map)
 
-### Checkpoint
-
-Todo FR do PRD aparece no FR Coverage Map.
+**Checkpoint:** Todo FR do PRD aparece no FR Coverage Map.
 
 ### Doc oficial
 
 [Break Work into Stories and Track It](https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/docs/plan/break-work-into-stories-and-track-it.md)
+
+### Checklist
+
+- [ ] Lista de épicos aprovada explicitamente antes de detalhar as stories.
+- [ ] Todo FR do PRD aparece no FR Coverage Map de `epics.md`.
 
 Versão completa no playbook: [passo 15](/playbook/ai-first/tutoriais/passo-15/).
 

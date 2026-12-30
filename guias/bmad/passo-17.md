@@ -11,15 +11,13 @@ pagination_next: "passo-18"
 
 *3. Decomposição*
 
-### Objetivo
-
 Gerar o arquivo de acompanhamento das stories.
 
-### Entrada
+### O que fazer
 
 Chat novo.
 
-### Comando exato
+### Comando
 
 ```text
 /bmad-sprint-planning run sprint planning
@@ -31,17 +29,20 @@ Chat novo.
 O skill repete o gate e, se aprovado, gera o sprint status com chaves epic-1, 1-1-<slug>, epic-1-retrospective.
 ```
 
-### Artefatos
+### Gate / próximo passo
 
-_bmad-output/implementation-artifacts/sprint-status.yaml
+**Artefatos:** _bmad-output/implementation-artifacts/sprint-status.yaml
 
-### Checkpoint
-
-Story 1-1 em backlog ou ready-for-dev.
+**Checkpoint:** Story 1-1 em backlog ou ready-for-dev.
 
 ### Doc oficial
 
 [Break Work into Stories and Track It](https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/docs/plan/break-work-into-stories-and-track-it.md)
+
+### Checklist
+
+- [ ] `sprint-status.yaml` gerado.
+- [ ] Story 1-1 em backlog ou ready-for-dev.
 
 Versão completa no playbook: [passo 17](/playbook/ai-first/tutoriais/passo-17/).
 

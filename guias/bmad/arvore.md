@@ -13,6 +13,10 @@ pagination_next: "passo-00"
 
 # Árvore do repositório (padrão BMAD 6.12.4)
 
+A estrutura separa código, configuração do método e artefatos gerados — e tudo o que importa para auditoria fica versionado.
+
+## 1. Estrutura de pastas
+
 ```text
 repo/
 ├── AGENTS.md                  # bloco bmad:context + regra do loop de autocorreção
@@ -39,10 +43,15 @@ repo/
 └── .github/workflows/
 ```
 
+## 2. Quality gate e loop de autocorreção
+
 O quality gate de pre-commit (v0.4) vem do repositório público [custom-skills](https://github.com/Josemalyson/custom-skills/tree/main/pre-commit-quality-gate). O loop de autocorreção está no `AGENTS.md`: até 3 tentativas, sem `--no-verify`, e handoff humano na 3ª falha.
 
 No playbook: [Tutoriais operacionais](/playbook/ai-first/tutoriais/indice/).
 
-[← Gates do playbook × sign-offs](/guias/bmad/gates/)
+## Checklist final
 
-[00 · Pré-requisitos →](/guias/bmad/passo-00/)
+- [ ] `_bmad/` e `_bmad-output/` versionados; `*.user.toml` fora do git
+- [ ] Hooks em `.githooks/` ativos, sem `--no-verify`
+- [ ] Loop de autocorreção limitado a 3 tentativas, com handoff humano na 3ª falha
+- [ ] Navegação: [← Gates do playbook × sign-offs](/guias/bmad/gates/) · [00 · Pré-requisitos →](/guias/bmad/passo-00/)

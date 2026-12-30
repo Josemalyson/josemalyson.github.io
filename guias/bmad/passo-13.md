@@ -11,15 +11,13 @@ pagination_next: "passo-14"
 
 *2. Spec*
 
-### Objetivo
-
 Obter um relatório de achados sem alterar o PRD.
 
-### Entrada
+### O que fazer
 
 Chat novo.
 
-### Comando exato
+### Comando
 
 ```text
 /bmad-prd validate o PRD em _bmad-output/planning-artifacts/prds/
@@ -31,17 +29,20 @@ Chat novo.
 Relatório de achados; o PRD não muda.
 ```
 
-### Artefatos
+### Gate / próximo passo
 
-Relatório HTML + .md na pasta do PRD.
+**Artefatos:** Relatório HTML + .md na pasta do PRD.
 
-### Checkpoint
-
-Negócio e Tech Lead aprovam. Mudança no PRD só via bmad-prd update; nunca editar prd.md à mão.
+**Checkpoint:** Negócio e Tech Lead aprovam. Mudança no PRD só via bmad-prd update; nunca editar prd.md à mão.
 
 ### Doc oficial
 
 [Plan Inside an Organization](https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/docs/plan/plan-inside-an-organization.md)
+
+### Checklist
+
+- [ ] Relatório de achados gerado sem alterar o PRD.
+- [ ] Negócio e Tech Lead aprovam; mudança no PRD só via bmad-prd update.
 
 Versão completa no playbook: [passo 13](/playbook/ai-first/tutoriais/passo-13/).
 

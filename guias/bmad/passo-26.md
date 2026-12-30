@@ -11,15 +11,13 @@ pagination_next: "passo-27"
 
 *6. Entrega*
 
-### Objetivo
-
 Abrir o PR com Story ID e evidências.
 
-### Entrada
+### O que fazer
 
 github.com → repositório → banner amarelo "Compare &amp; pull request" (ou Pull requests → New). base: main; compare: feat/S-001-consulta-saldo.
 
-### Comando exato
+### Comando
 
 ```text
 Título: feat(S-001): consulta de saldo e limite disponível
@@ -37,13 +35,11 @@ AI-Assisted: bmad+<agente>
 Clique em "Create pull request". O PR mostra os commits da story e dispara o CI configurado.
 ```
 
-### Artefatos
+### Gate / próximo passo
 
-Pull request no GitHub.
+**Artefatos:** Pull request no GitHub.
 
-### Checkpoint
-
-Título e descrição com Story ID; base main.
+**Checkpoint:** Título e descrição com Story ID; base main.
 
 ### Doc oficial
 
@@ -52,6 +48,11 @@ Título e descrição com Story ID; base main.
 ·
 
 [GitHub: comparar branches no PR](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-comparing-branches-in-pull-requests)
+
+### Checklist
+
+- [ ] PR aberto com base main.
+- [ ] Título e descrição com Story ID e evidências.
 
 Versão completa no playbook: [passo 26](/playbook/ai-first/tutoriais/passo-26/).
 

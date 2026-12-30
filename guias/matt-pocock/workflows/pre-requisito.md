@@ -15,12 +15,15 @@ pagination_next: "skills/getting-started"
 
 Quando: primeira vez em cada repositório. Não é passo da cadeia, é o que todas as outras assumem.
 
+### O que fazer
+
 **Cadeia:** [`/setup-matt-pocock-skills`](/guias/matt-pocock/skills/getting-started#setup-matt-pocock-skills)
+
+### Resultado esperado e observações
 
 **Sai com:** docs/agents/issue-tracker.md e docs/agents/domain.md, mais triage-labels.md se o triage estiver instalado, e uma seção "Agent skills" no CLAUDE.md ou AGENTS.md. Ele mostra o que vai escrever e espera você confirmar.
 
-
-### Comandos no playbook AI-First
+### Comando — playbook AI-First
 
 O equivalente de configurar o repositório uma vez, no playbook, é a sequência de setup: instalar o BMAD, gravar o `AGENTS.md` e instalar o quality gate.
 
@@ -31,6 +34,11 @@ npx bmad-method@6.12.4 install
 ```
 
 [Passos 00–10](/playbook/ai-first/tutoriais/passo-00/) · [guia BMAD](/guias/bmad/passo-00/).
+
+### Checklist
+
+- [ ] Cadeia seguida: `/setup-matt-pocock-skills`, uma vez por repositório.
+- [ ] Saíram `docs/agents/issue-tracker.md` e `domain.md` (e `triage-labels.md`, se houver triage), após a sua confirmação.
 
 [← Retro devolve aprendizado para as instruções](/guias/matt-pocock/workflows/retro-devolve-aprendizado-para-as-instrucoes/)
 

@@ -15,6 +15,8 @@ pagination_next: null
 
 Autoria original: [BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD), documentação da v6.12 no branch `V6.12`. Links verificados em 14/11/2026.
 
+## 1. Fontes do método
+
 - [BMAD Method — README](https://github.com/bmad-code-org/BMAD-METHOD)
 - [Install BMad (v6.12)](https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/docs/start/install-bmad.md)
 - [Getting Started (v6.12)](https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/docs/start/build-your-first-change.md)
@@ -30,12 +32,21 @@ Autoria original: [BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD), d
 - [Customize BMad](https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/docs/customize/customize-bmad.md)
 - [Autonomous Development Loops](https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/docs/build/autonomous-development-loops.md)
 - [bmad-loop](https://github.com/bmad-code-org/bmad-loop)
+
+## 2. Fontes complementares
+
 - [Agent Skills — especificação](https://agentskills.io/specification)
 - [AGENTS.md](https://agents.md/)
 - [Skill pre-commit-quality-gate](https://github.com/Josemalyson/custom-skills/tree/main/pre-commit-quality-gate)
 - [Go — criar um módulo](https://go.dev/doc/tutorial/create-module)
 - [GitHub — criar pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request)
 
+## 3. Continuidade
+
 O texto longo, com fundamentos, métricas e governança, está no [playbook AI-First](/playbook/ai-first/). O outro guia de bolso é o de [Matt Pocock](/guias/matt-pocock/).
 
-[← Fora do passo a passo: bmad-loop](/guias/bmad/bmad-loop/)
+## Checklist final
+
+- [ ] Fontes consultadas na documentação da v6.12, branch `V6.12`
+- [ ] Links verificados em 14/11/2026
+- [ ] Navegação: [← Fora do passo a passo: bmad-loop](/guias/bmad/bmad-loop/)

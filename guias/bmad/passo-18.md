@@ -11,15 +11,13 @@ pagination_next: "passo-19"
 
 *3. Decomposição*
 
-### Objetivo
-
 Versionar _bmad-output/ e deixar a árvore limpa para o bmad-build.
 
-### Entrada
+### O que fazer
 
 Raiz do repositório.
 
-### Comando exato
+### Comando
 
 ```text
 git add _bmad-output/
@@ -38,13 +36,11 @@ AI-Assisted: bmad+<agente>
  * [new branch]      feat/S-001-consulta-saldo -> feat/S-001-consulta-saldo
 ```
 
-### Artefatos
+### Gate / próximo passo
 
-Commit com brief, PRD, spine, epics.md, readiness e sprint-status.yaml.
+**Artefatos:** Commit com brief, PRD, spine, epics.md, readiness e sprint-status.yaml.
 
-### Checkpoint
-
-git status limpo.
+**Checkpoint:** git status limpo.
 
 ### Doc oficial
 
@@ -53,6 +49,11 @@ git status limpo.
 ·
 
 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
+
+### Checklist
+
+- [ ] Commit com brief, PRD, spine, `epics.md`, readiness e `sprint-status.yaml`.
+- [ ] `git status` limpo.
 
 Versão completa no playbook: [passo 18](/playbook/ai-first/tutoriais/passo-18/).
 

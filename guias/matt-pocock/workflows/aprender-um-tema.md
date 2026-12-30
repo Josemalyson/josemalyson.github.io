@@ -15,13 +15,22 @@ pagination_next: "workflows/fechamento-de-pr"
 
 Quando: você quer dominar um assunto em várias sessões. Não usa artefatos do fluxo de engenharia.
 
+### O que fazer
+
 **Cadeia:** [`/teach`](/guias/matt-pocock/skills/productivity#teach)
+
+### Resultado esperado e observações
 
 **Sai com:** MISSION.md, RESOURCES.md, lessons/, reference/ e learning-records/. Cada lição cita fontes primárias.
 
-### Comandos no playbook AI-First
+### Comando — playbook AI-First
 
 Este site também organiza o estudo em [trilhas](/trilhas/) e no [playbook](/playbook/ai-first/). Não há um comando BMAD equivalente ao `/teach`; use as trilhas e as referências de cada passo.
+
+### Checklist
+
+- [ ] Cadeia seguida: `/teach`, sem artefatos do fluxo de engenharia.
+- [ ] Saíram MISSION.md, RESOURCES.md, lessons/, reference/ e learning-records/.
 
 [← Sessão pesada ou troca de contexto](/guias/matt-pocock/workflows/sessao-pesada-ou-troca-de-contexto/)
 

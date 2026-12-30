@@ -11,15 +11,13 @@ pagination_next: "passo-04"
 
 *Setup*
 
-### Objetivo
-
 Mostrar à audiência o que foi instalado e para onde cada fase escreve.
 
-### Entrada
+### O que fazer
 
 Raiz do repositório.
 
-### Comando exato
+### Comando
 
 ```text
 ls .claude/skills
@@ -40,17 +38,20 @@ planning_artifacts: "{project-root}/_bmad-output/planning-artifacts"
 implementation_artifacts: "{project-root}/_bmad-output/implementation-artifacts"
 ```
 
-### Artefatos
+### Gate / próximo passo
 
-Nenhum novo.
+**Artefatos:** Nenhum novo.
 
-### Checkpoint
-
-Os dois caminhos acima são onde as fases 1 a 6 gravam.
+**Checkpoint:** Os dois caminhos acima são onde as fases 1 a 6 gravam.
 
 ### Doc oficial
 
 [Skills and Agents](https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/docs/reference/skills-and-agents.md)
+
+### Checklist
+
+- [ ] Skills instalados listados.
+- [ ] Conferidos os caminhos `planning_artifacts` e `implementation_artifacts`, onde as fases 1 a 6 gravam.
 
 Versão completa no playbook: [passo 03](/playbook/ai-first/tutoriais/passo-03/).
 

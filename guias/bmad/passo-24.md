@@ -11,15 +11,13 @@ pagination_next: "passo-25"
 
 *5. Verificação*
 
-### Objetivo
-
 Adicionar Story e AI-Assisted ao commit local do bmad-build (ainda sem push, amend seguro).
 
-### Entrada
+### O que fazer
 
 Raiz do repositório.
 
-### Comando exato
+### Comando
 
 ```text
 git commit --amend --no-edit --trailer "Story: S-001" --trailer "AI-Assisted: bmad+<agente>"
@@ -35,17 +33,20 @@ Story: S-001
 AI-Assisted: bmad+<agente>
 ```
 
-### Artefatos
+### Gate / próximo passo
 
-Commit reescrito localmente.
+**Artefatos:** Commit reescrito localmente.
 
-### Checkpoint
-
-Trailers presentes; nada foi enviado ao remoto antes. O amend também passa pelos hooks: no ensaio, os 16 steps e o commit-msg deram PASS de novo.
+**Checkpoint:** Trailers presentes; nada foi enviado ao remoto antes. O amend também passa pelos hooks: no ensaio, os 16 steps e o commit-msg deram PASS de novo.
 
 ### Doc oficial
 
 [git interpret-trailers](https://git-scm.com/docs/git-interpret-trailers)
+
+### Checklist
+
+- [ ] Trailers Story e AI-Assisted presentes no commit.
+- [ ] Nada foi enviado ao remoto antes do amend; os hooks deram PASS de novo.
 
 Versão completa no playbook: [passo 24](/playbook/ai-first/tutoriais/passo-24/).
 

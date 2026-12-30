@@ -11,15 +11,13 @@ pagination_next: "passo-10"
 
 *Setup*
 
-### Objetivo
-
 Ativar os hooks versionados e provar que eles rodam de ponta a ponta antes de existir código.
 
-### Entrada
+### O que fazer
 
 Raiz do repositório.
 
-### Comando exato
+### Comando
 
 ```text
 chmod +x .githooks/pre-commit .githooks/commit-msg
@@ -72,13 +70,11 @@ bash -n: ok
 ✓ All 14 quality gates passed — committing.
 ```
 
-### Artefatos
+### Gate / próximo passo
 
-Nenhum novo. O core.hooksPath fica no .git/config local, então cada pessoa (e cada sandbox de agente) roda o git config uma vez depois do clone.
+**Artefatos:** Nenhum novo. O core.hooksPath fica no .git/config local, então cada pessoa (e cada sandbox de agente) roda o git config uma vez depois do clone.
 
-### Checkpoint
-
-Sem erro de sintaxe. [PASS] onde há ferramenta; [SKIP] nos steps Go enquanto não existe pacote; [WARN] nos steps 10 a 12 sem Docker (soft-skip, não bloqueia). O que fica em [WARN] ou [SKIP] aqui precisa ser coberto no CI.
+**Checkpoint:** Sem erro de sintaxe. [PASS] onde há ferramenta; [SKIP] nos steps Go enquanto não existe pacote; [WARN] nos steps 10 a 12 sem Docker (soft-skip, não bloqueia). O que fica em [WARN] ou [SKIP] aqui precisa ser coberto no CI.
 
 ### Doc oficial
 
@@ -91,6 +87,11 @@ Sem erro de sintaxe. [PASS] onde há ferramenta; [SKIP] nos steps Go enquanto n�
 ·
 
 [Gitleaks](https://github.com/gitleaks/gitleaks)
+
+### Checklist
+
+- [ ] `core.hooksPath` aponta para `.githooks` e os hooks não têm erro de sintaxe.
+- [ ] [PASS] onde há ferramenta; [SKIP]/[WARN] registrados para cobertura no CI.
 
 Versão completa no playbook: [passo 09](/playbook/ai-first/tutoriais/passo-09/).
 

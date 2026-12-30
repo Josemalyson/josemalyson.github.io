@@ -17,6 +17,8 @@ Fluxos para você, não para o código.
 
 Agrupadas nos 6 grupos do próprio Matt em [aihero.dev/skills](https://www.aihero.dev/skills). Cada card traz o que eu li na fonte indicada.
 
+### Skills deste grupo
+
 ### `/grill-me` · você digita {#grill-me}
 
 Entrevista sobre um plano ou decisão até cada ramo importante estar resolvido. Não precisa de repositório.
@@ -114,7 +116,7 @@ Regras para escrever o que um agente vai ler: skills, AGENTS.md, CLAUDE.md, spec
 fonte: página + nota v1.2.0 [fonte original](https://www.aihero.dev/skills-writing-for-agents)
 
 
-### Comandos no playbook AI-First
+### Comando — playbook AI-First
 
 Troca de contexto e regras duráveis ficam no `AGENTS.md`. Handoff entre sessões usa os artefatos em `_bmad-output/`.
 
@@ -123,6 +125,11 @@ Troca de contexto e regras duráveis ficam no `AGENTS.md`. Handoff entre sessõe
 ```
 
 [Passo 07](/playbook/ai-first/tutoriais/passo-07/) · [Ledger](/playbook/ai-first/fundamentos/ledger/).
+
+### Checklist
+
+- [ ] Em cada skill, conferi quando ela entra, o próximo passo e o que ela entrega.
+- [ ] Para só encurtar a sessão, `/compact`; `/handoff` é para trocar de harness, pasta ou pessoa.
 
 [← 04 · Engineering](/guias/matt-pocock/skills/engineering/)
 

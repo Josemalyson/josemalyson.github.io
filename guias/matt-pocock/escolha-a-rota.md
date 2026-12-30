@@ -13,7 +13,9 @@ pagination_next: "regras"
 
 # Escolha a rota
 
-Dois testes resolvem a maioria dos casos. O próprio `ask-matt` usa estes testes, e os cito da página dele.
+Dois testes resolvem a maioria dos casos. O próprio `ask-matt` usa estes testes, citados a partir da página dele: a situação determina a skill de entrada, sem necessidade de percorrer o catálogo inteiro.
+
+## 1. Tabela de rotas
 
 <div class="table-wrap">
 
@@ -22,16 +24,20 @@ Dois testes resolvem a maioria dos casos. O próprio `ask-matt` usa estes testes
 | Decisão que não é sobre um repositório de código | [grill-me](/guias/matt-pocock/skills/productivity#grill-me) |
 | Mudança de código que cabe numa sessão | [grill-with-docs](/guias/matt-pocock/skills/the-main-flow#grill-with-docs) |
 | Esforço que não cabe numa sessão, rota incerta | [wayfinder](/guias/matt-pocock/skills/shaping#wayfinder) |
-| Não sei por onde começar | [ask-matt](/guias/matt-pocock/skills/getting-started#ask-matt) |
+| Ponto de partida indefinido | [ask-matt](/guias/matt-pocock/skills/getting-started#ask-matt) |
 | Trabalho chegou de outra pessoa (issue, relato) | [triage](/guias/matt-pocock/skills/engineering#triage) |
 | Bug difícil, intermitente ou regressão | [diagnosing-bugs](/guias/matt-pocock/skills/engineering#diagnosing-bugs) |
-| Quero dominar um tema em vários dias | [teach](/guias/matt-pocock/skills/productivity#teach) |
+| Domínio de um tema ao longo de vários dias | [teach](/guias/matt-pocock/skills/productivity#teach) |
 
 </div>
 
+## 2. Situação fora da tabela
 
-Se a situação não estiver na tabela, comece por [`/ask-matt`](/guias/matt-pocock/skills/getting-started#ask-matt).
+Se a situação não estiver na tabela, o ponto de partida é [`/ask-matt`](/guias/matt-pocock/skills/getting-started#ask-matt).
 
-[← Introdução](/guias/matt-pocock/)
+## Checklist final
 
-[2 · Regras de composição →](/guias/matt-pocock/regras/)
+- [ ] Situação classificada por um dos dois testes antes da escolha da skill
+- [ ] Rota correspondente localizada na tabela
+- [ ] Fora da tabela: início por `/ask-matt`
+- [ ] Navegação: [← Introdução](/guias/matt-pocock/) · [2 · Regras de composição →](/guias/matt-pocock/regras/)

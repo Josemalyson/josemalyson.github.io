@@ -11,15 +11,13 @@ pagination_next: "passo-07"
 
 *Setup*
 
-### Objetivo
-
 Validar a integração do agente com os skills.
 
-### Entrada
+### O que fazer
 
 Abra o agente na raiz do repositório, em chat novo.
 
-### Comando exato
+### Comando
 
 ```text
 /bmad-help Vou criar uma API mínima em Go de consulta de saldo e limite disponível para conta fictícia, com dados sintéticos. Qual o próximo passo?
@@ -31,17 +29,20 @@ Abra o agente na raiz do repositório, em chat novo.
 Lista priorizada de próximos skills, cada um com o seu comando.
 ```
 
-### Artefatos
+### Gate / próximo passo
 
-Nenhum.
+**Artefatos:** Nenhum.
 
-### Checkpoint
-
-O agente reconheceu e executou o skill (teste de integração da documentação).
+**Checkpoint:** O agente reconheceu e executou o skill (teste de integração da documentação).
 
 ### Doc oficial
 
 [Install BMad (v6.12)](https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/docs/start/install-bmad.md)
+
+### Checklist
+
+- [ ] O agente reconheceu e executou o skill.
+- [ ] Próximos skills listados, cada um com o seu comando.
 
 Versão completa no playbook: [passo 06](/playbook/ai-first/tutoriais/passo-06/).
 

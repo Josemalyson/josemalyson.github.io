@@ -11,15 +11,13 @@ pagination_next: "passo-22"
 
 *5. Verificação*
 
-### Objetivo
-
 Rodar as checagens que o CI também roda.
 
-### Entrada
+### O que fazer
 
 Raiz do repositório.
 
-### Comando exato
+### Comando
 
 ```text
 gofmt -l .
@@ -58,13 +56,11 @@ ok  	demo-saldo	0.029s
 {"conta_id":"0001","saldo_centavos":150000,"limite_centavos":50000,"limite_disponivel_centavos":200000}
 ```
 
-### Artefatos
+### Gate / próximo passo
 
-Nenhum novo.
+**Artefatos:** Nenhum novo.
 
-### Checkpoint
-
-gofmt e go vet sem saída; todos os casos PASS, inclusive os dois testes de run(). Saída capturada com a implementação de referência do ensaio; nomes de teste variam com o código gerado.
+**Checkpoint:** gofmt e go vet sem saída; todos os casos PASS, inclusive os dois testes de run(). Saída capturada com a implementação de referência do ensaio; nomes de teste variam com o código gerado.
 
 ### Doc oficial
 
@@ -113,6 +109,11 @@ func run(addr string) error {
     return http.Serve(ln, novoMux())
 }
 ```
+
+### Checklist
+
+- [ ] `gofmt` e `go vet` sem saída.
+- [ ] Todos os casos PASS, inclusive os dois testes de `run()`.
 
 Versão completa no playbook: [passo 21](/playbook/ai-first/tutoriais/passo-21/).
 

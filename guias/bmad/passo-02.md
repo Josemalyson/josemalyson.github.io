@@ -11,15 +11,13 @@ pagination_next: "passo-03"
 
 *Setup*
 
-### Objetivo
-
 Instalar o módulo BMad Method (bmm) para os agentes da equipe, com versão fixada.
 
-### Entrada
+### O que fazer
 
 Raiz do repositório.
 
-### Comando exato
+### Comando
 
 ```text
 npx bmad-method@6.12.4 install --directory . --modules bmm \
@@ -41,17 +39,20 @@ npx bmad-method@6.12.4 install --directory . --modules bmm \
 │  Installed to: <repo>/_bmad                │
 ```
 
-### Artefatos
+### Gate / próximo passo
 
-_bmad/ (config, scripts, manifest, custom/), _bmad-output/ (vazio), .claude/skills/bmad-* (29), .agents/skills/bmad-* (29).
+**Artefatos:** _bmad/ (config, scripts, manifest, custom/), _bmad-output/ (vazio), .claude/skills/bmad-* (29), .agents/skills/bmad-* (29).
 
-### Checkpoint
-
-_bmad/_config/manifest.yaml mostra version: 6.12.4. IDs de ferramenta: npx bmad-method@6.12.4 install --list-tools.
+**Checkpoint:** _bmad/_config/manifest.yaml mostra version: 6.12.4. IDs de ferramenta: npx bmad-method@6.12.4 install --list-tools.
 
 ### Doc oficial
 
 [Install BMad (v6.12)](https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/docs/start/install-bmad.md)
+
+### Checklist
+
+- [ ] `_bmad/_config/manifest.yaml` mostra version: 6.12.4.
+- [ ] 29 skills em `.claude/skills/bmad-*` e 29 em `.agents/skills/bmad-*`.
 
 Versão completa no playbook: [passo 02](/playbook/ai-first/tutoriais/passo-02/).
 

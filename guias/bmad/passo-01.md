@@ -11,15 +11,13 @@ pagination_next: "passo-02"
 
 *Setup*
 
-### Objetivo
-
 Partir de um repositório vazio com remoto no GitHub e o módulo Go criado.
 
-### Entrada
+### O que fazer
 
 No GitHub (web): New repository → nome demo-saldo, sem README. Copie a URL HTTPS ou SSH.
 
-### Comando exato
+### Comando
 
 ```text
 mkdir demo-saldo && cd demo-saldo
@@ -41,17 +39,20 @@ go: creating new go.mod: module demo-saldo
  * [new branch]      main -> main
 ```
 
-### Artefatos
+### Gate / próximo passo
 
-go.mod (module demo-saldo; go 1.27.3)
+**Artefatos:** go.mod (module demo-saldo; go 1.27.3)
 
-### Checkpoint
-
-git status → On branch main, nothing to commit. O branch main aparece no GitHub.
+**Checkpoint:** git status → On branch main, nothing to commit. O branch main aparece no GitHub.
 
 ### Doc oficial
 
 [Go: criar um módulo](https://go.dev/doc/tutorial/create-module)
+
+### Checklist
+
+- [ ] `go.mod` criado (module demo-saldo).
+- [ ] `git status`: On branch main, nothing to commit; o branch main aparece no GitHub.
 
 Versão completa no playbook: [passo 01](/playbook/ai-first/tutoriais/passo-01/).
 

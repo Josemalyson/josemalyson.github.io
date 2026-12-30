@@ -11,15 +11,13 @@ pagination_next: "passo-06"
 
 *Setup*
 
-### Objetivo
-
 Criar o branch com o Story ID antes de qualquer artefato.
 
-### Entrada
+### O que fazer
 
 Raiz do repositório.
 
-### Comando exato
+### Comando
 
 ```text
 git switch -c feat/S-001-consulta-saldo
@@ -31,17 +29,19 @@ git switch -c feat/S-001-consulta-saldo
 Switched to a new branch 'feat/S-001-consulta-saldo'
 ```
 
-### Artefatos
+### Gate / próximo passo
 
-Branch local.
+**Artefatos:** Branch local.
 
-### Checkpoint
-
-O nome carrega o Story ID (página 05). bmad-build confere se o branch combina com a tarefa.
+**Checkpoint:** O nome carrega o Story ID (página 05). bmad-build confere se o branch combina com a tarefa.
 
 ### Doc oficial
 
 [Build a Change](https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/docs/build/build-a-change.md)
+
+### Checklist
+
+- [ ] Branch `feat/S-001-consulta-saldo` criado, com o Story ID no nome.
 
 Versão completa no playbook: [passo 05](/playbook/ai-first/tutoriais/passo-05/).
 

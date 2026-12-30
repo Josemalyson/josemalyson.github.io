@@ -11,15 +11,13 @@ pagination_next: "passo-15"
 
 *2. Spec*
 
-### Objetivo
-
 Registrar só as decisões que divergiriam se tomadas separadamente.
 
-### Entrada
+### O que fazer
 
 Chat novo. O padrão do skill é Coaching; peça Fast path para caber no tempo.
 
-### Comando exato
+### Comando
 
 ```text
 /bmad-architecture create the architecture a partir do PRD. Stack: Go, net/http da biblioteca padrão. Fast path.
@@ -31,17 +29,20 @@ Chat novo. O padrão do skill é Coaching; peça Fast path para caber no tempo.
 Decisões AD-n com alternativas pesadas e tags [ASSUMPTION].
 ```
 
-### Artefatos
+### Gate / próximo passo
 
-_bmad-output/planning-artifacts/architecture/architecture-&lt;projeto>-&lt;data>/ARCHITECTURE-SPINE.md (decisões AD-n; não há arquivos ADR)
+**Artefatos:** _bmad-output/planning-artifacts/architecture/architecture-&lt;projeto>-&lt;data>/ARCHITECTURE-SPINE.md (decisões AD-n; não há arquivos ADR)
 
-### Checkpoint
-
-Tech Lead aprova as AD-n.
+**Checkpoint:** Tech Lead aprova as AD-n.
 
 ### Doc oficial
 
 [Design UX and Architecture](https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/docs/plan/design-ux-and-architecture.md)
+
+### Checklist
+
+- [ ] `ARCHITECTURE-SPINE.md` com as decisões AD-n.
+- [ ] Tech Lead aprova as AD-n.
 
 Versão completa no playbook: [passo 14](/playbook/ai-first/tutoriais/passo-14/).
 

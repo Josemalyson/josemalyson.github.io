@@ -15,11 +15,15 @@ pagination_next: "workflows/aprender-um-tema"
 
 Quando: a conversa está cheia, ou o trabalho precisa trocar de sessão, pasta ou pessoa.
 
+### O que fazer
+
 **Cadeia:** [`/handoff`](/guias/matt-pocock/skills/productivity#handoff)
+
+### Resultado esperado e observações
 
 **Regra:** não limpe nem compacte entre to-spec e to-tickets. Rode os dois na mesma janela. Faixa boa de contexto: cerca de 150k tokens. **Fonte:** ask-matt (fronteira de fase) e notas v1.2.
 
-### Comandos no playbook AI-First
+### Comando — playbook AI-First
 
 Estado durável fica fora da janela de contexto (story status, plano, decisões, testes, deferred-work). No BMAD isso vive em `_bmad-output/`. O contexto do repositório vai no `AGENTS.md`:
 
@@ -28,6 +32,11 @@ Estado durável fica fora da janela de contexto (story status, plano, decisões,
 ```
 
 [Passo 07](/playbook/ai-first/tutoriais/passo-07/) · [Ledger](/playbook/ai-first/fundamentos/ledger/).
+
+### Checklist
+
+- [ ] Cadeia seguida: `/handoff`.
+- [ ] Sem limpar nem compactar entre to-spec e to-tickets; os dois na mesma janela.
 
 [← A resposta está com outra pessoa](/guias/matt-pocock/workflows/a-resposta-esta-com-outra-pessoa/)
 

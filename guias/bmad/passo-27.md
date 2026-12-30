@@ -11,15 +11,13 @@ pagination_next: "passo-28"
 
 *6. Entrega*
 
-### Objetivo
-
 Aplicar os gates do playbook fora do agente.
 
-### Entrada
+### O que fazer
 
 Página do PR no GitHub.
 
-### Comando exato
+### Comando
 
 ```text
 # Sem comando do agente. No PR:
@@ -35,13 +33,11 @@ Página do PR no GitHub.
 PR aprovado e mergeado por humano. Merge e deploy nunca pelo agente.
 ```
 
-### Artefatos
+### Gate / próximo passo
 
-Merge no main.
+**Artefatos:** Merge no main.
 
-### Checkpoint
-
-DoD da página 02 cumprida.
+**Checkpoint:** DoD da página 02 cumprida.
 
 ### Doc oficial
 
@@ -54,6 +50,11 @@ DoD da página 02 cumprida.
 ·
 
 [GitHub Actions: build e teste em Go](https://docs.github.com/en/actions/tutorials/build-and-test-code/go)
+
+### Checklist
+
+- [ ] CI verde e review de pessoa diferente do autor, com Approve.
+- [ ] Merge por humano; DoD da página 02 cumprida.
 
 Versão completa no playbook: [passo 27](/playbook/ai-first/tutoriais/passo-27/).
 

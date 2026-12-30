@@ -11,15 +11,13 @@ pagination_next: "passo-05"
 
 *Setup*
 
-### Objetivo
-
 Versionar _bmad/ e os skills; deixar a árvore limpa (bmad-build exige).
 
-### Entrada
+### O que fazer
 
 Raiz do repositório.
 
-### Comando exato
+### Comando
 
 ```text
 git add -A
@@ -34,17 +32,20 @@ git push
  448 files changed, 47202 insertions(+)
 ```
 
-### Artefatos
+### Gate / próximo passo
 
-Commit no main com _bmad/, .claude/skills/, .agents/skills/.
+**Artefatos:** Commit no main com _bmad/, .claude/skills/, .agents/skills/.
 
-### Checkpoint
-
-git status limpo.
+**Checkpoint:** git status limpo.
 
 ### Doc oficial
 
 [Adopt BMad Across a Team](https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/docs/customize/adopt-bmad-across-a-team.md)
+
+### Checklist
+
+- [ ] Commit da instalação no main, com `_bmad/`, `.claude/skills/` e `.agents/skills/`.
+- [ ] `git status` limpo.
 
 Versão completa no playbook: [passo 04](/playbook/ai-first/tutoriais/passo-04/).
 

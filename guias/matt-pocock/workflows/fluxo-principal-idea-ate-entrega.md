@@ -15,12 +15,16 @@ pagination_next: "workflows/mudanca-pequena-sem-spec"
 
 Quando: mudança de código que você decidiu fazer e que pode passar de uma sessão.
 
+### O que fazer
+
 **Cadeia:** [`/grill-with-docs`](/guias/matt-pocock/skills/the-main-flow#grill-with-docs) → [`/to-spec`](/guias/matt-pocock/skills/the-main-flow#to-spec) → [`/to-tickets`](/guias/matt-pocock/skills/the-main-flow#to-tickets) → [`/implement`](/guias/matt-pocock/skills/the-main-flow#implement) → [`/code-review`](/guias/matt-pocock/skills/the-main-flow#code-review) → [`/retro`](/guias/matt-pocock/skills/the-main-flow#retro)
+
+### Resultado esperado e observações
 
 **Sai com:** GLOSSARY.md e ADRs · spec no tracker · tickets agent-ready · commits na branch atual · relatório do review · sugestões de ajuste no ambiente.
 **Fonte:** página do grill-with-docs, to-spec, to-tickets, implement, retro, e a nota v1.3.
 
-### Comandos no playbook AI-First
+### Comando — playbook AI-First
 
 Este é o fluxo longo, da ideia à entrega. No playbook ele é o Tutorial A, com BMAD Method 6.12.4 e o quality gate de pre-commit.
 
@@ -42,6 +46,11 @@ Antes do primeiro `/bmad-build`, o playbook instala o gate:
 ```
 
 Leia o passo a passo no [guia de bolso BMAD](/guias/bmad/) ou no [playbook](/playbook/ai-first/tutoriais/indice/).
+
+### Checklist
+
+- [ ] Cadeia seguida do `/grill-with-docs` ao `/retro`.
+- [ ] Saíram GLOSSARY.md/ADRs, spec, tickets, commits, relatório do review e sugestões de ajuste.
 
 [← 2 · Regras de composição](/guias/matt-pocock/regras/)
 

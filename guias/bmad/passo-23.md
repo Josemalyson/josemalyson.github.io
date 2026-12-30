@@ -11,15 +11,13 @@ pagination_next: "passo-24"
 
 *5. Verificação*
 
-### Objetivo
-
 Entender a mudança na ordem certa antes de aprovar.
 
-### Entrada
+### O que fazer
 
 No chat do build ou em chat novo.
 
-### Comando exato
+### Comando
 
 ```text
 /bmad-walkthrough
@@ -31,17 +29,20 @@ No chat do build ou em chat novo.
 Cinco passos: orientação, walkthrough por concern, detalhes, testes e fechamento, com referências path:line.
 ```
 
-### Artefatos
+### Gate / próximo passo
 
-Nenhum.
+**Artefatos:** Nenhum.
 
-### Checkpoint
-
-O revisor consegue explicar o comportamento entregue.
+**Checkpoint:** O revisor consegue explicar o comportamento entregue.
 
 ### Doc oficial
 
 [Walk Through a Change](https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/docs/build/walk-through-a-change.md)
+
+### Checklist
+
+- [ ] Walkthrough percorrido nos cinco passos, com referências path:line.
+- [ ] O revisor consegue explicar o comportamento entregue.
 
 Versão completa no playbook: [passo 23](/playbook/ai-first/tutoriais/passo-23/).
 

@@ -11,15 +11,13 @@ pagination_next: "passo-26"
 
 *6. Entrega*
 
-### Objetivo
-
 Enviar o branch da story ao GitHub. O BMAD nunca faz push.
 
-### Entrada
+### O que fazer
 
 Raiz do repositório.
 
-### Comando exato
+### Comando
 
 ```text
 git push
@@ -32,17 +30,20 @@ To <remoto>
    <hash>..<hash>  feat/S-001-consulta-saldo -> feat/S-001-consulta-saldo
 ```
 
-### Artefatos
+### Gate / próximo passo
 
-Branch atualizado no GitHub.
+**Artefatos:** Branch atualizado no GitHub.
 
-### Checkpoint
-
-git status → up to date with origin.
+**Checkpoint:** git status → up to date with origin.
 
 ### Doc oficial
 
 [GitHub: comparar branches no PR](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-comparing-branches-in-pull-requests)
+
+### Checklist
+
+- [ ] Branch atualizado no GitHub.
+- [ ] `git status`: up to date with origin.
 
 Versão completa no playbook: [passo 25](/playbook/ai-first/tutoriais/passo-25/).
 

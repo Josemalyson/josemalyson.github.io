@@ -11,15 +11,13 @@ pagination_next: "passo-20"
 
 *4. Implementação*
 
-### Objetivo
-
 Implementar handler, testes e verificação em uma sessão.
 
-### Entrada
+### O que fazer
 
 Chat novo, árvore limpa, branch da story.
 
-### Comando exato
+### Comando
 
 ```text
 /bmad-build Implementar a story 1.1 de _bmad-output/planning-artifacts/epics.md (S-001): GET /contas/{id}/saldo em Go com net/http, dados sintéticos em memória, valores em centavos, testes table-driven com httptest; main() fino que só chama run(addr), com run testado (servidor respondendo e porta ocupada) para a cobertura do pacote inteiro passar de 90%.
@@ -35,17 +33,20 @@ Chat novo, árvore limpa, branch da story.
 5. Status done; sprint-status 1-1 → review; commit local com mensagem conventional, que passa pelos hooks; se der [FAIL], segue o loop do AGENTS.md (próximo passo). Não faz push.
 ```
 
-### Artefatos
+### Gate / próximo passo
 
-_bmad-output/implementation-artifacts/spec-1-1-&lt;slug>.md (status, route, baseline_commit, Review Triage Log), código Go, testes e, se houver, _bmad-output/implementation-artifacts/deferred-work.md
+**Artefatos:** _bmad-output/implementation-artifacts/spec-1-1-&lt;slug>.md (status, route, baseline_commit, Review Triage Log), código Go, testes e, se houver, _bmad-output/implementation-artifacts/deferred-work.md
 
-### Checkpoint
-
-git log -1 mostra o commit; git status limpo; story 1-1 em review.
+**Checkpoint:** git log -1 mostra o commit; git status limpo; story 1-1 em review.
 
 ### Doc oficial
 
 [Build a Change](https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/docs/build/build-a-change.md)
+
+### Checklist
+
+- [ ] `git log -1` mostra o commit local (sem push) e `git status` está limpo.
+- [ ] Story 1-1 em review no sprint-status.
 
 Versão completa no playbook: [passo 19](/playbook/ai-first/tutoriais/passo-19/).
 

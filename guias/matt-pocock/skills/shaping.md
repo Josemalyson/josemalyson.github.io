@@ -17,6 +17,8 @@ Responde uma pergunta aberta e produz uma decisão que alimenta o fluxo.
 
 Agrupadas nos 6 grupos do próprio Matt em [aihero.dev/skills](https://www.aihero.dev/skills). Cada card traz o que eu li na fonte indicada.
 
+### Skills deste grupo
+
 ### `/wayfinder` · você digita {#wayfinder}
 
 Mapeia um esforço grande demais para uma sessão como um mapa de decisões, e resolve uma decisão de cada vez.
@@ -66,7 +68,7 @@ Responde uma dúvida lendo fontes primárias (docs oficiais, código, specs, API
 fonte: página + docs/research.md [fonte original](https://www.aihero.dev/skills-research)
 
 
-### Comandos no playbook AI-First
+### Comando — playbook AI-First
 
 Para mapear um esforço grande ou pesquisar antes de escrever código, o playbook usa brief, PRD e spine:
 
@@ -77,6 +79,11 @@ Para mapear um esforço grande ou pesquisar antes de escrever código, o playboo
 ```
 
 [Passos 11-14](/playbook/ai-first/tutoriais/passo-11/).
+
+### Checklist
+
+- [ ] Em cada skill, conferi quando ela entra, o próximo passo e o que ela entrega.
+- [ ] No `prototype`, conferi o conflito de fontes no `SKILL.md` do commit instalado.
 
 [← 02 · The Main Flow](/guias/matt-pocock/skills/the-main-flow/)
 
