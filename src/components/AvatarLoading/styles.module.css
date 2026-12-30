@@ -5,7 +5,7 @@
   display: grid;
   place-items: center;
   padding: 1rem;
-  background: var(--ifm-background-color, #0a0a0b);
+  background: var(--ifm-background-color);
   /* nunca bloqueia clique/toque, nem durante a exibição */
   pointer-events: none;
   /* rede de segurança sem JS: some sozinho */
@@ -38,9 +38,9 @@
   aspect-ratio: 1;
   object-fit: cover;
   image-rendering: pixelated;
-  border: 1px solid var(--hairline, #2b2c2f);
+  border: 1px solid var(--hairline);
   border-radius: 12px;
-  background: var(--surface, #17181a);
+  background: var(--surface);
 }
 
 .monogram {
@@ -48,10 +48,10 @@
   place-items: center;
   width: min(240px, 60vw);
   aspect-ratio: 1;
-  border: 1px solid var(--hairline, #2b2c2f);
+  border: 1px solid var(--hairline);
   border-radius: 12px;
-  background: var(--brand-black, #0a0a0b);
-  color: var(--brand-silver-bright, #f4f4f5);
+  background: var(--brand-black);
+  color: var(--brand-silver-bright);
   font-size: 3rem;
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -59,10 +59,10 @@
 
 .caption {
   margin: 0;
-  color: var(--muted, #c9ccd1);
+  color: var(--muted);
   font-family: var(--ifm-font-family-monospace, monospace);
   font-size: 0.8125rem;
-  letter-spacing: 0.04em;
+
 }
 
 .caption::after {
@@ -71,7 +71,7 @@
   width: 2rem;
   height: 2px;
   margin: 0.55rem auto 0;
-  background: var(--accent-solid, #d8a24a);
+  background: var(--accent-solid);
 }
 
 @media (prefers-reduced-motion: reduce) {

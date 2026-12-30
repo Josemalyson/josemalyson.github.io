@@ -1,33 +1,40 @@
-@import '@fontsource/inter/latin-400.css';
-@import '@fontsource/inter/latin-500.css';
-@import '@fontsource/inter/latin-600.css';
-@import '@fontsource/inter/latin-700.css';
+@import '@fontsource/chakra-petch/latin-600.css';
+@import '@fontsource/chakra-petch/latin-ext-600.css';
+@import '@fontsource/chakra-petch/latin-700.css';
+@import '@fontsource/chakra-petch/latin-ext-700.css';
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-ext-400.css';
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans/latin-ext-500.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-sans/latin-ext-600.css';
 @import '@fontsource/geist-mono/latin-400.css';
+@import '@fontsource/geist-mono/latin-ext-400.css';
 @import '@fontsource/geist-mono/latin-500.css';
+@import '@fontsource/geist-mono/latin-ext-500.css';
 @import '@fontsource/geist-mono/latin-600.css';
+@import '@fontsource/geist-mono/latin-ext-600.css';
 
-/* Marca Josemalyson — preto / grafite / prata, âmbar contido.
-   Dark-first: :root carrega o tema escuro; o claro é tradução AA
-   da mesma paleta. Sem gradiente/glass: superfícies sólidas,
-   hairlines 1px, um acento quente (foco, eyebrow, ativo, hover).
-   Contrastes AA verificados (texto normal >= 4.5:1):
-     dark  #f4f4f5/#0a0a0b=18.0 #c9ccd1/#17181a=11.0
-           #a7abb3/#17181a=7.7  #e0aa54/#17181a=8.5
-     light #111214/#fff=18.7 #45484e/#fff=9.2
-           #595d64/#f4f4f5=6.0  #8a5a12/#fff=5.9 */
+/* Radar de IA: console escuro, verde de varredura como acento.
+   Vermelho e amarelo ficam reservados à prioridade. Dark-first. */
 
-:root {
-  --brand-black: #0a0a0b;
-  --brand-graphite: #17181a;
-  --brand-graphite-2: #1f2023;
-  --brand-silver: #c9ccd1;
-  --brand-silver-bright: #f4f4f5;
-  --brand-amber: #d8a24a;
-  --brand-amber-ink: #8a5a12;
+/* html[data-theme='dark'] vence o fundo padrão do Infima */
+:root,
+html[data-theme='dark'] {
+  --brand-black: #070b09;
+  --brand-graphite: #0f1612;
+  --brand-graphite-2: #16201a;
+  --brand-silver: #c3d0c7;
+  --brand-silver-bright: #eef5f0;
   /* identidade Radar de IA (2026-12-27): sinal e varredura */
   --signal-red: #dc2626;
   --signal-yellow: #eab308;
-  --radar-green: #22c55e;
+  --radar-green: var(--accent);
+  --scope-bg: #06110b;
+  --scope-line: #2f6b47;
+  --sinal-alta: #ff6b61;
+  --sinal-media: #ffd23f;
+  --sinal-baixa: #3ddc84;
   --badge-bg: #f4f4f5;
   --badge-ink: #111214;
   --radius-md: 8px;
@@ -40,17 +47,17 @@
   --radius-lg: 12px;
   --shadow-card: 0 12px 32px rgb(0 0 0 / 0.35);
 
-  --ink: #f4f4f5;
-  --muted: #c9ccd1;
-  --subtle: #a7abb3;
-  --hairline: #2b2c2f;
-  --hairline-strong: #3d3e42;
-  --surface: #17181a;
-  --surface-2: #1f2023;
-  --accent: #e0aa54;
-  --accent-solid: #d8a24a;
-  --on-accent: #111214;
-  --focus: #e0aa54;
+  --ink: #eef5f0;
+  --muted: #c3d0c7;
+  --subtle: #97a89d;
+  --hairline: #223128;
+  --hairline-strong: #33483b;
+  --surface: #0f1612;
+  --surface-2: #16201a;
+  --accent: #3ddc84;
+  --accent-solid: #3ddc84;
+  --on-accent: #04140a;
+  --focus: #3ddc84;
   --code-bg: #111214;
   --reading: 40rem;
 
@@ -64,21 +71,22 @@
   --priority-nenhuma: #a7abb3;
   --priority-nenhuma-bg: #1f2023;
 
-  --ifm-font-family-base: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont,
+  --ifm-heading-font-family: 'Chakra Petch', 'IBM Plex Sans', sans-serif;
+  --ifm-font-family-base: 'IBM Plex Sans', ui-sans-serif, -apple-system, BlinkMacSystemFont,
     'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --ifm-font-family-monospace: 'Geist Mono', 'SFMono-Regular', Consolas,
     'Liberation Mono', Menlo, monospace;
-  --ifm-color-primary: #e0aa54;
-  --ifm-color-primary-dark: #d8a24a;
-  --ifm-color-primary-darker: #c9933c;
-  --ifm-color-primary-darkest: #a97827;
-  --ifm-color-primary-light: #e8b96e;
-  --ifm-color-primary-lighter: #efc98c;
-  --ifm-color-primary-lightest: #f7e3bd;
-  --ifm-background-color: #0a0a0b;
-  --ifm-background-surface-color: #17181a;
-  --ifm-navbar-background-color: #0a0a0b;
-  --ifm-footer-background-color: #0a0a0b;
+  --ifm-color-primary: #3ddc84;
+  --ifm-color-primary-dark: color-mix(in srgb, #3ddc84 85%, #000);
+  --ifm-color-primary-darker: color-mix(in srgb, #3ddc84 85%, #000);
+  --ifm-color-primary-darkest: color-mix(in srgb, #3ddc84 85%, #000);
+  --ifm-color-primary-light: color-mix(in srgb, #3ddc84 85%, #fff);
+  --ifm-color-primary-lighter: color-mix(in srgb, #3ddc84 85%, #fff);
+  --ifm-color-primary-lightest: color-mix(in srgb, #3ddc84 85%, #fff);
+  --ifm-background-color: #070b09;
+  --ifm-background-surface-color: #0f1612;
+  --ifm-navbar-background-color: #070b09;
+  --ifm-footer-background-color: #070b09;
   --ifm-heading-font-weight: 600;
   --ifm-line-height-base: 1.6;
   --ifm-font-size-base: 16px;
@@ -86,42 +94,42 @@
   --ifm-global-radius: 8px;
   --ifm-navbar-height: 4rem;
   --ifm-navbar-shadow: none;
-  --ifm-toc-border-color: #2b2c2f;
-  --ifm-hr-background-color: #2b2c2f;
-  --ifm-color-content: #f4f4f5;
-  --ifm-color-content-secondary: #c9ccd1;
-  --ifm-link-color: #f4f4f5;
-  --ifm-link-hover-color: #e0aa54;
+  --ifm-toc-border-color: #223128;
+  --ifm-hr-background-color: #223128;
+  --ifm-color-content: #eef5f0;
+  --ifm-color-content-secondary: #c3d0c7;
+  --ifm-link-color: #eef5f0;
+  --ifm-link-hover-color: #3ddc84;
   --ifm-link-decoration: underline;
   --ifm-link-hover-decoration: underline;
-  --ifm-menu-color: #c9ccd1;
-  --ifm-menu-color-active: #f4f4f5;
-  --ifm-menu-color-background-active: #1f2023;
-  --ifm-menu-color-background-hover: #17181a;
-  --ifm-breadcrumb-color-active: #f4f4f5;
-  --ifm-table-border-color: #2b2c2f;
+  --ifm-menu-color: #c3d0c7;
+  --ifm-menu-color-active: #eef5f0;
+  --ifm-menu-color-background-active: #16201a;
+  --ifm-menu-color-background-hover: #0f1612;
+  --ifm-breadcrumb-color-active: #eef5f0;
+  --ifm-table-border-color: #223128;
   --ifm-table-stripe-background: #111214;
-  --ifm-blockquote-color: #c9ccd1;
-  --ifm-blockquote-border-left-color: #d8a24a;
+  --ifm-blockquote-color: #c3d0c7;
+  --ifm-blockquote-border-left-color: #3ddc84;
   color-scheme: dark;
 }
 
 html[data-theme='light'] {
-  --ink: #111214;
-  --muted: #45484e;
-  --subtle: #595d64;
-  --hairline: #e2e3e6;
-  --hairline-strong: #c9ccd1;
-  --surface: #f4f4f5;
-  --surface-2: #ececee;
-  --accent: #8a5a12;
-  --accent-solid: #8a5a12;
+  --ink: #0d1a12;
+  --muted: #3b4d42;
+  --subtle: #526459;
+  --hairline: #d5e0d9;
+  --hairline-strong: #b7c7bd;
+  --surface: #edf3ef;
+  --surface-2: #e2ebe5;
+  --accent: #126b3c;
+  --accent-solid: #126b3c;
   --on-accent: #ffffff;
-  --focus: #8a5a12;
+  --focus: #126b3c;
   --code-bg: #111214;
   --signal-red: #b42318;
   --signal-yellow: #8a5a12;
-  --radar-green: #177245;
+  --radar-green: var(--accent);
   --badge-bg: #111214;
   --badge-ink: #f4f4f5;
   --shadow-card: 0 12px 32px rgb(17 18 20 / 0.12);
@@ -135,31 +143,31 @@ html[data-theme='light'] {
   --priority-nenhuma: #595d64;
   --priority-nenhuma-bg: #f4f4f5;
 
-  --ifm-color-primary: #8a5a12;
-  --ifm-color-primary-dark: #7a4f0f;
-  --ifm-color-primary-darker: #6e470d;
-  --ifm-color-primary-darkest: #573809;
-  --ifm-color-primary-light: #9c6716;
-  --ifm-color-primary-lighter: #b07a20;
-  --ifm-color-primary-lightest: #d8a24a;
-  --ifm-background-color: #ffffff;
-  --ifm-background-surface-color: #f4f4f5;
-  --ifm-navbar-background-color: #ffffff;
-  --ifm-footer-background-color: #ffffff;
-  --ifm-toc-border-color: #e2e3e6;
-  --ifm-hr-background-color: #e2e3e6;
-  --ifm-color-content: #111214;
-  --ifm-color-content-secondary: #45484e;
-  --ifm-link-color: #111214;
-  --ifm-link-hover-color: #8a5a12;
-  --ifm-menu-color: #45484e;
-  --ifm-menu-color-active: #111214;
-  --ifm-menu-color-background-active: #f4f4f5;
-  --ifm-menu-color-background-hover: #f4f4f5;
-  --ifm-breadcrumb-color-active: #111214;
-  --ifm-table-border-color: #e2e3e6;
+  --ifm-color-primary: #126b3c;
+  --ifm-color-primary-dark: color-mix(in srgb, #126b3c 85%, #000);
+  --ifm-color-primary-darker: color-mix(in srgb, #126b3c 85%, #000);
+  --ifm-color-primary-darkest: color-mix(in srgb, #126b3c 85%, #000);
+  --ifm-color-primary-light: color-mix(in srgb, #126b3c 85%, #fff);
+  --ifm-color-primary-lighter: color-mix(in srgb, #126b3c 85%, #fff);
+  --ifm-color-primary-lightest: color-mix(in srgb, #126b3c 85%, #fff);
+  --ifm-background-color: #f7faf8;
+  --ifm-background-surface-color: #edf3ef;
+  --ifm-navbar-background-color: #f7faf8;
+  --ifm-footer-background-color: #f7faf8;
+  --ifm-toc-border-color: #d5e0d9;
+  --ifm-hr-background-color: #d5e0d9;
+  --ifm-color-content: #0d1a12;
+  --ifm-color-content-secondary: #3b4d42;
+  --ifm-link-color: #0d1a12;
+  --ifm-link-hover-color: #126b3c;
+  --ifm-menu-color: #3b4d42;
+  --ifm-menu-color-active: #0d1a12;
+  --ifm-menu-color-background-active: #e2ebe5;
+  --ifm-menu-color-background-hover: #edf3ef;
+  --ifm-breadcrumb-color-active: #0d1a12;
+  --ifm-table-border-color: #d5e0d9;
   --ifm-table-stripe-background: #f7f7f8;
-  --ifm-blockquote-color: #45484e;
+  --ifm-blockquote-color: #3b4d42;
   color-scheme: light;
 }
 
@@ -226,10 +234,15 @@ body {
 }
 .navbar__search-input::placeholder { color: var(--subtle); }
 
-@media (min-width: 997px) and (max-width: 1280px) {
-  .navbar__title { max-width: 11rem; }
+/* navbar: a marca nunca encolhe nem quebra sobre o menu */
+.navbar__brand { flex-shrink: 0; }
+.navbar__title { white-space: nowrap; }
+@media (min-width: 997px) and (max-width: 1440px) {
   .navbar__link { padding-inline: 0.45rem; font-size: 0.84rem; }
+  .navbar__link::before { display: none !important; }
+  .navbar__item[href*='youtube.com'], .navbar__item[href*='github.com'] { display: none; }
 }
+@media (min-width: 997px) and (max-width: 1100px) { .navbar__title { display: none; } }
 
 /* footer */
 .footer { border-top: 1px solid var(--hairline); margin-top: var(--space-5); padding-top: var(--space-5); }
@@ -315,7 +328,7 @@ html.plugin-id-playbook .docs-doc-page .container { max-width: 88rem; }
   .theme-doc-markdown h2, .markdown h2 { line-height: 1.3; letter-spacing: -0.02em; }
   .navbar-sidebar__brand { min-height: 44px; }
 }
-@media (max-width: 480px) { .navbar__title { font-size: 0.76rem; } }
+
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -465,7 +478,7 @@ input[type='email'], input[type='search'], input[type='text'] { font-size: 1rem;
 .blog-list-page article header time, .blog-post-page article header time,
 .blog-list-page article header .avatar__subtitle, .blog-post-page article header .avatar__subtitle {
   font-family: var(--ifm-font-family-monospace);
-  font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase;
+  font-size: 0.75rem;
   color: var(--subtle);
 }
 .blog-list-page article footer, .blog-post-page article footer {
@@ -505,7 +518,7 @@ a[class*='tag_']:hover { border-color: var(--signal-red); color: var(--ink); tex
 .pagination-nav__link { border-radius: var(--radius-lg); text-decoration: none; }
 .pagination-nav__sublabel {
   font-family: var(--ifm-font-family-monospace);
-  font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase;
+  font-size: 0.72rem;
 }
 .pagination-nav__label { font-weight: 650; }
 
@@ -532,3 +545,7 @@ main .container h1 + p input, input[type='search'] {
   .blog-list-page article, .blog-post-page article { padding: var(--space-3); }
   .theme-doc-markdown h1 { padding-left: var(--space-2); }
 }
+
+.navbar__title { font-family: var(--ifm-heading-font-family); }
+
+[class*='searchHint'] { color: var(--ink); background: var(--surface); }

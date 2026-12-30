@@ -22,6 +22,7 @@ import {
   SectionCard,
   SignalLegend,
 } from '@site/src/components/identidade';
+import RadarVivo from '@site/src/components/RadarVivo';
 import styles from './index.module.css';
 
 function External({
@@ -57,9 +58,10 @@ export default function Home(): ReactNode {
       }>
       <main>
         <section className={styles.hero} aria-labelledby="hero-title">
+          <RadarVivo en={en} />
           <div className={styles.heroText}>
             <MissionBadge>{en ? 'Daily mission · AI Radar' : 'Missão diária · Radar de IA'}</MissionBadge>
-            <h1 id="hero-title">Radar de IA · Josemalyson</h1>
+            <h1 id="hero-title">{'Radar de IA\u00a0· Josemalyson'}</h1>
             <p className={styles.lead}>
               {en
                 ? 'Signals, targets, and combat strength in AI.'
@@ -90,17 +92,6 @@ export default function Home(): ReactNode {
               </Link>
             </div>
           </div>
-          <figure className={styles.heroFigure}>
-            <SectionBanner
-              src="/img/radar-banner.jpg"
-              alt={
-                en
-                  ? 'Josemalyson in dark pixel art at the radar screen, coffee in hand'
-                  : 'Josemalyson em pixel art escura diante da tela do radar, café na mão'
-              }
-              eager
-            />
-          </figure>
         </section>
 
 

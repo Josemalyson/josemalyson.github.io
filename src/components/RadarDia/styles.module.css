@@ -10,7 +10,7 @@
   border: 1px solid var(--hairline);
   border-radius: 12px;
   background:
-    radial-gradient(circle at 96% 0%, transparent 0 44px, rgb(34 197 94 / 0.10) 45px 46px, transparent 47px 88px, rgb(34 197 94 / 0.06) 89px 90px, transparent 91px),
+    radial-gradient(circle at 96% 0%, transparent 0 44px, rgb(61 220 132 / 0.10) 45px 46px, transparent 47px 88px, rgb(61 220 132 / 0.06) 89px 90px, transparent 91px),
     var(--surface);
   margin-bottom: var(--space-4);
 }
@@ -127,7 +127,7 @@
   border-radius: 999px; background: var(--surface-2); color: var(--muted);
   font-family: var(--ifm-font-family-monospace);
   font-size: 0.72rem; font-weight: 600; line-height: 1.3;
-  letter-spacing: 0.03em; text-transform: uppercase;
+
 }
 .tema {
   display: inline-flex; align-items: center; min-height: 36px;
@@ -198,7 +198,7 @@
 .card_baixa { border-left-color: var(--radar-green); }
 .card_alta .tema, .card_alta .tipo { border-color: rgb(220 38 38 / 0.45); }
 .card_media .tema, .card_media .tipo { border-color: rgb(234 179 8 / 0.45); }
-.card_baixa .tema, .card_baixa .tipo { border-color: rgb(34 197 94 / 0.45); }
+.card_baixa .tema, .card_baixa .tipo { border-color: rgb(61 220 132 / 0.45); }
 .card_alta .tema:hover { border-color: var(--signal-red); }
 .card_media .tema:hover { border-color: var(--signal-yellow); }
 .card_baixa .tema:hover { border-color: var(--radar-green); }

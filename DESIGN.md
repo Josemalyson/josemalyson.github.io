@@ -1,0 +1,107 @@
+# DESIGN.md: Radar de IA · Josemalyson
+
+Fonte de verdade visual do site. Os valores vivem em `src/css/custom.css`;
+se o código e este arquivo divergirem, corrija os dois no mesmo PR.
+
+## Identidade
+
+Um console de radar: varrer fontes, separar sinal de ruído e marcar alvos.
+Tagline: "Sinais, alvos e força de combate em IA".
+
+Princípios:
+
+1. **Cor é sinal.** Vermelho e amarelo indicam prioridade, nunca decoração.
+2. **O Josemalyson é o protagonista.** Na home, o radar vivo roda dentro do
+   monitor da arte dele; o resto é quieto.
+3. **Conteúdo real.** O radar mostra itens da última edição, sem dado fictício.
+4. **Escuro primeiro.** Sem preferência do sistema, abre escuro; com
+   preferência clara, respeita o sistema (`respectPrefersColorScheme`).
+
+## Cores
+
+| Token | Escuro | Claro | Uso |
+|---|---|---|---|
+| `--ifm-background-color` | `#070b09` | `#f7faf8` | fundo da página |
+| `--surface` | `#0f1612` | `#edf3ef` | cards e painéis |
+| `--surface-2` | `#16201a` | `#e2ebe5` | ativo e botões |
+| `--hairline` | `#223128` | `#d5e0d9` | bordas de 1px |
+| `--ink` | `#eef5f0` | `#0d1a12` | texto principal |
+| `--muted` | `#c3d0c7` | `#3b4d42` | texto secundário |
+| `--subtle` | `#97a89d` | `#526459` | metadados |
+| `--accent` | `#3ddc84` | `#126b3c` | foco, hover, item ativo |
+
+Contraste medido sobre `--surface` (WCAG pede 4,5:1 para texto normal):
+`--ink` 16,6 e 15,9; `--subtle` 7,3 e 5,6; `--accent` 10,3 e 5,8.
+`--signal-red` no escuro dá 3,8: use só em ícones e marcadores, não em texto
+pequeno. Para texto de prioridade, use os tokens `--priority-*`.
+
+## Vocabulário de prioridade
+
+| Cor | Rótulo | Metáfora | Ícone |
+|---|---|---|---|
+| vermelho | Aplicar agora | Alvo prioritário | `alvo` |
+| amarelo | Estudar em seguida | Reconhecimento | `reconhecimento` |
+| verde | Contexto | Terreno | `terreno` |
+
+A cor sempre vem acompanhada de rótulo ou ícone.
+
+## Tipografia
+
+- Títulos: **Chakra Petch** 600/700.
+- Texto: **IBM Plex Sans** 400/500/600, base de 16px e entrelinha 1,6.
+- Código e metadados: **Geist Mono**.
+- Fontes servidas pelo próprio site (`@fontsource`), sem CDN.
+- Rótulos em frase normal, sem caixa alta.
+
+## Espaço e forma
+
+- Escala: `--space-1` a `--space-5` = 0,5 / 0,75 / 1 / 1,5 / 2,5 rem.
+- Raios: `--radius-md` 8px (controles), `--radius-lg` 12px (cards).
+- Círculo é reservado ao radar, a pontos de sinal e a pílulas.
+
+## Componentes
+
+| Componente | Papel |
+|---|---|
+| `RadarVivo` | radar interativo da home |
+| `RadarIndice` | índice das edições e tela estática |
+| `RadarDia` | edição diária com filtros |
+| `identidade/` | `MissionBadge`, `SectionBanner`, `SignalLegend`, `SectionCard`, CTAs e ícones |
+
+Ícones: grade 24x24, traço 1,8, `currentColor`, sem emoji na interface.
+
+## Movimento
+
+- Animações de destaque: varredura (6s), travamento da mira (0,45s) e o
+  vapor do café, sutil.
+- A constante `VOLTA` do `RadarVivo` deve ser igual à duração no CSS.
+- `prefers-reduced-motion` desliga varredura, brilho, vapor e transição da mira.
+
+## Responsivo e acessibilidade
+
+- 997px: ponto em que o Docusaurus troca para o menu mobile.
+- 997 a 1440px: a navbar esconde ícones, YouTube e GitHub.
+- 997 a 1100px: o título da navbar some e o logo fica.
+- `RadarIndice` usa container query (46rem), pois divide espaço com a sidebar.
+- Alvo de toque de 44px em controles. Os pontos do radar são atalho visual
+  (fora da tabulação); a navegação acessível é Anterior/Próximo alvo (44px)
+  com `aria-live` na ficha.
+
+## Imagens e avatar
+
+Os banners `radar`, `trilhas`, `videos` e `newsletter` são pixel art com o
+avatar do Josemalyson e fazem parte da identidade. **Não substitua, redesenhe
+nem remova o avatar sem pedido explícito.** O mesmo vale para o avatar da
+navbar.
+
+A posição do radar vivo (`.tela`) é medida sobre `radar-banner.jpg`. Se a
+arte mudar, meça de novo `left`, `top`, `width` e `height`.
+
+## Trilhas
+
+Depois de adicionar um lab, rode `python3 scripts/tema_trilhas.py`.
+
+## Dívidas conhecidas
+
+- Os labs trocam cores declaradas em variáveis hex; cores fixas dentro deles
+  permanecem.

@@ -3,6 +3,8 @@ import type * as Preset from '@docusaurus/preset-classic';
 import {themes as prismThemes} from 'prism-react-renderer';
 import * as fs from 'fs';
 import * as path from 'path';
+// @ts-ignore parser puro em JS, testado em scripts/ultimo-radar.test.mjs
+import {parseEdicao, escolherArquivo} from './scripts/ultimo-radar.mjs';
 
 /**
  * Feed RSS do Radar diário, gerado no postBuild a partir do front
@@ -59,6 +61,27 @@ function radarFeedPlugin() {
   };
 }
 
+/** Expõe os alvos da edição mais recente ao radar vivo da home.
+ * Fallback gracioso: qualquer falha avisa e publica vazio, sem quebrar o build. */
+function ultimoRadarPlugin() {
+  return {
+    name: 'ultimo-radar',
+    async contentLoaded({actions}: {actions: {setGlobalData: (d: unknown) => void}}) {
+      try {
+        const dir = path.join(process.cwd(), 'radar');
+        const arquivo = escolherArquivo(fs.readdirSync(dir));
+        if (!arquivo) throw new Error('nenhuma edição encontrada');
+        const r = parseEdicao(fs.readFileSync(path.join(dir, arquivo), 'utf8'), arquivo);
+        if (!r.ok) throw new Error(`formato não reconhecido em ${arquivo}`);
+        actions.setGlobalData({data: r.data, itens: r.itens});
+      } catch (e) {
+        console.warn(`[ultimo-radar] radar vivo vazio: ${(e as Error).message}`);
+        actions.setGlobalData({data: '', itens: []});
+      }
+    },
+  };
+}
+
 const config: Config = {
   title: 'Radar de IA · Josemalyson',
   tagline: 'IA gerando IA — sinais, alvos e força de combate em IA',
@@ -98,6 +121,7 @@ const config: Config = {
   },
   plugins: [
     radarFeedPlugin,
+    ultimoRadarPlugin,
     [
       '@docusaurus/plugin-content-docs',
       {
@@ -235,7 +259,7 @@ const config: Config = {
     },
   ],
   themeConfig: {
-    image: 'img/og.png',
+    image: 'img/radar-banner.jpg',
     metadata: [
       {name: 'author', content: 'Josemalyson Oliveira'},
       {
@@ -253,7 +277,7 @@ const config: Config = {
       {name: 'twitter:card', content: 'summary_large_image'},
       {name: 'twitter:site', content: '@josemalyson'},
       {name: 'twitter:creator', content: '@josemalyson'},
-      {name: 'theme-color', content: '#161516'},
+      {name: 'theme-color', content: '#070b09'},
     ],
     colorMode: {
       defaultMode: 'dark',
