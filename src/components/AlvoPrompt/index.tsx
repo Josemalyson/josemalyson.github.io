@@ -128,7 +128,7 @@ export default function AlvoPrompt({
         <span className={styles.mira} aria-hidden="true">
           <Icon name="alvo" size={18} />
         </span>
-        {en ? 'Target & generate prompt' : 'Mirar alvo e gerar prompt'}
+        {en ? 'Aim at target and generate prompt' : 'Mirar alvo e gerar prompt'}
       </button>
 
       {aberto

@@ -1,13 +1,70 @@
 {
-  "theme.SearchBar.label": {"message": "Buscar", "description": "Rótulo do botão de busca"},
-  "theme.SearchBar.placeholder": {"message": "Buscar no site", "description": "Placeholder da busca"},
-  "theme.SearchBar.clearLabel": {"message": "Limpar busca", "description": "Limpar busca"},
-  "theme.SearchBar.closeLabel": {"message": "Fechar busca", "description": "Fechar busca"},
-  "theme.SearchBar.noResultsText": {"message": "Nenhum resultado para", "description": "Sem resultados"},
-  "theme.SearchBar.seeAll": {"message": "Ver todos os resultados", "description": "Ver todos"},
-  "theme.SearchPage.title": {"message": "Busca", "description": "Título da página de busca"},
-  "theme.SearchPage.inputPlaceholder": {"message": "Buscar artigos, vídeos, trilhas e o Radar", "description": "Placeholder"},
-  "theme.SearchPage.documentsFound.plural": {"message": "{count} documentos encontrados", "description": "Contagem"},
-  "theme.SearchPage.documentsFound.singular": {"message": "1 documento encontrado", "description": "Contagem singular"},
-  "theme.SearchPage.noResultsText": {"message": "Nenhum resultado encontrado", "description": "Sem resultados"}
+  "theme.SearchBar.label": {
+    "message": "Buscar no site",
+    "description": "Rótulo e placeholder da busca"
+  },
+  "theme.SearchBar.placeholder": {
+    "message": "Buscar no site",
+    "description": "Placeholder da busca"
+  },
+  "theme.SearchBar.clearLabel": {
+    "message": "Limpar busca",
+    "description": "Limpar busca"
+  },
+  "theme.SearchBar.closeLabel": {
+    "message": "Fechar busca",
+    "description": "Fechar busca"
+  },
+  "theme.SearchBar.noResultsText": {
+    "message": "Nenhum resultado para",
+    "description": "Sem resultados"
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "Ver todos os resultados",
+    "description": "Ver todos"
+  },
+  "theme.SearchPage.title": {
+    "message": "Busca",
+    "description": "Título da página de busca"
+  },
+  "theme.SearchPage.inputPlaceholder": {
+    "message": "Buscar artigos, vídeos, trilhas e o Radar",
+    "description": "Placeholder"
+  },
+  "theme.SearchPage.documentsFound.plural": {
+    "message": "{count} documentos encontrados",
+    "description": "Contagem"
+  },
+  "theme.SearchPage.documentsFound.singular": {
+    "message": "1 documento encontrado",
+    "description": "Contagem singular"
+  },
+  "theme.SearchPage.noResultsText": {
+    "message": "Nenhum documento encontrado",
+    "description": "Sem resultados"
+  },
+  "theme.SearchPage.emptyResultsTitle": {
+    "message": "Buscar no site",
+    "description": "Título da página de busca sem consulta"
+  },
+  "theme.SearchPage.existingResultsTitle": {
+    "message": "Resultados da busca por \"{query}\"",
+    "description": "Título com consulta"
+  },
+  "theme.SearchPage.documentsFound.plurals": {
+    "message": "1 documento encontrado|{count} documentos encontrados",
+    "description": "Contagem"
+  },
+  "theme.SearchPage.searchContext.everywhere": {
+    "message": "Em todo o site",
+    "description": "Contexto"
+  },
+  "theme.SearchBar.searchInContext": {
+    "message": "Buscar em {context}",
+    "description": "Contexto"
+  },
+  "theme.SearchBar.seeAllOutsideContext": {
+    "message": "Ver todos os resultados fora de {context}",
+    "description": "Ver todos"
+  }
 }

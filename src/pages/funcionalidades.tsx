@@ -2,34 +2,36 @@ import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import {usePluginData} from '@docusaurus/useGlobalData';
 import {Icon, MissionBadge, type IconName} from '@site/src/components/identidade';
 import styles from './funcionalidades.module.css';
 
 type Feature = {
   icon: IconName;
   href: string;
+  latestEdition?: boolean;
   pt: {name: string; what: string; steps: string[]; cta: string};
   en: {name: string; what: string; steps: string[]; cta: string};
 };
 
 const FEATURES: Feature[] = [
   {
-    icon: 'alvo', href: '/radar/',
+    icon: 'alvo', href: '/radar/', latestEdition: true,
     pt: {name: 'Mirar alvo e gerar prompt', what: 'Transforma um artigo do Radar em um prompt de implementação pronto para colar no seu agente de código.', steps: ['Abra a edição mais recente do Radar.', 'No card do artigo, toque em “Mirar alvo e gerar prompt”.', 'Copie o prompt e cole no seu agente.'], cta: 'Usar na edição mais recente'},
     en: {name: 'Aim at a target and generate a prompt', what: 'Turns a Radar article into an implementation prompt ready to paste into your coding agent.', steps: ['Open the latest Radar edition.', 'On the article card, tap “Aim at target and generate prompt”.', 'Copy the prompt and paste it into your agent.'], cta: 'Use it in the latest edition'},
   },
   {
-    icon: 'busca', href: '/radar/',
+    icon: 'busca', href: '/radar/', latestEdition: true,
     pt: {name: 'Busca instantânea na edição', what: 'Filtra os itens do dia enquanto você digita, por título, fonte ou tema.', steps: ['Abra uma edição do Radar.', 'Digite no campo “Buscar nesta edição”.', 'Limpe a busca para voltar à lista completa.'], cta: 'Buscar na edição mais recente'},
     en: {name: 'Instant search within an edition', what: 'Filters the day’s items as you type, by title, source, or theme.', steps: ['Open a Radar edition.', 'Type in the “Search this edition” field.', 'Clear the search to return to the full list.'], cta: 'Search the latest edition'},
   },
   {
-    icon: 'sinal', href: '/radar/',
+    icon: 'sinal', href: '/radar/', latestEdition: true,
     pt: {name: 'Compartilhar edição', what: 'Envia o link da edição do dia para quem você quiser, ou copia o link com um toque.', steps: ['Abra a edição que quer compartilhar.', 'Toque em “Compartilhar edição”.', 'Escolha o aplicativo ou cole o link copiado.'], cta: 'Compartilhar a edição mais recente'},
     en: {name: 'Share an edition', what: 'Sends the day’s edition link to anyone, or copies the link with one tap.', steps: ['Open the edition you want to share.', 'Tap “Share this edition”.', 'Pick an app or paste the copied link.'], cta: 'Share the latest edition'},
   },
   {
-    icon: 'reconhecimento', href: '/radar/',
+    icon: 'reconhecimento', href: '/radar/', latestEdition: true,
     pt: {name: 'Filtros por faixa e tema', what: 'Mostra só o que importa agora: aplicar agora, estudar em seguida, contexto, ou um tema específico.', steps: ['Abra uma edição do Radar.', 'Toque em uma faixa ou em um tema.', 'Combine os dois e limpe quando quiser.'], cta: 'Filtrar a edição mais recente'},
     en: {name: 'Filters by band and theme', what: 'Shows only what matters now: apply now, study next, context, or a specific theme.', steps: ['Open a Radar edition.', 'Tap a band or a theme.', 'Combine both and clear anytime.'], cta: 'Filter the latest edition'},
   },
@@ -60,8 +62,8 @@ const FEATURES: Feature[] = [
   },
   {
     icon: 'cafe', href: '/apoiar/',
-    pt: {name: 'Apoiar com um café', what: 'O conteúdo é gratuito para todo mundo; quem quiser pode apoiar o Radar com um cafezinho via Pix.', steps: ['Abra a página de apoio.', 'Escolha o valor que fizer sentido para você.', 'Pague pelo Pix e obrigado.'], cta: 'Apoiar o Radar'},
-    en: {name: 'Support with a coffee', what: 'The content is free for everyone; if you like, you can support the Radar with a coffee via Pix.', steps: ['Open the support page.', 'Pick an amount that makes sense to you.', 'Pay with Pix, and thank you.'], cta: 'Support the Radar'},
+    pt: {name: 'Apoiar com um café', what: 'O conteúdo é gratuito para todo mundo; quem quiser pode apoiar o Radar com um cafezinho via Pix.', steps: ['Abra a página de apoio.', 'Escolha o valor no aplicativo do seu banco, o que fizer sentido para você.', 'Pague pelo Pix e obrigado.'], cta: 'Apoiar o Radar'},
+    en: {name: 'Support with a coffee', what: 'The content is free for everyone; if you like, you can support the Radar with a coffee via Pix.', steps: ['Open the support page.', 'Pick the amount in your bank app, whatever makes sense to you.', 'Pay with Pix, and thank you.'], cta: 'Support the Radar'},
   },
   {
     icon: 'guias', href: '/trilhas/',
@@ -78,6 +80,8 @@ const FEATURES: Feature[] = [
 export default function Funcionalidades(): React.ReactElement {
   const {i18n} = useDocusaurusContext();
   const en = i18n.currentLocale === 'en';
+  const ultimo = usePluginData('ultimo-radar') as {data?: string} | undefined;
+  const latestHref = ultimo?.data ? `/radar/${ultimo.data}/` : '/radar/';
   return (
     <Layout
       title={en ? 'Features — AI Radar' : 'Funcionalidades — Radar de IA'}
@@ -101,7 +105,7 @@ export default function Funcionalidades(): React.ReactElement {
         <div className={styles.grid}>
           {FEATURES.map((f) => {
             const t = en ? f.en : f.pt;
-            const href = en && f.href === '/en/' ? '/' : f.href;
+            const href = f.latestEdition ? latestHref : en && f.href === '/en/' ? '/' : f.href;
             const external = href.startsWith('http') || href === '/search/' || href === '/en/' || href === '/';
             const anchorHref = href === '/search/' && en ? '/en/search/' : href;
             return (
