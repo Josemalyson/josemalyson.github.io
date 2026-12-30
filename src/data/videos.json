@@ -155,7 +155,7 @@
     "title": "Harness-as-a-Service: Building with the Agents API | DevDay 2026",
     "channel": "OpenAI",
     "category": "Code agents e harnesses",
-    "summary_pt": "Rodar o harness do Codex no seu ambiente via Agents API e o que a OpenAI gerencia.",
+    "summary_pt": "",
     "collected_at": "2026-11-11",
     "source": "vault"
   },
@@ -405,7 +405,7 @@
     "title": "you need to use Herdr RIGHT NOW!!",
     "channel": "NetworkChuck",
     "category": "Code agents e harnesses",
-    "summary_pt": "Você já tem Herdr nas estrelas; o fato novo é o walkthrough de uso como ambiente para sessões de IA.",
+    "summary_pt": "",
     "collected_at": "2026-11-07",
     "source": "vault"
   },
@@ -905,7 +905,7 @@
     "title": "AI harness crash course",
     "channel": "Google Cloud Tech",
     "category": "Code agents e harnesses",
-    "summary_pt": "Google Cloud Tech (22/10). Percorre as quatro partes de um harness: contexto e memória, ferramentas e fluxo, sandbox com aprovação humana, e avaliação com checagens, LLM judge e humano. Dá o esqueleto para padronizar harness no time. [Mentor, Gestor, Conteúdo] — [vídeo]( ).",
+    "summary_pt": "Google Cloud Tech (22/10). Percorre as quatro partes de um harness: contexto e memória, ferramentas e fluxo, sandbox com aprovação humana, e avaliação com checagens, LLM judge e humano. Dá o esqueleto para padronizar harness no time. [Mentor, Gestor, Conteúdo] — [vídeo].",
     "collected_at": "2026-10-19",
     "source": "trello"
   },
@@ -965,7 +965,7 @@
     "title": "Run Your AI Software Factory Like a Real Engineering Org (Here's How)",
     "channel": "Cole Medin",
     "category": "Code agents e harnesses",
-    "summary_pt": "Cole Medin (23/10). Leva a \"fábrica\" de agentes para um time, com dono do código, padrões que precisam passar antes do deploy e aprovação humana, usando o Port como portal. Serve como modelo direto de processo para time híbrido. [Mentor, Gestor, Conteúdo] — [vídeo]( ).",
+    "summary_pt": "Cole Medin (23/10). Leva a \"fábrica\" de agentes para um time, com dono do código, padrões que precisam passar antes do deploy e aprovação humana, usando o Port como portal. Serve como modelo direto de processo para time híbrido. [Mentor, Gestor, Conteúdo] — [vídeo].",
     "collected_at": "2026-10-19",
     "source": "trello"
   },
@@ -1065,7 +1065,7 @@
     "title": "Meu setup de terminal pra codar com IA",
     "channel": "Breno Vieira LionLab",
     "category": "Code agents e harnesses",
-    "summary_pt": "Meu setup de terminal pra codar com IA.",
+    "summary_pt": "",
     "collected_at": null,
     "source": "vault"
   },
@@ -1235,7 +1235,7 @@
     "title": "The 4 Components of Every Successful AI Second Brain (Build These Now)",
     "channel": "Cole Medin",
     "category": "Contexto/memória/skills",
-    "summary_pt": "Os quatro blocos de um segundo cérebro operado por IA (captura, organização, recuperação, ação).",
+    "summary_pt": "",
     "collected_at": "2026-11-03",
     "source": "trello"
   },
@@ -1335,7 +1335,7 @@
     "title": "Google’s approach to security review with agents",
     "channel": "Google Cloud Tech",
     "category": "Contexto/memória/skills",
-    "summary_pt": "Google Cloud Tech (20/10). Mostra o Mantis, framework multiagente de auditoria com pipeline de verificação contra falso positivo, e revisão com Antigravity CLI usando skills e hooks. Base para governança e segurança de código gerado por agente. [Mentor, Conteúdo] — [vídeo]( ).",
+    "summary_pt": "Google Cloud Tech (20/10). Mostra o Mantis, framework multiagente de auditoria com pipeline de verificação contra falso positivo, e revisão com Antigravity CLI usando skills e hooks. Base para governança e segurança de código gerado por agente. [Mentor, Conteúdo] — [vídeo].",
     "collected_at": "2026-10-19",
     "source": "trello"
   },
@@ -1355,7 +1355,7 @@
     "title": "What is context engineering? Explained in 5 minutes",
     "channel": "LangChain",
     "category": "Contexto/memória/skills",
-    "summary_pt": "LangChain (21/10). Explica offloading para sistema de arquivos virtual e sumarização ao passar de 85% do contexto em tarefas longas. Aplica direto em arquitetura de agentes e nos custom-skills. [Mentor, Gestor] — [vídeo]( ).",
+    "summary_pt": "LangChain (21/10). Explica offloading para sistema de arquivos virtual e sumarização ao passar de 85% do contexto em tarefas longas. Aplica direto em arquitetura de agentes e nos custom-skills. [Mentor, Gestor] — [vídeo].",
     "collected_at": "2026-10-19",
     "source": "trello"
   },
@@ -1415,7 +1415,7 @@
     "title": "Building a custom evaluation for your agent",
     "channel": "Google Cloud Tech",
     "category": "Evals e qualidade",
-    "summary_pt": "Vídeo Google Cloud: montar uma avaliação customizada do seu agente.",
+    "summary_pt": "",
     "collected_at": "2026-11-13",
     "source": "vault"
   },
@@ -1495,7 +1495,7 @@
     "title": "LifeVal: Measuring AI progress on the tasks that matter in everyday life.",
     "channel": "OpenAI",
     "category": "Evals e qualidade",
-    "summary_pt": "Apresenta um benchmark moldado por tarefas reais de usuários, útil para revisar o que seus evals deixam de medir.",
+    "summary_pt": "",
     "collected_at": "2026-11-07",
     "source": "trello"
   },
@@ -2015,7 +2015,7 @@
     "title": "From fork() to Fleet: Designing an Agent Sandbox Cloud — Abhishek Bhardwaj, OpenAI",
     "channel": "AI Engineer",
     "category": "Segurança",
-    "summary_pt": "From fork() to Fleet: Designing an Agent Sandbox Cloud — Abhishek Bhardwaj, OpenAI.",
+    "summary_pt": "From fork to Fleet: Designing an Agent Sandbox Cloud — Abhishek Bhardwaj, OpenAI.",
     "collected_at": null,
     "source": "vault"
   },
@@ -2385,7 +2385,7 @@
     "title": "A Bank Built Its Own Coding Agent. It Took Off — Felippe Felisola Caso & Francesco Galletta, Monzo",
     "channel": "AI Engineer",
     "category": "Carreira/organização AI-First",
-    "summary_pt": "Monzo (20/10). Mostra como o agente interno da Monzo passou a escrever mais de 10% dos PRs mesclados, com MCP gateway para ferramentas internas e orquestração em sandbox num banco regulado. [Mentor, Gestor] — [vídeo]( ).",
+    "summary_pt": "Monzo (20/10). Mostra como o agente interno da Monzo passou a escrever mais de 10% dos PRs mesclados, com MCP gateway para ferramentas internas e orquestração em sandbox num banco regulado. [Mentor, Gestor] — [vídeo].",
     "collected_at": "2026-10-19",
     "source": "trello"
   },
