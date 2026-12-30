@@ -102,7 +102,8 @@ export default function Funcionalidades(): React.ReactElement {
           {FEATURES.map((f) => {
             const t = en ? f.en : f.pt;
             const href = en && f.href === '/en/' ? '/' : f.href;
-            const external = href.startsWith('http');
+            const external = href.startsWith('http') || href === '/search/' || href === '/en/' || href === '/';
+            const anchorHref = href === '/search/' && en ? '/en/search/' : href;
             return (
               <article key={t.name} className={styles.card}>
                 <h2 className={styles.cardTitle}>
@@ -113,7 +114,7 @@ export default function Funcionalidades(): React.ReactElement {
                   {t.steps.map((s) => <li key={s}>{s}</li>)}
                 </ol>
                 {external ? (
-                  <a className={styles.cta} href={href}>{t.cta} <span aria-hidden="true">↗</span></a>
+                  <a className={styles.cta} href={anchorHref}>{t.cta} <span aria-hidden="true">↗</span></a>
                 ) : (
                   <Link className={styles.cta} to={href}>{t.cta} <span aria-hidden="true">→</span></Link>
                 )}
