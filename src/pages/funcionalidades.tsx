@@ -72,8 +72,8 @@ const FEATURES: Feature[] = [
   },
   {
     icon: 'radar', href: '/trending/',
-    pt: {name: 'GitHub Trending', what: 'Os repositórios novos mais estrelados do GitHub no dia, na semana ou no mês, com filtro por linguagem.', steps: ['Abra o GitHub Trending.', 'Escolha a janela: diário, semanal ou mensal.', 'Filtre por linguagem e abra o repositório.'], cta: 'Ver os mais estrelados'},
-    en: {name: 'GitHub Trending', what: 'The most-starred new GitHub repositories of the day, week, or month, filterable by language.', steps: ['Open GitHub Trending.', 'Pick the window: daily, weekly, or monthly.', 'Filter by language and open the repository.'], cta: 'See the most starred'},
+    pt: {name: 'GitHub Trending', what: 'O ranking oficial do GitHub Trending: quem mais ganhou estrelas hoje, na semana ou no mês, com filtro por linguagem.', steps: ['Abra o GitHub Trending.', 'Escolha a janela: diário, semanal ou mensal.', 'Filtre por linguagem e abra o repositório.'], cta: 'Ver os mais estrelados'},
+    en: {name: 'GitHub Trending', what: 'The official GitHub Trending ranking: who gained the most stars today, this week, or this month, filterable by language.', steps: ['Open GitHub Trending.', 'Pick the window: daily, weekly, or monthly.', 'Filter by language and open the repository.'], cta: 'See the most starred'},
   },
   {
     icon: 'sinal', href: '/en/',
