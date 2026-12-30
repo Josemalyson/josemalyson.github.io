@@ -90,5 +90,9 @@
   "copyright": {
     "message": "Radar de IA · Josemalyson — AI generating AI · Signals, targets, and combat strength in AI",
     "description": "copyright"
+  },
+  "link.item.label.Funcionalidades": {
+    "message": "Features",
+    "description": "link.item.label.Funcionalidades"
   }
 }

@@ -307,6 +307,7 @@ const config: Config = {
             {to: '/guias/bmad/', label: 'BMAD', activeBasePath: '/guias/bmad/'},
           ],
         },
+        {to: '/funcionalidades/', label: 'Funcionalidades', position: 'left'},
         {to: '/newsletter/', label: 'Newsletter', position: 'right'},
         {to: '/apoiar/', label: 'Apoiar', position: 'right'},
         {
@@ -334,6 +335,7 @@ const config: Config = {
             {label: 'Vídeos', to: '/videos/'},
             {label: 'Apoiar', to: '/apoiar/'},
             {label: 'Newsletter', to: '/newsletter/'},
+            {label: 'Funcionalidades', to: '/funcionalidades/'},
             {label: 'Tutoriais', href: 'https://josemalyson.github.io/#tutoriais'},
             {label: 'Open source', href: 'https://josemalyson.github.io/#opensource'},
             {label: 'Playbook', to: '/playbook/ai-first/'},

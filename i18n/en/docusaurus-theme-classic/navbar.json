@@ -54,5 +54,9 @@
   "item.label.GitHub": {
     "message": "GitHub",
     "description": "item.label.GitHub"
+  },
+  "item.label.Funcionalidades": {
+    "message": "Features",
+    "description": "item.label.Funcionalidades"
   }
 }

@@ -1,0 +1,127 @@
+import React from 'react';
+import Layout from '@theme/Layout';
+import Link from '@docusaurus/Link';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import {Icon, MissionBadge, type IconName} from '@site/src/components/identidade';
+import styles from './funcionalidades.module.css';
+
+type Feature = {
+  icon: IconName;
+  href: string;
+  pt: {name: string; what: string; steps: string[]; cta: string};
+  en: {name: string; what: string; steps: string[]; cta: string};
+};
+
+const FEATURES: Feature[] = [
+  {
+    icon: 'alvo', href: '/radar/',
+    pt: {name: 'Mirar alvo e gerar prompt', what: 'Transforma um artigo do Radar em um prompt de implementação pronto para colar no seu agente de código.', steps: ['Abra a edição mais recente do Radar.', 'No card do artigo, toque em “Mirar alvo e gerar prompt”.', 'Copie o prompt e cole no seu agente.'], cta: 'Usar na edição mais recente'},
+    en: {name: 'Aim at a target and generate a prompt', what: 'Turns a Radar article into an implementation prompt ready to paste into your coding agent.', steps: ['Open the latest Radar edition.', 'On the article card, tap “Aim at target and generate prompt”.', 'Copy the prompt and paste it into your agent.'], cta: 'Use it in the latest edition'},
+  },
+  {
+    icon: 'busca', href: '/radar/',
+    pt: {name: 'Busca instantânea na edição', what: 'Filtra os itens do dia enquanto você digita, por título, fonte ou tema.', steps: ['Abra uma edição do Radar.', 'Digite no campo “Buscar nesta edição”.', 'Limpe a busca para voltar à lista completa.'], cta: 'Buscar na edição mais recente'},
+    en: {name: 'Instant search within an edition', what: 'Filters the day’s items as you type, by title, source, or theme.', steps: ['Open a Radar edition.', 'Type in the “Search this edition” field.', 'Clear the search to return to the full list.'], cta: 'Search the latest edition'},
+  },
+  {
+    icon: 'sinal', href: '/radar/',
+    pt: {name: 'Compartilhar edição', what: 'Envia o link da edição do dia para quem você quiser, ou copia o link com um toque.', steps: ['Abra a edição que quer compartilhar.', 'Toque em “Compartilhar edição”.', 'Escolha o aplicativo ou cole o link copiado.'], cta: 'Compartilhar a edição mais recente'},
+    en: {name: 'Share an edition', what: 'Sends the day’s edition link to anyone, or copies the link with one tap.', steps: ['Open the edition you want to share.', 'Tap “Share this edition”.', 'Pick an app or paste the copied link.'], cta: 'Share the latest edition'},
+  },
+  {
+    icon: 'reconhecimento', href: '/radar/',
+    pt: {name: 'Filtros por faixa e tema', what: 'Mostra só o que importa agora: aplicar agora, estudar em seguida, contexto, ou um tema específico.', steps: ['Abra uma edição do Radar.', 'Toque em uma faixa ou em um tema.', 'Combine os dois e limpe quando quiser.'], cta: 'Filtrar a edição mais recente'},
+    en: {name: 'Filters by band and theme', what: 'Shows only what matters now: apply now, study next, context, or a specific theme.', steps: ['Open a Radar edition.', 'Tap a band or a theme.', 'Combine both and clear anytime.'], cta: 'Filter the latest edition'},
+  },
+  {
+    icon: 'radar', href: '/radar/',
+    pt: {name: 'RadarScope', what: 'A tela do radar com os sinais da edição mais recente: cada ponto é um item real, na faixa dele.', steps: ['Abra o Radar diário.', 'Veja os pontos por faixa na tela do radar.', 'Abra a edição para ler os itens.'], cta: 'Ver a tela do radar'},
+    en: {name: 'RadarScope', what: 'The radar screen with the latest edition’s signals: each blip is a real item, in its band.', steps: ['Open the daily Radar.', 'See the blips by band on the radar screen.', 'Open the edition to read the items.'], cta: 'See the radar screen'},
+  },
+  {
+    icon: 'busca', href: '/search/',
+    pt: {name: 'Busca geral do site', what: 'Encontra qualquer conteúdo do site: edições, blog, guias, trilhas e vídeos.', steps: ['Abra a busca ou toque na lupa no topo.', 'Digite o termo que procura.', 'Abra o resultado.'], cta: 'Buscar no site'},
+    en: {name: 'Site-wide search', what: 'Finds any content on the site: editions, blog, guides, trails, and videos.', steps: ['Open search or tap the magnifier at the top.', 'Type what you are looking for.', 'Open the result.'], cta: 'Search the site'},
+  },
+  {
+    icon: 'videos', href: '/videos/',
+    pt: {name: 'Vídeos selecionados', what: 'Os vídeos que valem seu tempo, selecionados e resumidos, com link direto para assistir.', steps: ['Abra a página de vídeos.', 'Leia o resumo e escolha.', 'Toque para assistir.'], cta: 'Ver os vídeos'},
+    en: {name: 'Selected videos', what: 'Videos worth your time, selected and summarized, with a direct link to watch.', steps: ['Open the videos page.', 'Read the summary and pick one.', 'Tap to watch.'], cta: 'See the videos'},
+  },
+  {
+    icon: 'newsletter', href: '/newsletter/',
+    pt: {name: 'Newsletter diária', what: 'Os destaques do Radar no seu e-mail, todo dia, grátis e com descadastro em um clique.', steps: ['Abra a página da newsletter.', 'Informe seu e-mail.', 'Confirme pelo e-mail que chega em seguida.'], cta: 'Assinar grátis'},
+    en: {name: 'Daily newsletter', what: 'The Radar highlights in your inbox, every day, free, with one-click unsubscribe. The briefing is published in Portuguese.', steps: ['Open the newsletter page.', 'Enter your email.', 'Confirm through the email that arrives next.'], cta: 'Subscribe free'},
+  },
+  {
+    icon: 'rss', href: 'https://josemalyson.github.io/radar/rss.xml',
+    pt: {name: 'RSS do Radar', what: 'Assine o Radar no seu leitor de RSS e receba cada edição nova sem depender de rede social.', steps: ['Copie o endereço do feed.', 'Cole no seu leitor de RSS.', 'Pronto: cada edição chega sozinha.'], cta: 'Abrir o feed RSS'},
+    en: {name: 'Radar RSS feed', what: 'Subscribe to the Radar in your RSS reader and get each new edition without relying on social networks.', steps: ['Copy the feed address.', 'Paste it into your RSS reader.', 'Done: each edition arrives on its own.'], cta: 'Open the RSS feed'},
+  },
+  {
+    icon: 'cafe', href: '/apoiar/',
+    pt: {name: 'Apoiar com um café', what: 'O conteúdo é gratuito para todo mundo; quem quiser pode apoiar o Radar com um cafezinho via Pix.', steps: ['Abra a página de apoio.', 'Escolha o valor que fizer sentido para você.', 'Pague pelo Pix e obrigado.'], cta: 'Apoiar o Radar'},
+    en: {name: 'Support with a coffee', what: 'The content is free for everyone; if you like, you can support the Radar with a coffee via Pix.', steps: ['Open the support page.', 'Pick an amount that makes sense to you.', 'Pay with Pix, and thank you.'], cta: 'Support the Radar'},
+  },
+  {
+    icon: 'guias', href: '/trilhas/',
+    pt: {name: 'Guias, blog e trilhas', what: 'Conteúdo para aprofundar: guias passo a passo, artigos do blog e trilhas de aprendizado com laboratórios.', steps: ['Escolha trilhas, blog ou um guia no menu.', 'Siga os passos na ordem.', 'Use “Mirar alvo” para implementar com seu agente.'], cta: 'Explorar as trilhas'},
+    en: {name: 'Guides, blog, and trails', what: 'Content to go deeper: step-by-step guides, blog articles, and learning trails with labs.', steps: ['Pick trails, blog, or a guide in the menu.', 'Follow the steps in order.', 'Use “Aim at target” to implement with your agent.'], cta: 'Explore the trails'},
+  },
+  {
+    icon: 'sinal', href: '/en/',
+    pt: {name: 'Português e inglês', what: 'O site inteiro nos dois idiomas: troque pelo seletor no topo, sem perder a página em que você está.', steps: ['Toque no seletor de idioma no topo.', 'Escolha Português ou English.', 'Continue de onde estava.'], cta: 'Ver a versão em inglês'},
+    en: {name: 'Portuguese and English', what: 'The whole site in both languages: switch from the selector at the top without losing your page.', steps: ['Tap the language selector at the top.', 'Choose Português or English.', 'Continue where you were.'], cta: 'See the Portuguese version'},
+  },
+];
+
+export default function Funcionalidades(): React.ReactElement {
+  const {i18n} = useDocusaurusContext();
+  const en = i18n.currentLocale === 'en';
+  return (
+    <Layout
+      title={en ? 'Features — AI Radar' : 'Funcionalidades — Radar de IA'}
+      description={
+        en
+          ? 'Everything you can do on the AI Radar site, explained in plain words, with a direct link to use each feature.'
+          : 'Tudo o que dá para fazer no site do Radar de IA, explicado em linguagem simples, com link direto para usar cada funcionalidade.'
+      }>
+      <main className={`container margin-vert--lg ${styles.main}`}>
+        <p className={styles.badgeRow}>
+          <MissionBadge>{en ? 'Site features · direct links' : 'Funcionalidades do site · links diretos'}</MissionBadge>
+        </p>
+        <h1 className="titulo-pagina">
+          <Icon name="radar" size={30} /> {en ? 'Features' : 'Funcionalidades'}
+        </h1>
+        <p className={styles.intro}>
+          {en
+            ? 'Everything on this site is free. Here is what each feature does for you, how to use it in a few steps, and a button that takes you straight there.'
+            : 'Tudo neste site é gratuito. Aqui está o que cada funcionalidade faz por você, como usar em poucos passos e um botão que leva direto ao uso.'}
+        </p>
+        <div className={styles.grid}>
+          {FEATURES.map((f) => {
+            const t = en ? f.en : f.pt;
+            const href = en && f.href === '/en/' ? '/' : f.href;
+            const external = href.startsWith('http');
+            return (
+              <article key={t.name} className={styles.card}>
+                <h2 className={styles.cardTitle}>
+                  <span className={styles.cardIcon}><Icon name={f.icon} size={22} /></span> {t.name}
+                </h2>
+                <p className={styles.what}>{t.what}</p>
+                <ol className={styles.steps}>
+                  {t.steps.map((s) => <li key={s}>{s}</li>)}
+                </ol>
+                {external ? (
+                  <a className={styles.cta} href={href}>{t.cta} <span aria-hidden="true">↗</span></a>
+                ) : (
+                  <Link className={styles.cta} to={href}>{t.cta} <span aria-hidden="true">→</span></Link>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </main>
+    </Layout>
+  );
+}
