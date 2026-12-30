@@ -600,3 +600,35 @@ details summary { min-height: 44px; color: var(--ink); font-weight: 600; }
    todas as páginas. O botão nativo do Docusaurus fica oculto para
    não duplicar nem herdar o visual cinza genérico. */
 .theme-back-to-top-button { display: none !important; }
+
+/* Responsivo do artigo (2026-12-30): tabela larga nao pode estourar
+   a largura da pagina (conteudo estreito a esquerda, vazio a direita
+   e tabela vazando no mobile). Rolagem horizontal contida na tabela,
+   artigo e rodapé sempre dentro da viewport. */
+html, body { max-width: 100%; overflow-x: clip; }
+.main-wrapper, main, .container, .row, .row > *, article { min-width: 0; max-width: 100%; }
+.blog-post-page article, .blog-list-page article { overflow-wrap: break-word; }
+.markdown table, .theme-doc-markdown table {
+  display: block; width: 100%; max-width: 100%; min-width: 0;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+}
+.markdown thead, .markdown tbody, .theme-doc-markdown thead, .theme-doc-markdown tbody { min-width: max-content; }
+.markdown th, .markdown td, .theme-doc-markdown th, .theme-doc-markdown td { overflow-wrap: normal; }
+.markdown pre, .theme-doc-markdown pre { max-width: 100%; overflow-x: auto; }
+.markdown img, .markdown video, .markdown iframe { max-width: 100%; height: auto; }
+@media (max-width: 996px) {
+  .blog-post-page .container, .blog-list-page .container { padding-inline: var(--space-3); }
+  .blog-post-page .col, .blog-list-page .col { flex-basis: 100%; max-width: 100%; margin-left: 0; }
+  .footer .container { padding-inline: var(--space-3); }
+  .footer__links { display: flex; flex-direction: column; gap: var(--space-3); }
+  .footer__col { flex-basis: 100%; max-width: 100%; margin-bottom: 0; }
+}
+/* Botao do prompt com contexto: bloco final explicado, nao botao solto */
+.alvo-contexto {
+  border: 1px solid var(--hairline); border-left: 3px solid var(--signal-red);
+  border-radius: var(--radius-lg); background: var(--surface);
+  padding: var(--space-4); margin: var(--space-4) auto;
+  max-width: min(var(--reading), 100%);
+}
+.alvo-contexto h2 { margin: 0 0 var(--space-2); font-size: 1.25rem; }
+.alvo-contexto p { margin: 0 0 var(--space-3); color: var(--muted); }

@@ -18,11 +18,15 @@ export default function DocItemContentWrapper(props: Props): ReactNode {
       <ArticleByline />
       <Content {...props} />
       {ehRadar ? null : (
-        <AlvoPrompt
-          url={`${siteConfig.url}${metadata.permalink}`}
-          titulo={metadata.title}
-          en={en}
-        />
+        <section className="alvo-contexto">
+          <h2>{en ? 'Implement this page with a code agent' : 'Implemente esta página com um agente de código'}</h2>
+          <p>{en ? 'Aim at this page and get a ready-to-paste implementation prompt with its link.' : 'Mire nesta página e receba um prompt de implementação pronto para colar, com o link dela.'}</p>
+          <AlvoPrompt
+            url={`${siteConfig.url}${metadata.permalink}`}
+            titulo={metadata.title}
+            en={en}
+          />
+        </section>
       )}
     </>
   );
