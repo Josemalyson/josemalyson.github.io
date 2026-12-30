@@ -199,10 +199,12 @@ body {
   /* No backdrop-filter/filter/transform: viraria containing block
      do sidebar mobile fixo e o menu não apareceria. */
 }
-.navbar__brand { min-width: 0; min-height: 44px; }
+.navbar__brand { min-width: 0; min-height: 44px; text-decoration: none; box-shadow: none; }
+.navbar__brand:hover { text-decoration: none; box-shadow: none; }
 .navbar__title {
   font-weight: 600; font-size: 0.92rem; letter-spacing: -0.02em;
-  color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--ink); overflow: visible; text-overflow: clip; white-space: normal;
+  line-height: 1.15; text-decoration: none; box-shadow: none;
 }
 .navbar__link {
   display: inline-flex; align-items: center; min-height: 44px;
@@ -225,7 +227,7 @@ body {
 .navbar__search-input::placeholder { color: var(--subtle); }
 
 @media (min-width: 997px) and (max-width: 1280px) {
-  .navbar__title { max-width: 9rem; }
+  .navbar__title { max-width: 11rem; }
   .navbar__link { padding-inline: 0.45rem; font-size: 0.84rem; }
 }
 
@@ -302,14 +304,15 @@ html.plugin-id-playbook .docs-doc-page .container { max-width: 88rem; }
 .table-of-contents__link--active { color: var(--ink); font-weight: 600; }
 
 @media (max-width: 996px) {
-  .navbar__title { font-size: 0.84rem; max-width: 55vw; }
+  .navbar__title { font-size: 0.8rem; max-width: none; }
+  .navbar-sidebar__brand .navbar__title { font-size: 0.92rem; }
   .docs-doc-page .container,
   html.plugin-id-playbook .docs-doc-page .container { max-width: 100%; }
   .docs-wrapper .col { flex-basis: 100%; max-width: 100%; margin-left: 0; }
   .theme-doc-markdown h2, .markdown h2 { line-height: 1.3; letter-spacing: -0.02em; }
   .navbar-sidebar__brand { min-height: 44px; }
 }
-@media (max-width: 480px) { .navbar__title { max-width: 42vw; } }
+@media (max-width: 480px) { .navbar__title { font-size: 0.76rem; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

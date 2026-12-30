@@ -1,0 +1,10 @@
+{
+  "version.label": {
+    "message": "Next",
+    "description": "The label for version current"
+  },
+  "sidebar.radarSidebar.category.Dias": {
+    "message": "Days",
+    "description": "The label for category 'Dias' in sidebar"
+  }
+}
