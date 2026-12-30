@@ -81,7 +81,7 @@
 }
 .destaqueData {
   font-size: 1.45rem; font-weight: 650;
-  letter-spacing: -0.02em; line-height: 1.25; text-transform: capitalize;
+  letter-spacing: -0.02em; line-height: 1.25;
 }
 .destaqueMeta {
   display: flex; flex-wrap: wrap; align-items: center;
@@ -91,14 +91,15 @@
 
 /* barra proporcional */
 .barra {
-  display: flex; height: 8px; border-radius: 999px;
-  overflow: hidden; background: var(--surface-2);
+  display: flex; gap: 2px; height: 10px;
+  padding: 2px; border: 1px solid var(--hairline);
+  border-radius: 3px; background: #0a0f0a;
 }
-.fatia { height: 100%; min-width: 3px; }
-.fatia_alta { background: var(--priority-alta); }
-.fatia_media { background: var(--priority-media); }
-.fatia_baixa { background: var(--priority-baixa); }
-.fatia_nenhuma { background: var(--priority-nenhuma); }
+.fatia { height: 100%; min-width: 3px; border-radius: 1px; }
+.fatia_alta { background: var(--signal-red); box-shadow: 0 0 6px rgb(220 38 38 / 0.55); }
+.fatia_media { background: var(--signal-yellow); box-shadow: 0 0 6px rgb(234 179 8 / 0.45); }
+.fatia_baixa { background: var(--radar-green); box-shadow: 0 0 6px rgb(34 197 94 / 0.45); }
+.fatia_nenhuma { background: #4b5563; }
 .contagens {
   font-family: var(--ifm-font-family-monospace);
   font-size: 0.8125rem; color: var(--muted);
@@ -107,7 +108,7 @@
 
 /* filtro por mês */
 .filtroMes {
-  display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.5rem;
+  display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4);
 }
 .chip {
   display: inline-flex; align-items: center;
@@ -115,7 +116,7 @@
   border: 1px solid var(--hairline-strong); border-radius: 999px;
   background: var(--ifm-background-color); color: var(--ink);
   font: inherit; font-size: 0.875rem; font-weight: 550;
-  text-transform: capitalize; cursor: pointer;
+  cursor: pointer;
 }
 .chip:hover { border-color: var(--accent-solid); }
 .chip[aria-pressed='true'] {
@@ -124,10 +125,10 @@
 }
 
 /* grade de dias */
-.mes { margin-top: 2rem; }
+.mes { margin-top: var(--space-5); }
 .mesTitulo {
   margin: 0 0 0.9rem; font-size: 1.15rem;
-  letter-spacing: -0.01em; text-transform: capitalize;
+  letter-spacing: -0.01em;
 }
 .grade {
   list-style: none; margin: 0; padding: 0;
@@ -173,3 +174,45 @@
 .contagemItem { display: inline-flex; align-items: center; gap: 0.3rem; }
 .totalRotulo { display: flex; align-items: center; gap: 0.35rem; }
 .cardTotal { display: inline-flex; align-items: center; gap: 0.3rem; }
+
+/* tela de radar (2026-12-29): varredura + blips reais da edição */
+.hero { display: grid; gap: var(--space-4); }
+@media (min-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr) 320px; align-items: center; }
+}
+.heroMain { min-width: 0; }
+.scope {
+  position: relative; margin: 0 auto; width: min(320px, 100%);
+  padding: var(--space-3); border: 1px solid #1f3d24; border-radius: var(--radius-lg);
+  background: radial-gradient(circle at 50% 50%, #0d1f12 0%, #070d08 70%);
+  overflow: hidden;
+}
+.scopeSvg { display: block; width: 100%; height: auto; }
+.anel { fill: none; stroke: rgb(34 197 94 / 0.45); stroke-width: 0.8; }
+.grade { stroke: rgb(34 197 94 / 0.22); stroke-width: 0.6; }
+.centro { fill: #4ade80; }
+.blip_alta { fill: #f87171; filter: drop-shadow(0 0 3px rgb(220 38 38 / 0.9)); }
+.blip_media { fill: #facc15; filter: drop-shadow(0 0 3px rgb(234 179 8 / 0.8)); }
+.blip_baixa { fill: #4ade80; filter: drop-shadow(0 0 3px rgb(34 197 94 / 0.8)); }
+.sweep {
+  position: absolute; inset: var(--space-3) var(--space-3) auto;
+  aspect-ratio: 1; border-radius: 999px; pointer-events: none;
+  background: conic-gradient(from 0deg, rgb(74 222 128 / 0.35), rgb(74 222 128 / 0.08) 55deg, transparent 90deg);
+  animation: radarSweep 7s linear infinite;
+}
+@keyframes radarSweep { to { transform: rotate(360deg); } }
+.scopeLegenda {
+  display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3);
+  margin-top: var(--space-2); padding-top: var(--space-2);
+  border-top: 1px solid #1f3d24;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.75rem; color: #a7c4ae; font-variant-numeric: tabular-nums;
+}
+.scopeLegenda span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.scopeLegenda span:nth-child(1) svg { color: #f87171; }
+.scopeLegenda span:nth-child(2) svg { color: #facc15; }
+.scopeLegenda span:nth-child(3) svg { color: #4ade80; }
+.destaqueData::first-letter { text-transform: uppercase; }
+@media (prefers-reduced-motion: reduce) {
+  .sweep { animation: none; }
+}

@@ -113,18 +113,25 @@
   gap: var(--space-1) var(--space-2); margin-top: var(--space-3);
 }
 .fonte {
+  display: inline-flex; align-items: center; min-height: 36px;
+  padding: 0.35rem 0.75rem; border: 1px solid var(--hairline);
+  border-radius: 999px; background: var(--surface);
   font-family: var(--ifm-font-family-monospace);
-  font-size: 0.75rem; color: var(--accent); overflow-wrap: anywhere;
+  font-size: 0.72rem; line-height: 1.3; color: var(--muted);
+  overflow-wrap: anywhere;
 }
 .semFonte { font-size: 0.8125rem; color: var(--subtle); font-style: italic; }
 .tipo {
-  padding: 0.18rem 0.55rem; border-radius: 999px;
-  background: var(--surface-2); color: var(--muted);
-  font-size: 0.72rem; font-weight: 600;
+  display: inline-flex; align-items: center; min-height: 36px;
+  padding: 0.35rem 0.75rem; border: 1px solid var(--hairline);
+  border-radius: 999px; background: var(--surface-2); color: var(--muted);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.72rem; font-weight: 600; line-height: 1.3;
   letter-spacing: 0.03em; text-transform: uppercase;
 }
 .tema {
-  min-height: 44px; padding: 0.35rem 0.75rem; line-height: 1.3;
+  display: inline-flex; align-items: center; min-height: 36px;
+  padding: 0.35rem 0.75rem; line-height: 1.3;
   border: 1px solid var(--hairline); border-radius: 999px;
   background: var(--surface); color: var(--muted);
   font: inherit; font-family: var(--ifm-font-family-monospace);
@@ -183,3 +190,15 @@
   .cabecalho { padding: var(--space-3); }
   .dataExtenso { font-size: 1.2rem; }
 }
+
+/* cor da faixa no card e nas tags (2026-12-29), sem neon */
+.card { border-left-width: 3px; }
+.card_alta { border-left-color: var(--signal-red); }
+.card_media { border-left-color: var(--signal-yellow); }
+.card_baixa { border-left-color: var(--radar-green); }
+.card_alta .tema, .card_alta .tipo { border-color: rgb(220 38 38 / 0.45); }
+.card_media .tema, .card_media .tipo { border-color: rgb(234 179 8 / 0.45); }
+.card_baixa .tema, .card_baixa .tipo { border-color: rgb(34 197 94 / 0.45); }
+.card_alta .tema:hover { border-color: var(--signal-red); }
+.card_media .tema:hover { border-color: var(--signal-yellow); }
+.card_baixa .tema:hover { border-color: var(--radar-green); }

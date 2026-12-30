@@ -2,7 +2,7 @@ import React, {useMemo, useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import ChamadaRadar from '@site/src/components/ChamadaRadar';
-import {Icon, MissionBadge, SectionBanner, SignalLegend} from '@site/src/components/identidade';
+import {Icon, MissionBadge, SignalLegend} from '@site/src/components/identidade';
 import styles from './styles.module.css';
 
 /**
@@ -133,6 +133,60 @@ function Contagens({dia, en = false}: {dia: RadarDiaResumo; en?: boolean}): Reac
   );
 }
 
+
+/** Tela de radar da edição mais recente: varredura animada, anéis por
+ * faixa (alvos no centro, reconhecimento no meio, terreno na borda) e
+ * um blip por item real da edição. Posições determinísticas por hash. */
+function hash01(n: number): number {
+  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+function RadarScope({dia, en}: {dia: RadarDiaResumo; en: boolean}): ReactNode {
+  const faixas = [
+    {classe: 'alta', total: dia.vermelhos, rMin: 12, rMax: 38, rotulo: en ? 'apply now' : 'aplicar agora'},
+    {classe: 'media', total: dia.amarelos, rMin: 44, rMax: 68, rotulo: en ? 'study next' : 'estudar em seguida'},
+    {classe: 'baixa', total: dia.verdes, rMin: 74, rMax: 94, rotulo: en ? 'context' : 'contexto'},
+  ];
+  const blips: ReactNode[] = [];
+  let seed = 1;
+  for (const f of faixas) {
+    for (let i = 0; i < f.total; i++) {
+      const ang = hash01(seed) * Math.PI * 2;
+      const r = f.rMin + hash01(seed + 500) * (f.rMax - f.rMin);
+      const cx = 100 + Math.cos(ang) * r;
+      const cy = 100 + Math.sin(ang) * r;
+      blips.push(
+        <circle key={`${f.classe}-${i}`} cx={cx.toFixed(1)} cy={cy.toFixed(1)} r={f.classe === 'alta' ? 2.6 : 2} className={`${styles.blip} ${styles[`blip_${f.classe}`]}`} />,
+      );
+      seed++;
+    }
+  }
+  const descricao = faixas.map((f) => `${f.total} ${f.rotulo}`).join(', ');
+  return (
+    <figure className={styles.scope} role="img" aria-label={`${en ? 'Radar screen of the latest edition' : 'Tela de radar da edição mais recente'}: ${descricao}`}>
+      <svg viewBox="0 0 200 200" className={styles.scopeSvg} aria-hidden="true">
+        <circle cx="100" cy="100" r="96" className={styles.anel} />
+        <circle cx="100" cy="100" r="72" className={styles.anel} />
+        <circle cx="100" cy="100" r="48" className={styles.anel} />
+        <circle cx="100" cy="100" r="24" className={styles.anel} />
+        <line x1="100" y1="4" x2="100" y2="196" className={styles.grade} />
+        <line x1="4" y1="100" x2="196" y2="100" className={styles.grade} />
+        <line x1="32" y1="32" x2="168" y2="168" className={styles.grade} />
+        <line x1="168" y1="32" x2="32" y2="168" className={styles.grade} />
+        {blips}
+        <circle cx="100" cy="100" r="3" className={styles.centro} />
+      </svg>
+      <span className={styles.sweep} aria-hidden="true" />
+      <figcaption className={styles.scopeLegenda}>
+        <span><Icon name="alvo" size={14} /> {dia.vermelhos} {en ? 'targets' : 'alvos'}</span>
+        <span><Icon name="reconhecimento" size={14} /> {dia.amarelos} {en ? 'recon' : 'reconhecimento'}</span>
+        <span><Icon name="terreno" size={14} /> {dia.verdes} {en ? 'terrain' : 'terreno'}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
 export default function RadarIndice({
   dias,
 }: {
@@ -162,7 +216,7 @@ export default function RadarIndice({
       const {ano, mes} = partes(d.data);
       const chave = `${ano}-${String(mes).padStart(2, '0')}`;
       if (!vistos.has(chave)) {
-        vistos.set(chave, en ? `${MONTHS[mes - 1]} ${ano}` : `${MESES[mes - 1]} de ${ano}`);
+        vistos.set(chave, en ? `${MONTHS[mes - 1]} ${ano}` : `${MESES[mes - 1][0].toUpperCase()}${MESES[mes - 1].slice(1)} de ${ano}`);
       }
     }
     return [...vistos.entries()].map(([chave, rotulo]) => ({chave, rotulo}));
@@ -177,7 +231,7 @@ export default function RadarIndice({
     const mapa = new Map<string, RadarDiaResumo[]>();
     for (const d of visiveis) {
       const {ano, mes} = partes(d.data);
-      const rotulo = en ? `${MONTHS[mes - 1]} ${ano}` : `${MESES[mes - 1]} de ${ano}`;
+      const rotulo = en ? `${MONTHS[mes - 1]} ${ano}` : `${MESES[mes - 1][0].toUpperCase()}${MESES[mes - 1].slice(1)} de ${ano}`;
       if (!mapa.has(rotulo)) mapa.set(rotulo, []);
       mapa.get(rotulo)!.push(d);
     }
@@ -195,14 +249,8 @@ export default function RadarIndice({
           <a href="/radar/">Open the original pt-BR index</a>.
         </p>
       ) : null}
-      <div style={{marginBottom: '1rem'}}>
-        <SectionBanner
-          src="/img/radar-banner.jpg"
-        alt={en ? 'Josemalyson in dark pixel art typing at his laptop with coffee, radar sweep on screen' : 'Josemalyson em pixel art escura digitando no laptop com café, varredura de radar na tela'}
-          eager
-        />
-      </div>
       <header className={styles.hero}>
+        <div className={styles.heroMain}>
         <MissionBadge>{en ? 'Daily mission · AI Radar' : 'Missão diária · Radar de IA'}</MissionBadge>
         <p className={styles.heroTexto}>
           {en ? 'Daily curation of AI, engineering, and platform topics — only what is worth studying, with source and original link. Content in Portuguese.' : 'Curadoria diária de IA, engenharia e plataforma — só o que vale estudar, com fonte e link original.'}
@@ -231,6 +279,8 @@ export default function RadarIndice({
           </div>
         </dl>
         <SignalLegend en={en} compact />
+        </div>
+        {recente ? <RadarScope dia={recente} en={en} /> : null}
       </header>
 
       <ChamadaRadar origem="radar-indice" en={en} />
