@@ -2,6 +2,7 @@ import React, {useEffect, type ReactNode} from 'react';
 import AvatarLoading from '@site/src/components/AvatarLoading';
 import VoltarAoTopo from '@site/src/components/VoltarAoTopo';
 import ProgressoLeitura from '@site/src/components/ProgressoLeitura';
+import SalvarParaDepois from '@site/src/components/SalvarParaDepois';
 import {criarCoalescedor} from '@site/src/components/ProgressoLeitura/logica.mjs';
 
 /**
@@ -99,6 +100,7 @@ export default function Root({children}: {children: ReactNode}): ReactNode {
       {children}
       <AvatarLoading />
       <VoltarAoTopo />
+      <SalvarParaDepois />
     </>
   );
 }

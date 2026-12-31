@@ -90,6 +90,11 @@ const FEATURES: Feature[] = [
     pt: {name: 'Progresso de leitura', what: 'Uma barra fina no topo mostra quanto da página você já leu e quanto falta, em qualquer página do site.', steps: ['Abra uma edição do Radar ou um guia.', 'Role a página e veja a barra verde no topo avançar.', 'No fim da página, a barra chega a 100%.'], cta: 'Testar na edição mais recente'},
     en: {name: 'Reading progress', what: 'A thin bar at the top shows how much of the page you have read and how much is left, on every page of the site.', steps: ['Open a Radar edition or a guide.', 'Scroll and watch the green bar at the top advance.', 'At the end of the page, the bar reaches 100%.'], cta: 'Try it in the latest edition'},
   },
+  {
+    icon: 'sinal', href: '/radar/', latestEdition: true,
+    pt: {name: 'Salvar para ler depois', what: 'Guarda qualquer página do site no seu aparelho para voltar nela quando tiver tempo, sem conta e sem cadastro.', steps: ['Abra a edição, artigo ou guia que quer guardar.', 'Toque no marcador no canto inferior esquerdo e em “Salvar esta página”.', 'Quando voltar, toque no marcador e abra o salvo.'], cta: 'Salvar a edição mais recente'},
+    en: {name: 'Save for later', what: 'Keeps any page of the site on your device so you can come back when you have time, with no account and no sign-up.', steps: ['Open the edition, article, or guide you want to keep.', 'Tap the bookmark at the bottom left and choose “Save this page”.', 'When you return, tap the bookmark and open the saved page.'], cta: 'Save the latest edition'},
+  },
 ];
 
 export default function Funcionalidades(): React.ReactElement {
