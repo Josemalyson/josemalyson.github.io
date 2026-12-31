@@ -1,11 +1,12 @@
 /* A arte é o palco; o radar ocupa o monitor desenhado (medidas em % da arte). */
-.vivo { display: contents; }
 .cena {
-  grid-column: 1 / -1; position: relative; overflow: hidden; line-height: 0;
+  grid-column: 1 / -1; display: block; position: relative; overflow: hidden; line-height: 0;
   border: 1px solid var(--hairline); border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-card); text-decoration: none;
 }
 .cena img { width: 100%; height: auto; }
+.cena:hover { border-color: var(--hairline-strong); }
+.cena:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .tela {
   position: absolute; left: 67.2%; top: 27.3%; width: 16.2%; height: 44.6%;
   transform: translate(-50%, -50%); container-type: inline-size;
@@ -30,7 +31,7 @@
 }
 .blip {
   position: absolute; width: 12cqw; height: 12cqw; margin: -6cqw; padding: 0;
-  border: 0; background: none; cursor: crosshair; animation: acender 6s linear infinite;
+  border: 0; background: none; animation: acender 6s linear infinite;
 }
 .blip::before {
   content: ''; position: absolute; inset: 30%; border-radius: 50%;
@@ -47,31 +48,6 @@
 .mira::before, .mira::after { content: ''; position: absolute; background: #eef5f055; }
 .mira::before { left: 50%; top: -600px; width: 1px; height: 1236px; }
 .mira::after { top: 50%; left: -600px; height: 1px; width: 1236px; }
-.ficha {
-  grid-column: 1 / -1; min-height: 9.5rem; padding: var(--space-3); border: 1px solid var(--hairline);
-  border-left: 3px solid var(--hairline-strong);
-  border-radius: var(--radius-lg); background: var(--surface);
-  box-shadow: var(--shadow-card);
-}
-.ficha.vermelho { border-left-color: var(--priority-alta); }
-.ficha.amarelo { border-left-color: var(--priority-media); }
-.ficha.verde { border-left-color: var(--priority-baixa); }
-@media (min-width: 997px) { .ficha { grid-column: 2; grid-row: 2; } }
-.ficha p { margin: 0 0 var(--space-1); }
-.faixa { font-size: 0.8rem; font-weight: 600; }
-.ficha .faixa.vermelho { color: var(--priority-alta); }
-.ficha .faixa.amarelo { color: var(--priority-media); }
-.ficha .faixa.verde { color: var(--priority-baixa); }
-:global(html[data-theme='light']) .ficha .faixa { color: var(--ink); }
-.titulo { color: var(--ink); font-weight: 600; line-height: 1.35; }
-.acoes { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
-.navAlvos { display: inline-flex; gap: var(--space-1); }
-.acoes a { display: inline-flex; align-items: center; min-height: 44px; }
-.acoes button:focus-visible, .acoes a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.acoes button {
-  min-height: 44px; padding: 0 1rem; cursor: pointer; font: inherit; color: var(--ink);
-  background: var(--surface-2); border: 1px solid var(--hairline-strong); border-radius: var(--radius-md);
-}
 @keyframes girar { to { transform: rotate(1turn); } }
 @keyframes acender { 0% { filter: brightness(2.2); transform: scale(1.6); } 25%, 100% { filter: none; transform: none; opacity: 0.75; } }
 @media (prefers-reduced-motion: reduce) {

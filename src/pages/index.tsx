@@ -3,6 +3,7 @@ import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
+import {usePluginData} from '@docusaurus/useGlobalData';
 import Head from '@docusaurus/Head';
 import {
   areas,
@@ -48,6 +49,8 @@ export default function Home(): ReactNode {
   const en = locale === 'en';
   // projetos públicos exibidos aqui (lista curta, sem inventário completo)
   const publicProjects = projects.filter((p) => p.name === 'custom-skills');
+  const ultimoRadar = usePluginData('ultimo-radar') as {data?: string} | undefined;
+  const edicaoDoDia = ultimoRadar?.data ? `/radar/${ultimoRadar.data}/` : '/radar/';
 
   return (
     <Layout
@@ -103,7 +106,7 @@ export default function Home(): ReactNode {
                 : 'Construo e opero sistemas corporativos e publico aqui o que estudo: um Radar diário das fontes que realmente leio, tutoriais com versão, trilhas executáveis e vídeos selecionados. Sem resumo sem link de fonte.'}
             </p>
             <div className={styles.actions}>
-              <Link className={styles.primary} to="/radar/">
+              <Link className={styles.primary} to={edicaoDoDia}>
                 {en ? "Today's Radar" : 'Radar de hoje'}
               </Link>
               <Link className={styles.textAction} to="/videos/">
@@ -130,7 +133,7 @@ export default function Home(): ReactNode {
             <SectionCard
               icon="radar"
               featured
-              to="/radar/"
+              to={edicaoDoDia}
               img="/img/radar-card-banner.svg"
               alt={en ? 'Dark pixel art radar sweep with signal dots' : 'Varredura de radar em pixel art escura com sinais'}
               title="Radar"
