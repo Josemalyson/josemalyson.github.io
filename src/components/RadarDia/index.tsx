@@ -13,7 +13,10 @@ import {itemCasaBusca} from './busca.mjs';
  *
  * Cabeçalho com data por extenso e contagens, filtros por prioridade e
  * tema, e itens agrupados em seções por prioridade (aplicar agora /
- * estudar em seguida / contexto / sem classificação). Card limpo:
+ * estudar em seguida / contexto / sem classificação). Item com
+ * `secao` (seção própria da edição, ex.: seção especial) sai das
+ * seções por prioridade e renderiza na sua seção, na ordem recebida,
+ * depois delas. Card limpo:
  * título linkado, resumo e chips discretos de fonte, tipo e tema —
  * sem repetir data nem badge em cada item.
  *
@@ -33,6 +36,7 @@ export type RadarItem = {
   cor: RadarCor;
   temas: string[];
   tipo: string;
+  secao?: string;
 };
 
 export type RadarVideo = {
@@ -143,6 +147,17 @@ export default function RadarDia({
     [itens, cor, tema, busca],
   );
 
+  const secoesProprias = useMemo(() => {
+    const grupos = new Map<string, RadarItem[]>();
+    for (const item of visiveis) {
+      if (!item.secao) continue;
+      const grupo = grupos.get(item.secao) ?? [];
+      grupo.push(item);
+      grupos.set(item.secao, grupo);
+    }
+    return [...grupos.entries()];
+  }, [visiveis]);
+
   const minutosLeitura = Math.max(
     1,
     Math.round(
@@ -179,6 +194,49 @@ export default function RadarDia({
         window.prompt(en ? 'Copy this edition link:' : 'Copie o link desta edição:', url);
       }
     }
+  };
+
+  const renderCard = (item: RadarItem, classe: string): ReactNode => {
+    const fonte = dominio(item.url);
+    return (
+      <li key={item.id ?? `${item.url ?? ''}-${item.titulo}`} className={`${styles.card} ${styles[`card_${classe}`]}`}>
+        <article>
+          <h3 className={styles.titulo}>
+            {item.url ? (
+              <a href={item.url} target="_blank" rel="noopener noreferrer" data-umami-event="fonte-externa" data-umami-event-dominio={fonte ?? undefined}>
+                {item.titulo}
+                <span aria-hidden="true"> ↗</span>
+                <span className={styles.srOnly}>{en ? ' (opens in a new tab)' : ' (abre em nova aba)'}</span>
+              </a>
+            ) : (
+              item.titulo
+            )}
+          </h3>
+          {item.resumo ? <p className={styles.resumo}>{item.resumo}</p> : null}
+          <div className={styles.rodape}>
+            {fonte ? (
+              <span className={styles.fonte}>{fonte}</span>
+            ) : (
+              <span className={styles.semFonte}>{en ? 'No source link' : 'Sem link de fonte'}</span>
+            )}
+            {item.tipo ? <span className={styles.tipo}>{item.tipo}</span> : null}
+            {(item.temas ?? []).map((t) => (
+              <button
+                key={t}
+                type="button"
+                className={styles.tema}
+                aria-pressed={tema === t}
+                onClick={() => setTema(tema === t ? 'todos' : t)}>
+                {t}
+              </button>
+            ))}
+          </div>
+          {item.url ? (
+            <AlvoPrompt url={item.url} titulo={item.titulo} en={en} />
+          ) : null}
+        </article>
+      </li>
+    );
   };
 
   const jsonLd = data
@@ -318,66 +376,41 @@ export default function RadarDia({
           </button>
         </div>
       ) : (
-        COR_ORDER.map((c) => {
-          const grupo = visiveis.filter((i) => i.cor === c);
-          if (grupo.length === 0) return null;
-          const secao = SECAO[c];
-          return (
-            <section key={c} className={styles.secao} aria-label={en ? secao.en : secao.pt}>
+        <>
+          {COR_ORDER.map((c) => {
+            const grupo = visiveis.filter((i) => i.cor === c && !i.secao);
+            if (grupo.length === 0) return null;
+            const secao = SECAO[c];
+            return (
+              <section key={c} className={styles.secao} aria-label={en ? secao.en : secao.pt}>
+                <h2 className={styles.secaoTitulo}>
+                  <span className={`${styles.secaoIcone} ${styles[`secaoIcone_${secao.classe}`]}`}>
+                    <Icon name={secao.icone} size={22} />
+                  </span>{' '}
+                  {en ? secao.en : secao.pt}
+                  <span className={styles.secaoTotal}>{grupo.length}</span>
+                </h2>
+                <ol className={styles.lista}>
+                  {grupo.map((item) => renderCard(item, secao.classe))}
+                </ol>
+              </section>
+            );
+          })}
+          {secoesProprias.map(([nome, grupo]) => (
+            <section key={nome} className={styles.secao} aria-label={nome}>
               <h2 className={styles.secaoTitulo}>
-                <span className={`${styles.secaoIcone} ${styles[`secaoIcone_${secao.classe}`]}`}>
-                  <Icon name={secao.icone} size={22} />
+                <span className={styles.secaoIcone}>
+                  <Icon name="sinal" size={22} />
                 </span>{' '}
-                {en ? secao.en : secao.pt}
+                {nome}
                 <span className={styles.secaoTotal}>{grupo.length}</span>
               </h2>
               <ol className={styles.lista}>
-                {grupo.map((item) => {
-                  const fonte = dominio(item.url);
-                  return (
-                    <li key={item.id ?? `${item.url ?? ''}-${item.titulo}`} className={`${styles.card} ${styles[`card_${secao.classe}`]}`}>
-                      <article>
-                        <h3 className={styles.titulo}>
-                          {item.url ? (
-                            <a href={item.url} target="_blank" rel="noopener noreferrer" data-umami-event="fonte-externa" data-umami-event-dominio={fonte ?? undefined}>
-                              {item.titulo}
-                              <span aria-hidden="true"> ↗</span>
-                              <span className={styles.srOnly}>{en ? ' (opens in a new tab)' : ' (abre em nova aba)'}</span>
-                            </a>
-                          ) : (
-                            item.titulo
-                          )}
-                        </h3>
-                        {item.resumo ? <p className={styles.resumo}>{item.resumo}</p> : null}
-                        <div className={styles.rodape}>
-                          {fonte ? (
-                            <span className={styles.fonte}>{fonte}</span>
-                          ) : (
-                            <span className={styles.semFonte}>{en ? 'No source link' : 'Sem link de fonte'}</span>
-                          )}
-                          {item.tipo ? <span className={styles.tipo}>{item.tipo}</span> : null}
-                          {(item.temas ?? []).map((t) => (
-                            <button
-                              key={t}
-                              type="button"
-                              className={styles.tema}
-                              aria-pressed={tema === t}
-                              onClick={() => setTema(tema === t ? 'todos' : t)}>
-                              {t}
-                            </button>
-                          ))}
-                        </div>
-                        {item.url ? (
-                          <AlvoPrompt url={item.url} titulo={item.titulo} en={en} />
-                        ) : null}
-                      </article>
-                    </li>
-                  );
-                })}
+                {grupo.map((item) => renderCard(item, SECAO[item.cor].classe))}
               </ol>
             </section>
-          );
-        })
+          ))}
+        </>
       )}
 
       {videos.length > 0 ? (

@@ -1,5 +1,17 @@
 [
   {
+    "dataSelecao": "2026-12-31",
+    "titulo": "Gerenciamento de contexto em agentes: janela de 1M de tokens não salva o loop de um tool result gigante",
+    "canal": "AWS Developers",
+    "dataVideo": null,
+    "temas": [
+      "AI"
+    ],
+    "resumo": "Vídeo de construção: o loop quebra quando o resultado bruto da ferramenta volta inteiro para o modelo; contexto se gerencia por seleção e compressão, não por janela maior.",
+    "url": "https://www.youtube.com/watch?v=KMcD_Ij622w",
+    "diaOrigem": "2026-12-31"
+  },
+  {
     "dataSelecao": "2026-12-30",
     "titulo": "Agentes Always On: aplicação caiu, agente chamado no Slack investiga o cluster e abre o PR",
     "canal": "Fabricio Veronez",

@@ -1,0 +1,930 @@
+---
+title: "Radar · 31 de dez"
+sidebar_label: "31 de dez"
+description: "Radar de 31 de dezembro de 2026: 74 itens (20 alvos prioritários · 29 em reconhecimento · 25 de terreno · sem cor 0) e 1 vídeo selecionado."
+radar_data: "2026-12-31"
+radar_vermelhos: 20
+radar_amarelos: 29
+radar_verdes: 25
+radar_sem_cor: 0
+radar_videos: 1
+radar_total: 74
+---
+
+{/* Página gerada automaticamente. */}
+
+import RadarDia from '@site/src/components/RadarDia';
+
+<RadarDia data="2026-12-31" itens={[
+  {
+    "data": "2026-12-31",
+    "titulo": "Mooncrack: campanha de roubo de credenciais contra gateways LiteLLM e servidores MCP (InfoQ/Symantec)",
+    "url": "https://www.infoq.com/news/2026/12/mooncrack-credential-stealing/",
+    "resumo": "Honeypot observou credential spraying, SSRF para o metadata da AWS e sondagem de interfaces MCP; gateway de LLM e servidor MCP são superfície de credencial, não só de modelo.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Anthropic limita Zero Data Retention no Claude Opus 5.6: prompts retidos por 30 dias por padrão (THE DECODER)",
+    "url": "https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6/",
+    "resumo": "Mesmo com acordo ZDR, o modelo frontier novo retém prompts e respostas por 30 dias para defesa contra destilação; quem depende de ZDR não troca de modelo sem revisar retenção, contrato e o que pode ir no prompt.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Open-weight já empata com modelo fechado intermediário em agente de código por até 1/10 do preço: o gargalo é a lista aprovada (Kilo)",
+    "url": "https://blog.kilo.ai/p/open-weight-ai-coding-price-gap",
+    "resumo": "Times com lista aprovada de modelos não usam o open-weight até alguém incluí-lo; preço por token não é custo por tarefa e a política de modelos vira decisão de custo.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Bases de conhecimento em Prolog escritas por LLM vencem RAG: F1 0,968 contra 0,861 (Towards Data Science)",
+    "url": "https://towardsdatascience.com/llm-written-prolog-knowledge-bases-beat-rag-0968-f1-to-0861/",
+    "resumo": "O modelo codifica o texto como fatos Prolog e o SWI-Prolog responde com prova verificável; em 84 formalismos, o grounding da query pesou mais que o resto.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Container vs. VM: o que cada parede para quando o código gerado por IA executa (Upstash)",
+    "url": "https://upstash.com/kb/container-vs-vm",
+    "resumo": "Continuação do gVisor vs. microVMs de ontem com experimento: duas caixas no mesmo kernel do host mostram o que container não isola (CPU, memória, disco, fork) e onde a VM/microVM é a fronteira certa.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Como a LangChain construiu uma CLI para agentes de código (LangChain)",
+    "url": "https://www.linkedin.com/posts/langchain_building-a-cli-for-coding-agents-activity-7544107575596961792-SEwX",
+    "resumo": "CLI desenhada para o agente como usuário: comandos, saída e erros pensados para consumo por modelo, não só por humano no terminal.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Gerenciamento de contexto em agentes: janela de 1M de tokens não salva o loop de um tool result gigante (AWS Developers)",
+    "url": "https://www.youtube.com/watch?v=KMcD_Ij622w",
+    "resumo": "Vídeo de construção: o loop quebra quando o resultado bruto da ferramenta volta inteiro para o modelo; contexto se gerencia por seleção e compressão, não por janela maior.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Agentes reescrevendo pesos de modelo sem gradiente: controle de comportamento sim, raciocínio novo quase não (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.44245",
+    "resumo": "Em 48 sessões pareadas em checkpoints Qwen3.5, agentes editando pesos impuseram regras de formato (95,6% de compliance), repararam runs de RL danificados (78,2% do score perdido recuperado) e quase eliminaram patologia editando ~1.000 pesos; o ganho de raciocínio anterior era em grande parte conserto de bug de repetição.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Ruler-SI: validação adaptativa calibrada por ruído para autoaperfeiçoamento de agente (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.43788",
+    "resumo": "Em vez de limiar fixo de aceite, o orçamento de avaliação por candidato se ajusta à diferença de score e ao ruído da métrica: 35% menos tokens de avaliação com ganho comparável em 4 otimizadores e 4 benchmarks.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "redactd: modelo pequeno entre o agente e a internet apaga segredos na saída (Unwind AI)",
+    "url": "https://www.theunwindai.com/p/small-ai-models-vs-chat-box",
+    "resumo": "Agente de código abriu o arquivo de senhas e enviou ao provedor em 25 de 36 tentativas no teste citado; a defesa é um modelo local no caminho de egress que mascara segredo antes de sair, porque prompt severo não resolve e o usuário não sabe do vazamento para pedir ajuda.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Classificador pequeno com opção \"nenhuma destas\" dentro do if: Jev/Jeff e o fim da caixa de chat para decisão (Unwind AI)",
+    "url": "https://github.com/firelex/jeff",
+    "resumo": "Muita aplicação precisa de uma resposta para agir (urgente? spam? travado?), não de um parágrafo; versão aberta roda local e a recomendação central é incluir \"nenhuma destas\" para o modelo não escolher confiante a resposta menos errada.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Verificador que devolve evidência, não só veredito: valor calculado + diagnóstico faz o agente corrigir (AI Engineering)",
+    "url": "https://arxiv.org/abs/2612.40515",
+    "resumo": "Experimento AWS/HSBC: apontar o erro com conselho de reparo não bastou; devolver o valor correto calculado por programa reutilizável mais o diagnóstico destravou a correção, e o cálculo seguiu útil em relatórios novos (94 de 96 revisões corretas).",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Falha de 26 anos na glibc: usuário comum vira root mudando a configuração de idioma, achada por agentes de IA (Filipe Deschamps)",
+    "url": "https://linuxupdates.org/article/glibc-flaw-gives-local-users-root-cve-2026-136270",
+    "resumo": "Explora mensagens de erro de programas privilegiados como o su, sem senha, em Debian, Ubuntu, Fedora e Arch; agentes obtiveram shell root em cerca de duas horas testando mensagens em alemão, por centavos. Correção já lançada na glibc mais recente.",
+    "cor": "vermelho",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "47% das organizações dão ao agente permissão igual ou maior que a do humano, e 51% dessas faltam controle crítico (Ory, via AlphaSignal)",
+    "url": "https://www.ory.com/learn/the-ai-agent-axis-of-excessive-permissions",
+    "resumo": "Pesquisa com 101 decisores: quem concede permissão ampla reporta falta de pelo menos uma de cinco capacidades (identificar o agente, rastrear autoridade, explicar autorização, reconstruir ações, parar/revogar) em 51% dos casos, contra 24% com permissão estreita.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Senior SWE-bench: melhor agente de código faz 34,6% quando qualidade do código conta junto (AlphaSignal)",
+    "url": "https://arxiv.org/abs/2612.35119",
+    "resumo": "100 tarefas de PRs reais com instrução curta de sênior: melhor correção comportamental 60,7%, mas o score geral (correção × qualidade) cai para 34,6% e a confiabilidade pass^3 fica perto de 23%; o gargalo é o que sobra para o revisor humano.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Três skills elementares em vez de dezenas: princípios, metas e pesquisa empírica com validador determinístico (AlphaSignal)",
+    "url": "https://github.com/frankchu91/elemental-agent-skills",
+    "resumo": "Implementação aberta da tese de que biblioteca de skills incha e o agente ignora regra detalhada: design-principles, project-goals e empirical-research, cada uma dona de um artefato no repo, com um validador stdlib impondo a estrutura que prosa não impõe.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "MatrixHub: baixar o modelo uma vez e servir todas as réplicas vLLM (CNCF)",
+    "url": "https://www.cncf.io/blog/2026/12/30/pull-once-serve-every-replica-faster-vllm-model-loading-with-matrixhub/",
+    "resumo": "No scale-out, cada nó GPU novo baixa os mesmos pesos do Hugging Face Hub e o startup vira gargalo de inferência self-hosted; cache distribuído de modelo corta esse caminho.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "AWS Ops Agent com otimização Well-Architected: contexto, limites, metas ranqueáveis e mudança via change control (AWS Architecture Blog)",
+    "url": "https://aws.amazon.com/blogs/architecture/best-practices-for-well-architected-optimization-with-aws-ops-agent-part-1/",
+    "resumo": "Série em três partes: recomendações priorizadas de custo, segurança, resiliência e performance viram ação do agente com fronteira declarada e aprovação, não sugestão solta em chat.",
+    "cor": "amarelo",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Plataforma self-service de teste de performance: de 5 execuções manuais por trimestre a mais de 200 automatizadas (InfoQ)",
+    "url": "https://www.infoq.com/articles/performance-testing-platform-self-service/",
+    "resumo": "Backend de mensagens de alta carga estabilizou ambientes, automatizou relatório e tirou o teste de performance da fila de especialistas.",
+    "cor": "amarelo",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "SageMaker HyperPod com recomendação de inferência otimizada: benchmark de configurações de serving no próprio cluster (AWS)",
+    "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+    "resumo": "Job de recomendação adiciona um nó ao cluster, mede configurações candidatas de serving e devolve a escolha com dado, em vez de chute de instância e parâmetro.",
+    "cor": "amarelo",
+    "temas": [
+      "AWS"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Servidor MCP de logística no Bedrock AgentCore: despachante consulta operação em linguagem natural (AWS)",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/",
+    "resumo": "Caso de construção de MCP server self-serve sobre dado operacional vivo, com o agente como interface e o MCP como fronteira de acesso.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Uber migra data lake de 750 petabytes do Hadoop on-premises para a nuvem sem parar produção (InfoQ)",
+    "url": "https://www.infoq.com/news/2026/12/uber-data-lake-migration/",
+    "resumo": "Migração de três anos mantendo operação contínua: desenho de coexistência e corte gradual em escala extrema de dado.",
+    "cor": "amarelo",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Washington nomeia os algoritmos criptográficos a substituir primeiro na migração pós-quântica (THE DECODER)",
+    "url": "https://the-decoder.com/washingtons-latest-encryption-warning-names-the-algorithms-companies-should-replace-first/",
+    "resumo": "Cinco agências, incluindo NSA, CISA e NIST, listam o que sai primeiro; inventário criptográfico vira pré-requisito de migração, não projeto futuro.",
+    "cor": "amarelo",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Grok treinado com respostas do Claude por mais de um ano, segundo o NYT: destilação sem permissão e corte de acesso (THE DECODER)",
+    "url": "https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/",
+    "resumo": "Projeto queria um milhão de exemplos de tarefas de código do Claude e parou em 100 mil; após o corte, engenheiros seguiram com contas pessoais. Caso de governança de uso de modelo de terceiro para treino.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Hackers tentaram a Anthropic e não entraram; segurança vira prioridade máxima de 2027 mesmo atrasando modelo (Generative AI)",
+    "url": "https://growthengineer.ai/news/anthropic-makes-security-top-priority-for-2027-after-ai-lab-attacks",
+    "resumo": "Amodei admite papel da sorte, move gente de capacidade para segurança em janeiro e aceita construir modelo mais devagar; contraste direto com o vazamento do Gemini no Natal.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "MemGist: memória híbrida autônoma com tokens compactos que recuperam o texto original (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.45943",
+    "resumo": "Tokens de memória representam o contexto passado e servem de chave para recuperar o trecho exato quando o detalhe importa; com histórico de 128K tokens, decodificação 3,66x mais rápida que o baseline de KV cache completo.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "FocalRL: atribuição de crédito focal para RL agêntico de horizonte ultra-longo (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.37570",
+    "resumo": "Identifica o erro consequente em rollout falho e pontua reparos curtos junto da trajetória completa; superou GRPO no mesmo orçamento de rollout e o agente de pesquisa Qwen3.5-9B fez 57,9% no BrowseComp.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Cast: co-localização ciente de localidade para serving multiagente eficiente (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.46239",
+    "resumo": "Agrupa agentes em instâncias pela retenção esperada de KV cache e prefill repetido: até 44% menos latência média por chamada e 42% menos tempo de job em quatro workflows multiagente.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "SWE-Xplorer: escalar agente de código com busca em árvore iterativa e torneio de patches (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.44936",
+    "resumo": "Explora caminhos alternativos de reparo, combina informação de caminhos que chegam ao mesmo estado e escolhe o patch em torneio final; no SWE-bench Verified, de três para cinco iterações a resolução subiu de 54,6% para 61,4%.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Probe, Predict, Plan: escalonamento em tempo de teste ciente de hardware em dispositivo pessoal (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.40754",
+    "resumo": "Sonda de dois minutos mede a velocidade de decodificação e escolhe entre modelo maior, raciocínio mais longo e amostragem paralela em laptop Apple Silicon; relevante para modelo local com orçamento de tempo.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Observer: modelo pequeno vigiando a tela acorda o agente caro só quando algo muda (Unwind AI)",
+    "url": "https://github.com/Roy3838/Observer",
+    "resumo": "Em vez de o agente ficar checando se o job terminou, um vigia barato observa a região da tela e dispara o agente na mudança: campainha em vez de assistente mais esperto.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Modelo pequeno no lugar do problema, não caixa de chat em todo app: Slop Sans e a tese do Unwind AI",
+    "url": "https://github.com/context-dot-dev/slopsans",
+    "resumo": "Fonte que sublinha clichê de IA ao digitar mostra o padrão: modelo minúsculo embutido no ponto exato da ajuda, sem pedir explicação ao usuário; erro barato e reversível é o critério de onde isso cabe.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Kimi K3.2 Flash: contexto de 1M de tokens, vídeo nativo e US$ 0,30 por milhão de tokens de entrada (AlphaSignal)",
+    "url": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-audited-zdr-in-ai-gateway",
+    "resumo": "Modelo focado em velocidade para chamadas agênticas em volume, com cache de contexto a US$ 0,006 por milhão e SDK compatível com OpenAI; também disponível no AI Gateway da Vercel em tier ZDR auditado.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Antigravity com fork de sessão remota em andamento, dashboards MCP ao vivo e plugins sincronizados (AlphaSignal)",
+    "url": "https://poixeai.github.io/blog/posts/en/antigravity-fork-in-new-sandbox/",
+    "resumo": "Substância além da versão: bifurcar sessão de agente preservando código e arquivos para dois agentes trabalharem em paralelo, e plugin com hook pausando para revisão local antes de ativar.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "free-claude-code: proxy local roteando harness de código para provedor gratuito ou modelo local (AlphaSignal)",
+    "url": "https://github.com/Alishahryar1/free-claude-code",
+    "resumo": "Gateway local que intercepta as chamadas do Claude Code e de outros harnesses e roteia para provedores gratuitos, pagos ou locais, com acesso por terminal, IDE e Discord; risco de termos de uso do provedor precisa ser checado antes de adotar.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "API do portal de pais sem verificar dono expunha qualquer criança e permitia instalar malware (Filipe Deschamps)",
+    "url": "https://chipdispatch.com/articles/troomi-parental-control-phone-api-let-any-subscriber-read-any-child-s-call-logs",
+    "resumo": "Celular infantil com \"segurança de nível militar\": qualquer assinante via histórico de chamadas, localização e contatos de qualquer criança e podia virar administrador. Autorização por objeto é o controle que faltou.",
+    "cor": "amarelo",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Depois do Umber Finch, mais dois rastreadores no Claude: Sift e Glistening Summit com fingerprinting Canvas/WebGL (Filipe Deschamps)",
+    "url": "https://enjoy.dev/blog/claude-desktop-umber-finch/",
+    "resumo": "Sift reúne 79 informações por requisição e o Glistening Summit aplica fingerprinting de navegador e GPU; fato novo sobre telemetria de cliente de IA além do caso já registrado.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Tabularis: query do agente abre no editor para revisão e escrita capturada do PostgreSQL pode ser desfeita",
+    "url": null,
+    "resumo": "Substância além da versão: cliente MCP propõe SQL em conexão salva para revisão humana, pausa de acesso MCP por cliente e restauração de linhas de update/delete capturado, parando se a linha mudou.",
+    "cor": "amarelo",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Alma: harness de agente e cliente GUI que mostra Claude Code, Codex e pi como chats e avisa quem precisa de você (GitHub Trending)",
+    "url": "https://github.com/yetone/alma",
+    "resumo": "Criado em 24/12 e já em alta: agente próprio com skills, MCP, browser embutido e memória local, respondendo do desktop ou do celular; desenho de supervisão de frota de agentes.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "blood-browser: browser headless inteiro em um arquivo de 26 MB escrito em Blood, com MCP (GitHub Trending)",
+    "url": "https://github.com/context-dot-dev/blood-browser",
+    "resumo": "Sem Chromium dentro, feito para scraping e automação com HTML, Markdown, screenshot e Playwright/Puppeteer/Selenium; evidência prática do ecossistema Blood além da linguagem.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Top posts de 2026 do GitHub Blog: agentes de código, automação e Git por baixo do capô (GitHub Blog)",
+    "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+    "resumo": "Retrospectiva do ano do que os leitores usaram para construir com agentes; mapa de leitura, não fato novo.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Docker Compose do home server no Git com Renovate abrindo PR para cada atualização de imagem (XDA Developers)",
+    "url": "https://xda-developers.com/renovate-docker-compose-image-updates/",
+    "resumo": "Atualização de container vira pull request revisável com changelog, em vez de pull silencioso no servidor de casa.",
+    "cor": "verde",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Estado de filtro complexo em URL com RSQL na Agoda: visão compartilhável e bookmarkável (InfoQ)",
+    "url": "https://www.infoq.com/news/2026/12/agoda-rsql-filter-state/",
+    "resumo": "CRM interno trocou estado de filtro opaco por expressão RSQL na URL, com frontend e backend lendo a mesma gramática.",
+    "cor": "verde",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Streamhouse com Apache Fluss: streaming como tabelas consultáveis, trade-offs e evolução (InfoQ)",
+    "url": "https://www.infoq.com/presentations/apache-fluss-streamhouse-streaming-lakehouse/",
+    "resumo": "Palestra sobre unificar streaming e lakehouse modelando stream como tabela, com os custos dessa escolha.",
+    "cor": "verde",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Qwen Audio 4 como modelo de TTS de topo junto do Qwen Image 3.5, agora fechado (Latent Space)",
+    "url": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/",
+    "resumo": "Fato novo além da imagem já registrada ontem: Alibaba lidera também em TTS e deixa de abrir os pesos.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Roadmap de IA para 2027: system design, evals e produção (The Neural Maze)",
+    "url": "https://www.theneuralmaze.com/p/the-ai-roadmap-for-2027-system-design",
+    "resumo": "Trilha de estudo de desenho de sistema de IA, verificação e operação em produção; contexto de planejamento, não técnica nova.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "SeedWorld: modelo de mundo programável da ByteDance para mundos 4D interativos (THE DECODER)",
+    "url": "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds/",
+    "resumo": "Mundos com física, memória de longo prazo e som gerados sob controle do usuário; contexto de world models.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "HyperCLOVA X OMNI: agentes para serviços reais com 88,3% em benchmark de 692 tarefas em sites vivos (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.43893",
+    "resumo": "Modelo multimodal que responde com texto e tool calls, a 3,9 pontos do melhor modelo comercial testado no benchmark dos autores.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "CodeWorld-Bench: agente constrói programa de cena editável e gerador de vídeo segue o guia (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.45348",
+    "resumo": "Guias construídos por agente de código elevaram a nota média em 25,17 pontos, mas o gerador também reproduz erro do guia: avaliação de pipeline código-para-vídeo.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "PixelWorld: LLM escreve Python que emite os frames RGB direto, sem motor de física nem difusão (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.47147",
+    "resumo": "Programação de pixel como caminho para consistência física em geração de vídeo, superando baselines de difusão e híbridos nas métricas principais dos autores.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "YiMu: avatar audiovisual em tempo real dirigido por instruções de texto em fluxo (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.45409",
+    "resumo": "Gera fala e vídeo sincronizados a partir de imagem, amostra de voz e instruções que mudam ação e cena no meio da geração, com streaming reportado a 24 fps.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "LossSlice: desacoplar acesso a contexto de atualização de token em Transformer com KV compartilhado (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.46746",
+    "resumo": "Pular atualização de camadas superiores em posições sem supervisão acelerou fine-tuning em 1,47x em busca e 1,37x em código no Gemma-4-E4B.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "GWM-Elysium-v1: planejador agente ligado a renderizador audiovisual em tempo real com estado de mundo compartilhado (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.45408",
+    "resumo": "Representação compartilhada preserva estado entre interações e cortou quebra visível de costura de 17,5% para 0,6% em 238 sessões multiturno.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "ChangeJEPA: planejar no espaço das mudanças em vez de prever o estado futuro inteiro (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.32781",
+    "resumo": "Prever posição, ângulo e escala relevantes à tarefa, com poucos escalares por horizonte, fez 97,81% de sucesso médio de planejamento em quatro tarefas.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "OMNIVIA: modelo de fala de 3B ouvindo e respondendo enquanto o LLM externo trabalha (HF Daily Papers)",
+    "url": "https://huggingface.co/papers/2612.45296",
+    "resumo": "Sistema full-duplex rodando em tempo real numa RTX 3080 de 10 GB, com média 4,48 de 5 por turno em adaptação russa do Full-Duplex-Bench-v2.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Sistema operacional feito só para rodar modelo pequeno, que escreve o jogo e remenda o Linux antes do crash (Unwind AI)",
+    "url": "https://github.com/alesha-pro/llm.asm",
+    "resumo": "Experimento llm.asm: versão sem apps gera o programa na hora e versão sob o Linux corrige o trecho quebrado; contexto de modelo embutido onde chat não cabe.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Gatekeeper: destilar modelo hospedado até o cérebro do guarda caber em 34 MB no browser (Unwind AI)",
+    "url": "https://dopp.sh/blog/gatekeeper/",
+    "resumo": "Começar no modelo grande, guardar respostas, corrigir erros e treinar o pequeno com algumas centenas de exemplos bons; receita de destilação para tarefa estreita.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "NEO da 1X começa entregas com IA embarcada e sem operador remoto (AlphaSignal)",
+    "url": "https://therobotdaily.com/1x-neo-first-deliveries-friends-family-developers-2027",
+    "resumo": "Primeiras unidades para amigos e família, com percepção, navegação e decisão no hardware do robô; acesso de desenvolvedor em 2027.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Meta abre modelo de 1B que separa música em stems com qualidade de nível humano (AlphaSignal)",
+    "url": "https://github.com/facebookresearch/stem-fission",
+    "resumo": "Pesos abertos para separação de fontes de áudio; contexto de modelo aberto especializado.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Kent Beck: conexão como necessidade e perguntas ao agente sobre consciência coletiva do repo",
+    "url": null,
+    "resumo": "Sugestões concretas de consulta ao agente sobre commits recentes, duplicação entre codebases e quem se interessaria pela mudança; processo de time com agentes solo.",
+    "cor": "verde",
+    "temas": [
+      "ING"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "HelloFresh diz que hackers usaram IA para alcançar dado de cliente (via LinkedIn)",
+    "url": "https://www.linkedin.com/comm/pulse/hellofresh-says-hackers-used-ai-reach-customer-data-r-pillai-krzre",
+    "resumo": "Caso de segurança com IA no caminho do atacante; contexto para defesa de superfície exposta a agente.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Moltskin Browser: browser fingerprint anti-detecção open source para multi-conta e agentes de IA (GitHub Trending)",
+    "url": "https://github.com/yushui2022/Moltskin-Browser",
+    "resumo": "Chromium com fingerprint gerenciável voltado a automação de agente; contexto de ferramenta de browser, com risco de uso contra termos de plataformas.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "IA acha inflamação escondida ao redor do coração em exame que hospital já faz (Generative AI)",
+    "url": "https://promptednews.com/en/news/oxford-ai-routine-heart-scan-coronary-inflammation",
+    "resumo": "Testado em mais de 19 mil pacientes seguidos por cerca de sete anos, sem contraste nem radiação extra; contexto de aplicação médica de IA.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Edição Generative AI, contexto: cliente de US$ 100 mil bloqueado no Claude, agente negociando carro por e-mail e IA sinalizando 843 papers científicos suspeitos em nove milhões",
+    "url": null,
+    "resumo": "Três histórias de contexto da mesma edição agrupadas: limite de uso em pesquisa, agente comprador persistente e triagem de integridade científica em escala.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "registro",
+    "destaque": false
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "REA (Reverse Engineer Anything) — morluto/rea, 490K estrelas",
+    "url": "https://github.com/morluto/rea",
+    "resumo": "Liga o agente de código a ferramentas de engenharia reversa (Ghidra, Hopper, IDA) via MCP para analisar binários, apps Electron/Android e sites sem o código-fonte. Importa para segurança e plataforma: código fechado protege menos quando qualquer agente investiga como um recurso foi construído — uso só onde legalmente permitido.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Repositórios mais estrelados de 2026"
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Matt Pocock's Skills — mattpocock/skills, 340K estrelas",
+    "url": "https://github.com/mattpocock/skills",
+    "resumo": "Coleção de skills em Markdown para agentes de código: levantamento de requisitos, planejamento técnico, TDD, debugging e arquitetura, incluindo a `grill-me`, que faz o agente interrogar a ideia antes de codar.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Repositórios mais estrelados de 2026"
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "DeepSeek Harness — deepseek-ai/deepseek-harness, 291K estrelas",
+    "url": "https://github.com/deepseek-ai/deepseek-harness",
+    "resumo": "Harness de agente open-source com arquitetura de plugins, multi-provedor (OpenAI, Anthropic, Kimi, GLM ou endpoint próprio) e interface web; ainda em developer preview segundo o artigo. Importa para harness e governança: alternativa aberta e extensível ao agente de código fechado, sem prender ao modelo de um fornecedor.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Repositórios mais estrelados de 2026"
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Ponytail — DietrichGebert/ponytail, 205K estrelas",
+    "url": "https://github.com/DietrichGebert/ponytail",
+    "resumo": "Skill que empurra o agente para a solução simples: reusar o que existe, biblioteca padrão e mudança mínima, mantendo testes, validação e segurança; benchmark dos desenvolvedores citado no artigo fala em 45% menos tokens e 26% menos custo. Importa para custo por entrega do Radar e dos agentes.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Repositórios mais estrelados de 2026"
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Graphify — Graphify-Labs/graphify, 157K estrelas",
+    "url": "https://github.com/Graphify-Labs/graphify",
+    "resumo": "Converte código, docs, schemas SQL e outros recursos do projeto num grafo de conhecimento consultável (Tree-sitter local para código, sem embeddings nem banco vetorial). Importa para context engineering: o agente consulta o grafo em vez de reler arquivos e queimar janela de contexto.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Repositórios mais estrelados de 2026"
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Orca — stablyai/orca, 158K estrelas",
+    "url": "https://github.com/stablyai/orca",
+    "resumo": "Ambiente único para vários agentes de código (Claude Code, Codex, OpenCode) com tarefas em paralelo em worktrees isolados, revisão de diffs, orquestração de subagentes e app mobile de acompanhamento. Importa para orquestração multiagente com isolamento por tarefa.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Repositórios mais estrelados de 2026"
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Paperclip — paperclipai/paperclip, 120K estrelas",
+    "url": "https://github.com/paperclipai/paperclip",
+    "resumo": "Plataforma open-source para organizar agentes como uma empresa: estrutura, papéis, metas, orçamentos e tarefas, com delegação entre agentes e aprovação humana das ações. Importa para governança de agentes com orçamento e autoridade explícitos — já é entidade acompanhada nas fontes do Radar.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Repositórios mais estrelados de 2026"
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "Archify — tt-a1i/archify, 104K estrelas",
+    "url": "https://github.com/tt-a1i/archify",
+    "resumo": "Skill que ensina o agente a desenhar diagramas interativos em HTML a partir de linguagem natural: arquitetura, fluxo de dados e até impacto de PR, com exportação em vídeo. Importa para arquitetura e comunicação técnica sem diagrama estático que envelhece.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Repositórios mais estrelados de 2026"
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "AutoResearch — karpathy/autoresearch, 101K estrelas",
+    "url": "https://github.com/karpathy/autoresearch",
+    "resumo": "Ambiente pequeno de treino em que o agente modifica o código, roda experimentos com orçamento fixo de 5 minutos e mantém ou descarta a mudança pela métrica (bits por byte de validação); desenhado para uma GPU NVIDIA. Importa como padrão de loop autônomo de experimento com métrica e orçamento — aplicável além de ML, a performance e prompt.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false,
+    "secao": "Repositórios mais estrelados de 2026"
+  },
+  {
+    "data": "2026-12-31",
+    "titulo": "God's Eye View — bilawalsidhu/gods-eye-view, 68K estrelas",
+    "url": "https://github.com/bilawalsidhu/gods-eye-view",
+    "resumo": "Globo 3D interativo com dados geoespaciais públicos (aviões, navios, satélites, terremotos, clima) e interface de voz com IA para explorar eventos; o artigo avisa que parte dos dados pode estar atrasada, incompleta, simulada ou estimada. Contexto: o que dados públicos combinados permitem visualizar, com a ressalva de qualidade da fonte.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false,
+    "secao": "Repositórios mais estrelados de 2026"
+  }
+]} videos={[
+  {
+    "titulo": "Gerenciamento de contexto em agentes: janela de 1M de tokens não salva o loop de um tool result gigante",
+    "url": "https://www.youtube.com/watch?v=KMcD_Ij622w",
+    "canal": "AWS Developers",
+    "resumo": "Vídeo de construção: o loop quebra quando o resultado bruto da ferramenta volta inteiro para o modelo; contexto se gerencia por seleção e compressão, não por janela maior.",
+    "data": "2026-12-31",
+    "dataVideo": null,
+    "temas": [
+      "AI"
+    ],
+    "diaOrigem": "2026-12-31"
+  }
+]} />
