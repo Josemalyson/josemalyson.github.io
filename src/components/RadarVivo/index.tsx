@@ -65,7 +65,7 @@ export default function RadarVivo({en}: {en: boolean}): ReactNode {
         <span className={s.mira} style={{left: `${alvo.x}%`, top: `${alvo.y}%`}} aria-hidden="true" />
       </div>
       </div>
-      <div className={s.ficha} aria-live="polite">
+      <div className={`${s.ficha} ${s[alvo.cor]}`} aria-live="polite">
         <p className={`${s.faixa} ${s[alvo.cor]}`}>
           {FAIXA[alvo.cor][en ? 3 : 2]}, {en ? 'edition of' : 'edição de'} {data.split('-').reverse().join('/')}
         </p>

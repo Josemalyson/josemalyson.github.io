@@ -3,6 +3,7 @@
 .cena {
   grid-column: 1 / -1; position: relative; overflow: hidden; line-height: 0;
   border: 1px solid var(--hairline); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
 }
 .cena img { width: 100%; height: auto; }
 .tela {
@@ -48,8 +49,13 @@
 .mira::after { top: 50%; left: -600px; height: 1px; width: 1236px; }
 .ficha {
   grid-column: 1 / -1; min-height: 9.5rem; padding: var(--space-3); border: 1px solid var(--hairline);
-  border-radius: var(--radius-md); background: var(--ifm-background-color);
+  border-left: 3px solid var(--hairline-strong);
+  border-radius: var(--radius-lg); background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
+.ficha.vermelho { border-left-color: var(--priority-alta); }
+.ficha.amarelo { border-left-color: var(--priority-media); }
+.ficha.verde { border-left-color: var(--priority-baixa); }
 @media (min-width: 997px) { .ficha { grid-column: 2; grid-row: 2; } }
 .ficha p { margin: 0 0 var(--space-1); }
 .faixa { font-size: 0.8rem; font-weight: 600; }
