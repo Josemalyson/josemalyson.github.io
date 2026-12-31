@@ -80,6 +80,11 @@ const FEATURES: Feature[] = [
     pt: {name: 'Português e inglês', what: 'O site inteiro nos dois idiomas: troque pelo seletor no topo, sem perder a página em que você está.', steps: ['Toque no seletor de idioma no topo.', 'Escolha Português ou English.', 'Continue de onde estava.'], cta: 'Ver a versão em inglês'},
     en: {name: 'Portuguese and English', what: 'The whole site in both languages: switch from the selector at the top without losing your page.', steps: ['Tap the language selector at the top.', 'Choose Português or English.', 'Continue where you were.'], cta: 'See the Portuguese version'},
   },
+  {
+    icon: 'radar', href: '/radar/', latestEdition: true,
+    pt: {name: 'Progresso de leitura', what: 'Uma barra fina no topo mostra quanto da página você já leu e quanto falta, em qualquer página do site.', steps: ['Abra uma edição do Radar ou um guia.', 'Role a página e veja a barra verde no topo avançar.', 'No fim da página, a barra chega a 100%.'], cta: 'Testar na edição mais recente'},
+    en: {name: 'Reading progress', what: 'A thin bar at the top shows how much of the page you have read and how much is left, on every page of the site.', steps: ['Open a Radar edition or a guide.', 'Scroll and watch the green bar at the top advance.', 'At the end of the page, the bar reaches 100%.'], cta: 'Try it in the latest edition'},
+  },
 ];
 
 export default function Funcionalidades(): React.ReactElement {

@@ -257,6 +257,34 @@ const config: Config = {
         href: 'https://josemalyson.github.io/radar/rss.xml',
       },
     },
+    {
+      // Dados estruturados do site inteiro (todas as paginas, PT e EN):
+      // ajuda buscadores a ligar o Radar ao autor e aos perfis oficiais.
+      tagName: 'script',
+      attributes: {type: 'application/ld+json'},
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebSite',
+            name: 'Radar de IA · Josemalyson',
+            url: 'https://josemalyson.github.io/',
+            inLanguage: ['pt-BR', 'en'],
+            author: {'@id': 'https://josemalyson.github.io/#autor'},
+          },
+          {
+            '@type': 'Person',
+            '@id': 'https://josemalyson.github.io/#autor',
+            name: 'Josemalyson Oliveira',
+            url: 'https://josemalyson.github.io/',
+            sameAs: [
+              'https://github.com/Josemalyson',
+              'https://x.com/josemalyson',
+            ],
+          },
+        ],
+      }),
+    },
   ],
   themeConfig: {
     image: 'img/radar-banner.jpg',
@@ -278,6 +306,18 @@ const config: Config = {
       {name: 'twitter:site', content: '@josemalyson'},
       {name: 'twitter:creator', content: '@josemalyson'},
       {name: 'theme-color', content: '#070b09'},
+      {
+        property: 'og:image:alt',
+        content: 'Radar de IA · Josemalyson — curadoria diaria de IA',
+      },
+      {
+        name: 'twitter:image:alt',
+        content: 'Radar de IA · Josemalyson — curadoria diaria de IA',
+      },
+      {
+        name: 'robots',
+        content: 'index, follow, max-image-preview:large, max-snippet:-1',
+      },
     ],
     colorMode: {
       defaultMode: 'dark',

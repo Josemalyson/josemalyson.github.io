@@ -14,6 +14,7 @@
     "check:rotas": "python3 scripts/check_rotas.py",
     "test:ultimo-radar": "node --test scripts/ultimo-radar.test.mjs",
     "test:alvo-prompt": "node --test scripts/alvo-prompt.test.mjs",
+    "test:progresso-leitura": "node --test scripts/progresso-leitura.test.mjs",
     "check:videos-publicos": "python3 scripts/check_videos_publicos.py",
     "test:videos-publicos": "python3 -m unittest scripts/test_check_videos_publicos.py",
     "test:busca-radar": "node --test scripts/busca-radar.test.mjs",

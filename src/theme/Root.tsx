@@ -1,6 +1,8 @@
 import React, {useEffect, type ReactNode} from 'react';
 import AvatarLoading from '@site/src/components/AvatarLoading';
 import VoltarAoTopo from '@site/src/components/VoltarAoTopo';
+import ProgressoLeitura from '@site/src/components/ProgressoLeitura';
+import {criarCoalescedor} from '@site/src/components/ProgressoLeitura/logica.mjs';
 
 /**
  * Root do tema (swizzle): splash, voltar ao topo e o gate de movimento
@@ -70,7 +72,13 @@ export default function Root({children}: {children: ReactNode}): ReactNode {
       document.querySelectorAll(ANIMADOS).forEach((el) => pausar.observe(el));
     };
     observar();
-    const mutacao = new MutationObserver(observar);
+    // Coalesce: varias mutacoes no mesmo quadro viram 1 varredura, nao N
+    // (antes cada mutacao rodava querySelectorAll na pagina inteira).
+    const pedirObservar = criarCoalescedor(
+      (cb) => window.requestAnimationFrame(cb),
+      observar,
+    );
+    const mutacao = new MutationObserver(pedirObservar);
     mutacao.observe(document.body, {childList: true, subtree: true});
     const visibilidade = () => {
       document.documentElement.classList.toggle('animacoes-pausadas', document.hidden);
@@ -87,6 +95,7 @@ export default function Root({children}: {children: ReactNode}): ReactNode {
 
   return (
     <>
+      <ProgressoLeitura />
       {children}
       <AvatarLoading />
       <VoltarAoTopo />
