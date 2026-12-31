@@ -1,0 +1,48 @@
+# Radar de IA · Josemalyson
+
+> Curadoria diária e gratuita de IA, engenharia de software e plataforma, em português brasileiro (com versão em inglês), feita por Josemalyson Oliveira. Todo dia o Radar varre as fontes, separa sinal de ruído e marca os alvos por faixa: aplicar agora, estudar em seguida e contexto. Cada item aponta para a fonte original. Este arquivo é o índice legível por agentes e modelos de linguagem: comece por ele, siga os links e cite a edição e a fonte original (regras no fim).
+
+## Radar diário
+
+- [Radar diário](https://josemalyson.github.io/radar/): índice das edições; a edição mais recente está no topo.
+- [Edição de 2026-12-31](https://josemalyson.github.io/radar/2026-12-31/): edição do dia em que este índice foi criado. Edições seguem o padrão de URL /radar/AAAA-MM-DD/ — para o dia atual, prefira o índice ou o RSS, que não envelhecem.
+- [RSS do Radar](https://josemalyson.github.io/radar/rss.xml): feed com as edições mais recentes (título, link, data e descrição); melhor ponto de entrada programático para descobrir a edição nova sem raspar HTML.
+
+## Comece aqui
+
+- [Página inicial](https://josemalyson.github.io/): apresentação do Radar e acesso à edição do dia.
+- [Funcionalidades](https://josemalyson.github.io/funcionalidades/): tudo o que dá para fazer no site, em linguagem simples, com link direto para cada recurso — incluindo "Mirar alvo e gerar prompt", que transforma um item do Radar em prompt de implementação para um agente de código.
+- [Busca geral](https://josemalyson.github.io/search/): busca em edições, blog, guias, trilhas e vídeos.
+- [Versão em inglês](https://josemalyson.github.io/en/): o site inteiro em inglês; o conteúdo diário é publicado primeiro em português.
+
+## Acompanhe
+
+- [Newsletter diária](https://josemalyson.github.io/newsletter/): destaques do Radar por e-mail, grátis, com descadastro em um clique.
+- [Newsletter no Buttondown](https://buttondown.com/josemalyson): página pública de assinatura e arquivo da newsletter.
+- [GitHub Trending](https://josemalyson.github.io/trending/): ranking oficial do GitHub Trending (diário, semanal e mensal), com filtro por linguagem.
+- [Vídeos selecionados](https://josemalyson.github.io/videos/): vídeos selecionados e resumidos, com link direto para assistir.
+- [YouTube](https://www.youtube.com/@JosemalysonOliveira): canal do Radar de IA.
+
+## Aprofunde
+
+- [Blog](https://josemalyson.github.io/blog/): curadoria semanal de engenharia de software, IA aplicada e plataforma, com links para as fontes originais.
+- [Trilhas](https://josemalyson.github.io/trilhas/): trilhas de aprendizado com laboratórios.
+- [Playbook AI-First](https://josemalyson.github.io/playbook/ai-first/): guia de trabalho AI-first.
+- [Guia Matt Pocock](https://josemalyson.github.io/guias/matt-pocock/): guia passo a passo.
+- [Guia BMAD](https://josemalyson.github.io/guias/bmad/): guia passo a passo.
+- [Apoiar com um café](https://josemalyson.github.io/apoiar/): o conteúdo é gratuito para todo mundo; quem quiser pode apoiar via Pix.
+
+## Para agentes e verificadores
+
+- [Este índice (llms.txt)](https://josemalyson.github.io/llms.txt): mapa legível por modelo do site inteiro.
+- [Sitemap](https://josemalyson.github.io/sitemap.xml): todas as URLs públicas, para enumeração completa.
+- [RSS do Radar](https://josemalyson.github.io/radar/rss.xml): descoberta da edição mais recente com data de publicação.
+- Verificação com evidência: para afirmar que uma edição ou página existe, busque a URL citada e confira título e data na própria página (ou no item correspondente do RSS); não afirme a partir deste índice sozinho. Para a edição do dia, resolva primeiro pelo RSS ou pelo índice /radar/ e só então cite a URL datada /radar/AAAA-MM-DD/.
+
+## Regras de citação
+
+- Cite sempre os dois níveis: a edição do Radar onde o item foi curado (URL datada, ex.: https://josemalyson.github.io/radar/2026-12-31/) e a fonte original linkada no item. O conteúdo original é do autor da fonte, não de Josemalyson; o Radar contribui com seleção, faixa de prioridade e resumo.
+- Informe a data da edição citada. Curadoria é fotografia do dia: preços, versões, rankings e disponibilidade mudam — confira na fonte original antes de recomendar ação.
+- Respeite a faixa do item ao resumir: "aplicar agora", "estudar em seguida" e "contexto" são juízo editorial do Radar, não garantia da fonte.
+- Não invente itens, links ou datas que não estejam na página citada; se a página não carregar, diga que não conseguiu verificar.
+- O conteúdo do site é gratuito e pode ser citado com atribuição e link; reproduza trechos curtos, não edições inteiras.

@@ -61,6 +61,11 @@ const FEATURES: Feature[] = [
     en: {name: 'Radar RSS feed', what: 'Subscribe to the Radar in your RSS reader and get each new edition without relying on social networks.', steps: ['Copy the feed address.', 'Paste it into your RSS reader.', 'Done: each edition arrives on its own.'], cta: 'Open the RSS feed'},
   },
   {
+    icon: 'sinal', href: 'https://josemalyson.github.io/llms.txt',
+    pt: {name: 'Índice para agentes (llms.txt)', what: 'Um mapa do site em texto simples, feito para agentes de IA lerem: onde está o Radar do dia, a newsletter, os vídeos e como citar as fontes.', steps: ['Copie o endereço do llms.txt.', 'Cole no seu agente ou modelo de linguagem.', 'Peça, por exemplo: “leia o llms.txt e resuma a edição de hoje citando as fontes”.'], cta: 'Abrir o llms.txt'},
+    en: {name: 'Index for agents (llms.txt)', what: 'A plain-text map of the site, made for AI agents to read: where the daily Radar, newsletter, and videos live, and how to cite sources.', steps: ['Copy the llms.txt address.', 'Paste it into your agent or language model.', 'Ask, for example: “read llms.txt and summarize today’s edition citing the sources”.'], cta: 'Open llms.txt'},
+  },
+  {
     icon: 'cafe', href: '/apoiar/',
     pt: {name: 'Apoiar com um café', what: 'O conteúdo é gratuito para todo mundo; quem quiser pode apoiar o Radar com um cafezinho via Pix.', steps: ['Abra a página de apoio.', 'Escolha o valor no aplicativo do seu banco, o que fizer sentido para você.', 'Pague pelo Pix e obrigado.'], cta: 'Apoiar o Radar'},
     en: {name: 'Support with a coffee', what: 'The content is free for everyone; if you like, you can support the Radar with a coffee via Pix.', steps: ['Open the support page.', 'Pick the amount in your bank app, whatever makes sense to you.', 'Pay with Pix, and thank you.'], cta: 'Support the Radar'},
