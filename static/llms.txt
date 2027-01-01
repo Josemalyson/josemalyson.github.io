@@ -12,6 +12,7 @@
 
 - [Página inicial](https://josemalyson.github.io/): apresentação do Radar e acesso à edição do dia.
 - [Funcionalidades](https://josemalyson.github.io/funcionalidades/): tudo o que dá para fazer no site, em linguagem simples, com link direto para cada recurso — incluindo "Mirar alvo e gerar prompt", que transforma um item do Radar em prompt de implementação para um agente de código.
+- [Nascer e pôr do sol](https://josemalyson.github.io/nascer-por-do-sol/): utilidade gratuita que calcula no aparelho os horários e as direções do nascer e do pôr do sol para a localização da pessoa, com seta de bússola que gira com o celular; a localização não sai do navegador.
 - [Busca geral](https://josemalyson.github.io/search/): busca em edições, blog, guias, trilhas e vídeos.
 - [Versão em inglês](https://josemalyson.github.io/en/): o site inteiro em inglês; o conteúdo diário é publicado primeiro em português.
 

@@ -81,6 +81,11 @@ const FEATURES: Feature[] = [
     en: {name: 'GitHub Trending', what: 'The official GitHub Trending ranking: who gained the most stars today, this week, or this month, filterable by language.', steps: ['Open GitHub Trending.', 'Pick the window: daily, weekly, or monthly.', 'Filter by language and open the repository.'], cta: 'See the most starred'},
   },
   {
+    icon: 'sol', href: '/nascer-por-do-sol/',
+    pt: {name: 'Nascer e pôr do sol', what: 'Mostra, para o lugar onde você está, a que horas o sol nasce e se põe e em que direção olhar, com uma seta grande de bússola que gira com o celular. O cálculo é feito no seu aparelho: a localização não sai do navegador.', steps: ['Abra a página e toque em “Usar minha localização”.', 'Veja o próximo nascer ou pôr, a contagem e os cartões do dia com hora dourada.', 'Gire o corpo seguindo a seta: quando ela apontar para cima e ficar verde, é ali.'], cta: 'Ver o nascer e o pôr do sol'},
+    en: {name: 'Sunrise and sunset', what: 'Shows, for the place where you are, what time the sun rises and sets and which direction to look, with a big compass arrow that rotates with your phone. The calculation runs on your device: your location never leaves the browser.', steps: ['Open the page and tap “Use my location”.', 'See the next sunrise or sunset, the countdown, and the day cards with golden hour.', 'Turn your body following the arrow: when it points up and turns green, that is the spot.'], cta: 'See sunrise and sunset'},
+  },
+  {
     icon: 'sinal', href: '/en/',
     pt: {name: 'Português e inglês', what: 'O site inteiro nos dois idiomas: troque pelo seletor no topo, sem perder a página em que você está.', steps: ['Toque no seletor de idioma no topo.', 'Escolha Português ou English.', 'Continue de onde estava.'], cta: 'Ver a versão em inglês'},
     en: {name: 'Portuguese and English', what: 'The whole site in both languages: switch from the selector at the top without losing your page.', steps: ['Tap the language selector at the top.', 'Choose Português or English.', 'Continue where you were.'], cta: 'See the Portuguese version'},

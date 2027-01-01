@@ -24,6 +24,7 @@ export type IconName =
   | 'sinal'
   | 'rss'
   | 'guias'
+  | 'sol'
   | 'play'
   | 'youtube'
   | 'instagram'
@@ -134,6 +135,14 @@ const PATHS: Record<IconName, ReactNode> = {
       <circle cx="12" cy="12" r="9" />
       <path d="m15.5 8.5-2 5-5 2 2-5Z" />
       <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
+    </>
+  ),
+  // Sol no horizonte: semicírculo com raios sobre a linha do horizonte
+  // (página Nascer e pôr do sol).
+  sol: (
+    <>
+      <path d="M5 18a7 7 0 0 1 14 0" />
+      <path d="M12 5V2M4.9 8.9 3 7M19.1 8.9 21 7M2 21h20" />
     </>
   ),
   // Voltar ao topo: chevron em degraus sobre a linha de base.

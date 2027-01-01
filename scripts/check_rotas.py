@@ -18,6 +18,7 @@ ROTAS = [
     ("/videos/", "deo"),  # Vídeos/Video sem depender de acento
     ("/newsletter/", "Newsletter"),
     ("/apoiar/", "caf"),  # café/coffee
+    ("/nascer-por-do-sol/", "Nascer e pôr do sol"),
     ("/search/", "usca"),  # Busca/Search
     ("/blog/", "Radar"),
     ("/sitemap.xml", "<loc>"),

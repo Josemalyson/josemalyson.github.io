@@ -45,6 +45,25 @@ pequeno. Para texto de prioridade, use os tokens `--priority-*`.
 
 A cor sempre vem acompanhada de rótulo ou ícone.
 
+## Nascer e pôr do sol
+
+A página `/nascer-por-do-sol/` é um instrumento (bússola solar), não uma
+seção editorial: além dos tokens do console, usa duas cores de sinal do
+próprio evento, definidas em `src/pages/nascer-por-do-sol.module.css`.
+Cor continua sendo sinal: dourado = nascer, laranja = pôr, e o verde de
+alinhamento da seta é o `--accent` do site.
+
+| Token | Escuro | Claro | Uso |
+|---|---|---|---|
+| `--sol-nascer` | `#ffb340` | `#9a5b00` | marcador, seta e texto do nascer |
+| `--sol-por` | `#ff7a45` | `#c23c12` | marcador, seta e texto do pôr |
+| `--sol-agora` | `#ffd23d` | `#e8a400` | círculo do sol agora na bússola |
+| `--sol-nascer-bg` | `#2a2010` | `#fdf3dd` | fundo suave do cartão do nascer |
+| `--sol-por-bg` | `#2c1810` | `#fdeae2` | fundo suave do cartão do pôr |
+
+O botão principal de localização usa gradiente laranja `#e06a1f` →
+`#c2430f` com texto branco em negrito (ação do evento, não decoração).
+
 ## Tipografia
 
 - Títulos: **Chakra Petch** 600/700.

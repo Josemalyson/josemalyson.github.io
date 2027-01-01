@@ -381,6 +381,7 @@ const config: Config = {
             {label: 'Newsletter', to: '/newsletter/'},
             {label: 'Funcionalidades', to: '/funcionalidades/'},
             {label: 'GitHub Trending', to: '/trending/'},
+            {label: 'Nascer e pôr do sol', to: '/nascer-por-do-sol/'},
             {label: 'Tutoriais', href: 'https://josemalyson.github.io/#tutoriais'},
             {label: 'Open source', href: 'https://josemalyson.github.io/#opensource'},
             {label: 'Playbook', to: '/playbook/ai-first/'},

@@ -94,5 +94,9 @@
   "link.item.label.Funcionalidades": {
     "message": "Features",
     "description": "link.item.label.Funcionalidades"
+  },
+  "link.item.label.Nascer e pôr do sol": {
+    "message": "Sunrise and sunset",
+    "description": "link.item.label.Nascer e pôr do sol"
   }
 }
