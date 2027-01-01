@@ -1,0 +1,44 @@
+/* Mesmo sistema do marcador de salvos, logo acima dele no canto
+   inferior esquerdo: filete de sinal, superficie com sombra. */
+.grupo {
+  position: fixed;
+  left: max(1rem, env(safe-area-inset-left, 0px));
+  bottom: calc(max(1rem, env(safe-area-inset-bottom, 0px)) + 60px);
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  border-left: 3px solid var(--accent-solid);
+  box-shadow: var(--shadow-card);
+  color: var(--ink);
+}
+.botao {
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0 0.4rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.botao:hover:not(:disabled) { background: var(--surface-2); }
+.botao:disabled { color: var(--muted); cursor: default; }
+.botao:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.atual {
+  min-width: 3.2em;
+  text-align: center;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .botao { transition: none; }
+}

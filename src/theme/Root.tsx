@@ -3,6 +3,7 @@ import AvatarLoading from '@site/src/components/AvatarLoading';
 import VoltarAoTopo from '@site/src/components/VoltarAoTopo';
 import ProgressoLeitura from '@site/src/components/ProgressoLeitura';
 import SalvarParaDepois from '@site/src/components/SalvarParaDepois';
+import TamanhoTexto from '@site/src/components/TamanhoTexto';
 import {criarCoalescedor} from '@site/src/components/ProgressoLeitura/logica.mjs';
 
 /**
@@ -101,6 +102,7 @@ export default function Root({children}: {children: ReactNode}): ReactNode {
       <AvatarLoading />
       <VoltarAoTopo />
       <SalvarParaDepois />
+      <TamanhoTexto />
     </>
   );
 }

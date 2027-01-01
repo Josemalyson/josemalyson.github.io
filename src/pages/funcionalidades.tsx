@@ -95,6 +95,11 @@ const FEATURES: Feature[] = [
     pt: {name: 'Salvar para ler depois', what: 'Guarda qualquer página do site no seu aparelho para voltar nela quando tiver tempo, sem conta e sem cadastro.', steps: ['Abra a edição, artigo ou guia que quer guardar.', 'Toque no marcador no canto inferior esquerdo e em “Salvar esta página”.', 'Quando voltar, toque no marcador e abra o salvo.'], cta: 'Salvar a edição mais recente'},
     en: {name: 'Save for later', what: 'Keeps any page of the site on your device so you can come back when you have time, with no account and no sign-up.', steps: ['Open the edition, article, or guide you want to keep.', 'Tap the bookmark at the bottom left and choose “Save this page”.', 'When you return, tap the bookmark and open the saved page.'], cta: 'Save the latest edition'},
   },
+  {
+    icon: 'sinal', href: '/radar/', latestEdition: true,
+    pt: {name: 'Tamanho do texto', what: 'Deixa a letra de qualquer página maior ou menor, do seu jeito, e guarda a escolha no seu aparelho para as próximas visitas.', steps: ['Abra qualquer página do site.', 'Use os botões A− e A+ no canto inferior esquerdo.', 'A escolha fica guardada: volte quando quiser e o tamanho continua.'], cta: 'Testar na edição mais recente'},
+    en: {name: 'Text size', what: 'Makes the text on any page larger or smaller, your way, and keeps the choice on your device for your next visits.', steps: ['Open any page of the site.', 'Use the A− and A+ buttons at the bottom left.', 'The choice is kept: come back anytime and the size stays.'], cta: 'Try it in the latest edition'},
+  },
 ];
 
 export default function Funcionalidades(): React.ReactElement {

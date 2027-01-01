@@ -243,6 +243,9 @@ const config: Config = {
           lastmod: 'date',
           changefreq: 'weekly',
           priority: 0.5,
+          // A pagina de busca e uma casca vazia ate digitar: fora do
+          // sitemap (PT e EN), continua acessivel e indexavel por link.
+          ignorePatterns: ['/search/**', '/en/search/**'],
         },
       } satisfies Preset.Options,
     ],
