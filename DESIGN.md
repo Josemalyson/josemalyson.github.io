@@ -137,7 +137,12 @@ copiar identidade, layout nem assets de lá:
   escalas de sombra no mesmo componente.
 - `animation-on-scroll`: reveal uma vez via IntersectionObserver
   (`.reveal-on-scroll`), curto e sem blur; movimento reduzido e sem JS
-  nunca escondem conteúdo.
+  nunca escondem conteúdo. Bloco mais alto que a janela nunca é
+  escondido como bloco — os filhos animam um a um — e o observer
+  revela com qualquer pixel visível (bug 2027-01-01: limiar de 12%
+  era inatingível para seções gigantes e os cards ficavam em
+  branco; lógica em `src/theme/reveal-logica.mjs`, regressão em
+  `scripts/reveal.test.mjs`).
 - **Regra (Josemalyson, 2026-12-30): melhoria sempre em todas as
   páginas.** Nada de aplicar só na home. O reveal é marcado
   automaticamente pelo Root em seções, artigos e cards de qualquer

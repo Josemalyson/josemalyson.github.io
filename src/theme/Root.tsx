@@ -5,6 +5,7 @@ import ProgressoLeitura from '@site/src/components/ProgressoLeitura';
 import SalvarParaDepois from '@site/src/components/SalvarParaDepois';
 import TamanhoTexto from '@site/src/components/TamanhoTexto';
 import {criarCoalescedor} from '@site/src/components/ProgressoLeitura/logica.mjs';
+import {deveMarcarReveal, deveRevelar} from '@site/src/theme/reveal-logica.mjs';
 
 /**
  * Root do tema (swizzle): splash, voltar ao topo e o gate de movimento
@@ -20,6 +21,12 @@ import {criarCoalescedor} from '@site/src/components/ProgressoLeitura/logica.mjs
  * videos, newsletter, apoiar, trilhas, busca, 404, PT e EN) e de
  * paginas futuras. So marca o que esta abaixo da dobra, para nunca
  * piscar conteudo ja visivel; movimento reduzido nao marca nada.
+ *
+ * Bug 2027-01-01: secao mais alta que a janela marcada como bloco
+ * nunca atingia o limiar de 12% do observer e os cards ficavam em
+ * branco. Bloco alto nao e escondido (os filhos animam um a um) e
+ * o observer revela com qualquer pixel visivel. Logica pura e
+ * teste de regressao em reveal-logica.mjs / scripts/reveal.test.mjs.
  */
 const ANIMADOS =
   '[class*="varredura"],[class*="sweep"],[class*="vapor"],[class*="blip"],[class*="badge"]';
@@ -35,13 +42,18 @@ export default function Root({children}: {children: ReactNode}): ReactNode {
     const revelar = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (
+            deveRevelar({
+              isIntersecting: entry.isIntersecting,
+              bottom: entry.boundingClientRect.bottom,
+            })
+          ) {
             entry.target.classList.add('is-visible');
             revelar.unobserve(entry.target);
           }
         });
       },
-      {threshold: 0.12, rootMargin: '0px 0px -8% 0px'},
+      {threshold: 0, rootMargin: '0px 0px -8% 0px'},
     );
     const pausar = new IntersectionObserver(
       (entries) => {
@@ -53,14 +65,20 @@ export default function Root({children}: {children: ReactNode}): ReactNode {
     );
     const marcar = () => {
       if (reduzido) return;
-      const dobra = window.innerHeight * 0.92;
       document.querySelectorAll(REVELAVEIS).forEach((el) => {
         const alvo = el as HTMLElement;
         if (alvo.dataset.revealMarcado) return;
         if (alvo.closest('[role="dialog"], header, footer, nav')) return;
         if (alvo.parentElement?.closest('.reveal-on-scroll')) return;
         const caixa = alvo.getBoundingClientRect();
-        if (caixa.height < 40 || caixa.top < dobra) return;
+        if (
+          !deveMarcarReveal({
+            altura: caixa.height,
+            topo: caixa.top,
+            alturaJanela: window.innerHeight,
+          })
+        )
+          return;
         alvo.dataset.revealMarcado = '1';
         alvo.classList.add('reveal-on-scroll');
       });
