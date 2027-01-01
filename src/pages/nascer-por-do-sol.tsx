@@ -3,6 +3,10 @@ import Layout from '@theme/Layout';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {CtaNewsletter, Icon, MissionBadge} from '@site/src/components/identidade';
 import styles from './nascer-por-do-sol.module.css';
+import {
+  declinacaoMagnetica,
+  rumoVerdadeiro,
+} from '@site/src/components/NascerPorDoSol/logica.mjs';
 
 /**
  * Nascer e pôr do sol (2027-01-01, pedido de Josemalyson): utilidade
@@ -228,7 +232,15 @@ export default function NascerPorDoSol(): React.ReactElement {
   const onOrientation = useCallback((e: CompassEvent) => {
     let h: number | null = null;
     if (typeof e.webkitCompassHeading === 'number') h = e.webkitCompassHeading;
-    else if (e.absolute && typeof e.alpha === 'number') h = 360 - e.alpha;
+    else if (e.absolute && typeof e.alpha === 'number') {
+      h = 360 - e.alpha;
+      // Em paisagem o topo do aparelho gira junto: compensa o ângulo da tela
+      const ang =
+        (typeof screen !== 'undefined' && screen.orientation
+          ? screen.orientation.angle
+          : 0) || 0;
+      h += ang;
+    }
     if (h === null || Number.isNaN(h)) return;
     h = ((h % 360) + 360) % 360;
     const prev = headingRef.current;
@@ -467,9 +479,15 @@ export default function NascerPorDoSol(): React.ReactElement {
       ? sunPosition(targetAt, place.lat, place.lon)
       : null;
     const targetBearing = targetPos ? targetPos.bearing : null;
+    // O sensor entrega rumo em norte MAGNÉTICO e o azimute do sol é em
+    // norte VERDADEIRO: corrige pela declinação do lugar (WMM2025,
+    // automática em qualquer lugar do mundo) antes de comparar.
+    const declinacao = declinacaoMagnetica(place.lat, place.lon, now);
+    const trueHeading =
+      heading !== null ? rumoVerdadeiro(heading, declinacao) : null;
     const rel =
-      targetBearing !== null && heading !== null
-        ? ((targetBearing - heading + 540) % 360) - 180
+      targetBearing !== null && trueHeading !== null
+        ? ((targetBearing - trueHeading + 540) % 360) - 180
         : null;
     const aligned = rel !== null && Math.abs(rel) <= 6;
 
@@ -530,7 +548,7 @@ export default function NascerPorDoSol(): React.ReactElement {
           : 'pôr do sol';
     let guide: string | null = null;
     if (targetBearing !== null) {
-      if (heading === null) {
+      if (trueHeading === null) {
         guide = en
           ? 'Sun arrow: look toward ' +
             dirName(targetBearing, en) +
@@ -646,7 +664,18 @@ export default function NascerPorDoSol(): React.ReactElement {
                 ? en
                   ? ' · coordinates entered manually'
                   : ' · coordenadas informadas'
-                : '')}
+                : '') +
+              (en
+                ? ' · magnetic declination ' +
+                  Math.abs(declinacao).toFixed(1) +
+                  '° ' +
+                  (declinacao < 0 ? 'W' : 'E') +
+                  ' corrected (WMM2025)'
+                : ' · declinação magnética de ' +
+                  Math.abs(declinacao).toFixed(1).replace('.', ',') +
+                  '° ' +
+                  (declinacao < 0 ? 'O' : 'L') +
+                  ' corrigida (WMM2025)')}
           </div>
           {targetKind && targetAt && targetPos ? (
             <>
@@ -731,7 +760,7 @@ export default function NascerPorDoSol(): React.ReactElement {
             riseBearing={risePos ? risePos.bearing : null}
             setBearing={setPos ? setPos.bearing : null}
             nowPos={nowPos}
-            heading={heading}
+            heading={trueHeading}
             targetBearing={targetBearing}
             targetKind={targetKind}
             aligned={aligned}
@@ -744,11 +773,11 @@ export default function NascerPorDoSol(): React.ReactElement {
             </p>
           )}
           <p className={styles.compassNote}>
-            {heading !== null ? (
+            {trueHeading !== null ? (
               <>
                 {en ? 'You are pointing ' : 'Você está apontando para '}
                 <strong>
-                  {dirName(heading, en)} ({Math.round(heading)}°)
+                  {dirName(trueHeading, en)} ({Math.round(trueHeading)}°)
                 </strong>
                 {en
                   ? '. Turn your body following the arrow until it points up.'
