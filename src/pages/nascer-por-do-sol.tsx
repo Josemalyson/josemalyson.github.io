@@ -210,6 +210,8 @@ export default function NascerPorDoSol(): React.ReactElement {
   const [latInput, setLatInput] = useState('');
   const [lonInput, setLonInput] = useState('');
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  // null = segue o próximo evento; 'rise'/'set' = escolha explícita da pessoa
+  const [choice, setChoice] = useState<'rise' | 'set' | null>(null);
 
   const headingRef = useRef<number | null>(null);
   const compassOnRef = useRef(false);
@@ -444,9 +446,27 @@ export default function NascerPorDoSol(): React.ReactElement {
       .sort((a, b) => a.at.getTime() - b.at.getTime());
 
     const next = events.length ? events[0] : null;
-    const nextPos = next ? sunPosition(next.at, place.lat, place.lon) : null;
-    const targetBearing = nextPos ? nextPos.bearing : null;
-    const targetKind = next ? next.kind : null;
+    // As DUAS opções ficam sempre evidentes e selecionáveis: sem escolha
+    // explícita a seta segue o próximo evento; tocando em Nascer ou Pôr,
+    // a seta passa a apontar para o evento escolhido — mesmo que ele já
+    // tenha passado hoje (aí vale o mesmo evento de amanhã).
+    const targetKind: 'rise' | 'set' | null =
+      choice ?? (next ? next.kind : null);
+    const chosenDayAt =
+      targetKind === 'rise' ? times.sunrise : targetKind === 'set' ? times.sunset : null;
+    const chosenTomorrowAt =
+      targetKind === 'rise'
+        ? tomorrowTimes.sunrise
+        : targetKind === 'set'
+          ? tomorrowTimes.sunset
+          : null;
+    const chosenPassedToday =
+      isToday && chosenDayAt !== null && chosenDayAt <= now;
+    const targetAt = chosenPassedToday ? chosenTomorrowAt : chosenDayAt;
+    const targetPos = targetAt
+      ? sunPosition(targetAt, place.lat, place.lon)
+      : null;
+    const targetBearing = targetPos ? targetPos.bearing : null;
     const rel =
       targetBearing !== null && heading !== null
         ? ((targetBearing - heading + 540) % 360) - 180
@@ -547,6 +567,71 @@ export default function NascerPorDoSol(): React.ReactElement {
 
     content = (
       <section ref={resultRef} className={styles.result} aria-live="polite">
+        <div
+          className={styles.selector}
+          role="group"
+          aria-label={en ? 'Choose sunrise or sunset' : 'Escolha nascer ou pôr do sol'}>
+          {(
+            [
+              {
+                kind: 'rise' as const,
+                label: en ? 'Sunrise' : 'Nascer do sol',
+                at: times.sunrise,
+                pos: risePos,
+                cls: styles.selectorRise,
+              },
+              {
+                kind: 'set' as const,
+                label: en ? 'Sunset' : 'Pôr do sol',
+                at: times.sunset,
+                pos: setPos,
+                cls: styles.selectorSet,
+              },
+            ]
+          ).map((opt) => (
+            <button
+              key={opt.kind}
+              type="button"
+              className={
+                styles.selectorBtn +
+                ' ' +
+                opt.cls +
+                (targetKind === opt.kind ? ' ' + styles.selectorActive : '')
+              }
+              aria-pressed={targetKind === opt.kind}
+              onClick={() => {
+                alignedRef.current = false;
+                setChoice(opt.kind);
+              }}>
+              <span className={styles.selectorLabel}>{opt.label}</span>
+              <span className={styles.selectorTime}>{fmtTime(opt.at, en)}</span>
+              <span className={styles.selectorDir}>
+                {opt.pos
+                  ? dirName(opt.pos.bearing, en) +
+                    ' · ' +
+                    Math.round(opt.pos.bearing) +
+                    '°'
+                  : en
+                    ? 'does not happen this day'
+                    : 'não acontece neste dia'}
+              </span>
+              {next && next.kind === opt.kind && (
+                <span className={styles.selectorNext}>
+                  {en ? 'next event' : 'próximo evento'}
+                </span>
+              )}
+              <span className={styles.selectorHint}>
+                {targetKind === opt.kind
+                  ? en
+                    ? 'Arrow pointing here'
+                    : 'Seta apontando para cá'
+                  : en
+                    ? 'Tap to point the arrow here'
+                    : 'Toque para apontar a seta para cá'}
+              </span>
+            </button>
+          ))}
+        </div>
         <div className={styles.hero}>
           <div className={styles.where}>
             {fmtCoord(place.lat, 'N', 'S', en) +
@@ -563,41 +648,68 @@ export default function NascerPorDoSol(): React.ReactElement {
                   : ' · coordenadas informadas'
                 : '')}
           </div>
-          {next && nextPos ? (
+          {targetKind && targetAt && targetPos ? (
             <>
               <div
                 className={
                   styles.nextLabel +
                   ' ' +
-                  (next.kind === 'rise' ? styles.riseText : styles.setText)
+                  (targetKind === 'rise' ? styles.riseText : styles.setText)
                 }>
-                {next.kind === 'rise'
+                {(targetKind === 'rise'
                   ? en
-                    ? 'Next sunrise'
-                    : 'Próximo nascer do sol'
+                    ? 'Sunrise'
+                    : 'Nascer do sol'
                   : en
-                    ? 'Next sunset'
-                    : 'Próximo pôr do sol'}
+                    ? 'Sunset'
+                    : 'Pôr do sol') +
+                  (choice === null
+                    ? en
+                      ? ' · next event'
+                      : ' · próximo evento'
+                    : en
+                      ? ' · selected'
+                      : ' · selecionado')}
               </div>
               <div className={styles.countdown}>
-                {(en ? 'in ' : 'em ') +
-                  fmtDuration(next.at.getTime() - now.getTime())}
+                {targetAt > now
+                  ? (en ? 'in ' : 'em ') +
+                    fmtDuration(targetAt.getTime() - now.getTime())
+                  : fmtTime(targetAt, en)}
               </div>
               <div className={styles.nextDetail}>
-                {(sameDay(next.at, now)
-                  ? en
-                    ? 'Today'
-                    : 'Hoje'
-                  : en
-                    ? 'Tomorrow'
-                    : 'Amanhã') +
-                  (en ? ' at ' : ' às ') +
-                  fmtTime(next.at, en) +
+                {(chosenPassedToday
+                  ? (en ? 'Today it was at ' : 'Hoje foi às ') +
+                    fmtTime(chosenDayAt, en) +
+                    (en ? ' · tomorrow at ' : ' · amanhã às ') +
+                    fmtTime(targetAt, en)
+                  : (sameDay(targetAt, now)
+                      ? en
+                        ? 'Today'
+                        : 'Hoje'
+                      : dayName) +
+                    (en ? ' at ' : ' às ') +
+                    fmtTime(targetAt, en)) +
                   (en ? ' · look toward ' : ' · olhe para ') +
-                  dirName(nextPos.bearing, en) +
+                  dirName(targetPos.bearing, en) +
                   ' (' +
-                  Math.round(nextPos.bearing) +
-                  (en ? '° on the compass)' : '° na bússola)')}
+                  Math.round(targetPos.bearing) +
+                  (en ? '° on the compass)' : '° na bússola)') +
+                  (targetKind === 'rise'
+                    ? (en ? ' · golden hour until ' : ' · hora dourada até ') +
+                      fmtTime(
+                        chosenPassedToday
+                          ? tomorrowTimes.goldenMorningEnd
+                          : times.goldenMorningEnd,
+                        en,
+                      )
+                    : (en ? ' · golden hour from ' : ' · hora dourada desde ') +
+                      fmtTime(
+                        chosenPassedToday
+                          ? tomorrowTimes.goldenEveningStart
+                          : times.goldenEveningStart,
+                        en,
+                      ))}
               </div>
             </>
           ) : (
@@ -943,15 +1055,13 @@ export default function NascerPorDoSol(): React.ReactElement {
             <li>
               {en ? (
                 <>
-                  The <strong>big arrow</strong> in the center of the compass points
-                  where to look. With the phone compass on (it turns on together with
+                  Pick <strong>Sunrise</strong> or <strong>Sunset</strong> in the two big buttons at the top — the <strong>big arrow</strong> in the center of the compass then points where to look for the chosen event. With the phone compass on (it turns on together with
                   location), turn your body following the arrow: when it points up
                   and turns green, you are looking at the right spot on the horizon.
                 </>
               ) : (
                 <>
-                  A <strong>seta grande</strong> no centro da bússola aponta para onde
-                  olhar. Com a bússola do celular ativada (ela liga junto com a
+                  Escolha <strong>Nascer do sol</strong> ou <strong>Pôr do sol</strong> nos dois botões grandes no topo — a <strong>seta grande</strong> no centro da bússola passa a apontar para onde olhar no evento escolhido. Com a bússola do celular ativada (ela liga junto com a
                   localização), gire o corpo seguindo a seta: quando ela ficar
                   apontando para cima e verde, você estará olhando para o ponto certo
                   do horizonte.

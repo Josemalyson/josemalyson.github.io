@@ -356,3 +356,74 @@
 @media (prefers-reduced-motion: reduce) {
   .locate:active { transform: none; }
 }
+
+/* Seletor das duas opções (2027-01-01): Nascer e Pôr sempre evidentes,
+   lado a lado, grandes o bastante para o toque; o escolhido fica com
+   borda grossa na cor do evento e fundo tingido. */
+.selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+.selectorBtn {
+  border: 2px solid var(--hairline);
+  border-radius: var(--radius-lg, 12px);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  padding: 1rem 0.9rem;
+  min-height: 132px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+.selectorBtn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.selectorRise .selectorLabel { color: var(--sol-nascer); }
+.selectorSet .selectorLabel { color: var(--sol-por); }
+.selectorRise.selectorActive {
+  border-color: var(--sol-nascer);
+  background: linear-gradient(180deg, var(--sol-nascer-bg), var(--surface) 75%);
+  box-shadow: 0 0 0 2px var(--sol-nascer);
+}
+.selectorSet.selectorActive {
+  border-color: var(--sol-por);
+  background: linear-gradient(180deg, var(--sol-por-bg), var(--surface) 75%);
+  box-shadow: 0 0 0 2px var(--sol-por);
+}
+.selectorLabel {
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+.selectorTime {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.selectorDir { font-weight: 600; font-size: 0.95rem; }
+.selectorNext {
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 0.1rem 0.55rem;
+}
+.selectorHint { color: var(--muted); font-size: 0.85rem; margin-top: 0.25rem; }
+.selectorActive .selectorHint { color: var(--ink); font-weight: 700; }
