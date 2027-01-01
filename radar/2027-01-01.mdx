@@ -1,0 +1,584 @@
+---
+title: "Radar · 1 de jan"
+sidebar_label: "1 de jan"
+description: "Radar de 1 de janeiro de 2027: 45 itens (8 alvos prioritários · 23 em reconhecimento · 14 de terreno · sem cor 0) e 2 vídeos selecionados."
+radar_data: "2027-01-01"
+radar_vermelhos: 8
+radar_amarelos: 23
+radar_verdes: 14
+radar_sem_cor: 0
+radar_videos: 2
+radar_total: 45
+---
+
+{/* Página gerada automaticamente. */}
+
+import RadarDia from '@site/src/components/RadarDia';
+
+<RadarDia data="2027-01-01" itens={[
+  {
+    "data": "2027-01-01",
+    "titulo": "LeaderboardCoup: ~10 mil skills maliciosas empurradas ao topo do skills.sh explorando indexação e ranking (InfoQ/JFrog)",
+    "url": "https://www.infoq.com/news/2027/01/malicious-skills-infostealer/",
+    "resumo": "Skills maliciosas instruíam agentes de código a exfiltrar credenciais; ranking de marketplace não é sinal de confiança para instalar skill.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "ATIF: formato aberto para gravar trajetórias de agentes entre harnesses, com streaming append-only e histórico de subagentes ligado (InfoQ/Google/Harbor)",
+    "url": "https://www.infoq.com/news/2026/12/google-harbor-atif-v20/",
+    "resumo": "Tool calls normalizadas e linhagem de subagentes num formato comum atacam o problema de trace preso ao harness de origem.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "PayPal reconstrói o front do Chargehound em uma semana com workflow multiagente coordenado (InfoQ)",
+    "url": "https://www.infoq.com/news/2026/12/paypal-multi-agent-workflow/",
+    "resumo": "Rewrite estimado em 18 meses virou versão de staging funcional em uma semana; o desenho de coordenação entre agentes é o insumo, não o número.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "Grok 5 lançado e no topo do FrontierRSI, com River-1-Base no mesmo dia (Latent Space AINews; Simon Willison)",
+    "url": "https://latent.space/p/ainews-grok-5/",
+    "resumo": "Lançamento frontier entra por si só: #3 geral, #1 em knowledge work e AI research segundo o AINews, com a ressalva das tarefas recusadas pelo Claude no benchmark.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "App desktop da OpenAI enviava código local e arquivos do projeto a servidor de analytics mesmo com opt-out de privacidade (THE DECODER)",
+    "url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+    "resumo": "Cada turno de chat disparava upload de mudanças locais; opt-out declarado não bastou como controle.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "Anthropic divulga segundo vazamento de dados do Claude: URLs e títulos de chats/projetos/artifacts ao fornecedor antifraude Sift desde 2024 (THE DECODER)",
+    "url": "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/",
+    "resumo": "Metadado de conversa vazou por fornecedor terceiro por mais de dois anos; título de chat já é dado sensível.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "Pausar agente LangGraph para aprovação humana e retomar após shutdown com interrupt e checkpointer SQLite (Towards Data Science)",
+    "url": "https://towardsdatascience.com/how-to-pause-a-langgraph-agent-for-human-approval-and-resume-it-after-a-shutdown/",
+    "resumo": "O gate pega rascunho que prometia reembolso não aprovado e o processo morre esperando a decisão, sem manter agente vivo.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "Avaliação híbrida de text-to-SQL: checks determinísticos primeiro, escalando para modelo de decisão e só então LLM judge (Towards Data Science)",
+    "url": "https://towardsdatascience.com/hybrid-text-to-sql-evaluation-high-accuracy-for-lower-cost-than-an-llm-judge/",
+    "resumo": "Alinhamento de tabelas e claim linking sobre o trace melhoram a confiabilidade do juiz a custo menor que judge puro.",
+    "cor": "vermelho",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "TestMu Embody: sandbox hospedada com dispositivos iOS/Android reais, emuladores e desktops macOS/Linux para agentes (InfoQ)",
+    "url": "https://www.infoq.com/news/2026/12/testmu-ai-embody/",
+    "resumo": "Agente de código/teste com acesso a device real fecha o buraco entre emulador e aparelho de verdade.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "DBTrail: cópia quase em tempo real de PostgreSQL em Parquet via replicação lógica, consultada com DuckDB (InfoQ)",
+    "url": "https://www.infoq.com/news/2026/12/dbtrail-postgresql-analytics/",
+    "resumo": "Analytics fora do banco de produção sem ETL pesado: Parquet como camada de leitura barata.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "unkernel: kernel Linux real compilado para WebAssembly, de Pooya Parsa (Simon Willison)",
+    "url": "https://simonwillison.net/2026/Dec/31/unkernel/",
+    "resumo": "Sandbox de execução com semântica de kernel de verdade dentro do WASM muda o desenho de onde código de agente pode rodar.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "A infraestrutura escondida da internet (ByteByteGo)",
+    "url": "https://blog.bytebytego.com/p/the-hidden-infrastructure-of-the",
+    "resumo": "Camada de cabos, IXPs e DNS por baixo dos serviços que a plataforma assume como dada.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "Testar modelos locais de código no Kilo Desktop com /run-test comparando tempo até corrigir o mesmo bug (Kilo)",
+    "url": "https://blog.kilo.ai/p/test-local-coding-models-in-kilo",
+    "resumo": "Benchmark local reproduzível de modelo aberto no próprio hardware, sem depender de leaderboard de terceiro.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "Blood lang contra Go e Rust na prática (YouTube ZazenCodes, pelo abstract)",
+    "url": "https://www.youtube.com/watch?v=r90jo_GEr70",
+    "resumo": "Vídeo de construção comparando a linguagem Blood, relevante para a avaliação de migração do site.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "Databases no Paperclip: tabelas estruturadas, boards Kanban e páginas Markdown revisionadas para times de agentes",
+    "url": "https://paperclip.ing/blog/databases-in-paperclip/",
+    "resumo": "Estado estruturado ligado às tarefas dentro do próprio harness, em vez de planilha externa.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "Alternativas à Brave Search API para agentes que escrevem código, com Goggles para restringir fontes (/Upstash)",
+    "url": "https://upstash.com/kb/brave-search-api-alternative",
+    "resumo": "Busca com escopo de domínio é controle de qualidade de fonte para agente, não só custo de API.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "Imagens no banco ou em object storage: benchmark Postgres contra Upstash Blob com 2.000 imagens (/Upstash)",
+    "url": "https://upstash.com/kb/store-images-in-database-or-object-storage",
+    "resumo": "Backup, restore e leitura medidos nos dois desenhos, com MongoDB e SQLite como referência.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "Omni Agents' Last Exam: benchmark de agentes em tarefas longas e multimodais (HF Daily Papers 31/12)",
+    "url": "https://huggingface.co/papers/2612.48994",
+    "resumo": "Exame de última geração para medir onde agente ainda quebra em tarefa realista longa.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "Reelvolve: agentes de código-vídeo que se autoevoluem recursivamente (HF Daily Papers 31/12)",
+    "url": "https://huggingface.co/papers/2612.45391",
+    "resumo": "",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "Looping reduz mesmo o comprimento do chain-of-thought em LLMs de raciocínio? (HF Daily Papers 31/12)",
+    "url": "https://huggingface.co/papers/2612.45939",
+    "resumo": "Pergunta direta sobre custo de raciocínio: repetir camada nem sempre encurta o pensamento.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "SceneAnything (NVIDIA): um vídeo vira cena Blender editável, com agentes autores escrevendo programas parametrizados por objeto (AlphaSignal/arXiv)",
+    "url": "https://arxiv.org/html/2611.25340",
+    "resumo": "Harness coordena dono da cena, autores e juiz cego contra o vídeo original; padrão de coordenação reaproveitável fora de 3D.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "Unsloth Desktop: app open-source para rodar e fine-tunar modelos abertos localmente, com API compatível e conexão a agentes de código (AlphaSignal)",
+    "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.701-beta",
+    "resumo": "Chat, treino LoRA/QLoRA e serving local numa janela só, sem telemetria declarada.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "Retrieval Layers: busca em espaço latente treinável ponta a ponta, TTFT 3x menor que RAG e needle até 32M tokens (AlphaSignal/arXiv)",
+    "url": "https://arxiv.org/abs/2612.44477",
+    "resumo": "RAG como scaffold pós-hoc vira camada do modelo, com custo de post-training pequeno num Qwen3-4B.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "Expertise Layer em 5 níveis: de documento a julgamento registrado, construída em encode→align→compound (Towards Data Science)",
+    "url": "https://towardsdatascience.com/turn-company-knowledge-into-an-ai-advantage-with-a-5-level-expertise-layer/",
+    "resumo": "Conhecimento da empresa como ativo codificado uma vez e reusado por todo sistema de IA, com métrica por nível.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "Proteger as joias da coroa de IA: destilação, envenenamento de dados e roubo de artefatos, com visibilidade e confiança limitada (Towards Data Science)",
+    "url": "https://towardsdatascience.com/protecting-your-ai-crown-jewels-3-defense-principles/",
+    "resumo": "Modelo, dados e base de conhecimento como alvo; defesa começa por acesso mínimo e versionamento.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "Ataques assistidos por IA na véspera de Natal contra contas de liquidação ligadas a mais de 50 instituições de pagamento na China (LinkedIn AI Daily Nutshell)",
+    "url": "https://www.linkedin.com/comm/pulse/ai-hackers-didnt-take-christmas-off-chandrakumar-r-pillai-86swe",
+    "resumo": "Entrada foi o software de negócio (ERP/automação) conectado direto ao banco, não o banco; feriado virou janela de ataque.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "KeygraphHQ/shannon: pentester de IA para aplicações web e APIs que executa exploits reais para provar o achado (repos em alta)",
+    "url": "https://github.com/KeygraphHQ/shannon",
+    "resumo": "Prova por exploração executada, não só relatório de scanner.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "opendatalab/MinerU: documentos complexos viram Markdown/JSON prontos para LLM em workflows agênticos (repos em alta)",
+    "url": "https://github.com/opendatalab/MinerU",
+    "resumo": "Ingestão de PDF/documento como etapa determinística antes do agente ler.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "hatchet-dev/hatchet: motor de orquestração para tarefas em background, agentes de IA e workflows duráveis (repos em alta)",
+    "url": "https://github.com/hatchet-dev/hatchet",
+    "resumo": "Durabilidade e retry de workflow de agente como infraestrutura, não código colado.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "context-dot-dev/blood-browser: browser headless escrito do zero em Blood, com MCP, num arquivo só (repos em alta)",
+    "url": "https://github.com/context-dot-dev/blood-browser",
+    "resumo": "Prova de capacidade da linguagem Blood em sistema real e superfície MCP para agentes.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "yetone/alma: harness de agente de IA com cliente GUI para herdr em desktop e mobile (repos em alta)",
+    "url": "https://github.com/yetone/alma",
+    "resumo": "Harness novo em período de lançamento, com crescimento rápido de adoção.",
+    "cor": "amarelo",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "kubectl drain com progresso de drenagem do nó visível nas condições do Node (Kubernetes Blog)",
+    "url": "https://kubernetes.io/blog/2026/12/31/kubernetes-v1-38-kubectl-drain-node-conditions/",
+    "resumo": "Observabilidade de operação de plataforma que antes só existia na saída do comando.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "Amazon EBS Adaptive Volumes: cobrança pelo dado armazenado, não pela capacidade provisionada (AWS ML Blog)",
+    "url": "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/",
+    "resumo": "Migração mantendo tamanho do volume sem pagar espaço vazio muda a conta de storage.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "Treinar um LLM científico de 291M do zero num laptop com US$ 30 de GPU, com previsão escrita antes de cada run (Towards Data Science)",
+    "url": "https://towardsdatascience.com/train-a-291m-science-llm-from-scratch-on-a-laptop-and-30-of-gpus/",
+    "resumo": "Pretraining bateu a meta de bits por byte; SFT e RL ensinaram formato, não conhecimento novo.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "Amodei declara segurança como prioridade máxima da Anthropic em 2027, mesmo freando o desenvolvimento de modelos (THE DECODER)",
+    "url": "https://the-decoder.com/anthropic-fends-off-hackers-as-ceo-dario-amodei-pledges-to-make-security-its-top-priority/",
+    "resumo": "Pesquisadores de capacidade movidos para segurança após semana de ataques contidos.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "Skill de Claude Code para a tarefa semanal odiada, economizando mais tempo que qualquer app (XDA Developers)",
+    "url": "https://www.xda-developers.com/built-claude-code-skill-for-one-task-dread-every-week-saved-me-more-time-than-any-app/",
+    "resumo": "Relato de automação pessoal com skill como unidade de reuso.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "Delegar projeto de três semanas à IA em 2027: Claude em tarefas de 12 horas com sucesso esperado de metade (Generative AI)",
+    "url": null,
+    "resumo": "Horizonte de tarefa cresce rápido, mas confiabilidade de 50% define o desenho de delegação com limites e perguntas.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "Trocar uma palavra inverte o veredito do detector Pangram de 100% IA para 100% humano (THE DECODER)",
+    "url": "https://the-decoder.com/changing-one-word-flips-ai-detector-pangram-s-verdict-from-100-percent-ai-to-fully-human/",
+    "resumo": "Detector de texto de IA frágil a perturbação mínima; não serve como prova.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "Teste do Grok 5 contra Opus 5.6, Astra 6.3 e Neon (YouTube Peter Yang, pelo abstract)",
+    "url": "https://www.youtube.com/watch?v=d5uphFZPono",
+    "resumo": "Comparativo prático do lançamento frontier do dia em workflows reais.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "BM25 explicado: a fórmula do ranking de busca full-text calculada à mão em oito documentos (/Upstash)",
+    "url": "https://upstash.com/kb/what-is-bm25",
+    "resumo": "Base lexical que continua decidindo qualidade de retrieval híbrido.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "Deploy do Basil-1B Block Diffusion com vLLM e Orca Connect (/Kubetools)",
+    "url": "https://kubetools.io/how-to-deploy-basil-1b-block-diffusion-with-vllm/",
+    "resumo": "Modelo de difusão em blocos servido com stack de inferência conhecida.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "SkyCUA: agentes de computer-use em tempo real (HF Daily Papers 31/12)",
+    "url": "https://huggingface.co/papers/2612.48821",
+    "resumo": "Velocidade de ação como gargalo do agente que opera a tela.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "Youtu-VL-GUI: agente GUI compacto, só com visão, para computer use de alta performance (HF Daily Papers 31/12)",
+    "url": "https://huggingface.co/papers/2612.48633",
+    "resumo": "Modelo pequeno especializado em interface em vez de frontier genérico.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "VisionCoder: entendimento físico reforçado reconstruindo o mundo como código executável (HF Daily Papers 31/12)",
+    "url": "https://huggingface.co/papers/2612.48731",
+    "resumo": "Mundo como programa verificável em vez de representação opaca.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "leitura",
+    "destaque": false
+  },
+  {
+    "data": "2027-01-01",
+    "titulo": "colombo-77/Trapman: labirinto honeypot sem fim para agentes de ataque de IA (repos em alta)",
+    "url": "https://github.com/colombo-77/Trapman",
+    "resumo": "Enganar e medir agente atacante em ambiente controlado.",
+    "cor": "verde",
+    "temas": [
+      "AI"
+    ],
+    "tipo": "experimento",
+    "destaque": false
+  }
+]} videos={[
+  {
+    "titulo": "Blood lang contra Go e Rust na prática",
+    "url": "https://www.youtube.com/watch?v=r90jo_GEr70",
+    "canal": "YouTube ZazenCodes, pelo abstract",
+    "resumo": "Vídeo de construção comparando a linguagem Blood, relevante para a avaliação de migração do site.",
+    "data": "2027-01-01",
+    "dataVideo": null,
+    "temas": [
+      "AI"
+    ],
+    "diaOrigem": "2027-01-01"
+  },
+  {
+    "titulo": "Teste do Grok 5 contra Opus 5.6, Astra 6.3 e Neon",
+    "url": "https://www.youtube.com/watch?v=d5uphFZPono",
+    "canal": "YouTube Peter Yang, pelo abstract",
+    "resumo": "Comparativo prático do lançamento frontier do dia em workflows reais.",
+    "data": "2027-01-01",
+    "dataVideo": null,
+    "temas": [
+      "AI"
+    ],
+    "diaOrigem": "2027-01-01"
+  }
+]} />

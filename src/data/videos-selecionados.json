@@ -1,5 +1,29 @@
 [
   {
+    "dataSelecao": "2027-01-01",
+    "titulo": "Blood lang contra Go e Rust na prática",
+    "canal": "YouTube ZazenCodes, pelo abstract",
+    "dataVideo": null,
+    "temas": [
+      "AI"
+    ],
+    "resumo": "Vídeo de construção comparando a linguagem Blood, relevante para a avaliação de migração do site.",
+    "url": "https://www.youtube.com/watch?v=r90jo_GEr70",
+    "diaOrigem": "2027-01-01"
+  },
+  {
+    "dataSelecao": "2027-01-01",
+    "titulo": "Teste do Grok 5 contra Opus 5.6, Astra 6.3 e Neon",
+    "canal": "YouTube Peter Yang, pelo abstract",
+    "dataVideo": null,
+    "temas": [
+      "AI"
+    ],
+    "resumo": "Comparativo prático do lançamento frontier do dia em workflows reais.",
+    "url": "https://www.youtube.com/watch?v=d5uphFZPono",
+    "diaOrigem": "2027-01-01"
+  },
+  {
     "dataSelecao": "2026-12-31",
     "titulo": "Gerenciamento de contexto em agentes: janela de 1M de tokens não salva o loop de um tool result gigante",
     "canal": "AWS Developers",
