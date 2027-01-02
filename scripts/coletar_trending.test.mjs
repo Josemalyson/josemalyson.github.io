@@ -20,3 +20,10 @@ test('parseia janela valida', () => {
 test('formato quebrado lanca erro (fallback mantem ultimo bom)', () => {
   assert.throws(() => parseTrending('<html>mudou</html>', 'daily'));
 });
+
+test('decodifica entidades e exige linguagem na maioria', () => {
+  const html = Array.from({length: 12}, (_, i) => bloco(i).replace('Descricao', 'A &amp; B -&gt;')).join('');
+  assert.match(parseTrending(html, 'daily')[0].description, /A & B ->/);
+  const semLang = Array.from({length: 12}, (_, i) => bloco(i).replace(/<span itemprop="programmingLanguage">[^<]+<\/span>/, '')).join('');
+  assert.throws(() => parseTrending(semLang, 'daily'), /sem linguagem/);
+});

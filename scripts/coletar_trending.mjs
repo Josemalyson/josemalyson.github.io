@@ -10,6 +10,9 @@ import {dirname, join} from 'node:path';
 const JANELAS = ['daily', 'weekly', 'monthly'];
 const SAIDA = join(dirname(fileURLToPath(import.meta.url)), '..', 'static', 'data', 'trending.json');
 
+const ENTIDADES = {'&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&apos;': "'"};
+const decodificar = (t) => t.replace(/&(?:amp|lt|gt|quot|apos|#39);/g, (e) => ENTIDADES[e]);
+
 export function parseTrending(html, janela) {
   const blocos = html.split('<article class="Box-row">').slice(1);
   const repos = [];
@@ -26,7 +29,7 @@ export function parseTrending(html, janela) {
     repos.push({
       full_name: fullName,
       html_url: `https://github.com/${fullName}`,
-      description: desc ? desc[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : null,
+      description: desc ? decodificar(desc[1].replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim() : null,
       language: linguagem ? linguagem[1].trim() : null,
       stargazers_count: numero(estrelas),
       forks_count: numero(forks),
@@ -36,6 +39,8 @@ export function parseTrending(html, janela) {
   if (repos.length < 10) throw new Error(`${janela}: so ${repos.length} repos parseados (formato mudou?)`);
   const semGanhas = repos.filter((r) => r.stars_gained == null).length;
   if (semGanhas > repos.length / 2) throw new Error(`${janela}: ${semGanhas}/${repos.length} sem estrelas ganhas (formato mudou?)`);
+  const semLinguagem = repos.filter((r) => !r.language).length;
+  if (semLinguagem > repos.length / 2) throw new Error(`${janela}: ${semLinguagem}/${repos.length} sem linguagem (formato mudou? filtro Linguagem ficaria vazio)`);
   return repos;
 }
 

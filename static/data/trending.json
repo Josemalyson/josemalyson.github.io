@@ -1,270 +1,270 @@
 {
  "source": "https://github.com/trending",
- "collected_at": "2026-12-30T21:13:00.000Z",
+ "collected_at": "2027-01-02T10:32:34.598Z",
  "windows": {
   "daily": [
    {
-    "full_name": "cursor/plugins",
-    "html_url": "https://github.com/cursor/plugins",
-    "description": "Cursor plugin specification and official plugins",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
-   },
-   {
-    "full_name": "0x0funky/agent-sprite-forge",
-    "html_url": "https://github.com/0x0funky/agent-sprite-forge",
-    "description": "Agent skills that turn a request into 2D game art",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "full_name": "physicsdolphin/nv-uefi-unlocker",
+    "html_url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+    "description": "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 10 Series.",
+    "language": "Rust",
+    "stargazers_count": 10251,
+    "forks_count": 681,
+    "stars_gained": 1564
    },
    {
     "full_name": "mattpocock/skills",
     "html_url": "https://github.com/mattpocock/skills",
     "description": "Skills for Real Engineers. Straight from my .agents directory.",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
-   },
-   {
-    "full_name": "OpenBMB/VoxCPM",
-    "html_url": "https://github.com/OpenBMB/VoxCPM",
-    "description": "VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
-   },
-   {
-    "full_name": "pbakaus/impeccable",
-    "html_url": "https://github.com/pbakaus/impeccable",
-    "description": "The design vocabulary for your coding agent",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
-   },
-   {
-    "full_name": "BitterSecurity/Decepticon",
-    "html_url": "https://github.com/BitterSecurity/Decepticon",
-    "description": "Autonomous Hacking Agent for Red Team",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
-   },
-   {
-    "full_name": "infiniflow/ragflow",
-    "html_url": "https://github.com/infiniflow/ragflow",
-    "description": "RAGFlow is an agent-native database",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
-   },
-   {
-    "full_name": "thisnick/agent-wechat",
-    "html_url": "https://github.com/thisnick/agent-wechat",
-    "description": "Paused. Updates: thisnick.me/updates",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
-   },
-   {
-    "full_name": "coreyhaines31/marketingskills",
-    "html_url": "https://github.com/coreyhaines31/marketingskills",
-    "description": "Marketing skills for Claude Code and AI agents",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
-   },
-   {
-    "full_name": "opendatalab/MinerU",
-    "html_url": "https://github.com/opendatalab/MinerU",
-    "description": "Transforms complex documents into LLM-ready markdown/JSON",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "language": "Shell",
+    "stargazers_count": 365458,
+    "forks_count": 30890,
+    "stars_gained": 1051
    },
    {
     "full_name": "firecrawl/firecrawl",
     "html_url": "https://github.com/firecrawl/firecrawl",
-    "description": "Firecrawl is the knowledge infrastructure to make your agents smarter",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+    "language": "TypeScript",
+    "stargazers_count": 228776,
+    "forks_count": 11948,
+    "stars_gained": 909
    },
    {
-    "full_name": "obra/superpowers",
-    "html_url": "https://github.com/obra/superpowers",
-    "description": "An agentic skills framework & software development methodology",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "full_name": "t8y2/motty",
+    "html_url": "https://github.com/t8y2/motty",
+    "description": "SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native window — Go desktop app on Viva, no webview. Also runs in a browser via Docker.",
+    "language": "Go",
+    "stargazers_count": 7181,
+    "forks_count": 647,
+    "stars_gained": 124
    },
    {
-    "full_name": "physicsdolphin/nv-uefi-unlocker",
-    "html_url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
-    "description": "UEFI pre-driver NVIDIA GPU unlocker",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "full_name": "AlexsJones/llmfit",
+    "html_url": "https://github.com/AlexsJones/llmfit",
+    "description": "Hundreds of models & providers. One command to find what runs on your hardware.",
+    "language": "Rust",
+    "stargazers_count": 42624,
+    "forks_count": 2817,
+    "stars_gained": 45
    },
    {
-    "full_name": "yushui2022/Moltskin-Browser",
-    "html_url": "https://github.com/yushui2022/Moltskin-Browser",
-    "description": "Open-source anti-detect fingerprint browser",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "full_name": "OpenBMB/MiniCPM-o",
+    "html_url": "https://github.com/OpenBMB/MiniCPM-o",
+    "description": "See, listen, and speak while thinking and acting.",
+    "language": "Python",
+    "stargazers_count": 28474,
+    "forks_count": 2237,
+    "stars_gained": 362
    },
    {
-    "full_name": "NousResearch/hermes-agent",
-    "html_url": "https://github.com/NousResearch/hermes-agent",
-    "description": "The agent that grows with you",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "full_name": "KeygraphHQ/shannon",
+    "html_url": "https://github.com/KeygraphHQ/shannon",
+    "description": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
+    "language": "TypeScript",
+    "stargazers_count": 56618,
+    "forks_count": 6666,
+    "stars_gained": 444
    },
    {
-    "full_name": "togg53192-cmd/jailbreaks",
-    "html_url": "https://github.com/togg53192-cmd/jailbreaks",
-    "description": "LIST OF ALL MY JAILBREAKS",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "full_name": "soxoj/maigret",
+    "html_url": "https://github.com/soxoj/maigret",
+    "description": "🕵️‍♂️ Collect a dossier on a person by username from 30K websites",
+    "language": "Python",
+    "stargazers_count": 44043,
+    "forks_count": 3647,
+    "stars_gained": 684
+   },
+   {
+    "full_name": "google/osv-scanner",
+    "html_url": "https://github.com/google/osv-scanner",
+    "description": "Vulnerability scanner written in Go which uses the data provided by https://osv.dev",
+    "language": "Go",
+    "stargazers_count": 12790,
+    "forks_count": 987,
+    "stars_gained": 144
+   },
+   {
+    "full_name": "LadybirdBrowser/ladybird",
+    "html_url": "https://github.com/LadybirdBrowser/ladybird",
+    "description": "Truly independent web browser",
+    "language": "Rust",
+    "stargazers_count": 73756,
+    "forks_count": 3566,
+    "stars_gained": 161
+   },
+   {
+    "full_name": "unslothai/unsloth",
+    "html_url": "https://github.com/unslothai/unsloth",
+    "description": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
+    "language": "Python",
+    "stargazers_count": 86755,
+    "forks_count": 8144,
+    "stars_gained": 200
+   },
+   {
+    "full_name": "huggingface/speech-to-speech",
+    "html_url": "https://github.com/huggingface/speech-to-speech",
+    "description": "Build voice agents with open-source models",
+    "language": "Python",
+    "stargazers_count": 14953,
+    "forks_count": 1822,
+    "stars_gained": 195
+   },
+   {
+    "full_name": "hatchet-dev/hatchet",
+    "html_url": "https://github.com/hatchet-dev/hatchet",
+    "description": "🪓 An orchestration engine for background tasks, AI agents, and durable workflows",
+    "language": "Go",
+    "stargazers_count": 9270,
+    "forks_count": 629,
+    "stars_gained": 309
+   },
+   {
+    "full_name": "NVIDIA/SkillEvaluator",
+    "html_url": "https://github.com/NVIDIA/SkillEvaluator",
+    "description": "Multi-tier framework for evaluating AI agent skills and plugins with quality gates, security scanning, harness compatibility checks, semantic overlap detection, synthetic evaluation dataset generation, and live agent evaluation that measures how skills affect agent behavior. Ships reusable CI templates that bring every check to any repository.",
+    "language": "Python",
+    "stargazers_count": 6148,
+    "forks_count": 534,
+    "stars_gained": 177
+   },
+   {
+    "full_name": "DavidHDev/react-bits",
+    "html_url": "https://github.com/DavidHDev/react-bits",
+    "description": "The largest open-source library of animated, interactive, and customizable React & Next.js components for building standout web products and experiences. Built for humans and AI agents.",
+    "language": "JavaScript",
+    "stargazers_count": 57062,
+    "forks_count": 2974,
+    "stars_gained": 397
    }
   ],
   "weekly": [
    {
-    "full_name": "Thysrael/Horizon",
-    "html_url": "https://github.com/Thysrael/Horizon",
-    "description": "Your personal AI news radar. Less noise, more signal.",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
-   },
-   {
     "full_name": "0x0funky/agent-sprite-forge",
     "html_url": "https://github.com/0x0funky/agent-sprite-forge",
-    "description": "Agent skills that turn a request into 2D game art",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "description": "Agent skills that make 2D game assets: pixel art characters, spritesheets, character animation, tilemaps, effects and whole games you can play in the browser. An AI sprite generator for Claude Code, Codex, Grok and Antigravity, with export to Godot, Unity and Tiled.",
+    "language": "Python",
+    "stargazers_count": 16908,
+    "forks_count": 1365,
+    "stars_gained": 9273
    },
    {
-    "full_name": "kalil0321/reverse-api-engineer",
-    "html_url": "https://github.com/kalil0321/reverse-api-engineer",
-    "description": "Reverse engineer any website into a typed API client",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
-   },
-   {
-    "full_name": "NVIDIA/NOCA",
-    "html_url": "https://github.com/NVIDIA/NOCA",
-    "description": "NVIDIA Open Computer Agent (NOCA)",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
-   },
-   {
-    "full_name": "nextlevelbuilder/ui-ux-pro-max-skill",
-    "html_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-    "description": "An AI skill that provides design intelligence",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
-   },
-   {
-    "full_name": "Panniantong/Agent-Reach",
-    "html_url": "https://github.com/Panniantong/Agent-Reach",
-    "description": "Give your AI agent eyes to see the entire internet",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "full_name": "Thysrael/Horizon",
+    "html_url": "https://github.com/Thysrael/Horizon",
+    "description": "📡 Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新闻雷达",
+    "language": "Python",
+    "stargazers_count": 25388,
+    "forks_count": 3252,
+    "stars_gained": 7767
    },
    {
     "full_name": "opendatalab/MinerU",
     "html_url": "https://github.com/opendatalab/MinerU",
-    "description": "Transforms complex documents into LLM-ready markdown/JSON",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+    "language": "Python",
+    "stargazers_count": 91135,
+    "forks_count": 7313,
+    "stars_gained": 5320
    },
    {
-    "full_name": "sergebulaev/linkedin-skills",
-    "html_url": "https://github.com/sergebulaev/linkedin-skills",
-    "description": "Claude skills for LinkedIn",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
-   },
-   {
-    "full_name": "hacksider/Deep-Live-Cam",
-    "html_url": "https://github.com/hacksider/Deep-Live-Cam",
-    "description": "real time face swap and one-click video deepfake",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
-   },
-   {
-    "full_name": "anhao/ai-pose-gallery-zh",
-    "html_url": "https://github.com/anhao/ai-pose-gallery-zh",
-    "description": "Open-source AI Character Reference Workbench",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
-   },
-   {
-    "full_name": "Gamer92000/echo-dot-assist",
-    "html_url": "https://github.com/Gamer92000/echo-dot-assist",
-    "description": "Turn Amazon Echos into local Home Assistant voice satellites",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "full_name": "kalil0321/reverse-api-engineer",
+    "html_url": "https://github.com/kalil0321/reverse-api-engineer",
+    "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+    "language": "Python",
+    "stargazers_count": 18685,
+    "forks_count": 1712,
+    "stars_gained": 7012
    },
    {
     "full_name": "BitterSecurity/Decepticon",
     "html_url": "https://github.com/BitterSecurity/Decepticon",
     "description": "Autonomous Hacking Agent for Red Team",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "language": "Python",
+    "stargazers_count": 34661,
+    "forks_count": 6125,
+    "stars_gained": 9949
    },
    {
-    "full_name": "Leonxlnx/cinetic",
-    "html_url": "https://github.com/Leonxlnx/cinetic",
-    "description": "Cinematic launch films and motion design from code",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "full_name": "Panniantong/Agent-Reach",
+    "html_url": "https://github.com/Panniantong/Agent-Reach",
+    "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+    "language": "Python",
+    "stargazers_count": 132414,
+    "forks_count": 11891,
+    "stars_gained": 8655
+   },
+   {
+    "full_name": "anhao/ai-pose-gallery-zh",
+    "html_url": "https://github.com/anhao/ai-pose-gallery-zh",
+    "description": "Open-source AI Character Reference Workbench & ComfyUI Plugin — 4-in-1 gallery with 1,000 Original Character Sheets (3-view + outfit breakdown), Pose (Depth), Costume & Portrait + GPT Image, Gemini, Qwen, Doubao, PixAI & ComfyUI Studio (中文 / EN / ไทย)",
+    "language": "TypeScript",
+    "stargazers_count": 14103,
+    "forks_count": 3514,
+    "stars_gained": 2851
+   },
+   {
+    "full_name": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "html_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+    "language": "Python",
+    "stargazers_count": 178238,
+    "forks_count": 18396,
+    "stars_gained": 6816
+   },
+   {
+    "full_name": "shinyobjectz/raea",
+    "html_url": "https://github.com/shinyobjectz/raea",
+    "description": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games in TypeScript, with Solid and Three.js, rendered on your own GPU. macOS, Linux and Windows.",
+    "language": "TypeScript",
+    "stargazers_count": 10459,
+    "forks_count": 742,
+    "stars_gained": 3557
+   },
+   {
+    "full_name": "sergebulaev/linkedin-skills",
+    "html_url": "https://github.com/sergebulaev/linkedin-skills",
+    "description": "Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analyze your feed, and build a publishing cadence, all from your terminal. Content engineering by Creative Content Crafts. MIT.",
+    "language": "Python",
+    "stargazers_count": 10022,
+    "forks_count": 1251,
+    "stars_gained": 3072
+   },
+   {
+    "full_name": "OpenBMB/VoxCPM",
+    "html_url": "https://github.com/OpenBMB/VoxCPM",
+    "description": "VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning",
+    "language": "Python",
+    "stargazers_count": 47348,
+    "forks_count": 5342,
+    "stars_gained": 2621
+   },
+   {
+    "full_name": "bytedance/deer-flow",
+    "html_url": "https://github.com/bytedance/deer-flow",
+    "description": "An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours.",
+    "language": "Python",
+    "stargazers_count": 88704,
+    "forks_count": 12724,
+    "stars_gained": 1784
+   },
+   {
+    "full_name": "Gamer92000/echo-dot-assist",
+    "html_url": "https://github.com/Gamer92000/echo-dot-assist",
+    "description": "Turn Amazon Echos (Echo Dot 3, Echo Dot 2, Echo 2) into local Home Assistant voice satellites. Keeps Amazon's mic processing and wake word engine, replaces Alexa with a small C daemon speaking ESPHome or Wyoming. Multiroom music via Music Assistant, Bluetooth speaker and proxy, no cloud.",
+    "language": "C",
+    "stargazers_count": 4986,
+    "forks_count": 443,
+    "stars_gained": 1356
+   },
+   {
+    "full_name": "NVIDIA/warp",
+    "html_url": "https://github.com/NVIDIA/warp",
+    "description": "A Python framework for GPU-accelerated simulation, robotics, and machine learning.",
+    "language": "Python",
+    "stargazers_count": 9117,
+    "forks_count": 906,
+    "stars_gained": 1550
    }
   ],
   "monthly": [
@@ -272,208 +272,226 @@
     "full_name": "BitterSecurity/Decepticon",
     "html_url": "https://github.com/BitterSecurity/Decepticon",
     "description": "Autonomous Hacking Agent for Red Team",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "language": "Python",
+    "stargazers_count": 34661,
+    "forks_count": 6125,
+    "stars_gained": 26819
    },
    {
     "full_name": "Leonxlnx/cinetic",
     "html_url": "https://github.com/Leonxlnx/cinetic",
-    "description": "Cinematic launch films and motion design from code",
+    "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
     "language": "TypeScript",
-    "stargazers_count": 16323,
-    "forks_count": 1049,
-    "stars_gained": 14602
-   },
-   {
-    "full_name": "google-gemini/demolab",
-    "html_url": "https://github.com/google-gemini/demolab",
-    "description": "Skills, prompts, and scripts used to build Gemini model demos",
-    "language": "JavaScript",
-    "stargazers_count": 12088,
-    "forks_count": 749,
-    "stars_gained": 9343
+    "stargazers_count": 17487,
+    "forks_count": 1133,
+    "stars_gained": 15627
    },
    {
     "full_name": "jesdga95/basalt",
     "html_url": "https://github.com/jesdga95/basalt",
     "description": "Local inference engine optimized for NVIDIA Blackwell",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "language": "C++",
+    "stargazers_count": 11741,
+    "forks_count": 2085,
+    "stars_gained": 9088
    },
    {
-    "full_name": "BaaRai/ARTEX",
-    "html_url": "https://github.com/BaaRai/ARTEX",
-    "description": "AI autonomous penetration testing system",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "full_name": "0x0funky/agent-sprite-forge",
+    "html_url": "https://github.com/0x0funky/agent-sprite-forge",
+    "description": "Agent skills that make 2D game assets: pixel art characters, spritesheets, character animation, tilemaps, effects and whole games you can play in the browser. An AI sprite generator for Claude Code, Codex, Grok and Antigravity, with export to Godot, Unity and Tiled.",
+    "language": "Python",
+    "stargazers_count": 16908,
+    "forks_count": 1365,
+    "stars_gained": 10223
    },
    {
     "full_name": "langbot-app/LangBot",
     "html_url": "https://github.com/langbot-app/LangBot",
-    "description": "AI agents that work in your chats",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "description": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT Astra), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
+    "language": "Python",
+    "stargazers_count": 28511,
+    "forks_count": 2669,
+    "stars_gained": 9245
    },
    {
     "full_name": "stablyai/orca",
     "html_url": "https://github.com/stablyai/orca",
-    "description": "Run a fleet of bots with your own subscription",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+    "language": "TypeScript",
+    "stargazers_count": 230707,
+    "forks_count": 15136,
+    "stars_gained": 81861
+   },
+   {
+    "full_name": "BaaRai/ARTEX",
+    "html_url": "https://github.com/BaaRai/ARTEX",
+    "description": "Self-hosted autonomous penetration testing platform with replayable proof bundles, deterministic Go verifiers, and isolated sandboxes.",
+    "language": "Go",
+    "stargazers_count": 62207,
+    "forks_count": 22478,
+    "stars_gained": 34058
+   },
+   {
+    "full_name": "Thysrael/Horizon",
+    "html_url": "https://github.com/Thysrael/Horizon",
+    "description": "📡 Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新闻雷达",
+    "language": "Python",
+    "stargazers_count": 25388,
+    "forks_count": 3252,
+    "stars_gained": 9857
+   },
+   {
+    "full_name": "google-gemini/demolab",
+    "html_url": "https://github.com/google-gemini/demolab",
+    "description": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
+    "language": "JavaScript",
+    "stargazers_count": 12554,
+    "forks_count": 771,
+    "stars_gained": 8586
    },
    {
     "full_name": "openai/plugins",
     "html_url": "https://github.com/openai/plugins",
     "description": "OpenAI Plugins",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "language": "JavaScript",
+    "stargazers_count": 13855,
+    "forks_count": 1598,
+    "stars_gained": 5453
    },
    {
-    "full_name": "VoltAgent/awesome-design-md",
-    "html_url": "https://github.com/VoltAgent/awesome-design-md",
-    "description": "A collection of DESIGN.md files analysis",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
-   },
-   {
-    "full_name": "Thysrael/Horizon",
-    "html_url": "https://github.com/Thysrael/Horizon",
-    "description": "Your personal AI news radar. Less noise, more signal.",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
-   },
-   {
-    "full_name": "0x0funky/agent-sprite-forge",
-    "html_url": "https://github.com/0x0funky/agent-sprite-forge",
-    "description": "Agent skills that turn a request into 2D game art",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "full_name": "artemnovitckii/claude-animation-skills",
+    "html_url": "https://github.com/artemnovitckii/claude-animation-skills",
+    "description": "Sixteen Claude Code skills that make animations for reels, no footage needed: PS2, Sims, Roblox, Anthropic, Vox, low-poly, Minecraft, Kurzgesagt and more. Type a skill name and your idea.",
+    "language": "HTML",
+    "stargazers_count": 5146,
+    "forks_count": 787,
+    "stars_gained": 3323
    },
    {
     "full_name": "kalil0321/reverse-api-engineer",
     "html_url": "https://github.com/kalil0321/reverse-api-engineer",
-    "description": "Reverse engineer any website into a typed API client",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+    "language": "Python",
+    "stargazers_count": 18685,
+    "forks_count": 1712,
+    "stars_gained": 13093
    },
    {
     "full_name": "google-gemini/gemini-skills",
     "html_url": "https://github.com/google-gemini/gemini-skills",
-    "description": "Skills for the Gemini API",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "description": "Skills for the Gemini API, SDK and model/agent interactions",
+    "language": "Python",
+    "stargazers_count": 9010,
+    "forks_count": 869,
+    "stars_gained": 3993
    },
    {
-    "full_name": "mksglu/context-mode",
-    "html_url": "https://github.com/mksglu/context-mode",
-    "description": "Free, local plugin that keeps tool output out of your coding agent's context window",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "full_name": "fastrepl/anarlog",
+    "html_url": "https://github.com/fastrepl/anarlog",
+    "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
+    "language": "Rust",
+    "stargazers_count": 15605,
+    "forks_count": 1136,
+    "stars_gained": 5578
    },
    {
     "full_name": "ccch1mneyyy/dsh-Go",
     "html_url": "https://github.com/ccch1mneyyy/dsh-Go",
-    "description": "DeepSeek Harness in your pocket",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
-   },
-   {
-    "full_name": "thesysdev/openui",
-    "html_url": "https://github.com/thesysdev/openui",
-    "description": "The Open Standard for Generative UI",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
-   },
-   {
-    "full_name": "MengTo/Skills",
-    "html_url": "https://github.com/MengTo/Skills",
-    "description": "Agent skills for designers and builders",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
-   },
-   {
-    "full_name": "wondelai/skills",
-    "html_url": "https://github.com/wondelai/skills",
-    "description": "Solve business, design and code problems with the methods of well-known books",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "description": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
+    "language": "Dart",
+    "stargazers_count": 89447,
+    "forks_count": 3650,
+    "stars_gained": 54919
    },
    {
     "full_name": "cursor/plugins",
     "html_url": "https://github.com/cursor/plugins",
     "description": "Cursor plugin specification and official plugins",
+    "language": "TypeScript",
+    "stargazers_count": 34657,
+    "forks_count": 3692,
+    "stars_gained": 13642
+   },
+   {
+    "full_name": "VoltAgent/awesome-design-md",
+    "html_url": "https://github.com/VoltAgent/awesome-design-md",
+    "description": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
     "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "stargazers_count": 150560,
+    "forks_count": 15887,
+    "stars_gained": 20557
+   },
+   {
+    "full_name": "wondelai/skills",
+    "html_url": "https://github.com/wondelai/skills",
+    "description": "Solve business, design and code problems with the methods of well-known books. 67 agent skills, 14 of them guided projects, for Claude, ChatGPT, Codex, Gemini, Grok, Cursor, Copilot and other AI agents.",
+    "language": "Shell",
+    "stargazers_count": 5155,
+    "forks_count": 455,
+    "stars_gained": 2209
+   },
+   {
+    "full_name": "mksglu/context-mode",
+    "html_url": "https://github.com/mksglu/context-mode",
+    "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+    "language": "JavaScript",
+    "stargazers_count": 45706,
+    "forks_count": 3008,
+    "stars_gained": 11168
+   },
+   {
+    "full_name": "MengTo/Skills",
+    "html_url": "https://github.com/MengTo/Skills",
+    "description": "Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.",
+    "language": "HTML",
+    "stargazers_count": 15051,
+    "forks_count": 1519,
+    "stars_gained": 6186
    },
    {
     "full_name": "shanraisshan/claude-code-best-practice",
     "html_url": "https://github.com/shanraisshan/claude-code-best-practice",
-    "description": "from vibe coding to agentic engineering",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "description": "from vibe coding to agentic engineering - practice makes claude perfect",
+    "language": "HTML",
+    "stargazers_count": 77635,
+    "forks_count": 7439,
+    "stars_gained": 8161
+   },
+   {
+    "full_name": "thesysdev/openui",
+    "html_url": "https://github.com/thesysdev/openui",
+    "description": "The Open Standard for Generative UI",
+    "language": "TypeScript",
+    "stargazers_count": 29533,
+    "forks_count": 1904,
+    "stars_gained": 13793
    },
    {
     "full_name": "unslothai/unsloth",
     "html_url": "https://github.com/unslothai/unsloth",
-    "description": "Run and train LLMs and diffusion models locally",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "description": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
+    "language": "Python",
+    "stargazers_count": 86755,
+    "forks_count": 8144,
+    "stars_gained": 6034
    },
    {
     "full_name": "Wan-Video/Wan2.2",
     "html_url": "https://github.com/Wan-Video/Wan2.2",
     "description": "Wan: Open and Advanced Large-Scale Video Generative Models",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "language": "Python",
+    "stargazers_count": 21982,
+    "forks_count": 3146,
+    "stars_gained": 2867
    },
    {
     "full_name": "sickn33/agentic-awesome-skills",
     "html_url": "https://github.com/sickn33/agentic-awesome-skills",
-    "description": "4,039+ reusable AI agent skills",
-    "language": null,
-    "stargazers_count": null,
-    "forks_count": null,
-    "stars_gained": null
+    "description": "4,098+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+    "language": "Python",
+    "stargazers_count": 56291,
+    "forks_count": 8084,
+    "stars_gained": 5753
    }
   ]
  }
