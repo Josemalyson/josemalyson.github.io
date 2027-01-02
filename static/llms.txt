@@ -5,7 +5,7 @@
 ## Radar diário
 
 - [Radar diário](https://josemalyson.github.io/radar/): índice das edições; a edição mais recente está no topo.
-- [Edição de 2027-01-01](https://josemalyson.github.io/radar/2027-01-01/): edição mais recente no momento da última atualização deste índice. Edições seguem o padrão de URL /radar/AAAA-MM-DD/ — para o dia atual, prefira o índice ou o RSS, que não envelhecem.
+- [Edição de 2027-01-02](https://josemalyson.github.io/radar/2027-01-02/): edição mais recente no momento da última atualização deste índice. Edições seguem o padrão de URL /radar/AAAA-MM-DD/ — para o dia atual, prefira o índice ou o RSS, que não envelhecem.
 - [RSS do Radar](https://josemalyson.github.io/radar/rss.xml): feed com as edições mais recentes (título, link, data e descrição); melhor ponto de entrada programático para descobrir a edição nova sem raspar HTML.
 
 ## Comece aqui

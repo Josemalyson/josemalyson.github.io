@@ -1,5 +1,17 @@
 [
   {
+    "dataSelecao": "2027-01-02",
+    "titulo": "Claude Skills que envergonham SaaS",
+    "canal": "YouTube Simon Scrapes, pelo abstract",
+    "dataVideo": null,
+    "temas": [
+      "AI"
+    ],
+    "resumo": "Skills substituindo ferramenta paga.",
+    "url": "https://www.youtube.com/watch?v=72oyrCeEgv4",
+    "diaOrigem": "2027-01-02"
+  },
+  {
     "dataSelecao": "2027-01-01",
     "titulo": "Blood lang contra Go e Rust na prática",
     "canal": "YouTube ZazenCodes, pelo abstract",
