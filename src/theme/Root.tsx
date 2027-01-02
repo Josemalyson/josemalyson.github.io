@@ -4,6 +4,7 @@ import VoltarAoTopo from '@site/src/components/VoltarAoTopo';
 import ProgressoLeitura from '@site/src/components/ProgressoLeitura';
 import SalvarParaDepois from '@site/src/components/SalvarParaDepois';
 import TamanhoTexto from '@site/src/components/TamanhoTexto';
+import OuvirPagina from '@site/src/components/OuvirPagina';
 import {criarCoalescedor} from '@site/src/components/ProgressoLeitura/logica.mjs';
 import {deveMarcarReveal, deveRevelar} from '@site/src/theme/reveal-logica.mjs';
 
@@ -121,6 +122,7 @@ export default function Root({children}: {children: ReactNode}): ReactNode {
       <VoltarAoTopo />
       <SalvarParaDepois />
       <TamanhoTexto />
+      <OuvirPagina />
     </>
   );
 }

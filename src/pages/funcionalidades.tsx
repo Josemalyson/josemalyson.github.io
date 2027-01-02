@@ -105,6 +105,11 @@ const FEATURES: Feature[] = [
     pt: {name: 'Tamanho do texto', what: 'Deixa a letra de qualquer página maior ou menor, do seu jeito, e guarda a escolha no seu aparelho para as próximas visitas.', steps: ['Abra qualquer página do site.', 'Use os botões A− e A+ no canto inferior esquerdo.', 'A escolha fica guardada: volte quando quiser e o tamanho continua.'], cta: 'Testar na edição mais recente'},
     en: {name: 'Text size', what: 'Makes the text on any page larger or smaller, your way, and keeps the choice on your device for your next visits.', steps: ['Open any page of the site.', 'Use the A− and A+ buttons at the bottom left.', 'The choice is kept: come back anytime and the size stays.'], cta: 'Try it in the latest edition'},
   },
+  {
+    icon: 'sinal', href: '/radar/', latestEdition: true,
+    pt: {name: 'Ouvir esta página', what: 'A voz do seu próprio navegador lê a página em voz alta, sem custo e sem enviar o texto para fora: bom para acompanhar a edição andando, dirigindo ou descansando os olhos.', steps: ['Abra qualquer página do site.', 'Toque em “Ouvir” no canto inferior esquerdo.', 'Pause, continue ou pare quando quiser; trocar de página para a leitura.'], cta: 'Ouvir a edição mais recente'},
+    en: {name: 'Listen to this page', what: 'Your own browser voice reads the page aloud, at no cost and without sending the text anywhere: handy for following an edition while walking, driving, or resting your eyes.', steps: ['Open any page of the site.', 'Tap “Listen” at the bottom left.', 'Pause, resume, or stop anytime; leaving the page stops the reading.'], cta: 'Listen to the latest edition'},
+  },
 ];
 
 export default function Funcionalidades(): React.ReactElement {
